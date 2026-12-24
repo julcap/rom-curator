@@ -16,7 +16,7 @@ SETTINGS = (
     ("layout", "LAYOUT", "where the games are in a system folder: Games/{region}, Games, {region} or .", True),
     ("romm", "DIR", "base folder of the RomM library", True),
     ("removed", "DIR", "where prune moves games to", True),
-    ("to_delete", "DIR", "where duplicates moves extra copies to", True),
+    ("to_delete", "DIR", "where duplicates moves extra copies to, and zip the originals", True),
     ("owner", "UID:GID", "owner of the copies when run as root", True),
     ("keep_free", "PERCENT", "part of the disk to leave free", True),
     ("prefer", "REGIONS", "region order, best first, separated by commas", True),

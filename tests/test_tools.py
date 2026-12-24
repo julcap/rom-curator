@@ -91,7 +91,7 @@ class Help(unittest.TestCase):
         for s in SYSTEMS:
             self.assertTrue((ROOT / f"{s}.py").is_file())
             for args in (["-h"], ["--help"], ["copy", "-h"], ["prune", "-h"], ["undo", "-h"], ["list", "-h"],
-                         ["missing", "-h"], ["duplicates", "-h"], ["organize", "-h"], ["check", "-h"], ["revert", "-h"]):
+                         ["missing", "-h"], ["zip", "-h"], ["search", "-h"], ["duplicates", "-h"], ["organize", "-h"], ["check", "-h"], ["revert", "-h"]):
                 code, out = run(cli.main, s, args)
                 self.assertEqual(code, 0)
                 self.assertIn("usage", out)
@@ -604,11 +604,76 @@ class Folders(Base):
             with mock.patch.object(cli, "ROOT", self.root):
                 return run(cli.main, "snes", [command])[1]
         self.ini("[snes]\nlayout = Games/{region}\n")
-        self.assertIn("Europe/EarthBound (USA).sfc -> USA/EarthBound (USA).sfc", tool("organize"))
+        self.assertIn("Games/Europe/EarthBound (USA).sfc -> Games/USA/EarthBound (USA).sfc", tool("organize"))
         self.assertIn("wrong region folder", tool("check"))
         self.ini("[snes]\nlayout = Games\n")
         self.assertIn("no region folders", tool("organize"))
         self.assertIn("No problems found", tool("check"))
+
+    def nas(self, *args):
+        with mock.patch.object(cli, "ROOT", self.root):
+            return run(cli.main, "snes", [*args])
+
+    def test_split_a_mixed_system_folder(self):
+        home = self.root / "Collection/Nintendo/SNES"
+        for n in ("Chrono Trigger (USA).sfc", "Terranigma (Europe).sfc", "Mystery.sfc", "Japan/Bahamut Lagoon.sfc",
+                  "EarthBound (USA)/EarthBound (USA).sfc", "Games/Europe/F-Zero (USA).sfc",
+                  "Emulators/Snes9x (USA).zip", "BIOS/cx4.bin.zip"):
+            self.put(home, n)
+        self.ini("")
+        before = self.names(home)
+        out = self.nas("organize")[1]
+        self.assertIn("Left alone, because these folders do not look like games: BIOS, Emulators", out)
+        self.assertEqual(self.names(home), before)
+        self.nas("organize", "--apply")
+        self.assertEqual(self.names(home), [
+            "BIOS/cx4.bin.zip", "Emulators/Snes9x (USA).zip", "Games/Europe/Terranigma (Europe).sfc",
+            "Games/Japan/Bahamut Lagoon.sfc", "Games/USA/Chrono Trigger (USA).sfc",
+            "Games/USA/EarthBound (USA)/EarthBound (USA).sfc", "Games/USA/F-Zero (USA).sfc", "Games/Unknown/Mystery.sfc"])
+        self.assertIn("0 files to move", self.nas("organize")[1])
+        self.nas("revert", str(next((self.root / "logs").iterdir())), "--apply")
+        self.assertEqual(self.names(home), before)
+
+    def test_split_any_folder(self):
+        self.put(self.src, "Chrono Trigger (USA).sfc")
+        self.ini("")
+        self.assertIn("-> USA/Chrono", self.nas("organize", "--src", str(self.src))[1])
+        self.nas("organize", "--src", str(self.src), "--layout", "Games/{region}", "--apply")
+        self.assertEqual(self.names(self.src), ["Games/USA/Chrono Trigger (USA).sfc"])
+
+    def test_zip(self):
+        home, away = self.root / "Collection/Nintendo/SNES", self.root / "away"
+        data = b"rom" * 5000
+        self.put(home, "Games/USA/Chrono Trigger (USA).sfc", data)
+        self.put(home, "Games/USA/F-Zero (USA).sfc")
+        self.put(home, "Games/USA/F-Zero (USA).zip")
+        self.put(home, "Emulators/tool.sfc")
+        self.ini(f"to_delete = {away}\n")
+        before = self.names(home)
+        out = self.nas("zip")[1]
+        self.assertIn("1 games are zipped already, 1 to zip", out)
+        self.assertEqual(self.names(home), before)
+        self.nas("zip", "--apply")
+        with zipfile.ZipFile(home / "Games/USA/Chrono Trigger (USA).zip") as z:
+            self.assertEqual({n: z.read(n) for n in z.namelist()}, {"Chrono Trigger (USA).sfc": data})
+        self.assertEqual(self.names(away), ["Nintendo/SNES/Games/USA/Chrono Trigger (USA).sfc"])
+        self.assertEqual(self.names(home), ["Emulators/tool.sfc", "Games/USA/Chrono Trigger (USA).zip",
+                                            "Games/USA/F-Zero (USA).sfc", "Games/USA/F-Zero (USA).zip"])
+        self.nas("revert", str(next((self.root / "logs").iterdir())), "--apply")
+        self.assertEqual(self.names(home), before)
+
+    def test_zip_failure_keeps_the_original(self):
+        game = self.put(self.src, "Chrono Trigger (USA).sfc", b"rom")
+        self.ini(f"to_delete = {self.root / 'away'}\n")
+        with mock.patch("zipfile.ZipFile.open", side_effect=lambda *a, **k: io.BytesIO(b"bad")):
+            self.assertEqual(self.nas("zip", "--src", str(self.src), "--apply")[0], 1)
+        self.assertEqual(game.read_bytes(), b"rom")
+        self.assertEqual(self.names(self.src), [game.name])
+
+    def test_zip_leaves_disc_systems_alone(self):
+        self.put(self.src, "Tekken 3 (USA).chd")
+        self.assertIn("not zipped", run(cli.main, "psx", ["zip", "--src", str(self.src), "--apply"])[1])
+        self.assertEqual(self.names(self.src), ["Tekken 3 (USA).chd"])
 
     def test_folder_name_mistakes(self):
         (self.root / "Collection/Nintendo/Other").mkdir(parents=True)

@@ -17,7 +17,7 @@ from . import collection as col
 from . import config as cfg
 from . import core
 from .config import IN_COLLECTION, IN_ROMM
-from .systems import SYSTEMS, System
+from .systems import ARCHIVES, SYSTEMS, System
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = ROOT / "folders.ini"
@@ -68,6 +68,7 @@ class Help(argparse.ArgumentDefaultsHelpFormatter):
 
 # Options whose own help differs per command, described once for the overview.
 OVERVIEW = {
+    "--to-delete": "where duplicates moves extra copies to, and zip the originals",
     "--apply": "really do it (without this it is a preview)",
     "--removed": "where prune moves games to, and undo takes them from",
 }
@@ -283,8 +284,8 @@ def parser(system: System, conf):
         prog=script, formatter_class=argparse.RawDescriptionHelpFormatter,
         description=f"Manage the {system.title} games in RomM.\n\n"
                     "Commands that move or copy games are a preview until you add --apply.\n"
-                    "Nothing is ever deleted, only moved. Only duplicates, organize and revert\n"
-                    "can change the collection, all other commands just read it.",
+                    "Nothing is ever deleted, only moved. Only duplicates, organize, zip and\n"
+                    "revert can change the collection, all other commands just read it.",
         epilog=f"examples:\n"
                f"  python3 {script} copy                     preview copying the top 100\n"
                f"  python3 {script} copy --apply             copy the top 100\n"
@@ -298,7 +299,9 @@ def parser(system: System, conf):
                f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
                f"  python3 {script} missing -o json          write them to {system.name}_missing.json\n"
                f"  python3 {script} duplicates               find games you have twice\n"
-               f"  python3 {script} organize                 sort the collection into region folders\n\n"
+               f"  python3 {script} organize                 sort the collection into region folders\n"
+               f"  python3 {script} organize --src /mixed --layout \"Games/{{region}}\"   split one mixed folder\n"
+               f"  python3 {script} zip                      preview zipping all unzipped games\n\n"
                f"Each command has its own help: python3 {script} copy --help")
     sub = p.add_subparsers(dest="command", metavar="command", required=True)
 
@@ -367,8 +370,15 @@ def parser(system: System, conf):
                         "content: identical files under any name (slow, reads the files)")
     c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the extra copies are moved to")
 
-    command("organize", "sort the collection into region folders, such as Games/USA and Games/Europe",
-            src=True, dst=False, apply="really move (without this it is a preview)")
+    c = command("organize", "sort the collection into region folders, such as Games/USA and Games/Europe",
+                src=True, dst=False, apply="really move (without this it is a preview)")
+    c.add_argument("--layout", metavar="LAYOUT",
+                   help="make this structure, such as Games/{region}, in the system folder or in the folder "
+                        "you give with --src (without it: the layout in config.ini, or region folders in --src)")
+
+    c = command("zip", "put each unzipped game in a zip (cartridge systems only)", src=True, dst=False,
+                apply="really zip them (without this it is a preview)")
+    c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the originals are moved to")
 
     c = command("search", "search for a game in the collection, in RomM and on the list", src=True)
     c.add_argument("text", nargs="+", help="part of the title, such as: final fantasy 7")
@@ -376,7 +386,7 @@ def parser(system: System, conf):
     command("check", "find problems in the collection: missing discs or tracks, empty files, wrong region folder",
             src=True, dst=False)
 
-    c = command("revert", "move files back that duplicates or organize moved", dst=False, out=False,
+    c = command("revert", "undo what duplicates, organize or zip did", dst=False, out=False,
                 apply="really move (without this it is a preview)")
     c.add_argument("log", help="the log file that the command wrote")
     options = all_options(sub.choices)
@@ -443,6 +453,13 @@ def find_src(system: System, given, conf):
         if not path.is_dir():
             fail(f"collection folder not found: {path}")
         return path.resolve()
+    found = system_folder(system, conf)
+    games = found / layout(conf)[0]
+    return (games if games.is_dir() else found).resolve()
+
+
+def system_folder(system: System, conf):
+    """The folder of the system in the collection. Next to the games it can hold emulators and so on."""
     base = Path(conf["collection"])
     if not base.is_dir():
         fail(f"collection not found: {base}. Is the NAS mounted?")
@@ -453,8 +470,7 @@ def find_src(system: System, given, conf):
     if not found:
         fail(f"no folder for {system.title} in {look}. Looked for: {', '.join(names)}.\n"
              f"Add its name to [{IN_COLLECTION}] in config.ini, or give the folder with --src.")
-    games = found / layout(conf)[0]
-    return (games if games.is_dir() else found).resolve()
+    return found.resolve()
 
 
 def find_dst(system: System, given, conf):
@@ -947,16 +963,22 @@ def same_disk(folder, src):
         fail(f"{folder} is on another disk than the collection. Choose a folder on the same share.")
 
 
-def duplicates(system, a, conf):
-    src = find_src(system, a.src, conf)
+def parking(system, a, conf, src):
+    """Where files from the collection go that are not needed any more."""
     base = Path(conf["collection"]).resolve()
     rel = src.relative_to(base) if base in src.parents else Path(system.name)
     away = Path(a.to_delete).resolve()
     if a.apply:
         writable(src)
         if away == src or src in away.parents:
-            fail("the folder for duplicates must be outside the games folder")
+            fail("the to_delete folder must be outside the games folder")
         same_disk(away, src)
+    return away / rel
+
+
+def duplicates(system, a, conf):
+    src = find_src(system, a.src, conf)
+    away = parking(system, a, conf, src)
     units, _ = scan(system, src)
     found = col.doubles(units, src, system, a.match)
     rows, lines, moves, size = [], [], [], 0
@@ -976,7 +998,7 @@ def duplicates(system, a, conf):
         if d.sure:
             for v in d.extra:
                 size += v.size
-                moves += [(f, away / rel / f.relative_to(src)) for f in v.files]
+                moves += [(f, away / f.relative_to(src)) for f in v.files]
     sure = sum(d.sure for d in found)
     print(f"\n{sure} games with extra copies, {gb(size)} in {len(moves)} files. "
           f"{len(found) - sure} to look at yourself.")
@@ -984,28 +1006,48 @@ def duplicates(system, a, conf):
     if a.apply and moves:
         return carry_out(system, "duplicates", moves)
     if moves:
-        print(f"Nothing was moved. Add --apply to move the extra copies to {away / rel}")
+        print(f"Nothing was moved. Add --apply to move the extra copies to {away}")
     return 0
 
 
+def own_units(system, base, skip=None):
+    """The games in a system folder, without the ones that belong to emulators and so on."""
+    units, other = col.own_games(col.scan(base, system, skip)[0], base)
+    if other:
+        print(f"Left alone, because these folders do not look like games: {', '.join(other)}\n")
+    return units
+
+
 def organize(system, a, conf):
-    if not layout(conf)[1]:
-        fail(f"layout = {conf['layout']} in config.ini has no region folders, so there is nothing to organize. "
-             "To use them, end it with {region}.")
-    src = find_src(system, a.src, conf)
-    if src.name.lower() in core.REGION_FOLDERS:
-        fail(f"{src} is a region folder. Give the folder above it, so that games can move between regions.")
+    own = bool(a.layout)
+    if own:
+        conf["layout"] = a.layout
+    folder, by_region = layout(conf)
+    if not by_region:
+        fail(f"layout = {conf['layout']} has no region folders, so there is nothing to organize. "
+             "To use them, end it with {region}, in config.ini or with --layout.")
+    base = find_src(system, a.src, conf) if a.src else system_folder(system, conf)
+    games = base / folder if own or not a.src else base
+    if base.name.lower() in core.REGION_FOLDERS:
+        fail(f"{base} is a region folder. Give the folder above it, so that games can move between regions.")
     if a.apply:
-        writable(src)
-    units, _ = scan(system, src)
-    moves = col.region_moves(units, src)
-    rows = [{"file": str(o.relative_to(src)), "to": str(n.relative_to(src)),
+        writable(base)
+    print(f"Collection: {base}\n", flush=True)
+    units = col.scan(games, system)[0] if games != base and games.is_dir() else []
+    if games == base and a.src and not own:
+        loose = col.scan(base, system)[0]
+    else:
+        loose = own_units(system, base, games if games != base else None)
+    if not units and not loose:
+        fail("no games found in the collection. Is the NAS mounted?")
+    moves = col.region_moves(units, games) + col.region_moves(loose, base, games)
+    rows = [{"file": str(o.relative_to(base)), "to": str(n.relative_to(base)),
              "note": "the target already exists" if n.exists() else ""} for o, n in moves]
     lines = []
     for r in rows:
         lines.append(f"{r['file']} -> {r['to']}" + (f"  [{r['note']}]" if r["note"] else ""))
         print(lines[-1])
-    counts = Counter(Path(r["to"]).parts[0] for r in rows)
+    counts = Counter(n.relative_to(games).parts[0] for _, n in moves)
     print(f"\n{len(rows)} files to move" + (": " + ", ".join(f"{n} to {f}" for f, n in counts.most_common()) if rows else
                                             ", everything is in the right region folder") + ".")
     write_output(a.output, rows, lines, {"system": system.name})
@@ -1014,6 +1056,57 @@ def organize(system, a, conf):
     if moves:
         print("Preview only, nothing was moved. Add --apply to move them.")
     return 0
+
+
+def zip_games(system, a, conf):
+    if not system.zip:
+        print(f"{system.title} games are not zipped: an emulator has to unpack the whole game before it starts.\n"
+              f"These formats are already small or ready to play: {', '.join(f[1:] for f in system.formats[:3])}.")
+        return 0
+    src = find_src(system, a.src, conf)
+    away = parking(system, a, conf, src)
+    print(f"Collection: {src}\n", flush=True)
+    whole = not a.src and src == system_folder(system, conf)
+    units = own_units(system, src) if whole else col.scan(src, system)[0]
+    if not units:
+        fail("no games found in the collection. Is the NAS mounted?")
+    rows, todo, names = [], [], set()
+    for u in units:
+        if u.ext in ARCHIVES:
+            continue
+        target = u.path.with_suffix(".zip")
+        taken = target.exists() or target in names
+        names.add(target)
+        rows.append({"file": str(u.path.relative_to(src)), "status": "zip already exists" if taken else "to zip",
+                     "size_bytes": u.size})
+        if not taken:
+            todo.append((u, rows[-1]))
+    lines = [f"{r['status']}: {r['file']}" for r in rows]
+    if not a.apply:
+        print("\n".join(lines))
+    packed = sum(u.ext in ARCHIVES for u in units)
+    print(f"{packed} games are zipped already, {len(todo)} to zip ({gb(sum(u.size for u, _ in todo))}), "
+          f"{len(rows) - len(todo)} skipped.")
+    if not a.apply:
+        if todo:
+            print(f"Preview only, nothing was changed. Add --apply to zip them.\nThe originals then move to {away}")
+        write_output(a.output, rows, lines, {"system": system.name})
+        return 0
+    log, before, after, failed = log_file(system, "zip"), 0, 0, 0
+    for n, (u, row) in enumerate(todo, 1):
+        print(f"[{n}/{len(todo)}] {u.path.relative_to(src)}", flush=True)
+        try:
+            old, new = col.zip_file(u.path, away / u.path.relative_to(src), log)
+            before, after, row["status"] = before + old, after + new, "zipped"
+        except OSError as e:
+            failed, row["status"] = failed + 1, f"failed: {e}"
+            print(f"      failed: {e}")
+    print(f"\n{len(todo) - failed} zipped, {failed} failed. {gb(before)} became {gb(after)}.")
+    if len(todo) > failed:
+        print(f"The originals are in {away}. The space is only free after you delete them yourself.\n"
+              f"To go back: python3 {system.name}.py revert {log.relative_to(ROOT)} --apply")
+    write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name})
+    return 1 if failed else 0
 
 
 def check(system, a, conf):
@@ -1063,7 +1156,7 @@ def revert(system, a, conf):
 
 
 COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "search": search, "missing": missing,
-            "duplicates": duplicates, "organize": organize, "check": check, "revert": revert,
+            "duplicates": duplicates, "organize": organize, "zip": zip_games, "check": check, "revert": revert,
             "config": config}
 
 

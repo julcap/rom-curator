@@ -11,7 +11,7 @@ The scripts fill the library with the best games of each system, clear out the r
 
 * **Previews first.** No game is copied or moved until you add `--apply`.
 * **Never deletes.** Games are only moved to a holding folder, and you can put them back.
-* **Careful with the collection.** Only `duplicates`, `organize` and `revert` can change it, and only with `--apply`. All other commands just read it.
+* **Careful with the collection.** Only `duplicates`, `organize`, `zip` and `revert` can change it, and only with `--apply`. All other commands just read it.
 * **No installation.** You only need Python 3.8 or newer.
 
 ## Quick start
@@ -35,6 +35,8 @@ Look after the collection:
 ```bash
 python3 snes.py missing --top 200          # what you do not have yet
 python3 snes.py duplicates                 # what you have more than once
+python3 snes.py organize                   # split mixed games into region folders
+python3 snes.py zip                        # zip unzipped games
 python3 all.py check                       # problems in all systems
 ```
 
@@ -135,8 +137,9 @@ RomM can store these games, but its normal browser player cannot run them. Downl
 | `missing` | Show games from the list that the collection lacks | reads the collection |
 | `duplicates` | Find games you have more than once | collection |
 | `organize` | Sort games into region folders | collection |
+| `zip` | Put each unzipped game in a zip | collection |
 | `check` | Find missing discs, empty files and other problems | reads the collection |
-| `revert` | Put back what `duplicates` or `organize` moved | collection |
+| `revert` | Undo what `duplicates`, `organize` or `zip` did | collection |
 | `config` | Show or change the settings | `config.ini` |
 
 `python3 snes.py --help` shows all commands with all their options. For one command only, use `python3 snes.py prune --help`.
@@ -307,13 +310,39 @@ python3 snes.py organize                      # preview
 python3 snes.py organize --apply
 ```
 
+**All games mixed in one folder?** If they are loose in the system folder, or next to the `Games` folder, `organize` moves them to where [`layout`](#layout) says, such as `Games/USA`, and creates the folders it needs. In the system folder it takes only loose games, region folders and folders with one game in them. It leaves all others alone, such as `Emulators` or `BIOS`, and names them.
+
+For a mixed folder anywhere else, give the folder and the structure you want:
+
+```bash
+python3 snes.py organize --src /mnt/usb/mixed --layout "Games/{region}"   # makes /mnt/usb/mixed/Games/USA and so on
+python3 snes.py organize --src /mnt/usb/mixed                             # makes /mnt/usb/mixed/USA and so on
+```
+
+The other commands look only in `Games` if that folder exists, so run `organize` first if there are games next to it.
+
+### zip
+
+Puts each unzipped game in a zip of its own, next to where it was.
+
+```bash
+python3 snes.py zip                           # preview
+python3 snes.py zip --apply
+python3 all.py zip                            # preview for all systems
+```
+
+* Each zip is read back and compared with the original before anything is moved.
+* The originals go to the folder set as `to_delete`. You need space for both until you delete them yourself.
+* If a zip with that name exists already, the game is skipped.
+* This is for cartridge systems: NES, SNES, Nintendo 64, Mega Drive, Master System and Game Gear. Disc games are left alone, because an emulator has to unpack the whole game before it starts. Formats such as `chd` and `rvz` are compressed and play directly.
+
 ### check
 
 Shows missing discs and tracks, tracks without a cue file, empty files, games without a region and games in the wrong region folder.
 
 ### revert
 
-`duplicates` and `organize` write a log to `logs/` for everything they move. `revert` uses it to put the files back:
+`duplicates`, `organize` and `zip` write a log to `logs/` for everything they move. `revert` uses it to put the files back. For `zip`, the zips then go to the `to_delete` folder:
 
 ```bash
 python3 snes.py revert logs/organize_snes_20260101_120000.jsonl --apply
@@ -321,7 +350,7 @@ python3 snes.py revert logs/organize_snes_20260101_120000.jsonl --apply
 
 ### Where to run them
 
-`duplicates --apply`, `organize --apply` and `revert --apply` need write access to the collection. If one machine only has it mounted read only, run them on the NAS itself or on another computer with the share mounted. The commands for the collection do not need RomM.
+`duplicates --apply`, `organize --apply`, `zip --apply` and `revert --apply` need write access to the collection. If one machine only has it mounted read only, run them on the NAS itself or on another computer with the share mounted. The commands for the collection do not need RomM.
 
 ## Configuration
 
@@ -365,7 +394,7 @@ Settings under `[DEFAULT]` apply to every system:
 | `layout` | Where the games are inside a system folder, see [Layout](#layout) |
 | `romm` | The RomM library, with one folder per platform |
 | `removed` | Where `prune` moves games to. It must be on the same disk as the RomM library, but outside it |
-| `to_delete` | Where `duplicates` moves extra copies to. It must be on the same share as the collection, but outside the games folders |
+| `to_delete` | Where `duplicates` moves extra copies to, and `zip` the originals. It must be on the same share as the collection, but outside the games folders |
 | `owner` | Owner of the copied files when a script runs with `sudo`, as `UID:GID` |
 | `keep_free` | Percent of the disk that `copy` leaves free |
 | `prefer` | Region order, best first, separated by commas |
@@ -386,7 +415,7 @@ Regions you can use in `prefer` are `usa`, `world`, `europe`, `uk`, `united king
 `Games` can be any other folder name. You can also set `layout` in the section of one system.
 
 * With `{region}`, `organize` sorts games into region folders and `check` reports games in the wrong one. Without it, `organize` stops and `check` ignores region folders.
-* If a system does not have the folder from `layout`, the script looks in the whole system folder.
+* If a system does not have the folder from `layout`, the script looks in the whole system folder. `organize` can create it.
 * Folders below are always searched, whatever the layout is.
 * `layout` is about the collection. With `--src` you give the games folder yourself.
 
@@ -435,7 +464,7 @@ prefer = europe,usa,japan
 
 ### One run only
 
-Options on the command line win over `config.ini`: `--src`, `--dst`, `--prefer`, `--keep-free`, `--owner`, `--removed` and `--to-delete`. Add `--help` to a command to see which ones it takes.
+Options on the command line win over `config.ini`: `--src`, `--dst`, `--prefer`, `--keep-free`, `--owner`, `--layout`, `--removed` and `--to-delete`. Add `--help` to a command to see which ones it takes.
 
 ### Paths
 
@@ -499,7 +528,7 @@ python3 dos.py pack /path/to/dos /path/to/packed --apply
 | `dos.py` | Packs DOS games |
 | `lists/` | The ranked games per system |
 | `keep/` | Games that `prune` leaves alone, one file per system |
-| `logs/` | What `duplicates` and `organize` moved, needed for `revert`. Not stored in git |
+| `logs/` | What `duplicates`, `organize` and `zip` moved, needed for `revert`. Not stored in git |
 | `config.example.ini` | Example for your own `config.ini` |
 | `folders.ini` | The folder names of each system |
 | `romtop/` | The code that all scripts share |

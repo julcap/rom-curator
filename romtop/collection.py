@@ -1,7 +1,10 @@
 """Looking after the collection itself: what is missing, double, broken or in the wrong region folder."""
 import hashlib
 import json
+import os
 import re
+import shutil
+import zipfile
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -85,11 +88,12 @@ def _tags(text: str, system: System) -> FrozenSet[str]:
     return frozenset(out)
 
 
-def scan(src: Path, system: System) -> Tuple[List[Unit], List[Path]]:
+def scan(src: Path, system: System, skip: Optional[Path] = None) -> Tuple[List[Unit], List[Path]]:
     """All games below a folder, plus disc tracks that belong to no game."""
     units, loose = [], []
     for root, dirs, names in core.walk(src):
         here = Path(root)
+        dirs[:] = [d for d in dirs if here / d != skip]
         rel = here.relative_to(src)
         files = sorted(here / n for n in names if not n.startswith("."))
         taken, sheets = set(), {}
@@ -221,9 +225,24 @@ def doubles(units: List[Unit], src: Path, system: System, match: str) -> List[Do
     return sorted(out, key=lambda d: str(d.keep.units[0].path))
 
 
-def region_moves(units: List[Unit], src: Path) -> List[Tuple[Path, Path]]:
-    """Where files have to go so that each game is in Games/<first region in its name>."""
-    folders = {d.name.lower(): d.name for d in src.iterdir() if d.is_dir()}
+def own_games(units: List[Unit], base: Path) -> Tuple[List[Unit], List[str]]:
+    """In a system folder, take loose games, region folders and folders of one game, and leave
+    all others alone, because they can be emulators, BIOS files, updates and so on."""
+    mine, other = [], set()
+    for u in units:
+        parts = u.path.relative_to(base).parts
+        if len(parts) == 1 or parts[0].lower() in core.REGION_FOLDERS or \
+                core.key(core.split_disc(parts[0])[1]) == u.key or core.PACKAGE.search(parts[0]):
+            mine.append(u)
+        else:
+            other.add(parts[0])
+    return mine, sorted(other)
+
+
+def region_moves(units: List[Unit], src: Path, to: Optional[Path] = None) -> List[Tuple[Path, Path]]:
+    """Where files have to go so that each game is in <to>/<first region in its name>."""
+    to = to or src
+    folders = {d.name.lower(): d.name for d in to.iterdir() if d.is_dir()} if to.is_dir() else {}
     # A disc with missing tracks stays where it is, so that its files are not split up.
     broken = {(u.path.parent, u.path.stem) for u in units if u.broken}
     # Updates and DLC stay with their game.
@@ -237,22 +256,23 @@ def region_moves(units: List[Unit], src: Path) -> List[Tuple[Path, Path]]:
             continue
         parts = u.path.relative_to(src).parts
         inside = len(parts) > 1 and parts[0].lower() in core.REGION_FOLDERS
-        if inside and not u.tagged:
+        here = core.REGION_FOLDERS[parts[0].lower()] if inside else ""
+        if here and not u.tagged and to == src:
             continue  # no region in the name: trust the folder
-        want = region_folder(u.regions if u.tagged else ("unknown",))
+        want = region_folder(u.regions) if u.tagged else here or "Unknown"
         if u.addon:
             # One region in the folder: go with the game. Otherwise only its own region counts.
             own = [src.joinpath(*parts[:n]) for n in range(len(parts) - 1, 1 if inside else 0, -1)]
             near = next((games[d] for d in own if d in games), set())
             if len(near) == 1:
-                want = next(iter(near)) or ("" if inside else "Unknown")
+                want = next(iter(near)) or here or "Unknown"
             elif not u.tagged:
-                want = ""
+                want = "" if to == src else here
             if not want:
                 continue
-        if inside and parts[0].lower() == want.lower():
+        if to == src and here == want:
             continue
-        target = src / folders.get(want.lower(), want)
+        target = to / folders.get(want.lower(), want)
         for f in u.files:
             rest = f.relative_to(src).parts[1 if inside else 0:]
             out.append((f, target.joinpath(*rest)))
@@ -281,3 +301,36 @@ def move_logged(moves: List[Tuple[Path, Path]], log: Path) -> Tuple[int, List[st
 def read_log(log: Path) -> List[Tuple[Path, Path]]:
     rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
     return [(Path(r["to"]), Path(r["from"])) for r in reversed(rows)]
+
+
+def zip_file(path: Path, away: Path, log: Path) -> Tuple[int, int]:
+    """Put one file in a zip next to it, compare the content, and only then move the original away."""
+    final, part = path.with_suffix(".zip"), path.with_name(f".{path.stem}.zip.part")
+    if final.exists() or away.exists():
+        raise OSError(f"already exists: {final if final.exists() else away}")
+    before = path.stat()
+    try:
+        with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED, compresslevel=9, strict_timestamps=False) as z:
+            z.write(path, path.name)
+        with zipfile.ZipFile(part) as z, z.open(path.name) as packed, open(path, "rb") as original:
+            while True:
+                a, b = packed.read(1 << 20), original.read(1 << 20)
+                if a != b:
+                    raise OSError("the zip is not the same as the file")
+                if not a:
+                    break
+        shutil.copymode(path, part)
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            os.chown(part, before.st_uid, before.st_gid)
+        away.parent.mkdir(parents=True, exist_ok=True)
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "a", encoding="utf-8") as fh:
+            part.rename(final)
+            path.rename(away)
+            # revert goes through this backwards: first the zip out of the way, then the original back
+            for old, new in ((path, away), (away.with_suffix(".zip"), final)):
+                fh.write(json.dumps({"from": str(old), "to": str(new)}, ensure_ascii=False) + "\n")
+    finally:
+        if part.exists():
+            part.unlink()
+    return before.st_size, final.stat().st_size
