@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Dict, FrozenSet, List, Optional, Tuple
 
 from . import core
+from . import dos
 from .systems import System
 
 SHEETS = (".cue", ".gdi", ".ccd", ".wbfs")
@@ -311,6 +312,38 @@ def read_log(log: Path) -> List[Tuple[Path, Path]]:
     return [(Path(r["to"]), Path(r["from"])) for r in reversed(rows)]
 
 
+def swap(path: Path, part: Path, final: Path, away: Path, log: Path):
+    """Put a finished zip in the place of the original, which moves away."""
+    before = path.stat()
+    os.chmod(part, before.st_mode & 0o666)
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        os.chown(part, before.st_uid, before.st_gid)
+    away.parent.mkdir(parents=True, exist_ok=True)
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "a", encoding="utf-8") as fh:
+        part.rename(final)
+        path.rename(away)
+        # revert goes through this backwards: first the zip out of the way, then the original back
+        for old, new in ((path, away), (away.with_name(final.name), final)):
+            fh.write(json.dumps({"from": str(old), "to": str(new)}, ensure_ascii=False) + "\n")
+
+
+def zip_dos(folder: Path, final: Path, away: Path, log: Path) -> int:
+    """The same as zip_file, for a DOS game in a folder."""
+    part = final.with_name(f".{final.name}.part")
+    if final.exists() or away.exists():
+        raise OSError(f"already exists: {final if final.exists() else away}")
+    try:
+        dos.zip_folder(folder, part)
+        if not dos.same_content(folder, part):
+            raise OSError("the zip is not the same as the folder")
+        swap(folder, part, final, away, log)
+    finally:
+        if part.exists():
+            part.unlink()
+    return final.stat().st_size
+
+
 def zip_file(path: Path, away: Path, log: Path) -> Tuple[int, int]:
     """Put one file in a zip next to it, compare the content, and only then move the original away."""
     final, part = path.with_suffix(".zip"), path.with_name(f".{path.stem}.zip.part")
@@ -327,17 +360,7 @@ def zip_file(path: Path, away: Path, log: Path) -> Tuple[int, int]:
                     raise OSError("the zip is not the same as the file")
                 if not a:
                     break
-        shutil.copymode(path, part)
-        if hasattr(os, "geteuid") and os.geteuid() == 0:
-            os.chown(part, before.st_uid, before.st_gid)
-        away.parent.mkdir(parents=True, exist_ok=True)
-        log.parent.mkdir(parents=True, exist_ok=True)
-        with open(log, "a", encoding="utf-8") as fh:
-            part.rename(final)
-            path.rename(away)
-            # revert goes through this backwards: first the zip out of the way, then the original back
-            for old, new in ((path, away), (away.with_suffix(".zip"), final)):
-                fh.write(json.dumps({"from": str(old), "to": str(new)}, ensure_ascii=False) + "\n")
+        swap(path, part, final, away, log)
     finally:
         if part.exists():
             part.unlink()

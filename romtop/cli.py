@@ -266,7 +266,7 @@ def config_all(argv):
 def commands_of(system):
     """The commands that a system has."""
     if system.packed:
-        return {"copy", "prune", "undo", "list", "missing", "search", "pack", "config"}
+        return {"copy", "prune", "undo", "list", "missing", "search", "pack", "zip", "revert", "config"}
     return set(COMMANDS) - {"pack"}
 
 
@@ -293,8 +293,8 @@ def parser(system: System, conf):
         description=f"Manage the {system.title} games in RomM.\n\n"
                     "Commands that move or copy games are a preview until you add --apply.\n"
                     "Nothing is ever deleted, only moved. " +
-                    ("The collection is only read.\n"
-                     "copy packs each game so that the browser player can start it. See docs/DOS.md." if system.packed else
+                    ("Only zip and revert can change the collection.\n"
+                     "copy turns each game into the form that RomM, RetroArch or DOSBox needs. See docs/DOS.md." if system.packed else
                      "Only duplicates, organize, zip and\n"
                      "revert can change the collection, all other commands just read it."),
         epilog=f"examples:\n"
@@ -310,6 +310,8 @@ def parser(system: System, conf):
                f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
                f"  python3 {script} missing -o json          write them to {system.name}_missing.json\n"
                + ("  python3 dos.py missing --top 400 -o txt  write a list of the games to look for\n"
+                  "  python3 dos.py copy --for dosbox --dst ~/dosgames   unzipped games for DOSBox\n"
+                  "  python3 dos.py zip                       preview storing the collection as one zip per game\n"
                   "  python3 dos.py pack ~/in ~/out           preview packing a whole folder\n\n" if system.packed else
                f"  python3 {script} duplicates               find games you have twice\n"
                f"  python3 {script} organize                 sort the collection into region folders\n"
@@ -346,6 +348,9 @@ def parser(system: System, conf):
                    help="copy this game instead of the list, repeat it for more games")
     c.add_argument("--incomplete", action="store_true", help="also copy games with missing discs")
     if system.packed:
+        c.add_argument("--for", dest="engine", choices=tuple(dos.ENGINES), default="romm",
+                       help="what the games have to run in. romm: a zip inside a zip. retroarch: a normal zip. "
+                            "dosbox: an unzipped folder. The last two need --dst with a full path")
         c.add_argument("--no-autostart", action="store_true",
                        help="always show the menu, even if the game has a dosbox.bat")
         c.add_argument("--removed", metavar="DIR", default=conf["removed"],
@@ -406,7 +411,7 @@ def parser(system: System, conf):
                    help="make this structure, such as Games/{region}, in the system folder or in the folder "
                         "you give with --src (without it: the layout in config.ini, or region folders in --src)")
 
-    c = command("zip", "put each unzipped game in a zip (cartridge systems only)", src=True, dst=False,
+    c = command("zip", "put each unzipped game in a zip (cartridge systems and DOS)", src=True, dst=False,
                 apply="really zip them (without this it is a preview)")
     c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the originals are moved to")
 
@@ -614,12 +619,18 @@ def wanted_titles(system, titles):
 
 
 def copy(system, a, conf):
+    engine = a.engine if system.packed else "romm"
+    there = "RomM" if engine == "romm" else "the destination"
+    if engine != "romm" and (not a.dst or a.dst == conf.get("dst") or not Path(a.dst).expanduser().is_absolute()):
+        fail(f"--for {engine} needs --dst with a full path, so that these games do not end up in RomM")
     src, dst = find_src(system, a.src, conf), find_dst(system, a.dst, conf)
+    if engine != "romm" and Path(conf["romm"]).resolve() in dst.parents:
+        fail(f"{dst} is in the RomM library, and RomM cannot start games made for {engine}")
     apart(src, dst)
     games = read_source(system, src)
-    print(f"RomM:       {dst}")
+    print(f"RomM:       {dst}" if engine == "romm" else f"For {engine}: {dst}")
     have = core.index(dst, system)
-    print(f"{len(games)} games in the collection, {len(have)} in RomM.\n")
+    print(f"{len(games)} games in the collection, {len(have)} in {there}.\n")
     wanted = wanted_titles(system, a.title) if a.title else load_list(system, a.top)
     wanted += (core.read_list(Path(a.extra)) if a.extra else [])
     prefer = [p.strip().lower() for p in a.prefer.split(",") if p.strip()]
@@ -638,11 +649,11 @@ def copy(system, a, conf):
         row = {"rank": rank, "game": names[0], "status": "", "region": "", "size": "", "note": ""}
         if any(k in have for k in keys):
             row["status"] = "in dst"
-            if system.packed:
+            if system.packed and engine == "romm":
                 here = [i for k in keys if k in have for items in have[k].values() for i in items]
                 states = [dos.inspect(i.path)[0] for i in here]
-                if "packed" not in states and "loose" in states:
-                    old = here[states.index("loose")]
+                if "packed" not in states and set(states) != {"bad"}:
+                    old = here[next(i for i, s in enumerate(states) if s != "bad")]
                     row.update(status="to repack", note="in RomM, but not packed")
                     repack.append((row, old))
         elif any(k in used for k in keys):
@@ -665,8 +676,12 @@ def copy(system, a, conf):
                            note="a disc seems to be missing" if best.incomplete
                            else "" if best.english else "not an English version")
                 state, start, why = dos.inspect(best.files[0]) if system.packed else ("", False, "")
-                if state == "loose":
-                    row["note"] = "will be packed" + (", starts by itself" if start and not a.no_autostart else "")
+                if system.packed and state != "bad":
+                    alone = start and not a.no_autostart and engine != "dosbox"
+                    row["note"] = ", ".join(filter(None, [dos.todo_note(state, engine), "starts by itself" if alone else ""]))
+                    if engine == "dosbox":
+                        best.size = dos.unpacked_size(best.files[0])
+                        row["size"] = gb(best.size)
                 if state == "bad":
                     row.update(status="unusable", note=why)
                 elif best.incomplete and not a.incomplete:
@@ -689,8 +704,9 @@ def copy(system, a, conf):
 
     count = Counter(r["status"] for r in rows)
     if count["in dst"] and not a.title:
-        print(f"The {count['in dst']} games that are in RomM already are not shown above. To see them: "
-              f"python3 {system.name}.py list --in-dst" + ("" if a.top == 100 else f" --top {a.top}"))
+        print(f"The {count['in dst']} games that are in {there} already are not shown above. To see them: "
+              f"python3 {system.name}.py list --in-dst" + ("" if a.top == 100 else f" --top {a.top}") +
+              ("" if engine == "romm" else f" --dst {dst}"))
     if rows and count["not found"] == len(rows):
         print(f"None of these games were found. The collection folder has for example: "
               f"{'; '.join(sorted(titles.values())[:5])}.\nIf that is not what you expect, choose the folder with --src.")
@@ -699,7 +715,7 @@ def copy(system, a, conf):
     kept = Path(ROOT / "keep" / f"{system.name}.txt")
     keep = {core.key(n) for names in (core.read_list(kept) if kept.is_file() else []) for n in names}
     loose = [r["game"] for r, _ in todo if a.title and core.key(r["game"]) not in known | keep]
-    if loose:
+    if loose and engine == "romm":
         print(f"Not on the list, so prune would move it out again: {'; '.join(loose)}.\n"
               f"To prevent that, add the title to {kept}")
 
@@ -740,7 +756,7 @@ def repack_files(repack, dst, a):
         try:
             if final.exists() and final != item.path:
                 raise OSError(f"{final.name} already exists in RomM")
-            dos.write(item.path, part, item.name, dos.inspect(item.path)[1] and not a.no_autostart)
+            dos.build(item.path, part, item.name, "romm", not a.no_autostart)
             if uid is not None:
                 os.chown(part, uid, gid)
             os.chmod(part, 0o644)
@@ -771,19 +787,22 @@ def copy_files(todo, dst, owner, system, a):
         print(f"[{n}/{len(todo)}] {game.name} ({gb(game.size)})", flush=True)
         single = len(game.files) == 1
         final = dst / ((game.save_as or game.files[0].name) if single else game.name)
+        if system.packed:
+            final = dst / (game.name + (".pc" if a.engine == "dosbox" else ".zip"))
         part = dst / f".{final.name}.part"
         try:
             if final.exists():
-                raise OSError("this name already exists in RomM")
+                raise OSError("this name already exists in the destination")
             made = []
             if not single:
                 part.mkdir(exist_ok=True)
                 made.append(part)
-            if system.packed and dos.inspect(game.files[0])[0] == "loose":
-                source = game.files[0]
-                dos.write(source, part, game.name, dos.inspect(source)[1] and not a.no_autostart)
-                made.append(part)
-            for f in [] if made and system.packed else game.files:
+            if system.packed:
+                if part.is_dir():
+                    shutil.rmtree(part)  # left over from a copy that was stopped
+                dos.build(game.files[0], part, game.name, a.engine, not a.no_autostart)
+                made += [part, *part.rglob("*")] if part.is_dir() else [part]
+            for f in [] if system.packed else game.files:
                 target = part if single else part / f.name
                 shutil.copyfile(f, target)
                 if target.stat().st_size != f.stat().st_size:
@@ -1180,7 +1199,7 @@ def organize(system, a, conf):
 
 
 def zip_games(system, a, conf):
-    if not system.zip:
+    if not system.zip and not system.packed:
         print(f"{system.title} games are not zipped: an emulator has to unpack the whole game before it starts.\n"
               f"These formats are already small or ready to play: {', '.join(f[1:] for f in system.formats[:3])}.")
         return 0
@@ -1196,6 +1215,12 @@ def zip_games(system, a, conf):
         if u.ext in ARCHIVES:
             continue
         target = u.path.with_suffix(".zip")
+        if system.packed:
+            target = u.path.with_name(re.sub(r"\.pc$", "", u.path.name, flags=re.I) + ".zip")
+            state, _, why = dos.inspect(u.path)
+            if state == "bad":
+                rows.append({"file": str(u.path.relative_to(src)), "status": f"skipped, {why}", "size_bytes": u.size})
+                continue
         taken = target.exists() or target in names
         names.add(target)
         rows.append({"file": str(u.path.relative_to(src)), "status": "zip already exists" if taken else "to zip",
@@ -1217,7 +1242,12 @@ def zip_games(system, a, conf):
     for n, (u, row) in enumerate(todo, 1):
         print(f"[{n}/{len(todo)}] {u.path.relative_to(src)}", flush=True)
         try:
-            old, new = col.zip_file(u.path, away / u.path.relative_to(src), log)
+            if system.packed:
+                old = u.size
+                name = re.sub(r"\.pc$", "", u.path.name, flags=re.I) + ".zip"
+                new = col.zip_dos(u.path, u.path.with_name(name), away / u.path.relative_to(src), log)
+            else:
+                old, new = col.zip_file(u.path, away / u.path.relative_to(src), log)
             before, after, row["status"] = before + old, after + new, "zipped"
         except OSError as e:
             failed, row["status"] = failed + 1, f"failed: {e}"

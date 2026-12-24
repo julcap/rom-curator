@@ -36,6 +36,17 @@ If a `.pc` folder has a `dosbox.bat`, the script also adds the start file `AUTOB
 
 After `pack`, replace the games in RomM's `dos` folder with the packed ones yourself. Then scan the platform again. Without a start file, choose the game's `.EXE` in the menu, not `SETUP` or `INSTALL`.
 
+### Playing with DOSBox instead
+
+`copy --for dosbox` unzips the games to a folder, whatever form they are stored in:
+
+```bash
+python3 dos.py copy --title "Doom" --for dosbox --dst ~/dosgames --apply
+dosbox -c "mount c ~/dosgames/Doom.pc" -c "c:" -c "dosbox.bat"
+```
+
+If the game has no `dosbox.bat`, start its own program instead.
+
 ## 2. The game crashes while loading
 
 **What you see:** the game never appears, or the page crashes. Only some games do this, and always the same ones.

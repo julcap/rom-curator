@@ -334,7 +334,7 @@ python3 all.py zip                            # preview for all systems
 * Each zip is read back and compared with the original before anything is moved.
 * The originals go to the folder set as `to_delete`. You need space for both until you delete them yourself.
 * If a zip with that name exists already, the game is skipped.
-* This is for cartridge systems: NES, SNES, Nintendo 64, Mega Drive, Master System and Game Gear. Disc games are left alone, because an emulator has to unpack the whole game before it starts. Formats such as `chd` and `rvz` are compressed and play directly.
+* This is for cartridge systems (NES, SNES, Nintendo 64, Mega Drive, Master System and Game Gear) and for [DOS](#dos). Disc games are left alone, because an emulator has to unpack the whole game before it starts. Formats such as `chd` and `rvz` are compressed and play directly.
 
 ### check
 
@@ -510,20 +510,31 @@ How they were made:
 
 ## DOS
 
-DOS games need to be packed in a special way to start in RomM's browser player. `dos.py` works like the other scripts, and packs the games while it copies them:
+DOS games need to be packed in a special way to start in RomM's browser player. `dos.py` works like the other scripts, and gives each game the form it needs while copying:
 
 ```bash
 python3 dos.py copy --top 100                    # preview
 python3 dos.py copy --top 100 --apply            # copy, and pack where needed
+python3 dos.py copy --for dosbox --dst ~/dosgames --apply      # unzipped games for DOSBox
+python3 dos.py zip                               # preview storing the collection as zips
 python3 dos.py missing --top 400 -o txt          # write dos_missing.txt, a list of the games to look for
 ```
 
 * **What counts as a game:** a zip, a folder called `Game.pc`, or a folder with a program (`exe`, `com` or `bat`) directly in it. Names such as `Alone_In_The_Dark` are recognized.
-* **Packing is automatic.** `copy` looks inside each game. If it is packed the right way already, it is only copied. If not, it is packed on the way. The collection itself does not change.
+* **`copy` converts by itself.** It looks at how each game is stored (folder, zip, or a zip inside a zip) and makes what the engine needs. The collection itself does not change.
+
+  | Option | What you get | For |
+  |---|---|---|
+  | `--for romm` | a zip inside a zip | RomM's browser player |
+  | `--for retroarch` | a normal zip | RetroArch with DOSBox Pure |
+  | `--for dosbox` | a folder called `Game.pc` | DOSBox and RetroStation |
+
+* **`--for retroarch` and `--for dosbox`** need `--dst` with a full path outside the RomM library.
+* **Storing the collection:** `zip` turns each game folder into one normal zip. It compares the zip with the folder first, then moves the folder to `to_delete`. `revert` undoes it.
 * **Games that are in RomM already** but not packed are packed again. The old ones move to `<removed>/dos-before-packing`.
 * **Broken files** and games without a DOS program are not copied. `missing` counts them as missing.
-* **Start menu:** a `Game.pc` folder with a `dosbox.bat` starts by itself. Use `--no-autostart` to always get the menu.
-* **Commands:** `copy`, `prune`, `undo`, `list`, `missing`, `search` and `config`. The commands that change the collection are not there for DOS.
+* **Start menu:** a game with a `dosbox.bat` starts by itself. Use `--no-autostart` to always get the menu.
+* **Commands:** `copy`, `prune`, `undo`, `list`, `missing`, `search`, `zip`, `revert` and `config`.
 
 To pack a whole folder without looking at the list:
 

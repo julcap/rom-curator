@@ -834,6 +834,101 @@ class Dos(Base):
         self.assertEqual((self.dst / "Prince of Persia.zip").read_bytes(), (self.src / "Prince of Persia.zip").read_bytes())
         self.assertIn("To copy: 0", self.dos("copy")[1])
 
+    FILES = {"DOOM.EXE": b"game" * 999, "dosbox.bat": b"c:\r\ndoom\r\n", "DATA/A.WAD": b"\0\1\2" * 5000}
+
+    def tree(self, folder):
+        return {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+
+    def sources(self):
+        """The same game as a folder, as a normal zip and as a zip inside a zip."""
+        for name, data in self.FILES.items():
+            self.put(self.src / "folder", f"Doom.pc/{name}", data)
+        (self.src / "folder/Doom.pc/SAVE").mkdir()
+        (self.src / "zip").mkdir()
+        with zipfile.ZipFile(self.src / "zip/Doom.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            for name, data in self.FILES.items():
+                z.writestr(name, data)
+            z.writestr("SAVE/", b"")
+        (self.src / "packed").mkdir()
+        with zipfile.ZipFile(self.src / "packed/Doom.zip", "w") as z:
+            z.write(self.src / "zip/Doom.zip", "Doom.zip")
+
+    def test_every_form_for_every_engine(self):
+        self.sources()
+        start = {"AUTOBOOT.DBP": b"C:\\DOSBOX.BAT\r\n"}
+        for form in ("folder", "zip", "packed"):
+            before = self.tree(self.src)
+            for engine in ("romm", "retroarch", "dosbox"):
+                with self.subTest(form=form, engine=engine):
+                    out = self.root / f"{form}-{engine}"
+                    code, text = run(cli.main, "dos", ["copy", "--for", engine, "--src", str(self.src / form), "--dst",
+                                     str(out), "--keep-free", "0", "--removed", str(self.root / "r"), "--apply"])
+                    self.assertEqual(code, 0, text)
+                    if engine == "dosbox":
+                        self.assertEqual([p.name for p in out.iterdir()], ["Doom.pc"])
+                        self.assertEqual(self.tree(out / "Doom.pc"), self.FILES)
+                        self.assertTrue((out / "Doom.pc/SAVE").is_dir())
+                        continue
+                    self.assertEqual([p.name for p in out.iterdir()], ["Doom.zip"])
+                    data = (out / "Doom.zip").read_bytes()
+                    if engine == "romm":
+                        with zipfile.ZipFile(io.BytesIO(data)) as z:
+                            self.assertEqual(z.namelist(), ["Doom.zip"])
+                            data = z.read("Doom.zip")
+                    with zipfile.ZipFile(io.BytesIO(data)) as z:
+                        found = {n: z.read(n) for n in z.namelist() if not n.endswith("/")}
+                        self.assertIn("SAVE/", z.namelist())
+                    # a game that is packed already is copied as it is
+                    self.assertEqual(found, self.FILES if (form, engine) == ("packed", "romm") else {**self.FILES, **start})
+            self.assertEqual(self.tree(self.src), before)
+
+    def test_other_engines_never_write_to_romm(self):
+        self.put(self.src, "Doom.pc/DOOM.EXE")
+        self.assertIn("needs --dst", run(cli.main, "dos", ["copy", "--for", "dosbox", "--src", str(self.src)])[1])
+        self.assertIn("full path", run(cli.main, "dos", ["copy", "--for", "dosbox", "--src", str(self.src), "--dst", "dos"])[1])
+
+    def test_zip_the_collection_and_back(self):
+        self.sources()
+        self.put(self.src, "Loom.pc/readme.txt")
+        away = self.root / "away"
+        before = self.names(self.src)
+        args = ["zip", "--src", str(self.src), "--to-delete", str(away)]
+        self.assertIn("1 to zip", run(cli.main, "dos", args)[1])
+        self.assertEqual(self.names(self.src), before)
+        with mock.patch.object(cli, "ROOT", self.root):
+            shutil.copytree(ROOT / "lists", self.root / "lists")
+            code, out = run(cli.main, "dos", [*args, "--apply"])
+            self.assertEqual(code, 0, out)
+            self.assertEqual(self.names(self.src), ["Loom.pc/readme.txt", "folder/Doom.zip", "packed/Doom.zip", "zip/Doom.zip"])
+            with zipfile.ZipFile(self.src / "folder/Doom.zip") as z:
+                self.assertIsNone(z.testzip())
+                self.assertIn("SAVE/", z.namelist())
+                self.assertEqual(z.read("DATA/A.WAD"), self.FILES["DATA/A.WAD"])
+            run(cli.main, "dos", ["revert", str(next((self.root / "logs").iterdir())), "--apply"])
+        self.assertEqual(self.names(self.src), before)
+        self.assertTrue((self.src / "folder/Doom.pc/SAVE").is_dir())
+
+    def test_zip_that_differs_changes_nothing(self):
+        self.sources()
+        before = self.names(self.src)
+        with mock.patch.object(cli, "ROOT", self.root), mock.patch("romtop.dos.same_content", return_value=False):
+            code = run(cli.main, "dos", ["zip", "--src", str(self.src), "--to-delete", str(self.root / "away"), "--apply"])[0]
+        self.assertEqual(code, 1)
+        self.assertEqual(self.names(self.src), before)
+
+    def test_no_autostart_and_strange_zips(self):
+        self.sources()
+        out = self.root / "out"
+        out.mkdir()
+        run(cli.main, "dos", ["copy", "--no-autostart", "--for", "retroarch", "--src", str(self.src / "folder"),
+                              "--dst", str(self.root / "plain"), "--keep-free", "0", "--apply"])
+        with zipfile.ZipFile(self.root / "plain/Doom.zip") as z:
+            self.assertNotIn("AUTOBOOT.DBP", z.namelist())
+        bad = self.zip(self.src / "odd", "Doom.zip", "..\\..\\evil.txt", "GAME\\DOOM.EXE", "../up.txt")
+        run(cli.main, "dos", ["copy", "--for", "dosbox", "--src", str(bad.parent), "--dst", str(out / "odd"),
+                              "--keep-free", "0", "--apply"])
+        self.assertEqual(self.names(out), ["odd/Doom.pc/GAME/DOOM.EXE", "odd/Doom.pc/evil.txt", "odd/Doom.pc/up.txt"])
+
     def test_loose_program_next_to_the_games(self):
         for n in ("Games/start.bat", "Games/Doom.pc/DOOM.EXE", "Games/Lemmings.pc/L.EXE",
                   "More/tool.exe", "More/Loom.pc/LOOM.EXE"):
