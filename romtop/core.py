@@ -161,8 +161,12 @@ def dos_games(folder: Path):
     """DOS games are zips, folders called Game.pc, or folders with a program directly in them."""
     for root, dirs, files in walk(folder):
         here = Path(root)
-        if here != folder and (here.suffix.lower() == ".pc" or
-                               any(f.lower().endswith((".exe", ".com", ".bat")) for f in files)):
+        zips = [f for f in files if f.lower().endswith(".zip")]
+        # A folder full of games can have a loose program in it too. That does not make it a game.
+        many = (any(d.lower().endswith(".pc") for d in dirs) or len(zips) > 2 or len(dirs) > 15
+                or here.name.lower() in ("games", "dos", *REGION_FOLDERS))
+        program = any(f.lower().endswith((".exe", ".com", ".bat")) for f in files)
+        if here != folder and (here.suffix.lower() == ".pc" or (program and not many)):
             dirs[:] = []
             yield here
             continue

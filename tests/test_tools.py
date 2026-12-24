@@ -832,6 +832,19 @@ class Dos(Base):
         self.assertEqual((self.dst / "Prince of Persia.zip").read_bytes(), (self.src / "Prince of Persia.zip").read_bytes())
         self.assertIn("To copy: 0", self.dos("copy")[1])
 
+    def test_loose_program_next_to_the_games(self):
+        for n in ("Games/start.bat", "Games/Doom.pc/DOOM.EXE", "Games/Lemmings.pc/L.EXE",
+                  "More/tool.exe", "More/Loom.pc/LOOM.EXE"):
+            self.put(self.src, n)
+        self.assertIn("3 to copy", self.dos("copy")[1])
+
+    def test_says_what_it_did_find(self):
+        self.put(self.src, "My Own Game.pc/GAME.EXE")
+        self.assertIn("has for example: My Own Game", self.dos("copy")[1])
+        self.zip(self.src, "Doom.zip", "Doom.zip")
+        self.zip(self.dst, "Doom.zip", "Doom.zip")
+        self.assertIn("1 games that are in RomM already are not shown", self.dos("copy")[1])
+
     def test_repacks_what_is_in_romm(self):
         self.put(self.src, "Doom.pc/DOOM.EXE")
         self.put(self.dst, "Doom.pc/DOOM.EXE")

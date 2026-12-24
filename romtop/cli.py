@@ -683,6 +683,13 @@ def copy(system, a, conf):
     print(f"To copy: {len(todo)} games, {gb(total)}. "
           f"Disk: {gb(disk.free)} free of {gb(disk.total)}, keeping {a.keep_free:g}% free.")
 
+    count = Counter(r["status"] for r in rows)
+    if count["in dst"] and not a.title:
+        print(f"The {count['in dst']} games that are in RomM already are not shown above. To see them: "
+              f"python3 {system.name}.py list --in-dst" + ("" if a.top == 100 else f" --top {a.top}"))
+    if rows and count["not found"] == len(rows):
+        print(f"None of these games were found. The collection folder has for example: "
+              f"{'; '.join(sorted(titles.values())[:5])}.\nIf that is not what you expect, choose the folder with --src.")
     if any(r["status"] == "incomplete" for r in rows):
         print("Incomplete games are not copied. Add --incomplete to copy the ones with a missing disc anyway.")
     kept = Path(ROOT / "keep" / f"{system.name}.txt")

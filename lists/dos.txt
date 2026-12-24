@@ -88,14 +88,14 @@ Railroad Tycoon | Sid Meier's Railroad Tycoon
 Pirates! | Sid Meier's Pirates!
 Pirates! Gold
 Colonization | Sid Meier's Colonization
-Frontier - Elite II | Elite II
+Frontier - Elite II | Elite II | Frontier
 Wing Commander - Privateer | Privateer
 Star Control II | Star Control II - The Ur-Quan Masters
 Incredible Machine, The
 Scorched Earth
 Mortal Kombat
 One Must Fall 2097
-Lost Vikings, The
+Lost Vikings, The | Lost Viking
 Prince of Persia 2 - The Shadow & The Flame | Prince of Persia 2
 Tomb Raider
 Magic Carpet
@@ -145,8 +145,8 @@ Strife | Strife - Quest for the Sigil
 Chasm - The Rift
 Redneck Rampage
 Terminal Velocity
-Star Wars - Rebel Assault | Rebel Assault
-Star Wars - Rebel Assault II - The Hidden Empire | Rebel Assault II
+Star Wars - Rebel Assault | Rebel Assault | Star Wars - Rebel Assault I
+Star Wars - Rebel Assault II - The Hidden Empire | Rebel Assault II | Star Wars - Rebel Assault II
 Terminator, The - Future Shock
 Bioforge
 Cybermage - Darklight Awakening | Cybermage
@@ -165,7 +165,7 @@ Pools of Darkness
 Champions of Krynn
 Death Knights of Krynn
 Gateway to the Savage Frontier
-Dark Sun - Shattered Lands
+Dark Sun - Shattered Lands | Dark Sun
 Dark Sun - Wake of the Ravager
 Ravenloft - Strahd's Possession | Strahd's Possession
 Might and Magic II - Gates to Another World | Might and Magic II
@@ -177,7 +177,7 @@ Bard's Tale II, The - The Destiny Knight
 Bard's Tale III, The - Thief of Fate
 Dragon Wars
 Realms of Arkania - Blade of Destiny
-Realms of Arkania - Star Trail
+Realms of Arkania - Star Trail | Realms of Arkania 2 - Star Trail
 Darklands
 Albion
 Anvil of Dawn
@@ -256,7 +256,7 @@ Lost Files of Sherlock Holmes, The | Lost Files of Sherlock Holmes, The - The Ca
 Tex Murphy - Under a Killing Moon | Under a Killing Moon
 Pandora Directive, The
 Star Trek - 25th Anniversary
-Star Trek - Judgment Rites
+Star Trek - Judgment Rites | Star Trek - Judgement Rites
 Star Trek - The Next Generation - A Final Unity
 Dune
 Alone in the Dark 2
@@ -279,13 +279,13 @@ Street Fighter II
 Super Street Fighter II Turbo
 Mortal Kombat II
 Mortal Kombat 3
-Budokan - The Martial Spirit
+Budokan - The Martial Spirit | Budokan
 Karateka
 Rayman
 Earthworm Jim
 Aladdin | Disney's Aladdin
 Lion King, The
-Jungle Book, The
+Jungle Book, The | Disney's Jungle Book
 Superfrog
 Bubble Bobble
 Rick Dangerous
@@ -307,7 +307,7 @@ Lode Runner - The Legend Returns
 Boulder Dash
 Incredible Machine 2, The
 Test Drive
-Duel, The - Test Drive II | Test Drive II - The Duel
+Duel, The - Test Drive II | Test Drive II - The Duel | Test Drive 2
 Lotus - The Ultimate Challenge | Lotus III - The Ultimate Challenge
 Grand Prix | Formula One Grand Prix | World Circuit
 Grand Prix 2
@@ -353,7 +353,7 @@ X-COM - Terror from the Deep | X-COM 2 - Terror from the Deep
 X-COM - Apocalypse
 Jagged Alliance - Deadly Games
 Battle Isle
-History Line - 1914-1918
+History Line - 1914-1918 | History Lines
 Panzer General
 Steel Panthers
 Warlords II
