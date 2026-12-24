@@ -597,6 +597,62 @@ class Folders(Base):
         self.assertEqual(cli.find_dst(SYSTEMS["megadrive"], None, conf).name, "megadrive")
 
 
+class Config(Base):
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.object(cli, "ROOT", self.root)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.file = self.root / "config.ini"
+
+    def config(self, system, *args):
+        return run(cli.main, system, ["config", *args]) if system else run(cli.config_all, list(args))
+
+    def test_set_view_unset(self):
+        games = self.root / "Collection/Nintendo/Old/Games"
+        games.mkdir(parents=True)
+        self.assertEqual(self.config(None, "set", "--collection", str(self.root / "Collection"),
+                                     "--romm", str(self.dst))[0], 0)
+        code, out = self.config("snes", "set", "--src", "Nintendo/Old/Games", "--prefer", "europe,usa")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("does not exist", out)
+        conf = cli.settings(SYSTEMS["snes"])
+        self.assertEqual((conf["src"], conf["prefer"]), ("Nintendo/Old/Games", "europe,usa"))
+        self.assertNotEqual(cli.settings(SYSTEMS["nes"])["prefer"], "europe,usa")
+        out = self.config("snes", "view")[1]
+        self.assertRegex(out, r"src +Nintendo/Old/Games +config.ini \[snes\]")
+        self.assertRegex(out, r"romm .*config.ini \[DEFAULT\]")
+        self.assertRegex(out, r"owner .*built in")
+        self.assertRegex(out, r"romm_folders .*folders.ini")
+        self.assertIn(str(games), out)
+        self.assertIn("snes has its own: src, prefer", self.config(None, "view")[1])
+        self.assertIn("keep their own prefer: snes", self.config(None, "set", "--prefer", "japan")[1])
+        self.config("snes", "unset", "--prefer")
+        self.assertEqual(cli.settings(SYSTEMS["snes"])["prefer"], "japan")
+
+    def test_comments_and_other_lines_stay(self):
+        self.file.write_text("# mine\n[DEFAULT]\n# where\ncollection = /a\nprefer = usa,\n  japan\n\n"
+                             "# Example\n# [psp]\n# src = x\n[nes]\nsrc = /b\n")
+        self.config(None, "set", "--prefer", "europe", "--keep-free", "10")
+        self.config("snes", "set", "--romm-folders", "best, snes")
+        self.assertEqual(self.file.read_text(),
+                         "# mine\n[DEFAULT]\n# where\ncollection = /a\nprefer = europe\nkeep_free = 10\n\n"
+                         "# Example\n# [psp]\n# src = x\n[nes]\nsrc = /b\n\n[romm folders]\nsnes = best, snes\n")
+        self.assertEqual(cli.folder_names(SYSTEMS["snes"], cli.settings(SYSTEMS["snes"]), cli.IN_ROMM), ["best", "snes"])
+
+    def test_wrong_values_change_nothing(self):
+        for args in (["--owner", "me"], ["--keep-free", "120"], ["--prefer", "usa,moon"], ["--layout", "{region}/x"],
+                     ["--collection", "here"], ["--romm-folders", "a/b"], ["--src", " "], [], ["--nope", "x"]):
+            self.assertTrue(self.config("snes", "set", *args)[0], args)
+        self.assertTrue(self.config(None, "set", "--src", "/x")[0])
+        self.assertFalse(self.file.exists())
+
+    def test_repairs_a_wrong_value(self):
+        self.file.write_text("[snes]\nkeep_free = lots\n")
+        self.assertEqual(self.config("snes", "set", "--keep-free", "5")[0], 0)
+        self.assertEqual(self.file.read_text(), "[snes]\nkeep_free = 5\n")
+
+
 class Dos(Base):
     def test_pack(self):
         self.put(self.src, "One.pc/DATA.DAT")

@@ -14,12 +14,13 @@ from collections import Counter
 from pathlib import Path
 
 from . import collection as col
+from . import config as cfg
 from . import core
+from .config import IN_COLLECTION, IN_ROMM
 from .systems import SYSTEMS, System
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = ROOT / "folders.ini"
-IN_COLLECTION, IN_ROMM = "collection folders", "romm folders"
 DEFAULTS = {
     "collection": "/mnt/emulators/Collection",
     "layout": "Games/{region}",
@@ -44,7 +45,10 @@ def settings(system: System):
     conf = configparser.ConfigParser(defaults=DEFAULTS, interpolation=None)
     if not conf.read(FOLDERS, encoding="utf-8"):
         fail(f"file not found: {FOLDERS}")
-    conf.read(ROOT / "config.ini", encoding="utf-8")
+    try:
+        conf.read(ROOT / "config.ini", encoding="utf-8")
+    except configparser.Error as e:
+        fail(f"config.ini has a mistake: {e}")
     for section in (IN_COLLECTION, IN_ROMM):
         for name in set(conf[section]) - set(conf.defaults()) - set(SYSTEMS):
             fail(f"unknown system in [{section}]: {name}. Known: {', '.join(SYSTEMS)}")
@@ -101,6 +105,162 @@ def all_options(commands, leave_out=()):
     return "\n".join(lines)
 
 
+def config_help(system):
+    return "\n".join(f"  {cfg.flag(n) + ' ' + value:<29} {text}"
+                     for n, value, text, shared in cfg.SETTINGS if system or shared)
+
+
+def config_parser(c, script, system):
+    """view, set and unset. Without a system they are about the settings that all systems share."""
+    who = f"{system.title} only" if system else "all systems"
+    c.formatter_class = argparse.RawDescriptionHelpFormatter
+    c.description = (f"Show or change the settings in config.ini, for {who}.\n"
+                     "set and unset change the file right away. Comments in it are kept.")
+    sample = "--src Nintendo/SNES/Games --prefer europe,usa" if system else "--collection /mnt/nas/Collection"
+    c.epilog = (f"settings for set (for unset, give the option without a value):\n{config_help(system)}\n\n"
+                f"examples:\n"
+                f"  python3 {script} config view\n"
+                f"  python3 {script} config set {sample}\n"
+                f"  python3 {script} config unset --prefer\n\n"
+                + ("To change a setting for all systems: python3 all.py config set --help" if system else
+                   "To change a setting for one system, use its script: python3 snes.py config set --help"))
+    sub = c.add_subparsers(dest="action", metavar="action", required=True)
+    sub.add_parser("view", help="show the settings and where they come from",
+                   description="Show the settings and where they come from.")
+    for action, text in (("set", "change one or more settings"),
+                         ("unset", "remove settings, so that the shared or built in value is used again")):
+        s = sub.add_parser(action, help=text, description=f"{text[0].upper()}{text[1:]}, for {who}.")
+        for name, value, about, shared in cfg.SETTINGS:
+            if system or shared:
+                kind = {"metavar": value} if action == "set" else {"action": "store_true"}
+                s.add_argument(cfg.flag(name), dest=name, help=about, **kind)
+
+
+def valid(name, value, conf):
+    """Refuse values that could never work."""
+    value = value.strip()
+    if not value or "\n" in value:
+        fail(f"{cfg.flag(name)} needs a value. To remove a setting, use config unset.")
+    if name in ("collection", "romm", "removed", "to_delete"):
+        value = os.path.expanduser(value)
+        if not os.path.isabs(value):
+            fail(f"{cfg.flag(name)} has to be a full path, starting with /")
+    elif name == "owner" and not re.fullmatch(r"\d+:\d+", value):
+        fail("--owner has to look like 1000:1000")
+    elif name == "keep_free":
+        try:
+            ok = 0 <= float(value) < 100
+        except ValueError:
+            ok = False
+        if not ok:
+            fail("--keep-free has to be a number from 0 to 99")
+    elif name == "prefer":
+        for r in value.split(","):
+            if r.strip().lower() not in {*core.REGIONS, "unknown"}:
+                fail(f"unknown region: {r.strip()}. Known: {', '.join(core.REGIONS)}, unknown")
+    elif name == "layout":
+        layout({"layout": value})
+    elif name.endswith("_folders") and ("/" in value or not value.replace(",", "").strip()):
+        fail(f"{cfg.flag(name)} takes names, not paths. For a path, use --src or --dst.")
+    return value
+
+
+def config(system, a, conf):
+    file, name = ROOT / "config.ini", system.name if system else None
+    own = cfg.read(file)
+    usable = [s[0] for s in cfg.SETTINGS if system or s[3]]
+    if a.action == "view":
+        return config_view(system, conf, own, usable, file)
+
+    chosen = {n: getattr(a, n) for n in usable if getattr(a, n) not in (None, False)}
+    if not chosen:
+        fail(f"nothing to {a.action}. Give one or more settings, for example "
+             f"config {a.action} --prefer" + (" europe,usa" if a.action == "set" else ""))
+    changes = {}
+    for n, value in chosen.items():
+        section, key = cfg.place(n, name)
+        old = own.get(section, key, fallback=None)
+        new = valid(n, value, conf) if a.action == "set" else None
+        if old == new:
+            print(f"{n}: " + ("already set to " + new if new else "was not set") + f" in [{section}]")
+            continue
+        changes[section, key] = new
+        print(f"{n} in [{section}]: {old if old is not None else '(not set)'} -> {new if new is not None else '(not set)'}")
+    if changes:
+        try:
+            cfg.write(file, changes)
+        except (ValueError, configparser.Error) as e:
+            fail(e)
+        except PermissionError:
+            fail(f"your user may not change {file}")
+        print(f"Saved in {file}")
+    if not system:
+        for n in chosen:
+            other = [s for s in SYSTEMS if own.has_option(s, n)]
+            if other:
+                print(f"Note: these systems keep their own {n}: {', '.join(other)}")
+    elif changes:
+        now = settings(system)
+        for n, find in (("src", find_src), ("dst", find_dst)):
+            if chosen.get(n) and a.action == "set":
+                base = now["collection" if n == "src" else "romm"]
+                path = inside(base, now[n])
+                if not path.is_dir():
+                    print(f"Note: this folder does not exist here: {path}")
+    return 0
+
+
+def config_view(system, conf, own, usable, file):
+    title = system.title if system else "all systems"
+    print(f"Settings for {title}")
+    print(f"File: {file}" + ("" if file.is_file() else " (does not exist yet, config set creates it)") + "\n")
+    rows = []
+    for n in usable:
+        section, key = cfg.place(n, system.name if system else None)
+        value = conf.parser[section].get(key) if n.endswith("_folders") else conf.get(n)
+        if own.has_option(section, key):
+            origin = f"config.ini [{section}]"
+        elif own.has_option("DEFAULT", n):
+            origin = "config.ini [DEFAULT]"
+        elif n.endswith("_folders"):
+            origin = "folders.ini"
+        elif value is None:
+            value, origin = "(found by itself)", ""
+        else:
+            origin = "built in"
+        rows.append((n, value, origin))
+    wide = max(len(v) for _, v, _ in rows if len(v) <= 60)
+    for n, value, origin in rows:
+        print(f"  {n:<19} {value:<{wide}}  {origin}".rstrip())
+    if system:
+        print("\nFolders used:")
+        for label, find, key in (("collection", find_src, "src"), ("RomM", find_dst, "dst")):
+            try:
+                path = find(system, conf.get(key), conf)
+                print(f"  {label:<11} {path}" + ("" if path.is_dir() else "  (does not exist yet)"))
+            except (SystemExit, OSError) as e:
+                print(f"  {label:<11} {str(e).replace('Error: ', '').splitlines()[0]}")
+    else:
+        for s in SYSTEMS:
+            if own.has_section(s) and own.options(s):
+                print(f"\n{s} has its own: {', '.join(own.options(s))}")
+    return 0
+
+
+def config_all(argv):
+    p = argparse.ArgumentParser(prog="all.py config")
+    config_parser(p, "all.py", None)
+    a = p.parse_args(argv)
+    try:
+        # A name that no section has, so only the shared settings count.
+        conf = settings(next(iter(SYSTEMS.values()))).parser
+        conf.remove_section("shared")
+        conf.add_section("shared")
+        sys.exit(config(None, a, conf["shared"]))
+    except OSError as e:
+        fail(e)
+
+
 def overview(leave_out=()):
     """The commands and options for all.py, without values that differ per system."""
     system = next(iter(SYSTEMS.values()))
@@ -108,7 +268,7 @@ def overview(leave_out=()):
     conf["src"] = conf["dst"] = ""
     commands = parser(system, conf)._subparsers._group_actions[0]
     names = "\n".join(f"  {c.dest:<11} {c.help}" for c in commands._choices_actions if c.dest != "revert")
-    choices = {n: c for n, c in commands.choices.items() if n != "revert"}
+    choices = {n: c for n, c in commands.choices.items() if n not in ("revert", "config")}
     output = "write one file per system: txt, json or csv makes <system>_<command>.txt and so on"
     for c in choices.values():
         for act in c._actions:
@@ -122,7 +282,7 @@ def parser(system: System, conf):
     p = argparse.ArgumentParser(
         prog=script, formatter_class=argparse.RawDescriptionHelpFormatter,
         description=f"Manage the {system.title} games in RomM.\n\n"
-                    "Commands that change something are a preview until you add --apply.\n"
+                    "Commands that move or copy games are a preview until you add --apply.\n"
                     "Nothing is ever deleted, only moved. Only duplicates, organize and revert\n"
                     "can change the collection, all other commands just read it.",
         epilog=f"examples:\n"
@@ -165,7 +325,7 @@ def parser(system: System, conf):
     c.add_argument("--prefer", metavar="REGIONS", default=conf["prefer"], help="region order, best first")
     c.add_argument("--extra", metavar="FILE", help="text file with more titles to copy, one per line")
     c.add_argument("--max-gb", type=float, metavar="GB", help="choose at most this much")
-    c.add_argument("--keep-free", type=float, metavar="PERCENT", default=float(conf["keep_free"]),
+    c.add_argument("--keep-free", type=float, metavar="PERCENT", default=conf["keep_free"],
                    help="part of the disk to leave free")
     c.add_argument("--owner", metavar="UID:GID", default=conf["owner"], help="owner of the copies when run as root")
 
@@ -206,7 +366,11 @@ def parser(system: System, conf):
     c = command("revert", "move files back that duplicates or organize moved", dst=False, out=False,
                 apply="really move (without this it is a preview)")
     c.add_argument("log", help="the log file that the command wrote")
-    p.epilog = (f"all options, and the commands that take them:\n{all_options(sub.choices)}\n\n"
+    options = all_options(sub.choices)
+    c = sub.add_parser("config", help="show or change the settings in config.ini")
+    config_parser(c, script, system)
+    p.epilog = (f"all options, and the commands that take them:\n{options}\n\n"
+                f"options of config set, which saves them for the next time:\n{config_help(system)}\n\n"
                 "paths:\n"
                 "  A relative --src starts at the collection folder in config.ini, a relative --dst\n"
                 "  at the romm folder. An absolute path is used as it is. --src includes all\n"
@@ -768,7 +932,8 @@ def revert(system, a, conf):
 
 
 COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "missing": missing,
-            "duplicates": duplicates, "organize": organize, "check": check, "revert": revert}
+            "duplicates": duplicates, "organize": organize, "check": check, "revert": revert,
+            "config": config}
 
 
 def main(name, argv=None):

@@ -9,7 +9,7 @@ It works with two places:
 
 The scripts fill the library with the best games of each system, clear out the rest, and keep the collection in order. This repo contains no games, only lists of titles.
 
-* **Previews first.** Nothing changes until you add `--apply`.
+* **Previews first.** No game is copied or moved until you add `--apply`.
 * **Never deletes.** Games are only moved to a holding folder, and you can put them back.
 * **Careful with the collection.** Only `duplicates`, `organize` and `revert` can change it, and only with `--apply`. All other commands just read it.
 * **No installation.** You only need Python 3.8 or newer.
@@ -136,12 +136,13 @@ RomM can store these games, but its normal browser player cannot run them. Downl
 | `organize` | Sort games into region folders | collection |
 | `check` | Find missing discs, empty files and other problems | reads the collection |
 | `revert` | Put back what `duplicates` or `organize` moved | collection |
+| `config` | Show or change the settings | `config.ini` |
 
 `python3 snes.py --help` shows all commands with all their options. For one command only, use `python3 snes.py prune --help`.
 
 ### Results in a file
 
-All commands except `undo` and `revert` take `-o`:
+All commands except `undo`, `revert` and `config` take `-o`:
 
 ```bash
 python3 snes.py missing -o txt            # snes_missing.txt
@@ -298,6 +299,30 @@ cp config.example.ini config.ini
 ```
 
 `config.ini` is not stored in git, so your own paths stay on your machine.
+
+### From the command line
+
+You can edit the file yourself, or let the `config` command do it:
+
+```bash
+python3 all.py config set --collection /mnt/nas/Collection --romm /srv/romm/roms   # for all systems
+python3 snes.py config set --src Nintendo/SNES/Games --prefer europe,usa           # for this system only
+python3 snes.py config view                                                        # what is used, and why
+python3 snes.py config unset --prefer                                              # remove it again
+```
+
+| Action | What it does |
+|---|---|
+| `view` | Shows every setting, where it comes from, and the folders the script will use |
+| `set` | Changes one or more settings |
+| `unset` | Removes settings from `config.ini`, so that the shared or built in value is used again |
+
+* `all.py` changes the settings that all systems share, a system script only its own. A value for one system wins.
+* `set` and `unset` change `config.ini` right away, without `--apply`. They create the file if needed, keep your comments, and show the old and the new value.
+* Every setting below has an option with the same name, with `-` instead of `_`, such as `--keep-free`. The [folder names](#folder-names) are `--collection-folders` and `--romm-folders`.
+* Values that cannot work are refused. A `src` or `dst` folder that does not exist gives a note.
+
+### Settings for all systems
 
 Settings under `[DEFAULT]` apply to every system:
 

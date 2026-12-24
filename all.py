@@ -2,7 +2,7 @@
 """Run one command for every system. See --help."""
 import sys
 
-from romtop.cli import main, overview
+from romtop.cli import config_all, main, overview
 from romtop.systems import SYSTEMS
 
 HELP = """usage: all.py command [options]
@@ -13,6 +13,7 @@ Run one command for every system, for example:
   python3 all.py missing --top 100 -o json    one file per system
   python3 all.py duplicates
   python3 all.py check
+  python3 all.py config view                  the settings that all systems share
 
 Options that name the folder or file of one system do not fit here: --src, --dst, --extra, --keep
 and -o with a file name. Use the script of the system for those, and for revert.
@@ -25,6 +26,8 @@ def run(argv):
         print(HELP)
         print(overview(ONE_SYSTEM))
         return 0
+    if argv[0] == "config":
+        config_all(argv[1:])
     failed = []
     for name, system in SYSTEMS.items():
         print(f"\n=== {system.title} ===")
