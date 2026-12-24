@@ -1,4 +1,4 @@
-# Top 100
+# romcurator
 
 Small tools that fill a RomM library with the best games of each system, and clear out the rest.
 
@@ -9,12 +9,12 @@ Small tools that fill a RomM library with the best games of each system, and cle
 
 ## Quick start
 
-Run the scripts on the machine that has both the NAS collection and the RomM library.
+Run the scripts on the machine that has both the NAS collection and the RomM library. Set your folders first, see [Configuration](#configuration).
 
 ```bash
 python3 snes.py --help                     # what the script can do
-python3 snes.py copy                       # preview copying the top 100
-sudo python3 snes.py copy --apply          # copy them
+python3 snes.py copy --top 100             # preview copying the top 100
+sudo python3 snes.py copy --top 100 --apply
 sudo python3 snes.py copy --top 400 --apply
 ```
 
@@ -51,11 +51,11 @@ Copies games from the list to RomM. It takes one version per game, skips what Ro
 | Option | What it does |
 |---|---|
 | `--apply` | Really copy |
-| `--top N` | Use the first N games (default 100) |
+| `--top N` | Use the first N games of the list |
 | `--prefer usa,europe,japan` | Region order, best first |
 | `--extra FILE` | Copy more titles, one per line in a text file |
 | `--max-gb GB` | Choose at most this much |
-| `--keep-free PERCENT` | Leave this part of the disk free (default 20) |
+| `--keep-free PERCENT` | Leave this part of the disk free |
 | `--report FILE` | Write the result to a CSV file |
 
 ### prune
@@ -69,7 +69,7 @@ sudo python3 psx.py prune --top 400 --apply  # move them
 
 * A game only moves if the NAS has it too. `--not-on-nas` turns that check off.
 * To keep a game anyway, add its title to `keep/psx.txt`.
-* The games go to `/srv/nfs/romm/removed/psx`. The space is only free after you delete that folder yourself.
+* The games go to the folder set as `removed`. The space is only free after you delete that folder yourself.
 
 ### undo
 
@@ -87,11 +87,53 @@ Shows the ranked list and whether each game is in RomM, on the NAS or missing.
 python3 n64.py list --top 100
 ```
 
-## Settings
+## Configuration
 
-The scripts expect the collection in `/mnt/emulators/Collection` and the RomM library in `/srv/nfs/romm/library/roms`. If yours differ, copy `config.example.ini` to `config.ini` and change it. `--src` and `--dst` set the folders for one run.
+Settings live in `config.ini`, next to the scripts. Create it from the example and edit it:
 
-**Disk space:** by default, a Kubernetes node starts evicting pods when the disk with its container images has less than 15% free. Keep `keep_free` above that if the library is on the same disk.
+```bash
+cp config.example.ini config.ini
+```
+
+`config.ini` is not stored in git, so your own paths stay on your machine.
+
+Settings under `[DEFAULT]` apply to every system:
+
+| Setting | What it is |
+|---|---|
+| `collection` | The collection on the NAS, with a folder per maker and system: `<collection>/<maker>/<system>/Games` |
+| `romm` | The RomM library, with one folder per platform |
+| `removed` | Where `prune` moves games to. It must be on the same disk as the RomM library, but outside it |
+| `owner` | Owner of the copied files when a script runs with `sudo`, as `UID:GID` |
+| `keep_free` | Percent of the disk that `copy` leaves free |
+| `prefer` | Region order, best first, separated by commas |
+
+Regions you can use in `prefer` are `usa`, `world`, `europe`, `uk`, `united kingdom`, `australia`, `japan`, `asia`, `korea`, `germany`, `france`, `spain`, `italy`, `netherlands`, `sweden`, `portugal`, `russia`, `brazil`, `china`, `taiwan`, `canada`, `scandinavia`, and `unknown` for games without a region in their name.
+
+### One system only
+
+Add a section with the name of the script to change a setting for that system. Any setting from the table works, plus these two:
+
+| Setting | What it is |
+|---|---|
+| `src` | The games folder of this system in the collection |
+| `dst` | The games folder of this system in RomM |
+
+You only need `src` and `dst` if a script cannot find the folder by itself.
+
+```ini
+[psp]
+src = /path/to/collection/Sony/PSP
+prefer = europe,usa,japan
+```
+
+### One run only
+
+Options on the command line win over `config.ini`: `--src`, `--dst`, `--prefer`, `--keep-free`, `--owner` and `--removed`. Add `--help` to a command to see which ones it takes.
+
+### Disk space on a Kubernetes node
+
+If the library is on the same disk as the container images, keep `keep_free` above the level where Kubernetes starts evicting pods (`imagefs.available` and `nodefs.available` in the kubelet settings).
 
 ## The lists
 
