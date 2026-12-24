@@ -22,7 +22,7 @@ The scripts fill the library with the best games of each system, clear out the r
 Fill the library:
 
 ```bash
-python3 snes.py --help                     # what the script can do
+python3 snes.py --help                     # all commands and options
 python3 snes.py copy --top 100             # preview copying the top 100
 sudo python3 snes.py copy --top 100 --apply
 sudo python3 snes.py copy --top 400 --apply
@@ -56,9 +56,9 @@ Collection/
         USA/
 ```
 
-A script finds its own system: it looks in the folder of the maker for a folder with the name of the system, and uses the `Games` folder inside it if there is one. If it cannot tell which folder is right, it stops and asks for `--src`.
+**Each script finds its own system.** You only set the base folder. The script looks in the folder of the maker for the system, by the names in `folders.ini`, and in that folder for the games, as set in `layout`. If it finds nothing, it stops and shows the names it looked for. See [Folder names](#folder-names) to change them.
 
-**All regions are searched.** A script looks in the games folder and in every folder below it, so you never have to name the regions. Region folders are optional, and `organize` creates them for you.
+**All regions are searched.** A script looks in the games folder and in every folder below it, so you never have to name the regions. Region folders are optional, and `organize` creates them for you. If your folders look different, change [`layout`](#layout).
 
 **The region of a game** comes from its file name, such as `(USA)` or `(Europe)`. If the name has none, it comes from the region folder.
 
@@ -137,7 +137,7 @@ RomM can store these games, but its normal browser player cannot run them. Downl
 | `check` | Find missing discs, empty files and other problems | reads the collection |
 | `revert` | Put back what `duplicates` or `organize` moved | collection |
 
-Every command has its own help, for example `python3 snes.py prune --help`.
+`python3 snes.py --help` shows all commands with all their options. For one command only, use `python3 snes.py prune --help`.
 
 ### Results in a file
 
@@ -156,7 +156,7 @@ python3 all.py missing --top 100
 python3 all.py check -o json              # one file per system
 ```
 
-`all.py` takes the same commands and options, except the ones that name one folder or file: `--src`, `--dst`, `--extra` and `-o` with a file name.
+`all.py` takes the same commands and options, except the ones that name one folder or file: `--src`, `--dst`, `--extra`, `--keep` and `-o` with a file name. For `revert`, use the script of the system.
 
 ### copy
 
@@ -303,7 +303,8 @@ Settings under `[DEFAULT]` apply to every system:
 
 | Setting | What it is |
 |---|---|
-| `collection` | The collection on the NAS, with a folder per maker and system: `<collection>/<maker>/<system>/Games` |
+| `collection` | The collection on the NAS, with a folder per maker and system: `<collection>/<maker>/<system>` |
+| `layout` | Where the games are inside a system folder, see [Layout](#layout) |
 | `romm` | The RomM library, with one folder per platform |
 | `removed` | Where `prune` moves games to. It must be on the same disk as the RomM library, but outside it |
 | `to_delete` | Where `duplicates` moves extra copies to. It must be on the same share as the collection, but outside the games folders |
@@ -312,6 +313,50 @@ Settings under `[DEFAULT]` apply to every system:
 | `prefer` | Region order, best first, separated by commas |
 
 Regions you can use in `prefer` are `usa`, `world`, `europe`, `uk`, `united kingdom`, `australia`, `canada`, `japan`, `asia`, `korea`, `china`, `taiwan`, `hong kong`, `india`, `brazil`, `latin america`, `mexico`, `germany`, `france`, `spain`, `italy`, `netherlands`, `belgium`, `austria`, `switzerland`, `portugal`, `greece`, `ireland`, `scandinavia`, `sweden`, `norway`, `denmark`, `finland`, `poland`, `russia`, `new zealand`, `south africa`, and `unknown` for games without a region in their name.
+
+### Layout
+
+`layout` says where the games are inside a system folder. `{region}` stands for the region folders, such as `USA`, `Europe` and `Japan`:
+
+| `layout` | Where the games are |
+|---|---|
+| `Games/{region}` | `Games/USA`, `Games/Europe`, `Games/Japan` and so on |
+| `Games` | All together in `Games` |
+| `{region}` | `USA`, `Europe` and so on, directly in the system folder |
+| `.` | Directly in the system folder |
+
+`Games` can be any other folder name. You can also set `layout` in the section of one system.
+
+* With `{region}`, `organize` sorts games into region folders and `check` reports games in the wrong one. Without it, `organize` stops and `check` ignores region folders.
+* If a system does not have the folder from `layout`, the script looks in the whole system folder.
+* Folders below are always searched, whatever the layout is.
+* `layout` is about the collection. With `--src` you give the games folder yourself.
+
+### Folder names
+
+`collection` and `romm` are only the base folders. The names of the system folders inside them are in `folders.ini`, one line per script:
+
+| Section | What it is for |
+|---|---|
+| `[collection folders]` | The folder of the system in the collection: `<collection>/<maker>/<name>` |
+| `[romm folders]` | The folder of the system in RomM: `<romm>/<name>` |
+
+To use other names, add the section and the line to your `config.ini`. It replaces the line for that system, all others stay as they are:
+
+```ini
+[collection folders]
+snes = Super Nintendo, SuperNintendo, My SNES games
+
+[romm folders]
+snes = snes
+```
+
+* Separate names with commas. If more than one of the folders exists, the first name wins.
+* Upper and lower case, spaces and punctuation make no difference, so `Super Nintendo` also finds `super-nintendo`.
+* The name of the maker in front is fine too, so `GameCube` also finds `Nintendo - GameCube`.
+* If RomM has none of the folders, `copy` creates the first name, so that has to be a name that RomM knows.
+
+These are names, not paths. For a folder somewhere else, use `src` and `dst`.
 
 ### One system only
 
@@ -322,7 +367,7 @@ Add a section with the name of the script to change a setting for that system. A
 | `src` | The games folder of this system in the collection |
 | `dst` | The games folder of this system in RomM |
 
-You only need `src` and `dst` if a script cannot find the folder by itself, or if you want to use another one. See [Paths](#paths) for how to write them.
+You only need `src` and `dst` for a folder that is somewhere else. If only the name differs, [Folder names](#folder-names) is easier. See [Paths](#paths) for how to write them.
 
 ```ini
 [psp]
@@ -398,6 +443,7 @@ python3 dos.py pack /path/to/dos /path/to/packed --apply
 | `keep/` | Games that `prune` leaves alone, one file per system |
 | `logs/` | What `duplicates` and `organize` moved, needed for `revert`. Not stored in git |
 | `config.example.ini` | Example for your own `config.ini` |
+| `folders.ini` | The folder names of each system |
 | `romtop/` | The code that all scripts share |
 | `docs/` | More about DOS games |
 | `tests/` | Automatic tests |

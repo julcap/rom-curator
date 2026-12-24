@@ -132,14 +132,23 @@ class Choice:
         return bool(ENGLISH & set(self.regions))
 
 
+def walk(folder: Path):
+    """Like os.walk, but a folder that cannot be read is an error, so games are never overlooked."""
+    def stop(e):
+        if not (isinstance(e, FileNotFoundError) and Path(e.filename) == Path(folder)):
+            raise e
+    for root, dirs, files in os.walk(folder, onerror=stop):
+        dirs[:] = sorted(d for d in dirs if not d.startswith((".", "@", "#", "_")))
+        yield root, dirs, files
+
+
 Index = Dict[str, Dict[tuple, List[Item]]]
 
 
 def index(folder: Path, system: System) -> Index:
     """Find every game below a folder: title key, then version, then files."""
     games: Index = defaultdict(lambda: defaultdict(list))
-    for root, dirs, files in os.walk(folder):
-        dirs[:] = sorted(d for d in dirs if not d.startswith((".", "@", "#", "_")))
+    for root, dirs, files in walk(folder):
         for name in sorted(files):
             path = Path(root) / name
             ext = path.suffix.lower()

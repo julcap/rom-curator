@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import sys
+import textwrap
 import time
 from collections import Counter
 from pathlib import Path
@@ -17,8 +18,11 @@ from . import core
 from .systems import SYSTEMS, System
 
 ROOT = Path(__file__).resolve().parent.parent
+FOLDERS = ROOT / "folders.ini"
+IN_COLLECTION, IN_ROMM = "collection folders", "romm folders"
 DEFAULTS = {
     "collection": "/mnt/emulators/Collection",
+    "layout": "Games/{region}",
     "romm": "/srv/nfs/romm/library/roms",
     "removed": "/srv/nfs/romm/removed",
     "to_delete": "/mnt/emulators/_to_delete",
@@ -38,7 +42,12 @@ def gb(n):
 
 def settings(system: System):
     conf = configparser.ConfigParser(defaults=DEFAULTS, interpolation=None)
+    if not conf.read(FOLDERS, encoding="utf-8"):
+        fail(f"file not found: {FOLDERS}")
     conf.read(ROOT / "config.ini", encoding="utf-8")
+    for section in (IN_COLLECTION, IN_ROMM):
+        for name in set(conf[section]) - set(conf.defaults()) - set(SYSTEMS):
+            fail(f"unknown system in [{section}]: {name}. Known: {', '.join(SYSTEMS)}")
     if not conf.has_section(system.name):
         conf.add_section(system.name)
     return conf[system.name]
@@ -51,6 +60,61 @@ class Help(argparse.ArgumentDefaultsHelpFormatter):
         if action.default in (None, False):
             return action.help
         return super()._get_help_string(action)
+
+
+# Options whose own help differs per command, described once for the overview.
+OVERVIEW = {
+    "--apply": "really do it (without this it is a preview)",
+    "--removed": "where prune moves games to, and undo takes them from",
+}
+
+
+def all_options(commands, leave_out=()):
+    """Every option once, with the commands that take it. Built from the parsers, so it is always complete."""
+    found = {}
+    for name, c in commands.items():
+        for act in c._actions:
+            flag = act.option_strings[-1] if act.option_strings else act.dest
+            if flag == "--help" or flag in leave_out:
+                continue
+            found.setdefault(flag, []).append((name, act))
+    lines = []
+    for flag, uses in found.items():
+        act = uses[0][1]
+        value = " ".join(filter(None, [", ".join(act.option_strings) or flag,
+                                       "" if act.nargs == 0 or not act.option_strings else
+                                       "{" + ",".join(act.choices) + "}" if act.choices else act.metavar]))
+        text = OVERVIEW.get(flag, act.help).replace("%%", "%")
+        for command in commands:
+            text = text.replace(f"_{command}.txt", "_<command>.txt")
+        defaults = {}
+        for name, x in uses:
+            if x.default not in (None, False) and x.option_strings:
+                defaults.setdefault(str(x.default), []).append(name)
+        if len(defaults) == 1:
+            text += f" (default: {next(iter(defaults))})"
+        elif defaults:
+            text += " (default: " + ", ".join(f"{d} for {'/'.join(n)}" for d, n in defaults.items()) + ")"
+        lines.append(f"  {value}")
+        lines += textwrap.wrap(text, 78, initial_indent=" " * 6, subsequent_indent=" " * 6, break_on_hyphens=False)
+        lines.append(f"      used by: {', '.join(n for n, _ in uses)}")
+    return "\n".join(lines)
+
+
+def overview(leave_out=()):
+    """The commands and options for all.py, without values that differ per system."""
+    system = next(iter(SYSTEMS.values()))
+    conf = settings(system)
+    conf["src"] = conf["dst"] = ""
+    commands = parser(system, conf)._subparsers._group_actions[0]
+    names = "\n".join(f"  {c.dest:<11} {c.help}" for c in commands._choices_actions if c.dest != "revert")
+    choices = {n: c for n, c in commands.choices.items() if n != "revert"}
+    output = "write one file per system: txt, json or csv makes <system>_<command>.txt and so on"
+    for c in choices.values():
+        for act in c._actions:
+            if act.dest == "output":
+                act.help = output
+    return f"commands:\n{names}\n\noptions, and the commands that take them:\n{all_options(choices, leave_out)}"
 
 
 def parser(system: System, conf):
@@ -142,12 +206,58 @@ def parser(system: System, conf):
     c = command("revert", "move files back that duplicates or organize moved", dst=False, out=False,
                 apply="really move (without this it is a preview)")
     c.add_argument("log", help="the log file that the command wrote")
+    p.epilog = (f"all options, and the commands that take them:\n{all_options(sub.choices)}\n\n"
+                "paths:\n"
+                "  A relative --src starts at the collection folder in config.ini, a relative --dst\n"
+                "  at the romm folder. An absolute path is used as it is. --src includes all\n"
+                "  folders below it, so all regions are searched.\n\n"
+                "settings:\n"
+                f"  Folders and other settings are in config.ini, for all systems or in a [{system.name}]\n"
+                "  section for this one. Options on the command line win.\n"
+                "  layout says where the games are in a system folder, such as Games/{region}.\n"
+                "  The folder names of each system are in folders.ini. Change them in config.ini.\n\n" + p.epilog)
     return p
 
 
 def inside(base, given):
     """A full path is used as it is, any other path starts at the base folder from config.ini."""
     return Path(base).expanduser() / Path(given).expanduser()
+
+
+def layout(conf):
+    """Where the games are inside a system folder, and whether each region has its own folder."""
+    parts = [p for p in conf["layout"].strip().split("/") if p not in ("", ".")]
+    by_region = bool(parts) and parts[-1].lower() == "{region}"
+    folder = parts[:-1] if by_region else parts
+    if ".." in folder or any("{" in p or "}" in p for p in folder):
+        fail(f"cannot read layout = {conf['layout']} in config.ini. Use for example Games/{{region}}, Games, "
+             "{region}, or . for games directly in the system folder.")
+    return "/".join(folder), by_region
+
+
+def folder_names(system, conf, section):
+    names = [n.strip() for n in conf.parser[section].get(system.name, "").split(",") if n.strip()]
+    if not names or any("/" in n for n in names):
+        fail(f"{system.name} in [{section}] needs one or more folder names, separated by commas. "
+             "For a path, use src or dst.")
+    return names
+
+
+def find_folder(base, names, maker):
+    """The folder with the first of these names. Case, spaces, punctuation and the maker do not matter."""
+    def plain(text):
+        return re.sub(r"[^a-z0-9]", "", text.lower())
+
+    folders = [d for d in sorted(base.iterdir()) if d.is_dir()]
+    for name in names:
+        same = [d for d in folders if plain(d.name) in (plain(name), plain(maker + name))]
+        same = [d for d in same if d.name == name] or same
+        if len(same) > 1:
+            fail(f"these folders in {base} have the same name: {', '.join(d.name for d in same)}. "
+                 "Choose one with --src or --dst.")
+        if same:
+            return same[0]
+    return None
 
 
 def find_src(system: System, given, conf):
@@ -161,12 +271,13 @@ def find_src(system: System, given, conf):
         fail(f"collection not found: {base}. Is the NAS mounted?")
     maker = base / system.maker
     look = maker if maker.is_dir() else base
-    found = [d for d in sorted(look.iterdir()) if d.is_dir() and re.search(system.nas, d.name, re.I)]
-    if len(found) != 1:
-        names = ", ".join(d.name for d in found) or "none"
-        fail(f"cannot tell which folder in {look} holds {system.title} (found: {names}). Give it with --src.")
-    games = found[0] / "Games"
-    return (games if games.is_dir() else found[0]).resolve()
+    names = folder_names(system, conf, IN_COLLECTION)
+    found = find_folder(look, names, system.maker)
+    if not found:
+        fail(f"no folder for {system.title} in {look}. Looked for: {', '.join(names)}.\n"
+             f"Add its name to [{IN_COLLECTION}] in config.ini, or give the folder with --src.")
+    games = found / layout(conf)[0]
+    return (games if games.is_dir() else found).resolve()
 
 
 def find_dst(system: System, given, conf):
@@ -175,7 +286,8 @@ def find_dst(system: System, given, conf):
     base = Path(conf["romm"])
     if not base.is_dir():
         fail(f"RomM library not found: {base}")
-    return next((base / n for n in system.romm if (base / n).is_dir()), base / system.romm[0]).resolve()
+    names = folder_names(system, conf, IN_ROMM)
+    return (find_folder(base, names, system.maker) or base / names[0]).resolve()
 
 
 def load_list(system: System, top):
@@ -582,6 +694,9 @@ def duplicates(system, a, conf):
 
 
 def organize(system, a, conf):
+    if not layout(conf)[1]:
+        fail(f"layout = {conf['layout']} in config.ini has no region folders, so there is nothing to organize. "
+             "To use them, end it with {region}.")
     src = find_src(system, a.src, conf)
     if src.name.lower() in core.REGION_FOLDERS:
         fail(f"{src} is a region folder. Give the folder above it, so that games can move between regions.")
@@ -627,8 +742,8 @@ def check(system, a, conf):
             problem("no region", u.path)
     for f in loose:
         problem("track without a cue or gdi file", f)
-    one_region = src.name.lower() in core.REGION_FOLDERS
-    for f in dict.fromkeys(old for old, _ in ([] if one_region else col.region_moves(units, src))):
+    by_region = layout(conf)[1] and src.name.lower() not in core.REGION_FOLDERS
+    for f in dict.fromkeys(old for old, _ in (col.region_moves(units, src) if by_region else [])):
         problem("wrong region folder", f)
     rows.sort(key=lambda r: (r["problem"], r["file"]))
     lines = [f"{r['problem']}: {r['file']}" for r in rows]
@@ -669,6 +784,10 @@ def main(name, argv=None):
     except BrokenPipeError:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         code = 0
+    except PermissionError as e:
+        fail(f"your user has no access to {e.filename}\n"
+             "Run it as a user that has, for example with sudo, or choose another folder with --src or --dst.\n"
+             "Without those, the folder comes from the paths in config.ini and the names in folders.ini.")
     except OSError as e:
         fail(e)
     sys.exit(code)

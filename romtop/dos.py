@@ -18,7 +18,10 @@ def parser():
                "  python3 dos.py pack ~/dos ~/dos-packed                    preview\n"
                "  python3 dos.py pack ~/dos ~/dos-packed --limit 3 --apply  pack three games to test\n"
                "  python3 dos.py pack ~/dos ~/dos-packed --apply            pack all games\n\n"
-               "More help: python3 dos.py pack --help")
+               "options of pack:\n"
+               "  --apply         really write the files (without this it is a preview)\n"
+               "  --limit N       stop after N games, to test first\n"
+               "  --no-autostart  always show the menu, even if the game has a dosbox.bat")
     sub = p.add_subparsers(dest="command", metavar="command", required=True)
     text = "put each game in a zip inside a zip, the only form that starts in the browser"
     c = sub.add_parser("pack", help=text, description=text[0].upper() + text[1:] + ".\n\n"

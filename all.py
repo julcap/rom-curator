@@ -2,7 +2,7 @@
 """Run one command for every system. See --help."""
 import sys
 
-from romtop.cli import main
+from romtop.cli import main, overview
 from romtop.systems import SYSTEMS
 
 HELP = """usage: all.py command [options]
@@ -14,14 +14,16 @@ Run one command for every system, for example:
   python3 all.py duplicates
   python3 all.py check
 
-The commands and options are the same as for one system: python3 snes.py --help
-Options that name one folder or file (--src, --dst, --extra, -o with a file name) do not fit here.
+Options that name the folder or file of one system do not fit here: --src, --dst, --extra, --keep
+and -o with a file name. Use the script of the system for those, and for revert.
 """
+ONE_SYSTEM = ("--src", "--dst", "--extra", "--keep")
 
 
 def run(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(HELP)
+        print(overview(ONE_SYSTEM))
         return 0
     failed = []
     for name, system in SYSTEMS.items():

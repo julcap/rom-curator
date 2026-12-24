@@ -1,7 +1,6 @@
 """Looking after the collection itself: what is missing, double, broken or in the wrong region folder."""
 import hashlib
 import json
-import os
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -89,8 +88,7 @@ def _tags(text: str, system: System) -> FrozenSet[str]:
 def scan(src: Path, system: System) -> Tuple[List[Unit], List[Path]]:
     """All games below a folder, plus disc tracks that belong to no game."""
     units, loose = [], []
-    for root, dirs, names in os.walk(src):
-        dirs[:] = sorted(d for d in dirs if not d.startswith((".", "@", "#", "_")))
+    for root, dirs, names in core.walk(src):
         here = Path(root)
         rel = here.relative_to(src)
         files = sorted(here / n for n in names if not n.startswith("."))

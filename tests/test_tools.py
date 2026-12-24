@@ -95,6 +95,21 @@ class Help(unittest.TestCase):
                 code, out = run(cli.main, s, args)
                 self.assertEqual(code, 0)
                 self.assertIn("usage", out)
+        import re
+        flags = set()
+        for c in cli.COMMANDS:
+            flags |= set(re.findall(r"--[a-z-]+", run(cli.main, "psx", [c, "-h"])[1]))
+        main_help = run(cli.main, "psx", ["-h"])[1]
+        self.assertGreater(len(flags), 15)
+        for f in flags:
+            self.assertRegex(main_help, rf"(?m)^  .*{f}\b")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            import all as all_systems
+            self.assertEqual(all_systems.run(["-h"]), 0)
+        for c in set(cli.COMMANDS) - {"revert"}:
+            self.assertIn(f"  {c} ", out.getvalue())
+        self.assertIn("--region", out.getvalue())
         for args in (["-h"], ["pack", "--help"]):
             self.assertEqual(run(dos.main, args)[0], 0)
 
@@ -483,6 +498,65 @@ class Folders(Base):
         conf["collection"] = str(self.root / "Collection")
         for s, folder in want.items():
             self.assertEqual(cli.find_src(SYSTEMS[s], None, conf).name, folder)
+
+    def ini(self, text):
+        (self.root / "config.ini").write_text(
+            f"[DEFAULT]\ncollection = {self.root / 'Collection'}\nromm = {self.dst}\n" + text)
+        with mock.patch.object(cli, "ROOT", self.root):
+            return {s: cli.settings(SYSTEMS[s]) for s in ("snes", "gamecube")}
+
+    def test_folder_names(self):
+        maker = self.root / "Collection/Nintendo"
+        snes, gc = SYSTEMS["snes"], SYSTEMS["gamecube"]
+        for n in ("super-nintendo", "Nintendo - GameCube", "My Games", "SNES"):
+            (maker / n).mkdir(parents=True)
+        conf = self.ini("")
+        self.assertEqual(cli.find_src(snes, None, conf["snes"]).name, "super-nintendo")  # before SNES in the list
+        self.assertEqual(cli.find_src(gc, None, conf["gamecube"]).name, "Nintendo - GameCube")
+        self.assertEqual(cli.find_dst(snes, None, conf["snes"]), self.dst / "snes")
+        conf = self.ini("[collection folders]\nsnes = mygames\n[romm folders]\nsnes = best, sfam\n")
+        self.assertEqual(cli.find_src(snes, None, conf["snes"]).name, "My Games")
+        self.assertEqual(cli.find_dst(snes, None, conf["snes"]), self.dst / "best")
+        (self.dst / "sfam").mkdir()
+        self.assertEqual(cli.find_dst(snes, None, conf["snes"]), self.dst / "sfam")
+        self.assertEqual(cli.find_src(gc, None, conf["gamecube"]).name, "Nintendo - GameCube")  # not changed
+
+    def test_layout(self):
+        snes, maker = SYSTEMS["snes"], self.root / "Collection/Nintendo/SNES"
+        self.put(maker, "Roms/Chrono Trigger (USA).sfc")
+        self.put(maker, "Games/Europe/EarthBound (USA).sfc")
+        for text, folder, by_region in (("Games/{region}", "Games", True), ("Roms", "Roms", False),
+                                        ("{region}", "SNES", True), (".", "SNES", False), ("Nope", "SNES", False)):
+            conf = self.ini(f"[snes]\nlayout = {text}\n")["snes"]
+            self.assertEqual(cli.layout(conf)[1], by_region)
+            self.assertEqual(cli.find_src(snes, None, conf).name, folder)
+        for wrong in ("{region}/Games", "../x", "Games/{regio}"):
+            self.assertIn("cannot read layout", run(cli.layout, self.ini(f"[snes]\nlayout = {wrong}\n")["snes"])[1])
+
+        def tool(command):
+            with mock.patch.object(cli, "ROOT", self.root):
+                return run(cli.main, "snes", [command])[1]
+        self.ini("[snes]\nlayout = Games/{region}\n")
+        self.assertIn("Europe/EarthBound (USA).sfc -> USA/EarthBound (USA).sfc", tool("organize"))
+        self.assertIn("wrong region folder", tool("check"))
+        self.ini("[snes]\nlayout = Games\n")
+        self.assertIn("no region folders", tool("organize"))
+        self.assertIn("No problems found", tool("check"))
+
+    def test_folder_name_mistakes(self):
+        (self.root / "Collection/Nintendo/Other").mkdir(parents=True)
+        conf = self.ini("")["snes"]
+        self.assertIn("Super Nintendo", run(cli.find_src, SYSTEMS["snes"], None, conf)[1])
+        self.assertIn("unknown system", run(self.ini, "[romm folders]\nsness = x\n")[1])
+        for wrong in ("", "Nintendo/SNES"):
+            conf = self.ini(f"[collection folders]\nsnes = {wrong}\n")["snes"]
+            self.assertIn("needs one or more", run(cli.find_src, SYSTEMS["snes"], None, conf)[1])
+
+    def test_every_system_has_folder_names(self):
+        for s in SYSTEMS.values():
+            conf = cli.settings(s)
+            for section in (cli.IN_COLLECTION, cli.IN_ROMM):
+                self.assertTrue(cli.folder_names(s, conf, section))
 
     def test_relative_and_full_paths(self):
         games, romm = self.root / "Collection/Nintendo/SNES Best", self.root / "library"
