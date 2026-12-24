@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+New Super Mario Bros.
+Mario Kart DS
+Pokemon - HeartGold Version | Pokemon HeartGold Version
+Pokemon - SoulSilver Version | Pokemon SoulSilver Version
+Pokemon - Platinum Version | Pokemon Platinum Version
+Pokemon - Black Version | Pokemon Black Version
+Pokemon - White Version | Pokemon White Version
+Pokemon - Black Version 2 | Pokemon Black Version 2
+Pokemon - White Version 2 | Pokemon White Version 2
+Pokemon - Diamond Version | Pokemon Diamond Version
+Pokemon - Pearl Version | Pokemon Pearl Version
+Legend of Zelda, The - Phantom Hourglass
+Legend of Zelda, The - Spirit Tracks
+Castlevania - Dawn of Sorrow
+Castlevania - Portrait of Ruin
+Castlevania - Order of Ecclesia
+Advance Wars - Dual Strike
+Advance Wars - Days of Ruin | Advance Wars - Dark Conflict
+Mario & Luigi - Bowser's Inside Story
+Mario & Luigi - Partners in Time
+Super Mario 64 DS
+Chrono Trigger
+World Ends with You, The
+Dragon Quest IX - Sentinels of the Starry Skies
+Dragon Quest V - Hand of the Heavenly Bride | Dragon Quest - The Hand of the Heavenly Bride
+Dragon Quest IV - Chapters of the Chosen | Dragon Quest - The Chapters of the Chosen
+Dragon Quest VI - Realms of Revelation | Dragon Quest VI - Realms of Reverie
+Phoenix Wright - Ace Attorney
+Phoenix Wright - Ace Attorney - Justice for All
+Phoenix Wright - Ace Attorney - Trials and Tribulations
+Apollo Justice - Ace Attorney
+Ace Attorney Investigations - Miles Edgeworth
+Ghost Trick - Phantom Detective
+Professor Layton and the Curious Village
+Professor Layton and the Diabolical Box | Professor Layton and Pandora's Box
+Professor Layton and the Unwound Future | Professor Layton and the Lost Future
+Professor Layton and the Last Specter | Professor Layton and the Spectre's Call
+Hotel Dusk - Room 215
+999 - Nine Hours, Nine Persons, Nine Doors | Nine Hours, Nine Persons, Nine Doors
+Elite Beat Agents
+Osu! Tatakae! Ouendan
+Rhythm Heaven | Rhythm Paradise
+Meteos
+Tetris DS
+Planet Puzzle League | Puzzle League DS
+Picross DS
+Picross 3D
+Kirby - Canvas Curse | Kirby Power Paintbrush
+Kirby Super Star Ultra
+Kirby - Squeak Squad | Kirby Mouse Attack
+Metroid Prime Hunters
+Metroid Prime Pinball
+Grand Theft Auto - Chinatown Wars
+Final Fantasy III
+Final Fantasy IV
+Final Fantasy Tactics A2 - Grimoire of the Rift
+Final Fantasy XII - Revenant Wings
+Final Fantasy - The 4 Heroes of Light
+Shin Megami Tensei - Strange Journey
+Shin Megami Tensei - Devil Survivor
+Shin Megami Tensei - Devil Survivor 2
+Radiant Historia
+Etrian Odyssey
+Etrian Odyssey II - Heroes of Lagaard
+Etrian Odyssey III - The Drowned City
+Fire Emblem - Shadow Dragon
+Animal Crossing - Wild World
+WarioWare - Touched!
+Wario - Master of Disguise
+Yoshi's Island DS
+Yoshi - Touch & Go | Yoshi Touch & Go
+Super Princess Peach
+Mario Party DS
+Mario vs. Donkey Kong 2 - March of the Minis
+Mario Hoops 3 on 3 | Mario Slam Basketball
+Diddy Kong Racing DS
+Star Fox Command
+Sonic Rush
+Sonic Rush Adventure
+Sonic Chronicles - The Dark Brotherhood
+Mega Man ZX
+Mega Man ZX Advent
+Mega Man Zero Collection
+Contra 4
+Resident Evil - Deadly Silence
+Trauma Center - Under the Knife
+Trauma Center - Under the Knife 2
+Trace Memory | Another Code - Two Memories
+Henry Hatsworth in the Puzzling Adventure
+Scribblenauts
+Super Scribblenauts
+Lost in Blue
+Golden Sun - Dark Dawn
+Kingdom Hearts - 358-2 Days | Kingdom Hearts 358-2 Days
+Kingdom Hearts - Re-coded | Kingdom Hearts Re-coded
+Lunar Knights | Lunar Knights - Vampire Hunters
+Ninja Gaiden - Dragon Sword
+Okamiden
+Solatorobo - Red the Hunter
+Infinite Space
+
+# == 101 to 400
+Nintendogs - Lab & Friends | Nintendogs - Labrador & Friends
+Brain Age - Train Your Brain in Minutes a Day! | Dr Kawashima's Brain Training - How Old Is Your Brain
+Pokemon Mystery Dungeon - Explorers of Sky
+Pokemon Conquest
+Pokemon Ranger
+Rune Factory - A Fantasy Harvest Moon
+Rune Factory 3 - A Fantasy Harvest Moon
+Harvest Moon DS
+Tony Hawk's American Sk8land
+Trackmania DS
+Space Invaders Extreme
+Space Invaders Extreme 2
+Nanostray
+Nanostray 2
+Bangai-O Spirits
+Puzzle Quest - Challenge of the Warlords
+Clubhouse Games | 42 All-Time Classics
+Jump Ultimate Stars
+Plants vs. Zombies
+Lego Star Wars - The Complete Saga | LEGO Star Wars - The Complete Saga
+Valkyrie Profile - Covenant of the Plume
+Suikoden Tierkreis
+Blue Dragon - Awakened Shadow
+Knights in the Nightmare
+Dementium - The Ward
+Moon
+Retro Game Challenge
+GoldenEye 007
+Monster Tale
+Aliens - Infestation
+Guitar Hero - On Tour
+Big Brain Academy
+Cooking Mama
+Mario & Sonic at the Olympic Games
+Mario & Sonic at the Olympic Winter Games
+Brain Age 2 - More Training in Minutes a Day!
+MySims
+Mario vs. Donkey Kong - Mini-Land Mayhem!
+Club Penguin - Elite Penguin Force
+LEGO Indiana Jones - The Original Adventures
+Kung Fu Panda
+Cooking Mama 2 - Dinner with Friends
+Sonic Colors
+WALL-E
+LEGO Harry Potter - Years 1-4
+Ben 10 - Protector of Earth
+Star Wars - The Force Unleashed
+Call of Duty - World at War
+Simpsons Game, The
+Call of Duty 4 - Modern Warfare
+Carnival Games
+TouchMaster
+Personal Trainer - Cooking
+Guitar Hero - On Tour - Decades
+Ratatouille
+Spider-Man 2
+Cars 2
+High School Musical - Makin' the Cut!
+Sims 2, The
+Spore Creatures
+Cars
+Hannah Montana
+Pokemon Ranger - Shadows of Almia
+Sonic & SEGA All-Stars Racing
+Drawn to Life - SpongeBob SquarePants Edition
+Sims 3, The
+Imagine - Teacher
+Namco Museum DS
+Art Academy
+Sonic Classic Collection
+Mystery Case Files - MillionHeir
+Kirby Mass Attack
+Spider-Man 3
+Sid Meier's Civilization Revolution
+Hannah Montana - Music Jam
+SpongeBob's Atlantis SquarePantis
+LEGO Star Wars III - The Clone Wars
+High School Musical 3 - Senior Year
+Bakugan - Battle Brawlers
+Star Wars - The Clone Wars - Jedi Alliance
+Pokemon Mystery Dungeon - Blue Rescue Team
+Urbz, The - Sims in the City
+Legendary Starfy, The
+Yu-Gi-Oh! 5D's - Stardust Accelerator - World Championship 2009
+LEGO Rock Band
+SimAnimals
+Sims 2, The - Castaway
+Puzzler Collection
+Sims 2, The - Pets
+Need for Speed - ProStreet
+LEGO Battles
+Viva Pinata - Pocket Paradise
+Star Wars - Episode III - Revenge of the Sith
+Crash of the Titans
+Drawn to Life
+Dragon Quest Monsters - Joker
+Pokemon Ranger - Guardian Signs
+Madagascar
+Flash Focus - Vision Training in Minutes a Day
+Dragon Quest Monsters - Joker 2
+Band Hero
+Ultimate Spider-Man
+G-Force
+Spectrobes
+LEGO Star Wars II - The Original Trilogy
+Worms - Open Warfare 2
+Final Fantasy Crystal Chronicles - Echoes of Time
+LEGO Indiana Jones 2 - The Adventure Continues
+Final Fantasy Crystal Chronicles - Ring of Fates
+Cars - Mater-National Championship
+Spectrobes - Beyond the Portals
+Gardening Mama
+Rune Factory 2 - A Fantasy Harvest Moon
+Over the Hedge
+Disney Princess - Magical Jewels
+Bee Movie Game
+Cooking Mama 3 - Shop & Chop
+Star Wars - Battlefront - Elite Squadron
+Ben 10 - Alien Force
+Crayola Treasure Adventures
+Harry Potter and the Order of the Phoenix
+Petz - Wild Animals - Dolphinz
+TouchMaster 3
+SpongeBob SquarePants - The Yellow Avenger
+Bookworm
+New York Times Crosswords, The
+Drawn to Life - The Next Chapter
+Pirates of the Caribbean - At World's End
+Need for Speed - Nitro
+Mah Jong Quest - Expeditions
+Guitar Hero - On Tour - Modern Hits
+Call of Duty - Modern Warfare - Mobilized
+Monopoly
+LEGO Batman 2 - DC Super Heroes
+Pac-Pix
+WarioWare - D.I.Y.
+Imagine - Master Chef
+Michael Jackson - The Experience
+Top Spin 3
+Tony Hawk's Downhill Jam
+TouchMaster 2
+Imagine - Interior Designer
+Need for Speed - Undercover
+Korg DS-10+ Synthesizer
+Tony Hawk's Proving Ground
+Iron Man
+Harry Potter and the Goblet of Fire
+Call of Duty - Black Ops
+Brain Challenge
+Might & Magic - Clash of Heroes
+Tomb Raider - Underworld
+How to Train Your Dragon
+Age of Empires - The Age of Kings
+Age of Empires - Mythologies
+Bratz - 4 Real
+Blue Dragon Plus
+Super Monkey Ball - Touch & Roll
+Imagine - Fashion Designer
+Petz - Dogz 2
+Puppy Luv - Spa and Resort
+Purr Pals
+EA Playground
+SimCity DS
+Bomberman
+Assassin's Creed II - Discovery
+Need for Speed - Underground 2
+Phineas and Ferb
+Disney Friends
+Bolt
+Need for Speed Carbon - Own the City
+Disgaea DS
+Marvel Super Hero Squad
+Ben 10 - Alien Force - Vilgax Attacks
+Hamsterz Life
+Luminous Arc
+Shrek the Third
+Asphalt - Urban GT
+Neopets Puzzle Adventure
+Petz - Catz 2
+FIFA Soccer 08
+MySims - Kingdom
+Legend of Spyro, The - Dawn of the Dragon
+Luminous Arc 2
+Legend of Spyro, The - A New Beginning
+Chronicles of Narnia, The - Prince Caspian
+MySims - Agents
+Dora the Explorer - Dora Saves the Snow Princess
+Bleach - Dark Souls
+Puzzle Quest - Galactrix
+Ninjatown
+Children of Mana
+SEGA Superstars Tennis
+Bratz - Forever Diamondz
+Petz - Wild Animals - Tigerz
+Rock Band 3
+Metal Slug 7
+Chronicles of Narnia, The - The Lion, the Witch and the Wardrobe
+Rayman - Raving Rabbids 2
+Petz - Dogz Fashion
+Skate It
+Imagine - Figure Skater
+Princess and the Frog, The
+Scooby-Doo! - First Frights
+Juiced 2 - Hot Import Nights
+Imagine - Animal Doctor
+Spider-Man - Shattered Dimensions
+Go, Diego, Go! - Great Dinosaur Rescue
+Dogz
+Catz
+Imagine - Babyz
+Amazing Adventures - The Forgotten Ruins
+LEGO Harry Potter - Years 5-7
+Moshi Monsters - Moshling Zoo
+Pirates of the Caribbean - Dead Man's Chest
+Up
+Zoo Tycoon 2 DS
+Inazuma Eleven
+Battle of Giants - Dragons
+Puzzle Quest 2
+Go, Diego, Go! - Safari Rescue
+Shaun White Snowboarding
+Pokemon Dash
+Battle of Giants - Dinosaurs
+Pac'n Roll
+Solitaire Overload
+Yu-Gi-Oh! - World Championship 2008
+Star Wars - The Clone Wars - Republic Heroes
+Dragon Ball - Origins
+FIFA Soccer 10
+My Baby - Girl
+SimCity - Creator
+Dora the Explorer - Dora Saves the Mermaids
+Dragon Ball Z - Supersonic Warriors 2
+Madden NFL 09
+Chessmaster - The Art of Learning
+Personal Trainer - Walking
+Petz Rescue - Ocean Patrol
+Bomberman Land Touch! 2
+Personal Trainer - Math
+Final Fantasy Fables - Chocobo Tales
+Monster High - Ghoul Spirit
+Lock's Quest
+Wizards of Waverly Place
+Polarium
+Magical Starsign
+Style Savvy
+Finding Nemo - Escape to the Big Blue
+Thor - God of Thunder
+Geometry Wars - Galaxies
+Hannah Montana - The Movie
+Monster Jam - Urban Assault
+Hot Wheels - Beat That!
+I Spy - Fun House
+Zoo Tycoon DS
+FIFA Soccer 09
+SpongeBob SquarePants - Creature from the Krusty Krab
+Ultimate Band
+Bleach - The 3rd Phantom
+Pokemon Trozei!
+New International Track & Field
+Madden NFL 08
+Yu-Gi-Oh! 5D's - World Championship 2011 - Over the Nexus
+Viewtiful Joe - Double Trouble!
+Zoo Keeper
+Harry Potter and the Half-Blood Prince
+Suite Life of Zack & Cody, The - Circle of Spies
+MySims - Party
+Junior Brain Trainer
+Transformers Animated - The Game
+WordJong
+Shrek - Ogres & Dronkeys
+Madagascar - Escape 2 Africa
+Diner Dash - Sizzle & Serve
+Zhu Zhu Pets
+Fossil Fighters Champions
+Jake Power - Fireman
+Fossil Fighters
+Spider-Man - Friend or Foe
+Dementium II
+Surf's Up
+MX vs. ATV Untamed
+High School Musical 2 - Work This Out!
+Bionicle Heroes
+Dragon Ball Z - Attack of the Saiyans
+Monster Jam
+Smart Girl's Party Game
+My Fashion Studio
+Bratz Ponyz 2
+Anno 1701 - Dawn of Discovery
+Space Bust-a-Move
+Barbie as the Island Princess
+Open Season
+FIFA Soccer 11
+Petz - Bunnyz
+Barbie Horse Adventures - Riding Camp
+Mystery Dungeon - Shiren the Wanderer
+Marvel - Ultimate Alliance 2
+Dinosaur King
+Rooms - The Main Building
+Eragon

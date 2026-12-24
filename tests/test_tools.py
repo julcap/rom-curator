@@ -77,7 +77,7 @@ class Titles(unittest.TestCase):
     def test_lists(self):
         for s in SYSTEMS:
             games = core.read_list(ROOT / "lists" / f"{s}.txt")
-            self.assertGreaterEqual(len(games), 180, s)
+            self.assertGreaterEqual(len(games), 20, s)
             self.assertLessEqual(len(games), 400, s)
             seen = {}
             for g in games:
@@ -731,6 +731,32 @@ class Folders(Base):
         self.assertEqual(cli.find_dst(SYSTEMS["megadrive"], None, conf).name, "genesis")
         (self.dst / "megadrive").mkdir()
         self.assertEqual(cli.find_dst(SYSTEMS["megadrive"], None, conf).name, "megadrive")
+
+
+class Arcade(Base):
+    def test_codes(self):
+        for n in ("mslug.zip", "kof98.zip", "zzz.zip", "## HACKS ##/mslug.zip", "hi/mslug.hi"):
+            self.put(self.src, n)
+        out = self.tool("neogeo", "copy", "--apply")[1]
+        self.assertEqual(self.names(self.dst), ["kof98.zip", "mslug.zip"])
+        self.assertIn("Metal Slug", out)
+        self.assertNotIn("similar", out)
+        self.assertIn("in dst      Metal Slug", self.tool("neogeo", "list")[1])
+        self.assertIn("in src  mslug.zip", self.tool("neogeo", "search", "metal", "slug")[1])
+        self.assertNotIn("Metal Slug - Super Vehicle-001\n", self.tool("neogeo", "missing")[1])
+        self.assertIn("To move out: 0", self.tool("neogeo", "prune")[1])
+        self.assertTrue(run(cli.main, "neogeo", ["organize"])[0])
+
+    def test_atari_folder_names(self):
+        base = self.root / "Collection"
+        for n in ("Atari/Atari Lynx (LNX)", "Atari/Atari Lynx (LYX)", "Atari/Atari 7800 (A78)", "Atari/Atari 7800 (BIN)",
+                  "Nintendo/Game Boy", "Nintendo/Game Boy Color", "Sega/Mega CD & Sega CD", "Arcade/MAME 2003-Plus"):
+            (base / n).mkdir(parents=True)
+        for system, name in (("lynx", "Atari Lynx (LYX)"), ("atari7800", "Atari 7800 (BIN)"), ("gb", "Game Boy"),
+                             ("gbc", "Game Boy Color"), ("segacd", "Mega CD & Sega CD"), ("arcade", "MAME 2003-Plus")):
+            conf = cli.settings(SYSTEMS[system])
+            conf["collection"] = str(base)
+            self.assertEqual(cli.find_src(SYSTEMS[system], None, conf).name, name)
 
 
 class Config(Base):

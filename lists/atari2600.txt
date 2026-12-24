@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Pitfall! - Pitfall Harry's Jungle Adventure | Pitfall!
+David Crane's Pitfall II - Lost Caverns | Pitfall II - Lost Caverns
+River Raid
+Adventure
+Space Invaders
+Asteroids
+Missile Command
+Pac-Man
+Ms. Pac-Man
+Jr. Pac-Man
+Yars' Revenge
+Combat
+Demon Attack
+Frogger
+Kaboom!
+H.E.R.O.
+Enduro
+Keystone Kapers
+Moon Patrol
+Solaris
+Centipede
+Millipede
+Galaxian
+Defender
+Defender II | Stargate
+Phoenix
+Berzerk
+Breakout
+Super Breakout
+Warlords
+Haunted House
+Atlantis
+Cosmic Ark
+Dragonfire
+Montezuma's Revenge - Featuring Panama Joe | Montezuma's Revenge
+Donkey Kong
+Donkey Kong Junior
+Mario Bros.
+Joust
+Dig Dug
+Pole Position
+Q-bert
+Robot Tank
+Battlezone
+Chopper Command
+MegaMania - A Space Nightmare | MegaMania
+Spider Fighter
+Seaquest
+Beamrider
+River Raid II
+Freeway
+Frostbite
+Barnstorming
+Grand Prix
+Ice Hockey
+Tennis
+Boxing
+Fishing Derby
+Skiing
+Laser Blast
+Stampede
+StarMaster
+Pressure Cooker
+Private Eye
+Decathlon, The | Activision Decathlon, The
+Crackpots
+Dolphin
+Oink!
+Plaque Attack
+Space Shuttle - A Journey into Space
+Kung-Fu Master
+Double Dragon
+Rampage!
+Ghostbusters
+Commando
+Gravitar
+Vanguard
+Venture
+Zaxxon
+Star Wars - The Empire Strikes Back
+Star Wars - Jedi Arena
+Star Wars - The Arcade Game
+E.T. - The Extra-Terrestrial
+Raiders of the Lost Ark
+Superman
+Spider-Man
+Smurf - Rescue in Gargamel's Castle
+Popeye
+Mouse Trap
+Carnival
+Gorf
+Wizard of Wor
+Jungle Hunt
+Kangaroo
+Crystal Castles
+Dark Chambers
+Midnight Magic
+Fatal Run
+Realsports Boxing
+RealSports Baseball
+
+# == 101 to 400
+RealSports Football
+RealSports Tennis
+RealSports Volleyball
+Bowling
+Golf
+Circus Atari
+Video Pinball
+Air-Sea Battle
+Canyon Bomber
+Night Driver
+Indy 500
+Outlaw
+Maze Craze - A Game of Cops 'n Robbers | Maze Craze - A Game of Cops 'n Robbers ~ Maze Mania - A Game of Cops 'n Robbers | Maze Craze
+Surround
+Human Cannonball ~ Cannon Man | Human Cannonball
+Star Raiders
+Swordquest - EarthWorld
+Swordquest - FireWorld
+Swordquest - WaterWorld
+Tutankham
+Amidar
+Bank Heist
+BurgerTime
+Bump 'n' Jump
+Congo Bongo
+Tapper
+Up 'n Down
+Spy Hunter
+Star Trek - Strategic Operations Simulator
+Turmoil
+Fast Eddie
+Fantastic Voyage
+Alien
+M.A.S.H
+Entombed
+Fathom
+Riddle of the Sphinx
+Trick Shot
+No Escape!
+Cosmic Commuter
+Desert Falcon
+Secret Quest
+Radar Lock
+Sprintmaster
+Off the Wall
+Klax
+Xenophobe
+Ikari Warriors
+Winter Games
+Summer Games
+California Games
+Dragonstomper
+Escape from the Mindmaster
+Communist Mutants from Space
+Phaser Patrol
+Suicide Mission
+Fireball
+Gyruss
+Super Cobra
+Strategy X
+James Bond 007
+Mr. Do!
+Mr. Do!'s Castle
+Time Pilot
+Polaris
+Tunnel Runner
+Threshold
+Crossbow
+Track & Field
+Tac-Scan
+Thunderground
+Reactor
+Air Raid
+King Kong
+Adventures of TRON
+Halloween
+Airlock
+Gauntlet
+Karate
+Astroblast
+Gremlins
+Dragster
+Jawbreaker
+Pengo
+Bridge
+Frogs and Flies
+Alien's Return
+Frogger II - Threeedeep!
+Alpha Beam with Ernie
+Frankenstein's Monster
+Mountain King
+Big Bird's Egg Catch
+Star Voyager
+Armor Ambush
+Fast Food
+Artillery Duel
+BMX Air Master
+Title Match Pro Wrestling
+Great Escape
+Porky's
+Front Line
+3-D Tic-Tac-Toe
+Air Raiders
+BASIC Programming
+Backgammon
+Basic Math
+Beat'Em & Eat'Em
+Bermuda Triangle
+Black Jack
+Blueprint
+Bobby Is Going Home
+Boing!
+Brain Games
+Buck Rogers - Planet of Zoom
+Bugs
+Bumper Bash
+Cakewalk
+Challenge of.... NEXAR, The
+China Syndrome
+Commando Raid
+Cookie Monster Munch
+Cross Force
+Dan Kitchen's Tomcat - The F-14 Fighter Simulator
+Dice Puzzle
+Double Dunk
+Fire Fighter
+Gangster Alley
+Ghost Manor
+Laser Gates
+Lilly Adventure
+Lock 'n' Chase
+Math Gran Prix
+Miner 2049er - Starring Bounty Bob
+Mr. Postman
+Nuts
+Othello
+Pharaoh's Curse
+Pooyan
+Quadrun
+Quick Step!
+Robin Hood
+Room of Doom
+Save Our Ship
+Sea Hawk
+Sir Lancelot
+Ski Run
+Sky Skipper
+Spike's Peak
+Star Wars - Return of the Jedi - Death Star Battle
+Steeplechase
+Street Racer ~ Speedway II
+Time Warp
+Universal Chaos
+World End
+Checkers
+Dark Cavern
+Deadly Duck
+Assault
+Star Fox
+Crazy Climber
+Air-Sea Battle ~ Target Fun
+Ghostbusters II
+Death Trap
+Breakout ~ Breakaway IV
+Combat ~ Tank-Plus
+Stunt Man
+Krull
+IQ 180
+Skate Boardin'
+Dodge 'Em
+Motocross
+Sky Diver
+Smurf
+Stronghold
+Atlantis II
+Beany Bopper
+Berenstain Bears
+Birthday Mania
+Cat Trax
+Chase the Chuck Wagon
+Chuck Norris Superkicks
+Coco Nuts
+Condor Attack
+Cosmic Creeps
+Cosmic Swarm
+Crash Dive
+Crypts of Chaos
+Dishaster
+Dodge 'Em ~ Dodger Cars
+Earth Dies Screaming, The
+Eggomania
+Eli's Ladder
+Encounter at L-5
+Espial
+Extra Terrestrials
+Farmyard Fun
+Final Approach
+Fire Fly
+Fire Spinner
+Flag Capture ~ Capture
+Flash Gordon
+Frisco
+G.I. Joe - Cobra Strike
+Gamma-Attack
+Gas Hog
+Glacier Patrol
+Gopher
+Guardian
+Hangman ~ Spelling
+Hole Hunter
+Hunt & Score ~ Memory Match
+I Want My Mommy
+Indy 500 ~ Race
+Infiltrate
+Journey Escape
+Killer Satellites
+Kool-Aid Man
+Lochjaw
+London Blitz
+Lost Luggage
+M.A.D.
+MagiCard
+Malagai
+Mangia'
+Marauder
+Marine Wars
+Master Builder
+Masters of the Universe - The Power of He-Man
+Mega Force
+MegaBoy
+Mind Maze
+Miner 2049er Volume II
+Mines of Minos
+Mission 3,000 A.D.
+Mogul Maniac
+Moonsweeper
+MotoRodeo
+Motocross Racer
+Music Machine, The
+Name This Game
+Obelix
+Omega Race
+Oscar's Trash Race
+Out of Control
+Outlaw ~ Gunslinger
+Party Mix
+Phantom UFO
+Picnic
+Piece o' Cake
+Pigs in Space - Starring Miss Piggy
+Planet Patrol
+Q-bert's Qubes
+Quest for Quintana Roo
+Rabbit Transit
+Racing Car
+Racquetball
+Radar
+Raft Rider
+Ram It
+Raumpatrouille
+Red Sea Crossing
+Rescue Terra I
+Revenge of the Beefsteak Tomatoes
+River Patrol
+Road Runner
+Roc 'n Rope
+Rubik's Cube
+Sea Battle
+Sea Hunt ~ Scuba Diver
+Sea Monster
+Sentinel
+Shootin' Gallery
+Shuttle Orbiter
+Skeet Shoot
+Sky Diver ~ Dare Diver
+Sky Jinks
+Slot Machine ~ Slots
+Slot Racers ~ Maze
+Smurfs Save the Day
+Sneak 'n Peek
+Snoopy and the Red Baron
+Solar Fox
+Solar Storm
+Sorcerer
+Sorcerer's Apprentice
+Space Attack
+Space Cavern
+Space Jockey
+Space Tunnel
+Space War ~ Space Combat
+SpaceMaster X-7
+Spacechase
+Spider Maze
+Spitfire Attack
+Springer
+Squeeze Box
+Squirrel ~ O Esquilo
+Sssnake
+Star Ship ~ Outer Space
+Star Strike

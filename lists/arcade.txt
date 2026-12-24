@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Ms. Pac-Man
+Galaga
+Donkey Kong | dkong
+Space Invaders | invaders
+Street Fighter II' - Champion Edition | sf2ce
+Teenage Mutant Ninja Turtles | tmnt
+Simpsons, The
+Out Run
+Mortal Kombat II | mk2
+Final Fight | ffight
+Dig Dug
+Frogger
+Centipede | centiped
+Asteroids | asteroid
+Defender
+Robotron
+Joust
+Q*bert
+Donkey Kong Junior | dkongjr
+Mortal Kombat | mk
+Street Fighter II - The World Warrior | sf2
+Super Street Fighter II Turbo | ssf2t
+X-Men Vs. Street Fighter | xmvsf
+Marvel Vs. Capcom - Clash of Super Heroes | mvsc
+Street Fighter Alpha 3 | sfa3
+Street Fighter III 3rd Strike - Fight for the Future | sfiii3
+X-Men
+Alien vs. Predator | avsp
+Cadillacs and Dinosaurs | dino
+Punisher, The
+Captain Commando | captcomm
+Dungeons & Dragons - Shadow over Mystara | ddsom
+Dungeons & Dragons - Tower of Doom | ddtod
+Strider
+Ghosts'n Goblins | gng
+Ghouls'n Ghosts | ghouls
+1942
+1943 - The Battle of Midway | 1943
+19XX - The War Against Destiny | 19xx
+Raiden
+Gradius III
+R-Type
+Bubble Bobble | bublbobl
+Arkanoid
+Double Dragon | ddragon
+Golden Axe | goldnaxe
+Altered Beast | altbeast
+Shinobi
+Hang-On
+Spy Hunter | spyhunt
+Paperboy
+Gauntlet
+Gauntlet II | gaunt2
+Rampage
+Marble Madness | marble
+Tempest
+Missile Command | missile
+Galaxian
+Zaxxon
+Pole Position | polepos
+Mario Bros. | mario
+Mappy
+Contra
+Tron
+Star Wars
+Smash T.V.
+NBA Jam
+NBA Jam TE
+Narc
+Spy Hunter 2 | spyhunt2
+Puzzle Bobble | pbobble
+Bigfoot Bonkers | bbonk
+Snow Bros. - Nick & Tom | snowbros
+Tumble Pop | tumblep
+DoDonPachi | ddonpach
+DonPachi
+ESP Ra.De.
+Guwange
+Batsugun
+Progear
+Truxton - Tatsujin | truxton
+Zero Wing
+Twin Cobra | twincobr
+FairyLand Story, The | flstory
+Mortal Kombat 3 | mk3
+Super Street Fighter II - The New Challengers | ssf2
+Street Fighter Alpha 2 | sfa2
+Street Fighter Alpha - Warriors' Dreams | sfa
+X-Men - Children of the Atom | xmcota
+Marvel Super Heroes | msh
+Marvel Super Heroes Vs. Street Fighter | mshvsf
+Vampire Savior - The Lord of Vampire | vsav
+Vampire Hunter 2 - Darkstalkers Revenge | vhunt2
+Night Warriors - Darkstalkers' Revenge | nwarr
+Darkstalkers - The Night Warriors | dstlk
+Cyberbots - Fullmetal Madness | cybots
+Super Gem Fighter Mini Mix | sgemf
+Super Puzzle Fighter II Turbo | spf2t
+Mighty! Pang | mpang | mpangj
+Ring of Destruction - Slammasters II | ringdest
+
+# == 101 to 400
+Saturday Night Slam Masters | slammast
+1944 - The Loop Master | 1944
+Giga Wing
+Mars Matrix - Hyper Solid Shooting | mmatrix
+Dimahoo
+1941 - Counter Attack | 1941
+Varth - Operation Thunderstorm | varth
+Mercs
+Forgotten Worlds | forgottn
+U.N. Squadron | unsquad
+Knights of the Round | knights
+King of Dragons, The | kod
+Magic Sword - Heroic Fantasy | msword
+Warriors of Fate | wof
+Willow
+Nemo
+Mega Man - The Power Battle | megaman
+Mega Twins | mtwins
+Three Wonders | 3wonders
+Carrier Air Wing | cawing
+Pnickies | pnickj
+Quiz and Dragons | qad
+Commando
+Gun.Smoke
+Bionic Commando | bionicc
+Black Tiger | blktiger
+Legendary Wings | lwings
+Trojan
+Side Arms - Hyper Dyne | sidearms
+Speed Rumbler, The | srumbler
+Tiger Road | tigeroad
+Exed Exes
+Son Son
+Vulgus
+Pirate Ship Higemaru | higemaru
+Block Out
+Pang
+Super Pang | spang
+1943 Kai - Midway Kaisen | 1943kai
+Rastan
+Elevator Action | elevator
+Bubble Bobble 2 | bublbob2
+Chase H.Q.
+Thunder Fox | thundfox
+Growl
+Ninja Warriors, The | ninjaw
+Darius
+Darius II
+Gun and Frontier | gunfront
+Metal Black | metalb
+Liquid Kids | liquidk
+PuLiRuLa
+KiKi KaiKai | kikikai
+Arkanoid - Revenge of DOH | arknoid2
+Plotting
+Puzznic
+NewZealand Story, The | tnzs
+Cadash
+Crime City | crimec
+Don Doko Don | dondokod
+Grid Seeker - Project Stormhammer | gseeker
+Elevator Action Returns | elvactr
+Qix
+Jungle King | junglek
+Space Invaders DX | spacedx
+World Grand Prix | wgp
+Aliens
+Crime Fighters | crimfght
+Vendetta
+Punk Shot
+Super Contra | scontra
+GI Joe
+Bucky O'Hare | bucky
+Mystic Warriors | mystwarr
+Sunset Riders | ssriders
+Asterix
+Parodius DA! | parodius
+TwinBee
+Xexex
+Salamander | salamand
+Nemesis
+Vulcan Venture | vulcan
+Jackal
+Iron Horse | ironhors
+Gyruss
+Time Pilot | timeplt
+Tutankham | tutankhm
+Scramble
+Super Cobra | scobra
+Road Fighter | roadf
+Hyper Sports | hyperspt
+Track and Field | trackfld
+Mikie
+Roc'n Rope
+Jail Break | jailbrek
+Ajax
+Blades of Steel | bladestl
+Devastators | devstors
+Green Beret | gberet
+Pooyan
+Juno First | junofrst
+Thunder Cross | thunderx
+Surprise Attack | surpratk
+Violent Storm | viostorm
+Metamorphic Force | metamrph
+Gaiapolis | gaiapols
+Lethal Enforcers | lethalen
+Galaga '88
+Dragon Spirit | dspirit
+Splatter House | splatter
+Rolling Thunder | rthunder
+Pac-Mania
+Pac-Land
+Xevious
+Bosconian | bosco
+Rally X
+New Rally X | nrallyx
+Dragon Blaze | dragnblz
+Baraduke
+Sky Kid
+Thunder Ceptor | tceptor
+Motos
+Toypop
+Dragon Saber | dsaber
+Rompers
+Blazer
+Phelios
+Marvel Land | marvland
+Knuckle Heads | knckhead
+Tinkle Pit | tinklpit
+Assault
+Turbo
+Space Harrier | sharrier
+After Burner II | aburner2
+Thunder Blade | thndrbld
+Alien Syndrome | aliensyn
+Wonder Boy III - Monster Lair | wb3
+Wonder Boy | wboy
+Major League | mjleague
+Fantasy Zone | fantzone
+Body Slam
+Cotton
+Galaxy Force 2 | gforce2
+Super Monaco GP | smgp
+Enduro Racer | enduror
+Shadow Dancer | shdancer
+Golden Axe - The Revenge of Death Adder | ga2
+Spider-Man - The Videogame | spidey
+Arabian Fight | arabfgt
+Rad Mobile | radm
+Super Visual Football - European Sega Cup | svf
+Dark Edge
+Columns
+Bloxeed
+Astro Blaster | astrob
+Zektor
+Carnival
+Congo Bongo | congo
+Pengo
+Up'n Down
+Flicky
+TeddyBoy Blues | teddybb
+Sega Ninja | seganinj
+Choplifter | choplift
+Road Runner | roadrunn
+Indiana Jones and the Temple of Doom | indytemp
+720 Degrees | 720
+APB - All Points Bulletin | apb
+Cyberball | cyberbal
+Rampart
+Klax
+Toobin'
+Vindicators | vindictr
+Xybots
+Bad Lands
+Blasteroids | blstroid
+S.T.U.N. Runner | stunrun
+Hydra
+Steel Talons | steeltal
+Pit Fighter | pitfight
+Guardians of the Hood | guardian
+Batman
+Relief Pitcher | relief
+ThunderJaws | thunderj
+Gravitar
+Black Widow | bwidow
+Space Duel | spacduel
+Major Havoc | mhavoc
+Millipede | milliped
+Warlords
+Crystal Castles | ccastles
+Krull
+Kangaroo
+Burger Time | btime
+Bagman
+Crazy Climber | cclimber
+Crazy Kong | ckong
+Moon Cresta | mooncrst
+Moon Alien Part 2 | moonal2
+Phoenix
+Pleiads
+Lady Bug
+Mr. Do!
+Mr. Do's Castle | docastle
+Do! Run Run
+Kick Rider | kickridr
+Jr. Pac-Man
+Berzerk
+Frenzy
+Wizard of Wor | wow
+Gorf
+Venture
+Mouse Trap | mtrap
+Spiders
+Stargate
+Sinistar
+Bubbles
+Blaster
+Joust 2 - Survival of the Fittest | joust2
+Splat!
+Tapper
+Timber
+Discs of Tron | dotron
+Xenophobe | xenophob
+Trog
+Big Karnak | bigkarnk
+High Impact Football | hiimpact
+Total Carnage | totcarn
+Blood Storm | bloodstm
+Double Dragon II - The Revenge | ddragon2
+Double Dragon 3 - The Rosetta Stone | ddragon3
+Renegade
+Kung-Fu Master | kungfum
+Lode Runner | ldrun
+Spelunker | spelunkr
+Vigilante | vigilant
+Image Fight | imgfight
+R-Type II
+R-Type Leo
+Gunforce - Battle Fire Engulfed Terror Island | gunforce
+Gunforce 2 | gunforc2
+Hammerin' Harry | hharry
+Blade Master | bmaster
+Air Duel
+Undercover Cops | uccops
+In The Hunt | inthunt
+Mystic Riders | mysticri
+Superior Soldiers | ssoldier
+Dragon Breed | dbreed
+Ninja Kids, The | ninjak
+Shadow Warriors | shadoww
+Rygar
+Silk Worm
+Solomon's Key | solomon
+Bomb Jack
+Tecmo World Cup '90 | wc90
+Bad Dudes vs. Dragonninja | baddudes
+Robocop
+Robocop 2
+Karnov
+Heavy Barrel | hbarrel
+Midnight Resistance | midres
+Boulder Dash - Boulder Dash Part 2 | bouldash
+Night Slashers | nslasher
+Captain America and The Avengers | captaven
+Caveman Ninja | cninja
+Cliffhanger, The - Edward Randy | edrandy
+Joe and Mac Returns | joemacr
+Dark Seal
+Super Burger Time | supbtime
+Sly Spy
+Hippodrome | hippodrm
+Cobra-Command | cobracom
+Out Zone
+Fire Shark | fireshrk
+Hellfire
+Vimana
+Knuckle Bash | kbash
+Ghox
+Grind Stormer | grindstm
+Truxton II - Tatsujin II - Tatsujin Oh | truxton2
+FixEight
+Dogyuun
+Pipi and Bibis - Whoopee!! | pipibibs
+Snow Bros. 2 - With New Elves - Otenki Paradise | snowbro2
+Slap Fight | slapfigh
+Tiger Heli | tigerh
+Gunbird
+Gunbird 2
+Strikers 1945 | s1945
+Strikers 1945 II | s1945ii
+Strikers 1945 III | s1945iii
+Tengai - Sengoku Blade - Sengoku Ace Episode II | tengai
+Samurai Aces | samuraia
+Ikari Warriors | ikari
+Ikari III - The Rescue | ikari3
+Athena
+Psycho Soldier | psychos
+P.O.W. - Prisoners of War | pow
+Street Smart | streetsm

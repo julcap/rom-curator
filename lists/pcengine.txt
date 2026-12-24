@@ -1,0 +1,306 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Bonk's Adventure | PC Genjin
+Bonk's Revenge
+Bonk III - Bonk's Big Adventure
+R-Type
+Blazing Lazers | Gunhed
+Legendary Axe, The | Makyou Densetsu
+Legendary Axe II, The
+Ninja Spirit | Saigo no Nindou
+Splatterhouse
+Bomberman
+Bomberman '93
+Bomberman '94
+Soldier Blade
+Super Star Soldier
+Star Soldier Special Version | Final Soldier
+Galaga '90 | Galaga '88
+Dungeon Explorer
+Neutopia
+Neutopia II
+Military Madness | Nectaris
+Devil's Crush | Devil Crash
+Alien Crush
+Air Zonk | PC Denjin - Punkic Cyborgs!
+Street Fighter II' - Champion Edition
+Parasol Stars - The Story of Bubble Bobble III | Parasol Stars - Bubble Bobble III
+New Adventure Island
+Dragon's Curse | Adventure Island
+Coryoon
+Dragon Saber
+Aero Blasters
+Cadash
+Cratermaze | Doraemon - Meikyuu Daisakusen
+Chew-Man-Fu | Be Ball
+Battle Royale
+Jackie Chan's Action Kung Fu | Jackie Chan
+Keith Courage in Alpha Zones | Mashin Eiyuuden Wataru
+Magical Chase
+Raiden
+Salamander
+Gradius
+Parodius da! - Shinwa kara Owarai e | Parodius Da!
+Detana!! TwinBee
+Image Fight
+Dead Moon
+Psychosis | Paranoia
+SideArms | Side Arms - Hyper Dyne
+Dungeons & Dragons - Order of the Griffon | Order of the Griffon
+Ordyne
+Pac-Land
+Power Drift
+Out Run
+Space Harrier
+After Burner II
+Fantasy Zone
+Shinobi
+Altered Beast | Juuouki
+Columns
+Klax
+Samurai-Ghost | Genpei Toumaden - Kan no Ni
+Shockman | Kaizou Choujin Shubibinman 2
+Silent Debuggers
+Sinistron | Violent Soldier
+Sonic Spike - World Championship Beach Volleyball | Sonic Spike
+Super Volley Ball
+Takin' It to the Hoop
+TV Sports Football
+TV Sports Basketball
+TV Sports Hockey
+Turrican
+Tiger Road
+Time Cruise | Time Cruise II
+Vigilante
+Veigues - Tactical Gladiator
+Victory Run
+World Class Baseball | Power League
+World Court Tennis
+World Sports Competition
+Yo, Bro
+Moto Roader
+Final Lap Twin
+Final Match Tennis
+Bravoman | Chouzetsu Rinjin - Bravoman
+Bloody Wolf
+Boxyboy | Souko Ban World
+China Warrior | Kung Fu, The
+Deep Blue
+Double Dungeons
+Drop.Off | Drop Rock Hora Hora
+Falcon
+Gunboat
+J.J. & Jeff | Kato-chan & Ken-chan
+King of Casino
+Impossamole
+Champions Forever Boxing
+Darkwing Duck
+Davis Cup Tennis
+Ghost Manor
+Jack Nicklaus' Turbo Golf
+Talespin
+Tricky Kick
+
+# == 101 to 300
+Night Creatures
+Somer Assault | Mesopotamia
+Kyuukyoku Tiger
+Tatsujin
+Toilet Kids
+Hana Taaka Daka!
+Download
+Liquid Kids | Mizubaku Daibouken
+Rastan Saga II
+Ninja Warriors, The
+Darius Alpha
+Darius Plus
+1943 Kai
+Gomola Speed
+Atomic Robo-Kid Special
+Barunba
+W-Ring - The Double Rings | W Ring - The Double Rings
+Override
+Bikkuriman World
+Momotarou Katsugeki
+Kiki Kaikai
+Valkyrie no Densetsu
+Wonder Momo
+Dragon Spirit
+Burning Angels
+Cyber Core
+Ankoku Densetsu
+Lode Runner - Lost Labyrinth
+Puzzle Boy
+Spin Pair
+Zipang
+Skweek
+Son Son II
+Tenseiryuu - Saint Dragon
+Thunder Blade
+Heavy Unit
+Hanii in the Sky
+Hanii on the Road
+Rabio Lepus Special
+Circus Lido
+Makai Hakkenden Shada
+Makai Prince Dorabocchan
+Fire Pro Wrestling - Combination Tag
+Mr. Heli no Daibouken
+Metal Stoker
+Operation Wolf
+Formation Soccer - Human Cup '90
+Naxat Open
+Ryuukyuu
+Spiral Wave
+Xevious - Fardraut Densetsu
+Shiryou Sensen - War of the Dead
+Sengoku Mahjong
+USA Pro Basketball
+Jinmu Denshou
+Legend of Hero Tonma
+Jaseiken Necromancer
+Battle Lode Runner
+Ballistix
+Chase H.Q.
+PC Genjin 2 - Pithecanthropus Computerurus
+Timeball
+Benkei Gaiden
+Gai Flame
+Neutopia - Frey no Shou
+PC Genjin - Pithecanthropus Computerurus
+PC Genjin 3 - Pithecanthropus Computerurus
+Power Sports
+R-Type II
+Saigo no Nindou - Ninja Spirit
+Super Momotarou Dentetsu
+Takahashi Meijin no Shin Bouken-jima
+Victory Run - Eikou no 13,000km
+Wallaby!!
+Zero4 Champ
+21 Emon - Mezase! Hotel Ou
+All Star Power League
+Aoi Blink
+Appare! Gateball
+Armed F
+Artist Tool
+Bari Bari Densetsu
+Batman
+Blodia
+Bomberman '93 - Special Version
+Bomberman - Users Battle
+Bouken Danshaku Don - The Lost Sunheart
+Break In
+Bubblegum Crash!
+Bull Fight - Ring no Hasha
+Champion Wrestler
+Chikudenya Toubei - Kubikiri Yakata Yori
+City Hunter
+Cross Wiber - Cyber Combat Police
+Cyber Cross
+Cyber Dodge
+Cyber Knight
+Daichi-kun Crisis - Do Natural
+Daisenpuu
+Dead Moon - Getsu Sekai no Akumu
+Deep Blue - Kaitei Shinwa
+Die Hard
+Don Doko Don!
+Doraemon - Nobita no Dorabian Night
+Dragon Egg!
+Energy
+Eternal City - Toshi Tensou Keikaku
+F-1 Dream
+F-1 Pilot - You're King of Kings
+Fighting Run
+Final Blaster
+Final Soldier - Special Version
+Fire Pro Wrestling - 2nd Bout
+Fire Pro Wrestling 3 - Legend Bout
+Fushigi no Yume no Alice
+Gaia no Monshou
+Gekisha Boy
+Genji Tsuushin Agedama
+Genpei Toumaden
+Gokuraku! Chuuka Taisen
+Gunhed - Special Version
+Hatris
+Hisou Kihei X-SERD
+Honoo no Toukyuuji - Dodge Danpei
+Hyper Dyne - SideArms
+Jigoku Meguri
+Kaizou Choujin Shubibinman
+Kaizou Choujin Shubibinman 2 - Aratanaru Teki
+Kattobi! Takuhai-kun
+KickBall
+Knight Rider Special
+Kore ga Pro Yakyuu '89
+Kore ga Pro Yakyuu '90
+Maerchen Maze
+Maison Ikkoku
+Maniac Pro Wres - Asu e no Tatakai
+Momotarou Densetsu Gaiden - Dai-1-shuu
+Momotarou Densetsu II
+Momotarou Densetsu Turbo
+Monster Pro Wres
+Morita Shougi PC
+Moto Roader II
+NHK Taiga Drama - Taiheiki
+Narazumono Sentou Butai - Bloody Wolf
+Naxat Stadium
+Nazo no Mascarade
+Necros no Yousai
+Nekketsu Koukou Dodgeball-bu - PC Bangai Hen
+NewZealand Story, The
+Ninja Ryuuken Den
+Obocchama-kun
+Okaasan to Issho - Niko Niko Pun
+Out Live
+P-47 - The Freedom Fighter
+Pachio-kun - Juuban Shoubu
+Populous
+Power Eleven
+Power Gate
+Power League '93
+Power League 4
+Power League 5
+Power League II
+Power League III
+Pro Yakyuu World Stadium
+Pro Yakyuu World Stadium '91
+Psycho Chaser
+Puzznic
+R-Type I
+Racing Damashii
+Rock-On
+S.C.I. - Special Criminal Investigation
+Sadakichi Seven - Hideyoshi no Ougon
+Sekigahara
+Shanghai
+Shougi Shodan Icchokusen
+Shougi Shoshinsha Muyou
+Sindibad - Chitei no Daimakyuu
+Soldier Blade - Special Version
+Space Invaders - Fukkatsu no Hi
+Stratego
+Super Metal Crusher
+Super Momotarou Dentetsu II
+Susanoou Densetsu
+Taito Chase H.Q.
+Takeda Shingen
+Tatsunoko Fighter
+Ten no Koe Bank
+Terra Cresta II - Mandoler no Gyakushuu
+Titan
+Tora e no Michi
+Tower of Druaga, The
+Toy Shop Boys
+Tricky
+Tsuppari Oozumou - Heisei Ban
+Tsuru Teruhito no Jissen Kabushiki Bai Bai Game
+Volfied
+Winning Shot
+World Beach Volley
+World Circuit
+World Jockey

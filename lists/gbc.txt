@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Legend of Zelda, The - Link's Awakening DX
+Legend of Zelda, The - Oracle of Ages
+Legend of Zelda, The - Oracle of Seasons
+Pokemon - Crystal Version
+Pokemon - Gold Version
+Pokemon - Silver Version
+Super Mario Bros. Deluxe
+Wario Land 3
+Wario Land II
+Metal Gear Solid | Metal Gear - Ghost Babel
+Shantae
+Tetris DX
+Mario Golf
+Mario Tennis
+Pokemon Trading Card Game
+Pokemon Pinball
+Pokemon Puzzle Challenge
+Donkey Kong Country
+Kirby - Tilt 'n' Tumble
+Game & Watch Gallery 2
+Game & Watch Gallery 3
+Dragon Warrior III
+Dragon Warrior I & II | Dragon Warrior I&II
+Dragon Warrior Monsters | Dragon Quest Monsters
+Dragon Warrior Monsters 2 - Cobi's Journey
+Dragon Warrior Monsters 2 - Tara's Adventure
+Mega Man Xtreme
+Mega Man Xtreme 2
+Harvest Moon 2 GBC
+Harvest Moon 3 GBC
+Harvest Moon GBC
+Resident Evil Gaiden
+Bionic Commando - Elite Forces
+Crystalis
+Survival Kids
+Lufia - The Legend Returns
+Magi Nation
+Revelations - The Demon Slayer
+Azure Dreams
+Warlocked
+Alone in the Dark - The New Nightmare
+R-Type DX
+Blaster Master - Enemy Below
+Wendy - Every Witch Way
+Lemmings & Oh No! More Lemmings | Lemmings
+Conker's Pocket Tales
+Rayman
+Rayman 2
+Ghosts'n Goblins | Ghosts 'n Goblins
+1942
+Bomberman Max - Blue Champion
+Bomberman Max - Red Challenger
+Bomberman Quest
+Pocket Bomberman
+Star Wars Episode I - Racer
+Perfect Dark
+Tomb Raider
+Tomb Raider - Curse of the Sword
+Prince of Persia
+Heroes of Might and Magic
+Heroes of Might and Magic II
+Street Fighter Alpha - Warriors' Dreams | Street Fighter Alpha
+Mortal Kombat 4
+Grand Theft Auto
+Grand Theft Auto 2
+Hamtaro - Ham-Hams Unite!
+Toki Tori
+Mr. Driller
+Klax
+Puzzle Master
+Bust-A-Move 4
+Bust-A-Move Millennium
+Pac-Man - Special Color Edition
+Ms. Pac-Man - Special Color Edition
+Space Invaders
+Asteroids
+Frogger
+Donald Duck - Goin' Quackers
+Tony Hawk's Pro Skater
+Tony Hawk's Pro Skater 2
+Micro Machines 1 and 2 - Twin Turbo
+Micro Machines V3
+Top Gear Pocket
+V-Rally - Edition 99 | V-Rally - Championship Edition
+Wacky Races
+Harry Potter and the Sorcerer's Stone | Harry Potter and the Philosopher's Stone
+Harry Potter and the Chamber of Secrets
+Spider-Man
+Batman Beyond - Return of the Joker | Batman of the Future - Return of the Joker
+X-Men - Mutant Academy
+Dragon Ball Z - Legendary Super Warriors
+Yu-Gi-Oh! - Dark Duel Stories
+Looney Tunes
+Tiny Toon Adventures - Buster Saves the Day
+Deja Vu I & II - The Casebooks of Ace Harding | Deja Vu I & II
+Shadowgate Classic
+Dinosaur'us
+Croc
+Croc 2
+Gex - Enter the Gecko
+
+# == 101 to 400
+Rampage - World Tour
+Turok 2 - Seeds of Evil
+Gradius | Trouballs
+Aliens - Thanatos Encounter
+Gobs of Games
+Powerpuff Girls, The - Bad Mojo Jojo
+Quest for Camelot
+Quest RPG - Brian's Journey | Quest - Brian's Journey
+Return of the Ninja | Ninja, The - Return of the Ninja
+Robopon - Sun Version
+Metal Walker
+Cannon Fodder
+Commander Keen
+Dave Mirra Freestyle BMX
+Mat Hoffman's Pro BMX
+Wings of Fury
+Xena - Warrior Princess
+Magical Tetris Challenge
+Grinch, The
+Spy vs Spy
+Shanghai Pocket
+Tarzan
+Yu-Gi-Oh! Duel Monsters II - Dark Duel Stories
+Duke Nukem
+Jungle Book, The - Mowgli's Wild Adventure
+Sabrina - The Animated Series - Zapped!
+Xtreme Sports
+Mickey's Speedway USA
+Monopoly
+Project S-11
+Spider-Man 2 - The Sinister Six
+Driver
+Alice in Wonderland
+Tom and Jerry in - Mouse Attacks!
+Tweety's High-Flying Adventure
+International Track & Field
+Woody Woodpecker Racing
+Mummy, The
+Smurfs Nightmare, The
+Chessmaster
+Caesars Palace II
+Turok 3 - Shadow of Oblivion
+Dragon's Lair
+Army Men
+Lion King, The - Simba's Mighty Adventure
+Mickey's Racing Adventure
+Road Champs - BXS Stunt Biking
+Looney Tunes Collector - Alert!
+Rampart
+Top Gear Pocket 2
+Dukes of Hazzard, The - Racing for Home
+Worms Armageddon
+Toy Story Racer
+Missile Command
+Q-bert
+Jeremy McGrath Supercross 2000
+Babe and Friends
+Batman - Chaos in Gotham
+Bugs Bunny in - Crazy Castle 4
+Montezuma's Return!
+Mr. Nutz
+Oddworld Adventures 2
+Tasmanian Devil - Munching Madness
+Uno
+X-Men - Wolverine's Rage
+Yars' Revenge
+Frogger 2
+Scooby-Doo! - Classic Creep Capers
+Turok - Rage Wars
+Armorines - Project S.W.A.R.M.
+Army Men - Air Combat
+Mary-Kate and Ashley - Winners Circle
+Army Men 2
+Battleship
+Blade
+Bugs Bunny - Crazy Castle 3
+Dexter's Laboratory - Robot Rampage
+Hot Wheels - Stunt Track Driver
+MTV Sports - Skateboarding Featuring Andy MacDonald
+Mary-Kate and Ashley - Pocket Planner
+ESPN International Track & Field
+Legend of the River King GBC
+Little Nicky
+Looney Tunes - Carrot Crazy
+Monster Rancher Explorer
+Motocross Maniacs 2
+Racin' Ratz
+Rats!
+Konami GB Collection Vol.1
+Konami GB Collection Vol.3
+Konami GB Collection Vol.4
+Planet of the Apes
+Rugrats Movie, The
+Aladdin
+Beauty and the Beast - A Board Game Adventure
+Godzilla - The Series
+Klustar
+LEGO Alpha Team
+Trick Boarder
+CyberTiger
+Tony Hawk's Pro Skater 3
+Rampage 2 - Universal Tour
+Centipede
+San Francisco Rush 2049
+Chicken Run
+MTV Sports - Pure Ride
+102 Dalmatians - Puppies to the Rescue
+Earthworm Jim - Menace 2 the Galaxy
+Mary-Kate & Ashley - Get a Clue!
+New Adventures of Mary-Kate & Ashley, The
+Simpsons, The - Night of the Living Treehouse of Horror
+SpongeBob SquarePants - Legend of the Lost Spatula
+Yu-Gi-Oh! - Monster Capsule GB
+Casper
+Polaris SnoCross
+Ballistic
+Boarder Zone
+Hoyle Card Games
+Hoyle Casino
+Millennium Winter Sports
+Monster Rancher Battle Card GB
+Pro Darts
+Tom Clancy's Rainbow Six
+Dogz
+Monsters, Inc.
+Papyrus
+Tonka Raceway
+Catz
+Knockout Kings
+International Superstar Soccer 99
+Super Breakout
+Rugrats in Paris - The Movie
+Road Rash
+Vigilante 8
+BattleTanx
+Looney Tunes Racing
+LEGO Island 2 - The Brickster's Revenge
+Gold and Glory - The Road to El Dorado
+Antz
+Chase H.Q. - Secret Police
+Emperor's New Groove, The
+Godzilla - The Series - Monster Wars
+Logical
+Magical Drop
+Star Wars Episode I - Obi-Wan's Adventures
+Toy Story 2
+Army Men - Sarge's Heroes 2
+Madden NFL 2000
+Championship Motocross 2001 featuring Ricky Carmichael
+NASCAR 2000
+Billy Bob's Huntin' 'n' Fishin'
+Bob the Builder - Fix it Fun!
+Marble Madness
+Powerpuff Girls, The - Paint the Townsville Green
+Rayman 2 Forever
+Rox
+Speedy Gonzales - Aztec Adventure
+X-Men - Mutant Wars
+Yu-Gi-Oh! - Das Dunkle Duell
+Yu-Gi-Oh! - Duel des Tenebres
+Yu-Gi-Oh! - Duelo en las Tinieblas
+Yu-Gi-Oh! - Racconti Oscuri
+Yu-Gi-Oh! Duel Monsters III - Tri Holy God Advent
+WCW Mayhem
+Mission - Impossible
+Bug's Life, A
+007 - The World Is Not Enough
+Power Spike - Pro Beach Volleyball
+Arthur's Absolutely Fun Day!
+Gex 3 - Deep Pocket Gecko
+Sgt. Rock - On the Frontline
+Space Marauder
+TOCA Touring Car Championship
+LEGO Racers
+Tonic Trouble
+Atlantis - The Lost Empire
+Doug's Big Game
+Jim Henson's Muppets
+M&M's Minis Madness
+Powerpuff Girls, The - Battle Him
+Toki Tori - Ultimate Edition
+Tom and Jerry - Mouse Hunt
+Trip World DX
+Tyrannosaurus Tex
+Yu-Gi-Oh! Duel Monsters - Dark Duel Stories
+Konami GB Collection Vol.2
+Maya the Bee & Her Friends
+Little Mermaid II, The - Pinball Frenzy
+Pro Pool
+Walt Disney World Quest - Magical Racing Tour
+Lucky Luke
+Roswell Conspiracies - Aliens, Myths & Legends
+Antz Racing
+Barbie - Pet Rescue
+Carmageddon - Carpocalypse Now
+Classic Bubble Bobble
+Dinosaur
+Dracula - Crazy Vampire
+Dragon Tales - Dragon Wings
+E.T. - The Extra-Terrestrial - Escape from Planet Earth
+E.T. - The Extra-Terrestrial and the Cosmic Garden
+Flintstones, The - Burgertime in Bedrock
+Inspector Gadget - Operation Madkactus
+Jim Henson's Bear in the Big Blue House
+Land Before Time, The
+Laura
+Legend of the River King 2
+Men in Black 2 - The Series
+Microsoft - The Best of Entertainment Pack
+Pooh and Tigger's Hunny Safari
+Power Quest
+Puzzled
+Sesame Street - Elmo's 123s
+Sesame Street - Elmo's ABCs
+Sesame Street - The Adventures of Elmo in Grouchland
+Sesame Street Sports
+Sewing Machine Operation Software
+Snow White and the Seven Dwarfs
+Stuart Little - The Journey Home
+Toonsylvania
+Ultimate Surfing
+VIP
+Winnie the Pooh - Adventures in the 100 Acre Wood
+Woody Woodpecker
+Xtreme Wheels
+Saban's Power Rangers - Lightspeed Rescue
+Harvest Moon GB
+Ready 2 Rumble Boxing
+Pocket Bowling
+Paperboy
+Mary-Kate and Ashley - Crush Course
+720 Degrees
+Action Man - Search for Base X
+Barbie - Fashion Pack Games
+Caterpillar Construction Zone
+Daffy Duck - Fowl Play
+Extreme Sports with the Berenstain Bears
+Hands of Time
+Hexcite - The Shapes of Victory
+Indiana Jones and the Infernal Machine
+Matchbox Emergency Patrol
+Midway Presents Arcade Hits - Joust & Defender
+Midway Presents Arcade Hits - Moon Patrol & Spy Hunter
+Ninja JaJaMaru - The Great World Adventure DX
+Rhino Rumble
+Rocket Power - Gettin' Air
+Rugrats - Time Travelers
+Saban's Power Rangers - Time Force
+Sabrina - The Animated Series - Spooked!
+Shrek - Fairy Tale Freakdown
+Tom and Jerry
+Top Gun - Fire Storm
+Towers - Lord Baniff's Deceit
+Cruis'n Exotica
+Hello Kitty's Cube Frenzy
+Jeff Gordon XS Racing
+Lil' Monster
+Looney Tunes - Twouble!
+Quest - Fantasy Challenge
+AirForce Delta
+WWF WrestleMania 2000
+Spacestation Silicon Valley
+Backgammon
+Elevator Action EX
+Pop'n Pop
+Puchi Carat
+Qix Adventure
+Mummy Returns, The
+Catwoman
+Ultimate Fighting Championship
+All-Star Baseball 2000
+Roadsters
+Animorphs
+Austin Powers - Oh, Behave!
+Austin Powers - Welcome to My Underground Lair!
+Diva Starz
+Vegas Games
+Shaun Palmer's Pro Snowboarder
+ECW Hardcore Revolution
+F-1 World Grand Prix
+Barbie - Ocean Discovery
+WWF Betrayal
+NHL Blades of Steel 2000
+Dragon Dance
+NHL Blades of Steel
+Zebco Fishing!
+Top Gear Rally
+Razor Freestyle Scooter
+Thunderbirds
+MTV Sports - T.J. Lavin's Ultimate BMX
+Men in Black - The Series
+Pitfall - Beyond the Jungle
+Shamus
+Golden Goal
+Hype - The Time Quest
+John Romero's Daikatana
+Legend of the River King GB
+Tweenies - Doodles' Bones
+Ken Griffey Jr.'s Slugfest
+Deer Hunter

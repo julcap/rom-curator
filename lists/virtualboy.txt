@@ -1,0 +1,28 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == All games
+Virtual Boy Wario Land
+Mario Clash
+Teleroboxer
+Red Alarm
+Jack Bros. | Jack Bros. no Meiro de Hiihoo!
+Panic Bomber
+Mario's Tennis
+Galactic Pinball
+Vertical Force
+Golf | T&E Virtual Golf
+Nester's Funky Bowling
+V-Tetris
+3-D Tetris | 3D Tetris
+Space Squash
+Virtual Fishing
+Virtual League Baseball
+Innsmouth no Yakata
+Space Invaders - Virtual Collection
+SD Gundam - Dimension War
+Virtual Bowling
+Virtual Lab
+Waterworld
+Tobidase! Panibon
+Virtual Pro Yakyuu '95

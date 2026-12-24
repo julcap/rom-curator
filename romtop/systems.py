@@ -14,6 +14,7 @@ class System:
     discs: bool = False
     zip: bool = False            # cartridge games, which every emulator can read from a zip
     packed: bool = False         # DOS: a game is a folder or a zip, and has to be packed for RomM
+    codes: bool = False          # arcade: files have a short code as name, such as mslug.zip, and no region
     ids: str = ""                # "disc": names like [RMCE01], "title": names like [0100000000010000]
 
 
@@ -48,5 +49,20 @@ SYSTEMS = {s.name: s for s in (
     System("saturn", "Sega Saturn", "Sega", CD, True),
     System("dreamcast", "Sega Dreamcast", "Sega",
            (".chd", ".gdi", ".cdi") + ARCHIVES + (".cue", ".iso", ".bin"), True),
+    System("gb", "Game Boy", "Nintendo", (".gb",) + ARCHIVES, zip=True),
+    System("gbc", "Game Boy Color", "Nintendo", (".gbc", ".gb") + ARCHIVES, zip=True),
+    System("gba", "Game Boy Advance", "Nintendo", (".gba",) + ARCHIVES, zip=True),
+    System("nds", "Nintendo DS", "Nintendo", (".nds",) + ARCHIVES, zip=True),
+    System("virtualboy", "Virtual Boy", "Nintendo", (".vb", ".vboy") + ARCHIVES, zip=True),
+    System("segacd", "Sega CD / Mega CD", "Sega", (".chd",) + ARCHIVES + (".cue", ".iso", ".bin"), True),
+    System("sega32x", "Sega 32X", "Sega", (".32x",) + ARCHIVES, zip=True),
+    System("pcengine", "PC Engine / TurboGrafx 16", "NEC", (".pce",) + ARCHIVES, zip=True),
+    System("atari2600", "Atari 2600", "Atari", (".a26", ".bin") + ARCHIVES, zip=True),
+    System("atari7800", "Atari 7800", "Atari", (".a78", ".bin") + ARCHIVES, zip=True),
+    System("lynx", "Atari Lynx", "Atari", (".lnx", ".lyx") + ARCHIVES, zip=True),
+    System("colecovision", "ColecoVision", "Coleco", (".col", ".rom") + ARCHIVES, zip=True),
+    System("ngpc", "Neo Geo Pocket Color", "SNK", (".ngc", ".ngp") + ARCHIVES, zip=True),
+    System("neogeo", "Neo Geo", "Arcade", (".zip",), codes=True),
+    System("arcade", "Arcade", "Arcade", (".zip",), codes=True),
     System("dos", "DOS", "PC", (".zip",), packed=True),
 )}

@@ -1,0 +1,162 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Sonic CD | Sonic the Hedgehog CD
+Snatcher
+Lunar - The Silver Star
+Lunar - Eternal Blue
+Popful Mail
+Shining Force CD
+Final Fight CD
+Silpheed
+Night Trap
+Android Assault - The Revenge of Bari-Arm | Android Assault
+Robo Aleste
+Keio Flying Squadron
+Terminator, The
+Earthworm Jim - Special Edition
+Eternal Champions - Challenge from the Dark Side
+Vay
+Dark Wizard
+Dungeon Explorer
+Eye of the Beholder
+Secret of Monkey Island, The
+Rise of the Dragon
+Heart of the Alien - Out of This World Parts I and II | Heart of the Alien
+Flashback - The Quest for Identity | Flashback
+Batman Returns
+Adventures of Batman and Robin, The | Adventures of Batman & Robin, The
+Mickey Mania - The Timeless Adventures of Mickey Mouse | Mickey Mania
+Ecco the Dolphin
+Ecco - The Tides of Time
+Soulstar
+Battlecorps
+AH-3 Thunderstrike | AH3 - Thunderstrike | Thunderhawk
+Sol-Feace
+Sewer Shark
+Dragon's Lair
+Space Ace
+Road Avenger
+Time Gal
+Cobra Command
+Mansion of Hidden Souls
+Third World War
+Wonder Dog
+Chuck Rock II - Son of Chuck
+Chuck Rock
+Puggsy
+Pitfall - The Mayan Adventure
+Prince of Persia
+Lethal Enforcers
+Lethal Enforcers II - Gun Fighters
+Mortal Kombat
+Samurai Shodown
+Fatal Fury Special
+Joe Montana's NFL Football
+NBA Jam
+Spider-Man vs. The Kingpin | Amazing Spider-Man vs. The Kingpin, The
+Jurassic Park
+Software Toolworks' Star Wars Chess, The | Star Wars Chess
+Rebel Assault | Star Wars - Rebel Assault
+Double Switch
+Corpse Killer
+Ground Zero Texas
+Tomcat Alley
+Wing Commander
+Cliffhanger
+Bram Stoker's Dracula
+Hook
+Adventures of Willy Beamish, The
+Dune
+Panic!
+Revengers of Vengeance
+Shadow of the Beast II
+Starblade
+Racing Aces
+World Cup USA 94
+Brutal - Paws of Fury
+Sega Classics Arcade Collection
+BC Racers
+Bouncers
+Cadillacs and Dinosaurs - The Second Cataclysm
+Demolition Man
+Microcosm
+Loadstar - The Legend of Tully Bodine
+Novastorm
+Mad Dog McCree
+Mad Dog II - The Lost Gold
+Who Shot Johnny Rock
+Crime Patrol
+Surgical Strike
+Supreme Warrior
+Slam City with Scottie Pippen
+Wild Woody
+WWF - Rage in the Cage
+Yumemi Mystery Mansion
+Trivial Pursuit
+Jeopardy!
+Wheel of Fortune
+Jaguar XJ220
+Formula One World Championship - Beyond the Limit
+After Burner III
+Make My Video - INXS
+Iron Helix
+
+# == 101 to 156
+Heimdall
+Sherlock Holmes - Consulting Detective
+Stellar-Fire
+Fahrenheit
+Blackhole Assault
+Prize Fighter
+Dungeon Master II - Skullkeep
+Wolfchild
+Dracula Unleashed
+Flink
+Kids on Site
+Lords of Thunder
+Midnight Raiders
+Mighty Morphin Power Rangers
+Power Factory
+Power Monger
+San Diego Zoo Presents... The Animals!, The
+Sherlock Holmes - Consulting Detective - Vol. II
+Space Adventure, The - Cobra - The Legendary Bandit
+Road Rash
+Theme Park
+3 Ninjas Kick Back
+A-X-101
+Colors of Modern Rock, The
+Lawnmower Man, The
+Mary Shelley's Frankenstein
+Masked Rider, The - Kamen Rider ZO
+MegaRace
+My Paint
+Pier Solar and the Great Architects Enhanced Soundtrack Disc
+RDF - Global Conflict
+Radical Rex
+Revenge of the Ninja
+Ultraverse Prime
+What Is X'Eye Multi Entertainment System
+WireHead
+Smurfs, The
+Syndicate
+Beast II
+Bloodshot
+Pier Solar and the Great Architects - The Definitive Original Soundtrack
+Sega Classics Arcade Collection - Limited Edition
+Bill Walsh College Football
+ESPN Baseball Tonight
+Links - The Challenge of Golf
+ESPN National Hockey Night
+Championship Soccer '94
+ESPN NBA Hangtime '95
+ESPN Sunday Night NFL
+FIFA International Soccer
+NFL Football Trivia Challenge
+NHL '94
+FIFA International Soccer - Championship Edition
+Marko's Magic Football
+NHL Hockey '94
+Sensible Soccer

@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Legend of Zelda, The - Link's Awakening
+Tetris
+Super Mario Land 2 - 6 Golden Coins
+Super Mario Land
+Pokemon - Red Version
+Pokemon - Blue Version
+Pokemon - Yellow Version - Special Pikachu Edition | Pokemon - Yellow Version
+Metroid II - Return of Samus
+Donkey Kong
+Wario Land - Super Mario Land 3
+Wario Land II
+Kirby's Dream Land
+Kirby's Dream Land 2
+Donkey Kong Land
+Donkey Kong Land 2
+Donkey Kong Land III
+Final Fantasy Adventure | Mystic Quest
+Final Fantasy Legend, The
+Final Fantasy Legend II
+Final Fantasy Legend III
+Mega Man V
+Mega Man IV
+Mega Man III
+Mega Man II
+Mega Man - Dr. Wily's Revenge
+Gargoyle's Quest
+Castlevania II - Belmont's Revenge
+Castlevania - The Adventure | Castlevania Adventure, The
+Castlevania Legends
+Dr. Mario
+Tetris Attack
+Tetris 2
+Tetris Plus
+Kid Icarus - Of Myths and Monsters
+Kirby's Pinball Land
+Kirby's Block Ball
+Kirby's Star Stacker
+Yoshi
+Yoshi's Cookie
+Mole Mania
+Game Boy Camera
+Game Boy Gallery
+Game & Watch Gallery
+Wario Blast featuring Bomberman! | Wario Blast
+Mario's Picross
+Harvest Moon GB
+Bionic Commando
+DuckTales
+DuckTales 2
+Darkwing Duck
+Contra - The Alien Wars
+Operation C | Probotector
+Teenage Mutant Ninja Turtles - Fall of the Foot Clan
+Teenage Mutant Ninja Turtles II - Back from the Sewers
+Teenage Mutant Ninja Turtles III - Radical Rescue
+Batman - The Video Game | Batman
+Batman - Return of the Joker
+Ninja Gaiden Shadow | Shadow Warriors
+Gradius - The Interstellar Assault | Nemesis II
+Nemesis
+R-Type
+R-Type II
+Solar Striker
+Balloon Kid
+Alleyway
+Baseball
+Tennis
+Golf
+F-1 Race
+Qix
+Lolo | Adventures of Lolo
+Boxxle
+Catrap | Pitman
+Kwirk - He's A-maze-ing! | Kwirk
+A-mazing Tater
+Pinball - Revenge of the 'Gator | Revenge of the 'Gator
+Double Dragon
+Double Dragon II
+Battletoads
+Battletoads in Ragnarok's World
+Bubble Bobble
+Bubble Bobble Part 2
+Bomberman GB
+Pac-Man
+Ms. Pac-Man
+Space Invaders
+Trip World
+Avenging Spirit
+Sword of Hope, The
+Sword of Hope II, The
+Great Greed
+Prince of Persia
+Lemmings
+Street Fighter II
+Killer Instinct
+Mortal Kombat II
+Samurai Shodown
+King of Fighters '95, The
+Snow Bros. Jr.
+Maru's Mission
+
+# == 101 to 400
+Wizards & Warriors X - The Fortress of Fear
+Lion King, The
+Aladdin
+Jungle Book, The
+Jurassic Park
+Burai Fighter Deluxe
+Motocross Maniacs
+Micro Machines
+Pinball Dreams
+Speedy Gonzales
+Tiny Toon Adventures - Babs' Big Break
+Bugs Bunny Crazy Castle, The
+Felix the Cat
+Fortified Zone
+Hyper Lode Runner
+Daedalian Opus
+Dig Dug
+Centipede
+Yu-Gi-Oh! Duel Monsters
+Super R.C. Pro-Am
+Tamagotchi
+Monopoly
+James Bond 007
+Vegas Stakes
+Mortal Kombat
+Spider-Man 2
+Asteroids
+Chessmaster, The
+Caesars Palace
+Pac-In-Time
+Popeye 2
+Star Wars
+Mortal Kombat 3
+Earthworm Jim
+RoboCop
+Addams Family, The
+Alfred Chicken
+Altered Space - A 3-D Alien Adventure
+Baby T-Rex
+Brain Bender
+Brain Drain
+Bubsy II
+David Crane's The Rescue of Princess Blobette
+Dr. Franken
+Dragon's Lair - The Legend
+Fidgetts, The
+Hook
+Makai Toushi Sa-Ga
+Robin Hood - Prince of Thieves
+Sa-Ga 2 - Hihou Densetsu
+Solomon's Club
+Star Wars - The Empire Strikes Back
+Super Hunchback
+Missile Command
+Frogger
+StarHawk
+Ghostbusters II
+Street Racer
+Judge Dredd
+Worms
+Zoop
+4-in-1 Fun Pak
+Aerostar
+Alien 3
+Amazing Penguin
+Attack of the Killer Tomatoes
+Batman Forever
+Battle Unit Zeoth
+Blaster Master Boy
+Bubble Ghost
+Chikyuu Kaihou Gun ZAS
+Contra
+Elevator Action
+Foreman for Real
+Home Alone
+Jordan vs Bird - One on One
+Jurassic Park Part 2 - The Chaos Continues
+Megalit
+Metal Masters
+Mortal Kombat & Mortal Kombat II
+New Chessmaster, The
+Pri Pri - Primitive Princess!
+Q-bert for Game Boy
+Quarth
+Rampart
+RoboCop 2
+Rod Land
+Rugrats Movie, The
+Sa-Ga 3 - Jikuu no Hasha
+Sagaia
+Spider-Man - X-Men - Arcade's Revenge
+T2 - The Arcade Game
+Tail 'Gator
+Toy Story
+Tumble Pop
+Turok - Battle of the Bionosaurs
+Boggle Plus
+Extra Bases
+Amazing Spider-Man, The
+Battle Arena Toshinden
+Bill & Ted's Excellent Portable Adventure - A Bogus Journey!
+BurgerTime Deluxe
+Fortified Zone 2
+Gremlins 2 - The New Batch
+Humans, The
+Lock n' Chase
+Loopz
+Paperboy 2
+Side Pocket
+Star Trek - The Next Generation
+Who Framed Roger Rabbit
+Casper
+Nintendo World Cup
+Smurfs, The
+Road Rash
+Mystical Ninja Starring Goemon
+Mr. Do!
+Adventure Island
+Lost World, The - Jurassic Park
+Animaniacs
+Arcade Classic No. 3 - Galaga & Galaxian
+Battletoads-Double Dragon
+Best of the Best - Championship Karate
+Blades of Steel
+Castelian
+Choplifter II - Rescue & Survive
+Cool Spot
+Daffy Duck
+Desert Strike - Return to the Gulf
+DragonHeart
+Goal!
+Jetsons, The - Robot Panic
+Jungle Strike
+Little Mermaid, The
+Mickey's Dangerous Chase
+Mulan
+Nigel Mansell's World Championship Racing
+Pagemaster, The
+Pinocchio
+Power Racer
+Prophecy - The Viking Child
+Race Days
+RoboCop Versus The Terminator
+Skate or Die - Bad 'N Rad
+Snow Brothers
+Spanky's Quest
+Spy vs Spy - Operation Boobytrap
+Star Trek Generations - Beyond the Nexus
+Super Battletank
+TaleSpin
+Tesserae
+Tiny Toon Adventures - Wacky Sports
+Yogi Bear's Gold Rush
+Zen - Intergalactic Ninja
+Zool - Ninja of the 'Nth' Dimension
+Wheel of Fortune
+Kung-Fu Master
+Small Soldiers
+Power Mission
+Shanghai
+World Cup 98
+Bust-A-Move 2 - Arcade Edition
+Godzilla
+Paperboy
+Primal Rage
+Iron Man X-O Manowar in Heavy Metal
+Prehistorik Man
+4-in-1 Funpak - Volume II
+Addams Family, The - Pugsley's Scavenger Hunt
+Adventure Island II - Aliens in Paradise
+Adventures of Star Saver, The
+Arcade Classic No. 1 - Asteroids & Missile Command
+Arcade Classic No. 2 - Centipede & Millipede
+Arcade Classic No. 4 - Defender & Joust
+Arcade Classics - Super Breakout & Battlezone
+Barbie - Game Girl
+Bart Simpson's Escape from Camp Deadly
+Batman - The Animated Series
+Battleship
+Beavis and Butt-head
+Bill & Ted's Excellent Game Boy Adventure - A Bogus Journey!
+Blues Brothers, The
+Boxxle II
+Bram Stoker's Dracula
+Casino FunPak
+Chase H.Q.
+Chuck Rock
+Cliffhanger
+Cool World
+CutThroat Island
+Darkman
+Days of Thunder
+Dexterity
+Double Dragon 3 - The Arcade Game
+Dr. Franken II
+F-15 Strike Eagle
+Ferrari Grand Prix Challenge
+Flash, The
+Flintstones, The
+Flintstones, The - King Rock Treasure Island
+Gauntlet II
+Gear Works
+Hercules
+Home Alone 2 - Lost in New York
+Hunchback of Notre Dame, The - 5 Foolishly Fun Topsy Turvy Games
+Hunt for Red October, The
+Incredible Crash Dummies, The
+Indiana Jones and the Last Crusade
+InfoGenius Productivity Pak - Berlitz French Translator
+InfoGenius Productivity Pak - Berlitz Spanish Translator
+Kid Dracula
+Krusty's Fun House
+Lamborghini American Challenge
+Last Action Hero
+Lethal Weapon
+Looney Tunes
+Looney Tunes 2 - Tasmanian Devil in Island Chase
+Marble Madness
+Mercenary Force
+Mickey Mouse - Magic Wands!
+Mickey's Ultimate Challenge
+Mighty Morphin Power Rangers
+Mighty Morphin Power Rangers - The Movie
+Milon's Secret Castle
+Monster Truck Wars
+Nail 'n Scale
+Navy SEALs
+Ninja Boy
+Ninja Boy 2
+Oddworld Adventures
+Olympic Summer Games
+Pit-Fighter
+Pocahontas
+Race Drivin'
+Radar Mission
+Raging Fighter
+Ren & Stimpy Show, The - Veediots!
+Simpsons, The - Bart & the Beanstalk
+Simpsons, The - Bart vs. the Juggernauts
+Sneaky Snakes
+Snoopy's Magic Show
+Solitaire FunPak
+Speedball 2 - Brutal Deluxe
+Spider-Man 3 - Invasion of the Spider-Slayers
+Star Trek - 25th Anniversary
+Stargate
+Super Chase H.Q.
+Super Off Road
+Super Star Wars - Return of the Jedi
+Superman
+Swamp Thing
+Tarzan - Lord of the Jungle
+Terminator 2 - Judgment Day
+Tetris Blast
+Tiny Toon Adventures 2 - Montana's Movie Madness
+Titus the Fox
+Tom & Jerry
+Tom and Jerry - Frantic Antics!
+Top Gun - Guts & Glory
+Total Carnage
+Track & Field
+Track Meet
+Trax
+True Lies
+Turrican
+Universal Soldier
+Urban Strike
+Wave Race
+We're Back! - A Dinosaur's Story
+World Heroes 2 Jet
+Xenon 2
+seaQuest DSV
+Klax
+Battle Bull
+Cosmo Tank
+Dead Heat Scramble
+Go! Go! Tank
+Hudson Hawk
+Ishido - The Way of Stones
+Knight Quest
+Mysterium
+Pipe Dream
+Q Billion
+Ring Rage
+Spot - The Cool Adventure
+Torpedo Range
+Boulder Dash
+Mickey Mouse
+Othello
+Pac-Panic
+Palamedes
+Pocket Bomberman
+World Cup USA 94
+Jeopardy!
+Hatris
+Lucle
+Legend of the River King GB
+NBA Jam
+NBA Jam - Tournament Edition
+Super Breakout

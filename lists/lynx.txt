@@ -1,0 +1,78 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == All games
+Chip's Challenge
+California Games
+Blue Lightning
+Todd's Adventures in Slime World
+Klax
+Rampart
+Electrocop
+Gates of Zendocon
+Zarlor Mercenary
+Stun Runner | S.T.U.N. Runner
+Roadblasters
+Rygar
+Ninja Gaiden
+Ninja Gaiden III - The Ancient Ship of Doom
+Shadow of the Beast
+Batman Returns
+Lemmings
+Warbirds
+Checkered Flag
+Xenophobe
+Rampage
+Gauntlet - The Third Encounter
+Double Dragon
+Pit-Fighter
+Paperboy
+Ms. Pac-Man
+Pac-Land
+Robotron 2084 | Robotron - 2084
+Joust
+Toki
+Viking Child
+Dirty Larry - Renegade Cop
+Desert Strike - Return to the Gulf
+Scrapyard Dog
+Switchblade II
+Super Skweek
+Crystal Mines II
+Qix
+Shanghai
+Steel Talons
+Hard Drivin'
+Power Factor
+Dracula - The Undead
+Lynx Casino
+Turbo Sub
+Ishido - The Way of Stones
+Block Out
+Bubble Trouble
+Hockey
+Baseball Heroes
+Basketbrawl
+Tournament Cyberball
+NFL Football
+World Class Soccer
+Jimmy Connors Tennis
+Malibu Bikini Volleyball
+Bill & Ted's Excellent Adventure
+A.P.B.
+Battlewheels
+European Soccer Challenge
+Fidelity Ultimate Chess Challenge, The
+Hydra
+Kung Food
+Pinball Jam
+Super Off-Road | Super Off Road
+Awesome Golf
+Battlezone 2000
+Gordo 106
+Dinolympics
+Krazy Ace Miniature Golf
+Xybots
+Robo-Squash
+Fat Bobby
+Super Asteroids, Missile Command

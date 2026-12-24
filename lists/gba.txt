@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Metroid Fusion
+Metroid - Zero Mission
+Legend of Zelda, The - The Minish Cap
+Legend of Zelda, The - A Link to the Past & Four Swords | Legend of Zelda, The - A Link to the Past
+Castlevania - Aria of Sorrow
+Advance Wars
+Advance Wars 2 - Black Hole Rising
+Fire Emblem
+Fire Emblem - The Sacred Stones
+Pokemon - Emerald Version
+Pokemon - Ruby Version
+Pokemon - Sapphire Version
+Pokemon - FireRed Version
+Pokemon - LeafGreen Version
+Golden Sun
+Golden Sun - The Lost Age
+Mario & Luigi - Superstar Saga
+Mario Kart - Super Circuit
+Super Mario Advance 4 - Super Mario Bros. 3
+Super Mario Advance 3 - Yoshi's Island | Yoshi's Island - Super Mario Advance 3
+Super Mario Advance 2 - Super Mario World | Super Mario World - Super Mario Advance 2
+Super Mario Advance
+Wario Land 4
+WarioWare, Inc. - Mega Microgame$! | WarioWare, Inc. - Minigame Mania
+WarioWare - Twisted!
+Final Fantasy Tactics Advance
+Final Fantasy VI Advance
+Final Fantasy V Advance
+Final Fantasy IV Advance
+Final Fantasy I & II - Dawn of Souls | Final Fantasy I, II - Dawn of Souls
+Castlevania - Circle of the Moon | Castlevania
+Castlevania - Harmony of Dissonance
+Kirby & The Amazing Mirror
+Kirby - Nightmare in Dream Land
+Mega Man Zero
+Mega Man Zero 2
+Mega Man Zero 3
+Mega Man Zero 4
+Mega Man Battle Network
+Mega Man Battle Network 2
+Mega Man Battle Network 3 - Blue Version | Mega Man Battle Network 3 Blue
+Mega Man & Bass
+Astro Boy - Omega Factor
+Gunstar Super Heroes | Gunstar Future Heroes
+Metal Slug Advance
+Drill Dozer
+Sonic Advance
+Sonic Advance 2
+Sonic Advance 3
+Donkey Kong Country
+Donkey Kong Country 2
+Donkey Kong Country 3
+Mario Golf - Advance Tour
+Mario Tennis - Power Tour | Mario Power Tennis
+Mario vs. Donkey Kong
+Mario Pinball Land | Super Mario Ball
+F-Zero - Maximum Velocity
+F-Zero - GP Legend
+Tactics Ogre - The Knight of Lodis
+Breath of Fire
+Breath of Fire II
+Riviera - The Promised Land
+Yggdra Union - We'll Never Fight Alone
+Harvest Moon - Friends of Mineral Town
+Harvest Moon - More Friends of Mineral Town
+Boktai - The Sun Is in Your Hand
+Boktai 2 - Solar Boy Django
+Pokemon Mystery Dungeon - Red Rescue Team
+Pokemon Pinball - Ruby & Sapphire
+Kingdom Hearts - Chain of Memories
+Sword of Mana
+Shining Force - Resurrection of the Dark Dragon
+Shining Soul II
+Summon Night - Swordcraft Story
+Summon Night - Swordcraft Story 2
+Lufia - The Ruins of Lore
+Klonoa - Empire of Dreams
+Klonoa 2 - Dream Champ Tournament
+Rayman Advance
+Rayman 3
+Tony Hawk's Pro Skater 2
+Tony Hawk's Pro Skater 3
+Max Payne
+Grand Theft Auto Advance | Grand Theft Auto
+Doom
+Doom II
+Street Fighter Alpha 3
+Super Street Fighter II Turbo - Revival
+King of Fighters EX2, The - Howling Blood
+Final Fight One
+Double Dragon Advance
+River City Ransom EX
+Super Ghouls'n Ghosts | Super Ghouls 'n Ghosts
+Guilty Gear X - Advance Edition
+Gradius Galaxies | Gradius Advance
+Iridion II
+Mr. Driller 2
+ChuChu Rocket!
+Polarium Advance
+Banjo-Kazooie - Grunty's Revenge
+
+# == 101 to 400
+Sabre Wulf
+It's Mr. Pants
+Teenage Mutant Ninja Turtles
+Ninja Five-0 | Ninja Cop
+Lord of the Rings, The - The Return of the King
+Mother 3
+Rhythm Tengoku
+Car Battler Joe
+CIMA - The Enemy
+Bomberman Tournament
+Monster Rancher Advance 2
+Phantasy Star Collection
+Dragon Ball - Advanced Adventure
+Dragon Ball Z - Buu's Fury
+Dragon Ball Z - The Legacy of Goku II
+Mortal Kombat - Deadly Alliance
+Crash Bandicoot - The Huge Adventure | Crash Bandicoot XS
+Spyro - Season of Ice
+Advance Guardian Heroes
+Lunar Legend
+Super Monkey Ball Jr.
+Crazy Taxi - Catch a Ride
+V-Rally 3
+Konami Krazy Racers
+Yoshi Topsy-Turvy | Yoshi's Universal Gravitation
+2 Games in 1 - Dr. Mario + Puzzle League | 2 Games in One! - Dr. Mario + Puzzle League | Dr. Mario & Puzzle League
+Tetris Worlds
+Sims, The - Bustin' Out
+Onimusha Tactics
+Rebelstar - Tactical Command
+Scurge - Hive
+Rock n' Roll Racing
+Lost Vikings, The
+Blackthorne
+Prince of Persia - The Sands of Time
+Medabots - Metabee
+Hamtaro - Ham-Ham Heartbreak
+Namco Museum
+Pac-Man Collection
+Harry Potter and the Chamber of Secrets
+Tony Hawk's Underground
+Tony Hawk's Pro Skater 4
+Simpsons, The - Road Rage
+Finding Nemo
+Madagascar
+Crash Bandicoot 2 - N-Tranced
+Lord of the Rings, The - The Two Towers
+Yu-Gi-Oh! - The Eternal Duelist Soul
+Urbz, The - Sims in the City
+Spider-Man 2
+Yu-Gi-Oh! - Worldwide Edition - Stairway to the Destined Duel
+Harry Potter and the Sorcerer's Stone
+Star Wars - Episode III - Revenge of the Sith
+Yu-Gi-Oh! - Dungeon Dice Monsters
+Need for Speed - Underground 2
+Tekken Advance
+Need for Speed - Underground
+Spider-Man - Mysterio's Menace
+Mario Party Advance
+Crash Nitro Kart
+Yu-Gi-Oh! - The Sacred Cards
+Dragon Ball Z - The Legacy of Goku
+Incredibles, The
+Yu-Gi-Oh! - World Championship Tournament 2004
+Harry Potter and the Goblet of Fire
+Chronicles of Narnia, The - The Lion, the Witch and the Wardrobe
+Cars
+Konami Collector's Series - Arcade Advanced
+Monsters, Inc.
+Frogger's Adventures - Temple of the Frog
+Ratatouille
+Shrek - Hassle at the Castle
+Dragon Ball Z - Supersonic Warriors
+Mat Hoffman's Pro BMX
+Tony Hawk's Underground 2
+SpongeBob SquarePants Movie, The
+Pirates of the Caribbean - The Curse of the Black Pearl
+Star Wars - Episode II - Attack of the Clones
+Dave Mirra Freestyle BMX 2
+Powerpuff Girls, The - Him and Seek
+SpongeBob SquarePants - Battle for Bikini Bottom
+Hamtaro - Ham-Ham Games
+Duel Masters - Sempai Legends
+Tom Clancy's Splinter Cell
+Ultimate Card Games
+Harry Potter and the Prisoner of Azkaban
+GT Advance - Championship Racing
+Nicktoons Racing
+Incredible Hulk, The
+Pirates of the Caribbean - Dead Man's Chest
+Yu-Gi-Oh! - Reshef of Destruction
+Harry Potter - Quidditch World Cup
+LEGO Star Wars II - The Original Trilogy
+Shark Tale
+Spyro 2 - Season of Flame
+Crash Bandicoot Purple - Ripto's Rampage
+F-14 Tomcat
+Dexter's Laboratory - Deesaster Strikes!
+Madden NFL 2003
+DK - King of Swing
+Driver 2 Advance
+Need for Speed - Porsche Unleashed
+Spyro Orange - The Cortex Conspiracy
+Danny Phantom - The Ultimate Enemy
+Star Wars Trilogy - Apprentice of the Force
+Tak and the Power of Juju
+Space Invaders
+X2 - Wolverine's Revenge
+Iridion 3D
+Yu-Gi-Oh! - 7 Trials to Glory - World Championship Tournament 2005
+Disney Princess
+Mat Hoffman's Pro BMX 2
+Scorpion King, The - Sword of Osiris
+Tales of Phantasia
+SpongeBob SquarePants - Revenge of the Flying Dutchman
+Atari Anniversary Advance
+Medal of Honor - Infiltrator
+Turok - Evolution
+Duel Masters - Kaijudo Showdown
+Namco Museum - 50th Anniversary
+Tak 2 - The Staff of Dreams
+Earthworm Jim
+Dragon Ball Z - Taiketsu
+X-Men - Reign of Apocalypse
+SimCity 2000
+Tom Clancy's Rainbow Six - Rogue Spear
+Midnight Club - Street Racing
+Dogz
+Madden NFL 2005
+Fire Pro Wrestling
+Hot Wheels - Stunt Track Challenge
+Stuart Little 2
+Digimon Racing
+SSX Tricky
+SEGA Smash Pack
+Bratz - Rock Angelz
+Scooby-Doo! - Mystery Mayhem
+Secret Agent Barbie - Royal Jewels Mission
+Super Puzzle Fighter II
+Super Dodge Ball Advance
+Kelly Slater's Pro Surfer
+Ice Age
+GT Advance 3 - Pro Concept Racing
+Racing Gears Advance
+Beyblade V-Force - Ultimate Blader Jam
+Lady Sia
+Scooby-Doo
+Road Rash - Jailbreak
+Scooby-Doo 2 - Monsters Unleashed
+Fortress
+Puyo Pop
+Banjo-Pilot
+Madden NFL 2002
+Batman Begins
+Ultimate Brain Games
+Adventures of Jimmy Neutron Boy Genius, The - Jet Fusion
+Super Bust-A-Move
+Sims 2, The
+Madagascar - Operation Penguin
+Jackie Chan Adventures - Legend of the Dark Hand
+Contra Advance - The Alien Wars EX
+Stuntman
+Butt-Ugly Martians - B.K.M. Battles
+SpongeBob SquarePants - SuperSponge
+Ms. Pac-Man - Maze Madness
+Digimon - Battle Spirit 2
+ATV - Quad Power Racing
+Rugrats - Castle Capers
+SpongeBob SquarePants - Lights, Camera, Pants!
+ESPN X-Games Skateboarding
+Tim Burton's The Nightmare Before Christmas - The Pumpkin King
+Denki Blocks!
+Need for Speed - Most Wanted
+Ed, Edd n Eddy - Jawbreakers!
+Lord of the Rings, The - The Third Age
+Power Rangers - Dino Thunder
+Classic NES Series - The Legend of Zelda
+Godzilla - Domination!
+Motocross Maniacs Advance
+Shrek 2 - Beg for Mercy
+Monster Truck Madness
+Power Rangers - Time Force
+Altered Beast - Guardian of the Realms
+Batman - Vengeance
+Bomberman Max 2 - Blue Advance
+Hey Arnold! - The Movie
+Hot Wheels - Burnin' Rubber
+Tom Clancy's Splinter Cell - Pandora Tomorrow
+Shrek - Reekin' Havoc
+Madden NFL 06
+Monster House
+Virtua Tennis
+Bubble Bobble - Old & New
+Monster Trucks
+Power Rangers S.P.D.
+Lemony Snicket's A Series of Unfortunate Events
+Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies
+Ultimate Spider-Man
+Classic NES Series - Donkey Kong
+Madden NFL 2004
+Samurai Jack - The Amulet of Time
+Tron 2.0 - Killer App
+Ice Age 2 - The Meltdown
+Chessmaster
+Bomberman Max 2 - Red Advance
+Classic NES Series - Zelda II - The Adventure of Link
+Incredibles, The - Rise of the Underminer
+Scooby-Doo and the Cyber Chase
+Jimmy Neutron - Boy Genius
+Duke Nukem Advance
+Hot Potato!
+Ballistic - Ecks vs. Sever
+Tiger Woods PGA Tour 2004
+Yu-Gi-Oh! - Destiny Board Traveler
+Shaun Palmer's Pro Snowboarder
+Snood
+Lizzie McGuire 2 - Lizzie Diaries
+Baldur's Gate - Dark Alliance
+Shrek - Super Slam
+Pitfall - The Mayan Adventure
+Broken Sword - The Shadow of the Templars
+That's So Raven
+Cat in the Hat, The
+Fairly OddParents!, The - Shadow Showdown
+Pitfall - The Lost Expedition
+Silent Scope
+Teenage Mutant Ninja Turtles 2 - Battle Nexus
+Classic NES Series - Dr. Mario
+Power Rangers - Wild Force
+Hot Wheels - Velocity X
+Naruto - Ninja Council
+Game & Watch Gallery 4
+Star Wars - Flight of the Falcon
+Finding Nemo - The Continuing Adventures
+Moto Racer Advance
+Dark Arena
+Herbie - Fully Loaded
+Over the Hedge
+Charlie and the Chocolate Factory
+Strawberry Shortcake - Summertime Adventure
+Rocket Power - Dream Scheme
+Frogger Advance - The Great Quest
+Spy Kids 3-D - Game Over
+Power Rangers - Ninja Storm
+SEGA Arcade Gallery
+Polly Pocket! - Super Splash Island
+Jurassic Park III - Park Builder
+Fairly OddParents!, The - Breakin' da Rules
+FIFA Soccer 2003
+Nicktoons - Freeze Frame Frenzy
+King of Fighters EX, The - NeoBlood
+Lilo & Stitch
+Classic NES Series - Metroid
+Dora the Explorer - Super Spies
+Classic NES Series - Pac-Man
+Top Gear Rally
+Yu Yu Hakusho - Ghostfiles - Spirit Detective
+Justice League Heroes - The Flash
+Wild Thornberrys Movie, The
+Sabrina the Teenage Witch - Potion Commotion
+Shrek 2
+Robotech - The Macross Saga
+Rocket Power - Beach Bandits
+Yu-Gi-Oh! Double Pack
+Activision Anthology
+xXx
+Wing Commander - Prophecy
+Tony Hawk's American Sk8land
+Fantastic 4 - Flame On
+FIFA Soccer 2004
+Shining Soul
+Sonic Battle
+Terminator 3 - Rise of the Machines
+Desert Strike Advance
+Catz
+Dungeons & Dragons - Eye of the Beholder
+Adventures of Jimmy Neutron Boy Genius vs. Jimmy Negatron, The
+Dave Mirra Freestyle BMX 3
+That's So Raven 2 - Supernatural Style
+Kill Switch
+WWE - Road to WrestleMania X8
+Rayman - Hoodlum's Revenge
+GT Advance 2 - Rally Racing
+Monster Jam - Maximum Destruction
+Freekstyle
+MX 2002 Featuring Ricky Carmichael
+Kong - The 8th Wonder of the World
+Dora the Explorer - Super Star Adventures!
+Dragon Ball Z - Collectible Card Game
+Yu-Gi-Oh! GX - Duel Academy
+Scooby-Doo! - Unmasked
+Wolfenstein 3D
+Rugrats - I Gotta Go Party
+Pinball of the Dead, The
+BattleBots - Design & Destroy
+Looney Tunes - Back in Action
+Zone of the Enders - The Fist of Mars
+Boulder Dash EX
+Kim Possible 2 - Drakken's Demise
+Golden Nugget Casino

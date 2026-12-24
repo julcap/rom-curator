@@ -1,0 +1,144 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Donkey Kong
+Donkey Kong Junior
+Smurf - Rescue in Gargamel's Castle
+Zaxxon
+Lady Bug
+Mouse Trap
+Venture
+Cosmic Avenger
+Carnival
+Turbo
+Pepper II
+Space Panic
+Gorf
+Frenzy
+Jumpman Junior
+Miner 2049er Starring Bounty Bob | Miner 2049er
+Montezuma's Revenge - Featuring Panama Joe | Montezuma's Revenge
+Pitfall!
+Pitfall II - Lost Caverns
+River Raid
+Keystone Kapers
+Beamrider
+Activision Decathlon, The | Decathlon
+Q-bert
+Q-bert's Qubes
+Frogger
+Frogger II - ThreeeDeep! | Frogger II - ThreeDeep!
+Popeye
+Galaxian
+Defender
+Centipede
+Jungle Hunt
+Time Pilot
+Gyruss
+Super Cobra
+Tutankham
+Mr. Do!
+Mr. Do!'s Castle
+BurgerTime
+Bump 'n' Jump
+Congo Bongo
+Subroc
+Buck Rogers - Planet of Zoom
+Star Wars - The Arcade Game
+Spy Hunter
+Up'n Down | Up 'n Down
+Looping
+Slither
+Victory
+Space Fury
+Omega Race
+Antarctic Adventure
+Wing War
+Nova Blast
+Moonsweeper
+Threshold
+Boulder Dash
+Choplifter!
+Oil's Well
+Quest for Quintana Roo
+Gateway to Apshai
+Tarzan - From Out of the Jungle | Tarzan
+WarGames
+Rocky - Super Action Boxing
+Super Action Baseball
+Super Action Football
+Destructor
+Roc 'n Rope
+Cabbage Patch Kids - Adventures in the Park
+2010 - The Graphic Action Game
+Dam Busters, The
+Fathom
+Evolution
+Front Line
+Fortune Builder
+Illusions
+Aquattack
+Blockade Runner
+Squish'em Featuring Sam | Squish 'em Sam!
+Sammy Lightfoot
+Rolloverture
+Star Trek - Strategic Operations Simulator
+Zenji
+Tank Wars
+Artillery Duel
+Campaign '84
+Dragonfire
+Flipper Slipper
+James Bond 007
+Cabbage Patch Kids Picture Show
+Dukes of Hazzard, The
+Heist, The
+Linking Logic
+Mountain King
+Chuck Norris Superkicks
+Motocross Racer
+Tomarc the Barbarian
+Sir Lancelot
+Robin Hood
+Skiing
+
+# == 101 to 138
+Ken Uston Blackjack-Poker
+Pitstop
+Smurf - Paint 'n' Play WORKSHOP
+Super Cross Force
+BC's Quest for Tires
+BC's Quest for Tires II - Grog's Revenge
+Alcazar - The Forgotten Fortress
+Alphabet Zoo
+Amazing Bumpman
+Brain Strainers
+Dr. Seuss - Fix-Up the Mix-Up Puzzler
+Facemaker
+Fraction Fever
+Frantic Freddy
+Gust Buster
+H.E.R.O. - Helicopter Emergency Rescue Operation
+It's Only Rock 'N' Roll
+Jukebox
+Julius Erving and Larry Bird Go - One-on-One
+Learning with Leeper
+Logic Levels
+Memory Manor
+Monkey Academy
+Rock n' Bolt
+Root Beer Tapper
+Sector Alpha
+Sewer Sam
+Slurpy
+Spectron
+Telly Turtle
+War Room
+Wizard of Id's - WizMath
+Word Feud
+Cosmic Crisis
+Meteoric Shower
+Strike It!
+Dance Fantasy
+Tournament Tennis

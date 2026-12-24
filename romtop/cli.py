@@ -267,6 +267,8 @@ def commands_of(system):
     """The commands that a system has."""
     if system.packed:
         return {"copy", "prune", "undo", "list", "missing", "search", "pack", "zip", "revert", "config"}
+    if system.codes:  # these sets belong to one emulator version, so their files stay where they are
+        return {"copy", "prune", "undo", "list", "missing", "search", "config"}
     return set(COMMANDS) - {"pack"}
 
 
@@ -295,6 +297,7 @@ def parser(system: System, conf):
                     "Nothing is ever deleted, only moved. " +
                     ("Only zip and revert can change the collection.\n"
                      "copy turns each game into the form that RomM, RetroArch or DOSBox needs. See docs/DOS.md." if system.packed else
+                     "The collection is only read." if system.codes else
                      "Only duplicates, organize, zip and\n"
                      "revert can change the collection, all other commands just read it."),
         epilog=f"examples:\n"
@@ -427,11 +430,13 @@ def parser(system: System, conf):
     for name in set(sub.choices) - commands_of(system):  # not for this system
         del sub.choices[name]
         sub._choices_actions = [x for x in sub._choices_actions if x.dest != name]
-    if system.packed:
-        # Region and missing discs mean nothing for DOS.
+    if system.packed or system.codes:
+        # Region and missing discs mean nothing for DOS and arcade games.
         for name, flags in (("copy", ("--prefer", "--incomplete")), ("missing", ("--region",))):
             for act in [x for x in sub.choices[name]._actions if set(flags) & set(x.option_strings)]:
                 act.help = argparse.SUPPRESS
+    p.epilog = "\n".join(x for x in p.epilog.split("\n") if not (
+        (m := re.match(rf"  python3 {script} (\w+)", x)) and m.group(1) not in commands_of(system)))
     options = all_options(sub.choices)
     c = sub.add_parser("config", help="show or change the settings in config.ini")
     config_parser(c, script, system)
@@ -665,14 +670,14 @@ def copy(system, a, conf):
                 row.update(status="incomplete", note="tracks are missing")
             elif not found:
                 row["status"] = "not found"
-                near = similar(names, titles, known)
+                near = [] if system.codes else similar(names, titles, known)
                 if a.title and not near:
                     near = [n for n in titles.values() if core.matches(names[0], n)][:5]
                 row["note"] = "similar: " + "; ".join(near) if near else ""
             else:
                 k, best = min(found, key=lambda f: (f[1].incomplete, core.region_rank(f[1].regions, prefer)))
                 used.update(keys)
-                row.update(region="" if system.packed else " ".join(best.regions), size=gb(best.size),
+                row.update(region="" if system.packed or system.codes else " ".join(best.regions), size=gb(best.size),
                            note="a disc seems to be missing" if best.incomplete
                            else "" if best.english else "not an English version")
                 state, start, why = dos.inspect(best.files[0]) if system.packed else ("", False, "")
@@ -942,7 +947,7 @@ def show(system, a, conf):
         counts[where] += 1
         if show_only and where not in show_only:
             continue
-        near = similar(names, titles, known) if where == "missing" else []
+        near = similar(names, titles, known) if where == "missing" and not system.codes else []
         rows.append({"rank": rank, "game": names[0], "status": where, "similar": near})
         print(f"{rank:>4}  {where:<10}  {names[0]}" + (f"  [similar: {'; '.join(near)}]" if near else ""))
     print(f"\nTop {len(wanted)}: " + ", ".join(f"{n} {s}" for s, n in counts.items()))
@@ -994,7 +999,7 @@ def missing(system, a, conf):
                 ok, some = bool(whole), bool(found)
             if ok:
                 continue
-            near = [] if found else similar(names, titles, known)
+            near = [] if found or system.codes else similar(names, titles, known)
             row = {"rank": rank, "game": names[0], "other_names": names[1:], "similar": near,
                    "status": "incomplete" if some else "missing",
                    "have_regions": sorted(core.REGION_FOLDERS.get(r, r) for r in found)}

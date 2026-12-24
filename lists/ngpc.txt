@@ -1,0 +1,85 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == All games
+SNK vs. Capcom - The Match of the Millennium
+Metal Slug - 1st Mission
+Metal Slug - 2nd Mission
+Sonic the Hedgehog - Pocket Adventure
+SNK vs. Capcom - Card Fighters Clash - SNK Version | SNK vs. Capcom - Card Fighters' Clash - SNK Cardfighter's Version
+SNK vs. Capcom - Card Fighters Clash - Capcom Version | SNK vs. Capcom - Card Fighters' Clash - Capcom Cardfighter's Version
+King of Fighters R-2 - Pocket Fighting Series | King of Fighters R-2
+SNK Gals' Fighters
+Last Blade, The - Beyond the Destiny
+Samurai Shodown! 2 - Pocket Fighting Series
+Fatal Fury - First Contact - Pocket Fighting Series | Fatal Fury - First Contact
+Biomotor Unitron
+Faselei!
+Dark Arms - Beast Buster 1999
+Neo Turf Masters - Pocket Sports Series | Neo Turf Masters
+Pac-Man
+Puzzle Bobble Mini
+Magical Drop Pocket
+Baseball Stars Color - Pocket Sports Series | Baseball Stars Color
+Puyo Pop
+Dive Alert - Matt's Version
+Dive Alert - Becky's Version
+Crush Roller
+Fantastic Night Dreams - Cotton | Cotton - Fantastic Night Dreams
+Delta Warp
+Densetsu no Ogre Battle Gaiden - Zenobia no Ouji
+Cool Boarders Pocket
+Evolution - Eternal Dungeons
+Rockman - Battle & Fighters
+Ganbare Neo Poke-kun
+Big Bang Pro Wrestling
+Koi Koi Mahjong
+Pocket Tennis Color - Pocket Sports Series
+Pocket Reversi
+Picture Puzzle
+Puzzle Link
+Puzzle Link 2
+Mezase! Kanji Ou
+Neo Mystery Bonus - Pocket Casino Series | Neo Mystery Bonus
+Neo Dragon's Wild - Pocket Casino Series | Neo Dragon's Wild
+Neo Cherry Master Color - Pocket Casino Series | Neo Cherry Master Color | Neo Cherry Master Color - Real Casino Series
+Renketsu Puzzle Tsunagete Pon! Color
+Tsunagete Pon! 2
+SNK vs. Capcom - Card Fighters 2 - Expand Edition
+Shanghai Mini
+Bust-A-Move Pocket
+Neo 21 - Pocket Casino Series
+NeoGeo Cup '98 Plus Color - Pocket Sports Series
+Neo Baccarat - Pocket Casino Series
+Dynamite Slugger
+Pachi-Slot Aruze Oukoku Pocket - Azteca
+Pachi-Slot Aruze Oukoku Pocket - Hanabi
+Neo Poke Pro Yakyuu
+Pachi-Slot Aruze Oukoku Pocket - Ward of Lights
+Pachi-Slot Aruze Oukoku Pocket - e-CUP
+Bakumatsu Rouman Tokubetsu Hen - Gekka no Kenshi - Tsuki ni Saku Hana, Chiri Yuku Hana
+Bikkuriman 2000 - Viva! Pocket Festival!
+Cool Cool Jam
+Densha de Go! 2 on NeoGeo Pocket
+Dive Alert - Burn Hen
+Dive Alert - Rebecca Hen
+Infinity Cure
+Kikou Seiki Unitron - Sono Tsuide. Hikari Umareru Chi Yori.
+King of Fighters, The - Battle de Paradise
+Memories Off - Pure
+Mizuki Shigeru no Youkai Shashinkan
+Neo Derby Champ Daiyosou
+Nige-ron-pa
+Oekaki Puzzle
+Pachi-Slot Aruze Oukoku - Porcano 2
+Pachi-Slot Aruze Oukoku Pocket - Dekahel 2
+Pachi-Slot Aruze Oukoku Pocket - Delsol 2
+Pachi-Slot Aruze Oukoku Pocket - Ohanabi
+Pachinko Hisshou Guide - Pocket Parlor
+Party Mail
+Pocket Love - if
+SNK vs. Capcom - Gekitotsu Card Fighters - Capcom Supporter Version
+SNK vs. Capcom - Gekitotsu Card Fighters - SNK Supporter Version
+Shinki Sekai Evolution - Hateshinai Dungeon
+Shougi no Tatsujin Color
+Soreike!! Hanafuda Doujou

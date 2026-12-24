@@ -1,0 +1,63 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == All games
+Ms. Pac-Man
+Galaga
+Donkey Kong
+Donkey Kong Junior
+Mario Bros.
+Food Fight
+Centipede
+Joust
+Robotron - 2084 | Robotron 2084
+Asteroids
+Dig Dug
+Xevious
+Pole Position II
+Ninja Golf
+Midnight Mutants
+Commando
+Ikari Warriors
+Alien Brigade
+Dark Chambers
+Desert Falcon
+Choplifter!
+Karateka
+Rampage
+Double Dragon
+Kung-Fu Master
+Xenophobe
+Basketbrawl
+Scrapyard Dog
+Planet Smashers
+Meltdown
+Motor Psycho
+Fatal Run
+Tower Toppler
+One-on-One Basketball | One on One Basketball
+Ballblazer
+Impossible Mission
+Winter Games
+Summer Games
+Crossbow
+Hat Trick
+Super Huey UH-IX
+Crack'ed
+Mean 18 Ultimate Golf
+Water Ski
+Barnyard Blaster
+Sentinel
+Touchdown Football
+RealSports Baseball
+Jinks
+Title Match Pro Wrestling
+F-18 Hornet
+Ace of Aces
+Mat Mania Challenge
+Fight Night
+Pete Rose Baseball
+Tank Command
+Tomcat - The F-14 Fighter Simulator
+Super Skateboardin'
+Baseball
