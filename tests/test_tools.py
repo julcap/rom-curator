@@ -1,11 +1,14 @@
 import contextlib
 import io
+import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from romtop import cli, core, dos  # noqa: E402
@@ -44,6 +47,10 @@ class Base(unittest.TestCase):
 
     def tool(self, system, command, *extra):
         args = [command, "--dst", str(self.dst)]
+        if command in ("missing", "duplicates", "organize", "check"):
+            args = [command]
+        if command == "duplicates":
+            args += ["--to-delete", str(self.root / "to_delete")]
         if command != "undo":
             args += ["--src", str(self.src)]
         if command in ("prune", "undo"):
@@ -83,7 +90,8 @@ class Help(unittest.TestCase):
     def test_every_script(self):
         for s in SYSTEMS:
             self.assertTrue((ROOT / f"{s}.py").is_file())
-            for args in (["-h"], ["--help"], ["copy", "-h"], ["prune", "-h"], ["undo", "-h"], ["list", "-h"]):
+            for args in (["-h"], ["--help"], ["copy", "-h"], ["prune", "-h"], ["undo", "-h"], ["list", "-h"],
+                         ["missing", "-h"], ["duplicates", "-h"], ["organize", "-h"], ["check", "-h"], ["revert", "-h"]):
                 code, out = run(cli.main, s, args)
                 self.assertEqual(code, 0)
                 self.assertIn("usage", out)
@@ -223,6 +231,152 @@ class Prune(Base):
         self.assertIn("Final Fantasy VII (USA)/a (Disc 1).chd", left)
         self.assertIn("Final Fantasy VIII (USA) (Disc 1).7z", left)
         self.assertNotIn("Boring (USA)/Boring (USA).cue", left)
+
+
+class Collection(Base):
+    def setUp(self):
+        super().setUp()
+        self.old_root = cli.ROOT
+        self.addCleanup(setattr, cli, "ROOT", self.old_root)
+        cli.ROOT = self.root / "repo"
+        shutil.copytree(self.old_root / "lists", cli.ROOT / "lists")
+
+    def revert(self, system):
+        log = next((cli.ROOT / "logs").iterdir())
+        return run(cli.main, system, ["revert", str(log), "--apply"])
+
+    def test_missing(self):
+        self.put(self.src, "USA/Super Mario World (USA).sfc")
+        self.put(self.src, "Japan/Super Metroid (Japan, USA) (En,Ja).sfc")
+        self.put(self.src, "Europe/F-Zero (Europe).sfc")
+        code, out = self.tool("snes", "missing", "--top", "100")
+        self.assertIn("97 of the top 100 missing", out)
+        code, out = self.tool("snes", "missing", "--region", "usa")
+        self.assertIn("USA: 98 of the top 100 missing", out)
+        self.assertIn("F-Zero  [you have: Europe]", out)
+        self.assertNotEqual(self.tool("snes", "missing", "--region", "mars")[0], 0)
+
+    def test_missing_files(self):
+        self.put(self.src, "USA/Super Mario World (USA).sfc")
+        for kind in ("txt", "json", "csv"):
+            code, out = self.tool("snes", "missing", "--top", "100", "-o", str(self.root / f"m.{kind}"))
+            self.assertEqual(code, 0, out)
+        data = json.loads((self.root / "m.json").read_text())
+        self.assertEqual((data["system"], data["count"], len(data["items"])), ("snes", 99, 99))
+        self.assertEqual(len((self.root / "m.csv").read_text().splitlines()), 100)
+        self.assertEqual(len(core.read_list(self.root / "m.txt")), 99)
+        self.assertNotEqual(self.tool("snes", "missing", "-o", "m.pdf")[0], 0)
+        here = os.getcwd()
+        self.addCleanup(os.chdir, here)
+        os.chdir(self.root)
+        self.tool("snes", "missing", "-o", "json")
+        self.assertTrue((self.root / "snes_missing.json").is_file())
+
+    def test_incomplete_game_is_missing(self):
+        self.put(self.src, "USA/Final Fantasy VII (USA) (Disc 1).chd")
+        self.put(self.src, "USA/Final Fantasy VII (USA) (Disc 3).chd")
+        self.assertIn("Final Fantasy VII  [incomplete", self.tool("psx", "missing")[1])
+
+    def test_exact_duplicates(self):
+        self.put(self.src, "USA/Tekken 3 (USA).chd")
+        self.put(self.src, "USA/Tekken 3 (USA).cue", b'FILE "Tekken 3 (USA) (Track 1).bin" BINARY\nFILE "Tekken 3 (USA) (Track 2).bin" BINARY\n')
+        self.put(self.src, "USA/Tekken 3 (USA) (Track 1).bin")
+        self.put(self.src, "USA/Tekken 3 (USA) (Track 2).bin")
+        self.put(self.src, "Europe/Tekken 3 (Europe).chd")
+        self.put(self.src, "USA/Tekken 3 (USA) (Rev 1).chd")
+        self.put(self.src, "USA/Tekken 3 (USA) (Demo).chd")
+        before = self.names(self.src)
+        code, out = self.tool("psx", "duplicates")
+        self.assertIn("1 games with extra copies", out)
+        self.assertEqual(self.names(self.src), before)
+        code, out = self.tool("psx", "duplicates", "--apply")
+        self.assertEqual(self.names(self.src), ["Europe/Tekken 3 (Europe).chd", "USA/Tekken 3 (USA) (Demo).chd",
+                                                "USA/Tekken 3 (USA) (Rev 1).chd", "USA/Tekken 3 (USA).chd"])
+        self.assertEqual(len(self.names(self.root / "to_delete")), 3)
+        self.assertEqual(self.revert("psx")[0], 0)
+        self.assertEqual(self.names(self.src), before)
+
+    def test_variants_are_no_duplicates(self):
+        for n in ("F-Zero (Japan) (En).sfc", "F-Zero (Japan) (Ja).sfc", "F-Zero (Japan) (NP).sfc", "F-Zero (USA).sfc",
+                  "F-Zero (USA, Europe).sfc"):
+            self.put(self.src, n)
+        self.put(self.src, "Zero 2 (Japan).sfc")
+        self.put(self.src, "Zero 2' (Japan).sfc")
+        code, out = self.tool("snes", "duplicates", "--apply")
+        self.assertIn("0 games with extra copies", out)
+        self.assertIn("1 to look at yourself", out)
+        self.assertEqual(len(self.names(self.src)), 7)
+
+    def test_loose_duplicates(self):
+        self.put(self.src, "USA/F-Zero (USA).sfc")
+        self.put(self.src, "USA/F-Zero (USA) (Rev 1).sfc")
+        self.put(self.src, "Japan/F-Zero (Japan).sfc")
+        self.assertIn("0 games", self.tool("snes", "duplicates")[1])
+        self.tool("snes", "duplicates", "--match", "loose", "--apply")
+        self.assertEqual(self.names(self.src), ["Japan/F-Zero (Japan).sfc", "USA/F-Zero (USA) (Rev 1).sfc"])
+
+    def test_same_content(self):
+        self.put(self.src, "USA/F-Zero (USA).sfc", b"a" * 50)
+        self.put(self.src, "USA/F-Zero (USA) (Rev 1).sfc", b"a" * 50)
+        self.put(self.src, "USA/Pilotwings (USA).sfc", b"b" * 50)
+        self.put(self.src, "USA/SimCity (USA).sfc", b"b" * 50)
+        code, out = self.tool("snes", "duplicates", "--match", "content", "--apply")
+        self.assertIn("1 to look at yourself", out)
+        self.assertEqual(len(self.names(self.src)), 3)
+
+    def test_unsure_duplicates_stay(self):
+        self.put(self.src, "USA/Final Fantasy VII (USA).PBP")
+        for d in (1, 2, 3):
+            self.put(self.src, f"USA/Final Fantasy VII (USA) (Disc {d}).chd")
+        self.put(self.src, "USA/Tekken 3 (USA).chd")
+        self.put(self.src, "USA/Tekken 3 (USA).cue", b'FILE "gone.bin" BINARY\n')
+        code, out = self.tool("psx", "duplicates", "--apply")
+        self.assertIn("2 to look at yourself", out)
+        self.assertEqual(len(self.names(self.src)), 6)
+
+    def test_organize(self):
+        self.put(self.src, "Tekken 3 (USA).chd")
+        self.put(self.src, "Europe/Doom (USA, Europe).chd")
+        self.put(self.src, "Europe/WipeOut 2097 (E).PBP")
+        self.put(self.src, "Japan/No Region.chd")
+        self.put(self.src, "Mystery.chd")
+        self.put(self.src, "Quake II (Europe)/Quake II (Europe).cue", b'FILE "Quake II (Europe).bin" BINARY\n')
+        self.put(self.src, "Quake II (Europe)/Quake II (Europe).bin")
+        self.put(self.src, "Broken (Japan).cue", b'FILE "gone.bin" BINARY\n')
+        self.put(self.src, "Broken (Japan).bin")
+        self.put(self.src, "D (USA).chd", b"new")
+        self.put(self.src, "USA/D (USA).chd", b"old")
+        before = self.names(self.src)
+        self.tool("psx", "organize")
+        self.assertEqual(self.names(self.src), before)
+        code, out = self.tool("psx", "organize", "--apply")
+        self.assertIn("5 files moved, 1 skipped", out)
+        self.assertEqual(self.names(self.src), sorted([
+            "USA/Tekken 3 (USA).chd", "USA/Doom (USA, Europe).chd", "Europe/WipeOut 2097 (E).PBP",
+            "Japan/No Region.chd", "Unknown/Mystery.chd", "Europe/Quake II (Europe)/Quake II (Europe).cue",
+            "Europe/Quake II (Europe)/Quake II (Europe).bin", "Broken (Japan).cue", "Broken (Japan).bin",
+            "D (USA).chd", "USA/D (USA).chd"]))
+        self.assertEqual((self.src / "USA/D (USA).chd").read_bytes(), b"old")
+        self.revert("psx")
+        self.assertEqual(self.names(self.src), before)
+
+    def test_check(self):
+        self.put(self.src, "USA/Tekken 3 (USA).cue", b'FILE "gone.bin" BINARY\n')
+        self.put(self.src, "USA/Final Fantasy VII (USA) (Disc 2).chd")
+        self.put(self.src, "USA/Doom (USA).chd", b"")
+        self.put(self.src, "USA/Quake II (Europe).chd")
+        self.put(self.src, "USA/Loose (USA) (Track 2).bin")
+        out = self.tool("psx", "check")[1]
+        for text in ("missing track: USA/Tekken 3", "missing disc: USA/Final", "empty file: USA/Doom",
+                     "wrong region folder: USA/Quake", "track without a cue or gdi file: USA/Loose"):
+            self.assertIn(text, out)
+
+    def test_read_only_collection(self):
+        self.put(self.src, "Tekken 3 (USA).chd")
+        with mock.patch("os.access", return_value=False):
+            code, out = self.tool("psx", "organize", "--apply")
+        self.assertIn("writable", out)
+        self.assertEqual(self.names(self.src), ["Tekken 3 (USA).chd"])
 
 
 class Folders(Base):

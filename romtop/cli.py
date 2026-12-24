@@ -3,13 +3,16 @@ import argparse
 import configparser
 import csv
 import difflib
+import json
 import os
 import re
 import shutil
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
+from . import collection as col
 from . import core
 from .systems import SYSTEMS, System
 
@@ -18,6 +21,7 @@ DEFAULTS = {
     "collection": "/mnt/emulators/Collection",
     "romm": "/srv/nfs/romm/library/roms",
     "removed": "/srv/nfs/romm/removed",
+    "to_delete": "/mnt/emulators/_to_delete",
     "owner": "1000:1000",
     "keep_free": "20",
     "prefer": "usa,world,europe,uk,australia,canada,unknown,japan",
@@ -54,19 +58,24 @@ def parser(system: System, conf):
     p = argparse.ArgumentParser(
         prog=script, formatter_class=argparse.RawDescriptionHelpFormatter,
         description=f"Manage the {system.title} games in RomM.\n\n"
-                    "copy, prune and undo only show what they would do, until you add --apply.\n"
-                    "Nothing is ever deleted, and the NAS collection is only read.",
+                    "Commands that change something are a preview until you add --apply.\n"
+                    "Nothing is ever deleted, only moved. Only duplicates, organize and revert\n"
+                    "can change the collection, all other commands just read it.",
         epilog=f"examples:\n"
                f"  python3 {script} copy                     preview copying the top 100\n"
                f"  python3 {script} copy --apply             copy the top 100\n"
                f"  python3 {script} copy --top 400 --apply   copy the most popular 400\n"
                f"  python3 {script} prune --top 400          preview moving out all other games\n"
                f"  python3 {script} undo --apply             put the games that were moved out back\n"
-               f"  python3 {script} list --top 100           show the top 100 and what you have\n\n"
+               f"  python3 {script} list --top 100           show the top 100 and what you have\n"
+               f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
+               f"  python3 {script} missing -o json          write them to {system.name}_missing.json\n"
+               f"  python3 {script} duplicates               find games you have twice\n"
+               f"  python3 {script} organize                 sort the collection into region folders\n\n"
                f"Each command has its own help: python3 {script} copy --help")
     sub = p.add_subparsers(dest="command", metavar="command", required=True)
 
-    def command(name, text, *, src=False, top=None, apply=None):
+    def command(name, text, *, src=False, dst=True, top=None, apply=None, out=True):
         c = sub.add_parser(name, help=text, description=text[0].upper() + text[1:] + ".",
                            formatter_class=Help)
         if apply:
@@ -76,8 +85,13 @@ def parser(system: System, conf):
         if src:
             c.add_argument("--src", metavar="DIR", default=conf.get("src"),
                            help="games folder in the collection (found by itself if not given)")
-        c.add_argument("--dst", metavar="DIR", default=conf.get("dst"),
-                       help="games folder in RomM (found by itself if not given)")
+        if dst:
+            c.add_argument("--dst", metavar="DIR", default=conf.get("dst"),
+                           help="games folder in RomM (found by itself if not given)")
+        if out:
+            c.add_argument("-o", "--output", metavar="OUT",
+                           help=f"write the result to a file: txt, json or csv makes {system.name}_{name}.txt "
+                                "and so on in the current folder, or give a file name with one of those endings")
         return c
 
     c = command("copy", "copy games from the collection to RomM", src=True, top=100,
@@ -88,7 +102,6 @@ def parser(system: System, conf):
     c.add_argument("--keep-free", type=float, metavar="PERCENT", default=float(conf["keep_free"]),
                    help="part of the disk to leave free")
     c.add_argument("--owner", metavar="UID:GID", default=conf["owner"], help="owner of the copies when run as root")
-    c.add_argument("--report", metavar="FILE", help="also write the full result to a CSV file")
 
     c = command("prune", "move games that are not on the list out of RomM", src=True, top=400,
                 apply="really move (without this it is a preview)")
@@ -97,13 +110,36 @@ def parser(system: System, conf):
     c.add_argument("--not-on-nas", action="store_true",
                    help="also move games that the collection does not have")
     c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games are moved to")
-    c.add_argument("--report", metavar="FILE", help="also write the full result to a CSV file")
 
-    c = command("undo", "put the games that prune moved out back into RomM",
+    c = command("undo", "put the games that prune moved out back into RomM", out=False,
                 apply="really move (without this it is a preview)")
     c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games were moved to")
 
     command("list", "show the ranked list and where each game is", src=True, top=100)
+
+    c = command("missing", "show the games on the list that the collection does not have",
+                src=True, dst=False, top=100)
+    c.add_argument("--region", metavar="REGIONS",
+                   help="look per region, for example usa,europe: shows for each one which games you do not "
+                        "have from that region (some were never released there)")
+
+    c = command("duplicates", "find games that are in the collection more than once", src=True, dst=False,
+                apply="move the extra copies to the folder for duplicates (without this it only shows them)")
+    c.add_argument("--match", choices=("exact", "loose", "content"), default="exact",
+                   help="exact: same game, region and version, in another format or folder. "
+                        "loose: also other revisions, languages and editions from the same region. "
+                        "content: identical files under any name (slow, reads the files)")
+    c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the extra copies are moved to")
+
+    command("organize", "sort the collection into region folders, such as Games/USA and Games/Europe",
+            src=True, dst=False, apply="really move (without this it is a preview)")
+
+    command("check", "find problems in the collection: missing discs or tracks, empty files, wrong region folder",
+            src=True, dst=False)
+
+    c = command("revert", "move files back that duplicates or organize moved", dst=False, out=False,
+                apply="really move (without this it is a preview)")
+    c.add_argument("log", help="the log file that the command wrote")
     return p
 
 
@@ -144,13 +180,35 @@ def load_list(system: System, top):
     return games[:top]
 
 
-def write_report(path, rows):
-    if path and rows:
+def output_path(system, command, given):
+    """Check the output file before the work starts."""
+    if not given:
+        return None
+    kind = given.lower().lstrip(".")
+    path = Path(f"{system.name}_{command}.{kind}") if kind in ("txt", "json", "csv") else Path(given)
+    if path.suffix.lower() not in (".txt", ".json", ".csv"):
+        fail(f"cannot tell the format of {given}. Use txt, json, csv or a file name with one of those endings.")
+    if not path.resolve().parent.is_dir():
+        fail(f"folder not found: {path.resolve().parent}")
+    return path
+
+
+def write_output(path, rows, lines, about):
+    """txt for people (and for --extra), json for programs, csv for a spreadsheet."""
+    if path is None:
+        return
+    kind = path.suffix.lower()
+    if kind == ".json":
+        text = json.dumps({**about, "count": len(rows), "items": rows}, indent=2, ensure_ascii=False) + "\n"
+        path.write_text(text, encoding="utf-8")
+    elif kind == ".csv":
         with open(path, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, rows[0].keys())
+            w = csv.DictWriter(fh, list(rows[0]) if rows else ["empty"])
             w.writeheader()
-            w.writerows(rows)
-        print(f"Report: {Path(path).resolve()}")
+            w.writerows({k: "; ".join(v) if isinstance(v, list) else v for k, v in r.items()} for r in rows)
+    else:
+        path.write_text("".join(f"{x}\n" for x in lines), encoding="utf-8")
+    print(f"Written: {path.resolve()}")
 
 
 def apart(*folders):
@@ -227,7 +285,7 @@ def copy(system, a, conf):
         failed = copy_files(todo, dst, a.owner)
     else:
         print("\nPreview only, nothing was copied. Add --apply to copy.")
-    write_report(a.report, rows)
+    write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": a.top})
     return 1 if failed else 0
 
 
@@ -335,7 +393,7 @@ def prune(system, a, conf):
     elif go:
         print(f"\nPreview only, nothing was moved. Add --apply to move them to {away}")
         print(f"To keep a game, put its title in {keep_file}")
-    write_report(a.report, rows)
+    write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name, "top": a.top})
     return 0
 
 
@@ -374,15 +432,218 @@ def show(system, a, conf):
     dst = find_dst(system, a.dst, conf)
     have = core.index(dst, system.formats, system.discs)
     games = read_source(system, find_src(system, a.src, conf))
-    counts = Counter()
+    rows = []
     print()
     for rank, names in enumerate(wanted, 1):
         keys = {core.key(n) for n in names}
         where = "in RomM" if keys & set(have) else "on NAS" if keys & set(games) else "missing"
-        counts[where] += 1
+        rows.append({"rank": rank, "game": names[0], "status": where})
         print(f"{rank:>4}  {where:<8}  {names[0]}")
-    print("\n" + ", ".join(f"{n} {s}" for s, n in counts.items()))
+    print("\n" + ", ".join(f"{n} {s}" for s, n in Counter(r["status"] for r in rows).items()))
+    write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": a.top})
     return 0
+
+
+def scan(system, src):
+    print(f"Collection: {src}\n", flush=True)
+    units, loose = col.scan(src, system)
+    if not units:
+        fail("no games found in the collection. Is the NAS mounted?")
+    return units, loose
+
+
+def missing(system, a, conf):
+    wanted = load_list(system, a.top)
+    asked = [r.strip().lower() for r in (a.region or "").split(",") if r.strip()]
+    for r in asked:
+        if r not in core.REGIONS:
+            fail(f"unknown region: {r}. Known: {', '.join(core.REGIONS)}")
+    src = find_src(system, a.src, conf)
+    units, _ = scan(system, src)
+    have = {}
+    for v in col.versions([u for u in units if not u.junk], src, system):
+        where, whole = have.setdefault(v.units[0].key, (set(), set()))
+        where.update(v.units[0].regions)
+        if v.complete:
+            whole.update(v.units[0].regions)
+    rows, lines = [], []
+    for region in asked or [None]:
+        part = []
+        for rank, names in enumerate(wanted, 1):
+            found, whole = set(), set()
+            for k in {core.key(n) for n in names}:
+                f, w = have.get(k, (set(), set()))
+                found |= f
+                whole |= w
+            if region:
+                ok, some = region in whole or "world" in whole, region in found
+            else:
+                ok, some = bool(whole), bool(found)
+            if ok:
+                continue
+            row = {"rank": rank, "game": names[0], "other_names": names[1:],
+                   "status": "incomplete" if some else "missing",
+                   "have_regions": sorted(core.REGION_FOLDERS.get(r, r) for r in found)}
+            if region:
+                row = {"region": core.REGION_FOLDERS[region], **row}
+            part.append(row)
+        if region:
+            title = f"{core.REGION_FOLDERS[region]}: {len(part)} of the top {len(wanted)} missing"
+            print(title)
+            lines.append(f"# {title}")
+        for r in part:
+            note = "incomplete, a disc or track is missing" if r["status"] == "incomplete" else ""
+            if region and r["have_regions"] and not note:
+                note = "you have: " + ", ".join(r["have_regions"])
+            print(f"{r['rank']:>4}  {r['game']}" + (f"  [{note}]" if note else ""))
+            lines.append(" | ".join([r["game"]] + r["other_names"]))
+        if region:
+            print()
+        rows += part
+    if not asked:
+        print(f"\n{len(rows)} of the top {len(wanted)} missing.")
+    write_output(a.output, rows, lines, {"system": system.name, "top": len(wanted)})
+    return 0
+
+
+def writable(src):
+    if not os.access(src, os.W_OK):
+        fail(f"cannot change files in {src}. Run this where the collection is writable, for example on the NAS.")
+
+
+def log_file(system, command):
+    return ROOT / "logs" / f"{command}_{system.name}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl"
+
+
+def carry_out(system, command, moves):
+    log = log_file(system, command)
+    done, problems = col.move_logged(moves, log)
+    for p in problems:
+        print(f"skipped: {p}")
+    print(f"\n{done} files moved, {len(problems)} skipped.")
+    print(f"To put them back: python3 {system.name}.py revert {log.relative_to(ROOT)} --apply")
+    return 1 if problems else 0
+
+
+def same_disk(folder, src):
+    near = folder
+    while not near.exists():
+        near = near.parent
+    if near.stat().st_dev != src.stat().st_dev:
+        fail(f"{folder} is on another disk than the collection. Choose a folder on the same share.")
+
+
+def duplicates(system, a, conf):
+    src = find_src(system, a.src, conf)
+    base = Path(conf["collection"]).resolve()
+    rel = src.relative_to(base) if base in src.parents else Path(system.name)
+    away = Path(a.to_delete).resolve()
+    if a.apply:
+        writable(src)
+        if away == src or src in away.parents:
+            fail("the folder for duplicates must be outside the games folder")
+        same_disk(away, src)
+    units, _ = scan(system, src)
+    found = col.doubles(units, src, system, a.match)
+    rows, lines, moves, size = [], [], [], 0
+    for d in found:
+        name = d.keep.units[0].name
+        head = name if d.sure else f"{name}  [look at this one yourself: {d.why}]"
+        print(head)
+        lines.append(head)
+        for v, what in [(d.keep, "keep")] + [(v, "extra") for v in d.extra]:
+            if not d.sure:
+                what = "check"
+            for u in v.units:
+                path = str(u.path.relative_to(src))
+                print(f"  {what:<6} {path}  ({gb(u.size)})")
+                lines.append(f"  {what:<6} {path}")
+                rows.append({"game": name, "action": what, "file": path, "size_bytes": u.size, "note": d.why})
+        if d.sure:
+            for v in d.extra:
+                size += v.size
+                moves += [(f, away / rel / f.relative_to(src)) for f in v.files]
+    sure = sum(d.sure for d in found)
+    print(f"\n{sure} games with extra copies, {gb(size)} in {len(moves)} files. "
+          f"{len(found) - sure} to look at yourself.")
+    write_output(a.output, rows, lines, {"system": system.name, "match": a.match})
+    if a.apply and moves:
+        return carry_out(system, "duplicates", moves)
+    if moves:
+        print(f"Nothing was moved. Add --apply to move the extra copies to {away / rel}")
+    return 0
+
+
+def organize(system, a, conf):
+    src = find_src(system, a.src, conf)
+    if a.apply:
+        writable(src)
+    units, _ = scan(system, src)
+    moves = col.region_moves(units, src)
+    rows = [{"file": str(o.relative_to(src)), "to": str(n.relative_to(src)),
+             "note": "the target already exists" if n.exists() else ""} for o, n in moves]
+    lines = []
+    for r in rows:
+        lines.append(f"{r['file']} -> {r['to']}" + (f"  [{r['note']}]" if r["note"] else ""))
+        print(lines[-1])
+    counts = Counter(Path(r["to"]).parts[0] for r in rows)
+    print(f"\n{len(rows)} files to move" + (": " + ", ".join(f"{n} to {f}" for f, n in counts.most_common()) if rows else
+                                            ", everything is in the right region folder") + ".")
+    write_output(a.output, rows, lines, {"system": system.name})
+    if a.apply and moves:
+        return carry_out(system, "organize", moves)
+    if moves:
+        print("Preview only, nothing was moved. Add --apply to move them.")
+    return 0
+
+
+def check(system, a, conf):
+    src = find_src(system, a.src, conf)
+    units, loose = scan(system, src)
+    rows = []
+
+    def problem(kind, path):
+        rows.append({"problem": kind, "file": str(path.relative_to(src))})
+
+    for v in col.versions(units, src, system):
+        broken = [u for u in v.units if u.broken]
+        for u in broken:
+            problem("missing track", u.path)
+        if not broken and not v.complete:
+            problem("missing disc", v.units[0].path)
+    for u in units:
+        if u.size == 0:
+            problem("empty file", u.path)
+        if u.regions == ("unknown",):
+            problem("no region", u.path)
+    for f in loose:
+        problem("track without a cue or gdi file", f)
+    for f in dict.fromkeys(old for old, _ in col.region_moves(units, src)):
+        problem("wrong region folder", f)
+    rows.sort(key=lambda r: (r["problem"], r["file"]))
+    lines = [f"{r['problem']}: {r['file']}" for r in rows]
+    print("\n".join(lines) if lines else "No problems found.")
+    if rows:
+        print("\n" + ", ".join(f"{n} {k}" for k, n in Counter(r["problem"] for r in rows).most_common()))
+    write_output(a.output, rows, lines, {"system": system.name})
+    return 0
+
+
+def revert(system, a, conf):
+    log = Path(a.log) if Path(a.log).is_file() else ROOT / a.log
+    if not log.is_file():
+        fail(f"log not found: {a.log}")
+    moves = [(old, new) for old, new in col.read_log(log) if old.exists()]
+    for old, new in moves:
+        print(new)
+    if a.apply and moves:
+        return carry_out(system, "revert", moves)
+    print(f"\n{len(moves)} files " + ("to move back. Add --apply to do it." if moves else "to move back."))
+    return 0
+
+
+COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "missing": missing,
+            "duplicates": duplicates, "organize": organize, "check": check, "revert": revert}
 
 
 def main(name, argv=None):
@@ -390,7 +651,9 @@ def main(name, argv=None):
     conf = settings(system)
     a = parser(system, conf).parse_args(argv)
     try:
-        code = {"copy": copy, "prune": prune, "undo": undo, "list": show}[a.command](system, a, conf)
+        if hasattr(a, "output"):
+            a.output = output_path(system, a.command, a.output)
+        code = COMMANDS[a.command](system, a, conf)
     except KeyboardInterrupt:
         sys.exit("\nStopped. Run it again to continue; finished games are skipped.")
     except BrokenPipeError:

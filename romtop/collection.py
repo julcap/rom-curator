@@ -1,0 +1,257 @@
+"""Looking after the collection itself: what is missing, double, broken or in the wrong region folder."""
+import hashlib
+import json
+import os
+import re
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, FrozenSet, List, Optional, Tuple
+
+from . import core
+from .systems import System
+
+SHEETS = (".cue", ".gdi", ".ccd")
+TRACK = re.compile(r"\(track \d+\)|^track\s*\d+$", re.I)
+
+
+@dataclass
+class Unit:
+    """One game file, or one disc with all the files that belong to it."""
+    path: Path
+    files: List[Path]
+    key: str
+    name: str
+    regions: Tuple[str, ...]
+    tagged: bool            # the region comes from the file name, not from the folder
+    tags: FrozenSet[str]    # everything else in brackets: language, revision, edition and so on
+    disc: int
+    rev: str
+    junk: bool              # beta, demo, hack and so on
+    broken: bool            # files that belong to it are missing
+
+    @property
+    def ext(self):
+        return self.path.suffix.lower()
+
+    @property
+    def size(self):
+        return sum(f.stat().st_size for f in self.files)
+
+
+@dataclass
+class Version:
+    """One copy of a game: a single file, or all its discs in the same format."""
+    units: List[Unit]
+    rank: tuple = ()
+
+    @property
+    def discs(self):
+        return sorted({u.disc for u in self.units})
+
+    @property
+    def complete(self):
+        d = self.discs
+        whole = d == [0] or (len(d) > 1 and d == list(range(1, len(d) + 1)))
+        return whole and not any(u.broken for u in self.units)
+
+    @property
+    def size(self):
+        return sum(u.size for u in self.units)
+
+    @property
+    def files(self):
+        return list(dict.fromkeys(f for u in self.units for f in u.files))
+
+
+def region_folder(regions: Tuple[str, ...]) -> str:
+    return core.REGION_FOLDERS.get(regions[0], "Unknown")
+
+
+def _tags(text: str) -> FrozenSet[str]:
+    out, region_seen = set(), False
+    for tag in re.findall(r"\(([^)]*)\)|\[([^\]]*)\]", text):
+        t = re.sub(r"\s+", " ", (tag[0] or tag[1]).strip().lower())
+        if not t or t == "!":
+            continue
+        if not region_seen and core.regions(f"({t})") != ("unknown",):
+            region_seen = True
+            continue
+        out.add(t)
+    return frozenset(out)
+
+
+def scan(src: Path, system: System) -> Tuple[List[Unit], List[Path]]:
+    """All games below a folder, plus disc tracks that belong to no game."""
+    units, loose = [], []
+    for root, dirs, names in os.walk(src):
+        dirs[:] = sorted(d for d in dirs if not d.startswith((".", "@", "#", "_")))
+        here = Path(root)
+        rel = here.relative_to(src)
+        files = sorted(here / n for n in names if not n.startswith("."))
+        taken, sheets = set(), {}
+        if system.discs:
+            for f in files:
+                if f.suffix.lower() in SHEETS:
+                    sheets[f] = core.needed_files(f)
+                    taken.update((sheets[f] or [])[1:])
+            for ccd in [f for f in sheets if f.suffix.lower() == ".ccd" and sheets[f]]:
+                for cue in [f for f in sheets if f.stem == ccd.stem and f.suffix.lower() == ".cue"]:
+                    sheets[ccd].append(cue)  # it describes the same image
+                    taken.add(cue)
+        for f in files:
+            if f in taken or f.suffix.lower() not in system.formats:
+                continue
+            stem = f.stem
+            if system.discs and f not in sheets and TRACK.search(stem):
+                loose.append(f)
+                continue
+            disc, clean = core.split_disc(stem) if system.discs else (0, stem)
+            m = core.DISC.search(stem) if system.discs else None
+            rev = core.REV.search(stem)
+            tagged = core.regions(stem) != ("unknown",)
+            name = re.sub(r"\s+", " ", core.REV.sub("", clean)).strip(" -_")
+            units.append(Unit(
+                path=f, files=(sheets.get(f) or [f]), key=core.key(name), name=name,
+                regions=core.regions(stem, rel.parts[0] if rel.parts else ""), tagged=tagged,
+                tags=_tags(stem[:m.start()] if m else stem), disc=disc, rev=rev.group(1).lower() if rev else "",
+                junk=bool(core.JUNK.search(f.name)), broken=f in sheets and sheets[f] is None))
+    return units, loose
+
+
+def versions(units: List[Unit], src: Path, system: System) -> List[Version]:
+    """Put the discs of a game together."""
+    groups: Dict[tuple, List[Unit]] = defaultdict(list)
+    for u in units:
+        home = u.path.parent
+        if home != src and core.key(core.split_disc(home.name)[1]) == u.key:
+            home = home.parent
+        single = u.path if u.disc == 0 else None
+        groups[(u.key, u.regions, u.tags, u.ext, home, single)].append(u)
+    out = []
+    for group in groups.values():
+        v = Version(group)
+        u = group[0]
+        top = u.path.relative_to(src).parts[0]
+        v.rank = (v.complete, len(v.discs), -system.formats.index(u.ext),
+                  not any(core.REISSUE.search(x.path.name) for x in group),
+                  max(x.rev for x in group), top == region_folder(u.regions), -len(u.path.name))
+        out.append(v)
+    return out
+
+
+@dataclass
+class Double:
+    keep: Version
+    extra: List[Version]
+    sure: bool     # False: a person has to look at it
+    why: str = ""
+
+
+def _spelling(v: Version) -> str:
+    """The title with the marks that can make it another game, as in Zero 2 and Zero 2'."""
+    title = re.sub(r"[\(\[].*", "", v.units[0].name.lower())
+    return re.sub(r"[^a-z0-9'+!?]", "", re.sub(r"\b(the|a|an|and)\b|&", "", title))
+
+
+def _doubles(group: List[Version]) -> Optional[Double]:
+    if len(group) < 2:
+        return None
+    group = sorted(group, key=lambda v: v.rank, reverse=True)
+    keep, extra = group[0], group[1:]
+    why = ""
+    if not keep.complete:
+        why = "no complete copy"
+    elif any(u.broken for v in extra for u in v.units):
+        why = "a copy with missing tracks"
+    elif len({v.discs == [0] for v in group}) > 1:
+        why = "one file against several discs"
+    elif len({_spelling(v) for v in group}) > 1:
+        why = "the names are not quite the same"
+    return Double(keep, extra, not why, why)
+
+
+def _digest(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def doubles(units: List[Unit], src: Path, system: System, match: str) -> List[Double]:
+    found = versions([u for u in units if not u.junk], src, system)
+    groups: Dict[tuple, List[Version]] = defaultdict(list)
+    if match == "content":
+        sizes: Dict[int, List[Version]] = defaultdict(list)
+        for v in found:
+            if len(v.files) == 1 and v.size:
+                sizes[v.size].append(v)
+        for same in sizes.values():
+            if len(same) > 1:
+                for v in same:
+                    groups[(_digest(v.files[0]),)].append(v)
+    else:
+        for v in found:
+            u = v.units[0]
+            if match == "exact":
+                groups[(u.key, tuple(sorted(u.regions)), u.tags)].append(v)
+            else:
+                groups[(u.key, region_folder(u.regions))].append(v)
+    out = []
+    for group in groups.values():
+        d = _doubles(group)
+        if d:
+            if match == "content":
+                same = {(v.units[0].key, region_folder(v.units[0].regions)) for v in group}
+                d.sure = len(same) == 1
+                d.why = "" if d.sure else "same content, other name or region"
+            out.append(d)
+    return sorted(out, key=lambda d: str(d.keep.units[0].path))
+
+
+def region_moves(units: List[Unit], src: Path) -> List[Tuple[Path, Path]]:
+    """Where files have to go so that each game is in Games/<first region in its name>."""
+    folders = {d.name.lower(): d.name for d in src.iterdir() if d.is_dir()}
+    # A disc with missing tracks stays where it is, so that its files are not split up.
+    broken = {(u.path.parent, u.path.stem) for u in units if u.broken}
+    out = []
+    for u in units:
+        if (u.path.parent, u.path.stem) in broken:
+            continue
+        parts = u.path.relative_to(src).parts
+        inside = len(parts) > 1 and parts[0].lower() in core.REGION_FOLDERS
+        if inside and not u.tagged:
+            continue  # no region in the name: trust the folder
+        want = region_folder(u.regions if u.tagged else ("unknown",))
+        if inside and parts[0].lower() == want.lower():
+            continue
+        target = src / folders.get(want.lower(), want)
+        for f in u.files:
+            rest = f.relative_to(src).parts[1 if inside else 0:]
+            out.append((f, target.joinpath(*rest)))
+    return list(dict.fromkeys(out))
+
+
+def move_logged(moves: List[Tuple[Path, Path]], log: Path) -> Tuple[int, List[str]]:
+    """Move files without ever overwriting, and write down each move so it can be reverted."""
+    done, problems = 0, []
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "a", encoding="utf-8") as fh:
+        for old, new in moves:
+            try:
+                if new.exists():
+                    raise OSError("the target already exists")
+                new.parent.mkdir(parents=True, exist_ok=True)
+                old.rename(new)
+                fh.write(json.dumps({"from": str(old), "to": str(new)}, ensure_ascii=False) + "\n")
+                fh.flush()
+                done += 1
+            except OSError as e:
+                problems.append(f"{old}: {e}")
+    return done, problems
+
+
+def read_log(log: Path) -> List[Tuple[Path, Path]]:
+    rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [(Path(r["to"]), Path(r["from"])) for r in reversed(rows)]

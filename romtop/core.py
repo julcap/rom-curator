@@ -20,11 +20,19 @@ REISSUE = re.compile(r"\((?:[^)]*\b)?(unl|virtual console|switch|evercade|collec
 DISC = re.compile(r"[\s_\-]*[\(\[]?\b(?:disc|disk|cd)[\s_]*([1-9]|[a-d])\b(?:\s*of\s*\d+)?[^)\]]*[\)\]]?", re.I)
 REV = re.compile(r"\((?:rev|v)\s*([0-9a-z.]+)\)", re.I)
 
-SHORT = {"u": "usa", "e": "europe", "j": "japan", "us": "usa", "eu": "europe", "jp": "japan", "w": "world"}
-REGIONS = ("usa", "world", "europe", "uk", "united kingdom", "australia", "japan", "asia", "korea",
-           "germany", "france", "spain", "italy", "netherlands", "sweden", "portugal", "russia",
-           "brazil", "china", "taiwan", "canada", "scandinavia")
-ENGLISH = {"usa", "world", "europe", "uk", "united kingdom", "australia", "canada", "unknown"}
+SHORT = {"u": "usa", "us": "usa", "ue": "usa", "uj": "usa", "ntsc-u": "usa", "ntsc-us": "usa",
+         "e": "europe", "eu": "europe", "eur": "europe", "pal": "europe",
+         "j": "japan", "jp": "japan", "jpn": "japan", "ju": "japan", "je": "japan", "ntsc-j": "japan",
+         "w": "world", "k": "korea", "kr": "korea"}
+# Region folders in the collection are named like the regions in the file names.
+REGION_FOLDERS = {r.lower(): r for r in (
+    "USA", "World", "Europe", "UK", "United Kingdom", "Australia", "Canada", "Japan", "Asia", "Korea",
+    "China", "Taiwan", "Hong Kong", "India", "Brazil", "Latin America", "Mexico", "Germany", "France",
+    "Spain", "Italy", "Netherlands", "Belgium", "Austria", "Switzerland", "Portugal", "Greece", "Ireland",
+    "Scandinavia", "Sweden", "Norway", "Denmark", "Finland", "Poland", "Russia", "New Zealand",
+    "South Africa", "Unknown")}
+REGIONS = tuple(r for r in REGION_FOLDERS if r != "unknown")
+ENGLISH = {"usa", "world", "europe", "uk", "united kingdom", "australia", "canada", "ireland", "new zealand", "unknown"}
 
 
 def key(title: str) -> str:
