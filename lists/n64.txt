@@ -1,0 +1,325 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Super Mario 64
+Legend of Zelda, The - Ocarina of Time
+GoldenEye 007
+Mario Kart 64
+Super Smash Bros.
+Legend of Zelda, The - Majora's Mask
+Banjo-Kazooie
+Perfect Dark
+Star Fox 64 | Lylat Wars
+Paper Mario
+Mario Party 2
+Diddy Kong Racing
+Banjo-Tooie
+Conker's Bad Fur Day
+Donkey Kong 64
+Wave Race 64 | Wave Race 64 - Kawasaki Jet Ski
+F-Zero X
+Mario Party
+Mario Party 3
+Mario Tennis
+Mario Golf
+Pokemon Stadium
+Pokemon Stadium 2
+Pokemon Snap
+Pokemon Puzzle League
+1080 Snowboarding | TenEighty Snowboarding
+Yoshi's Story
+Star Wars - Rogue Squadron
+Star Wars Episode I - Racer
+Star Wars - Shadows of the Empire
+Kirby 64 - The Crystal Shards
+Sin and Punishment - Hoshi no Keishousha | Tsumi to Batsu - Hoshi no Keishousha
+Excitebike 64
+Harvest Moon 64
+Ogre Battle 64 - Person of Lordly Caliber
+Turok - Dinosaur Hunter
+Turok 2 - Seeds of Evil
+Doom 64
+Quake 64 | Quake
+Quake II
+Duke Nukem 64
+Resident Evil 2
+Blast Corps
+Jet Force Gemini
+Pilotwings 64
+WCW-nWo Revenge | WCW vs. nWo - World Tour
+WWF No Mercy
+WWF WrestleMania 2000 | WWF Wrestlemania 2000
+International Superstar Soccer 98
+International Superstar Soccer 64
+International Superstar Soccer 2000
+Tony Hawk's Pro Skater 2 | Tony Hawk's Skateboarding 2
+Tony Hawk's Pro Skater | Tony Hawk's Skateboarding
+Bomberman 64
+Bomberman Hero
+Bomberman 64 - The Second Attack!
+Mystical Ninja Starring Goemon
+Goemon's Great Adventure | Mystical Ninja 2 Starring Goemon
+Snowboard Kids
+Snowboard Kids 2
+Beetle Adventure Racing! | Beetle Adventure Racing
+Wipeout 64 | WipEout 64
+Extreme-G
+Extreme-G 2 | Extreme-G XG2
+San Francisco Rush - Extreme Racing
+Rush 2 - Extreme Racing USA
+San Francisco Rush 2049
+Cruis'n USA
+Cruis'n World
+RR64 - Ridge Racer 64 | Ridge Racer 64
+Micro Machines 64 Turbo
+Re-Volt
+Killer Instinct Gold
+Mortal Kombat Trilogy
+Mortal Kombat 4
+Rayman 2 - The Great Escape
+Glover
+Space Station Silicon Valley
+Rocket - Robot on Wheels
+Mischief Makers
+Body Harvest
+Shadow Man
+Winback - Covert Operations | Operation WinBack
+Castlevania
+Castlevania - Legacy of Darkness
+World Is Not Enough, The | 007 - The World Is Not Enough
+Worms - Armageddon | Worms Armageddon
+New Tetris, The
+Tetrisphere
+Magical Tetris Challenge
+Bust-A-Move 99 | Bust-A-Move 3 DX
+Bust-A-Move 2 - Arcade Edition
+Dr. Mario 64
+Command & Conquer
+StarCraft 64
+Hydro Thunder
+Gauntlet Legends
+NBA Jam 99
+NBA Hangtime
+FIFA - Road to World Cup 98 | FIFA 98 - Road to World Cup
+
+# == 101 to 319
+Mario no Photopi | Hey You, Pikachu!
+Indiana Jones and the Infernal Machine
+Star Wars Episode I - Battle for Naboo | Star Wars - Episode I - Battle for Naboo
+Forsaken 64 | Forsaken
+Chameleon Twist
+Gex 64 - Enter the Gecko
+Buck Bumble
+Road Rash 64
+Top Gear Rally
+V-Rally Edition 99
+Lode Runner 3-D
+Spider-Man
+F-1 World Grand Prix
+Mission - Impossible
+Bug's Life, A
+Knockout Kings 2000
+Tom Clancy's Rainbow Six
+Paperboy
+LEGO Racers
+South Park
+Vigilante 8
+WWF War Zone
+World Cup 98
+Madden NFL 99
+Turok - Rage Wars
+FIFA 99
+Ready 2 Rumble Boxing
+WWF Attitude
+NFL Blitz
+Toy Story 2 - Buzz Lightyear to the Rescue!
+Army Men - Sarge's Heroes
+WCW Mayhem
+Kobe Bryant in NBA Courtside
+BattleTanx - Global Assault
+NFL Quarterback Club 98
+Rugrats in Paris - The Movie
+Top Gear Overdrive
+Namco Museum 64
+NASCAR 99
+Hot Wheels - Turbo Racing
+Automobili Lamborghini
+Madden Football 64
+Mickey's Speedway USA
+NBA Live 2000
+NFL Blitz 2000
+Supercross 2000
+NFL Quarterback Club 99
+Duke Nukem - Zero Hour
+Nightmare Creatures
+NHL 99
+Wayne Gretzky's 3D Hockey
+Madden NFL 2001
+NBA Live 99
+Xena - Warrior Princess - The Talisman of Fate
+Madden NFL 2000
+BattleTanx
+Monster Truck Madness 64
+World Driver Championship
+Gex 3 - Deep Cover Gecko
+All-Star Baseball 2000
+All-Star Baseball 99
+Major League Baseball Featuring Ken Griffey Jr.
+Fighters Destiny
+Hybrid Heaven
+Rampage - World Tour
+Tony Hawk's Pro Skater 3
+Ken Griffey Jr.'s Slugfest
+Tigger's Honey Hunt
+Wetrix
+Quest 64
+Wheel of Fortune
+Space Invaders
+Armorines - Project S.W.A.R.M.
+Ms. Pac-Man - Maze Madness
+Scooby-Doo! - Classic Creep Capers
+Turok 3 - Shadow of Oblivion
+Mace - The Dark Age
+Bottom of the 9th
+Army Men - Air Combat
+Jeremy McGrath Supercross 2000
+CyberTiger
+Tarzan
+NHL Breakaway 98
+NASCAR 2000
+Army Men - Sarge's Heroes 2
+Rampage 2 - Universal Tour
+Earthworm Jim 3D
+South Park - Chef's Luv Shack
+ECW Hardcore Revolution
+Destruction Derby 64
+NFL Blitz 2001
+Shadowgate 64 - Trials of the Four Towers
+Ready 2 Rumble Boxing - Round 2
+MRC - Multi-Racing Championship
+Virtual Chess 64
+S.C.A.R.S.
+Mortal Kombat Mythologies - Sub-Zero
+NBA Courtside 2 featuring Kobe Bryant
+War Gods
+NFL Quarterback Club 2000
+All-Star Baseball 2001
+Rugrats - Scavenger Hunt
+Hexen
+Robotron 64
+Top Gear Rally 2
+Indy Racing 2000
+Fighting Force 64
+Monopoly
+Iggy's Reckin' Balls
+Top Gear Hyper-Bike
+AeroFighters Assault
+Vigilante 8 - 2nd Offense
+Golden Nugget 64
+Dark Rift
+Milo's Astro Lanes
+Chameleon Twist 2
+Cruis'n Exotica
+Hercules - The Legendary Journeys
+Asteroids Hyper 64
+Nagano Winter Olympics '98
+Chopper Attack
+AeroGauge
+Off Road Challenge
+Fox Sports College Hoops '99
+Madden NFL 2002
+NBA Showtime - NBA on NBC
+Monaco Grand Prix
+Virtual Pool 64
+Clay Fighter 63 1-3
+Penny Racers
+Roadsters
+Tonic Trouble
+Knife Edge - Nose Gunner
+Wayne Gretzky's 3D Hockey '98
+Charlie Blast's Territory
+Flying Dragon
+Midway's Greatest Arcade Hits - Volume 1
+Tom and Jerry in Fists of Furry
+All Star Tennis 99
+NBA Jam 2000
+South Park Rally
+Triple Play 2000
+Nuclear Strike 64
+Aidyn Chronicles - The First Mage
+FIFA Soccer 64
+Blues Brothers 2000
+Mega Man 64
+Bio F.R.E.A.K.S.
+Twisted Edge - Extreme Snowboarding
+Rat Attack!
+Sesame Street - Elmo's Number Journey
+Sesame Street - Elmo's Letter Adventure
+GT 64 - Championship Edition
+Fighter Destiny 2
+Powerpuff Girls, The - Chemical X-Traction
+Star Soldier - Vanishing Earth
+Starshot - Space Circus Fever
+Jeopardy!
+California Speed
+F1 Pole Position 64
+Legend of Zelda, The - Ocarina of Time - Master Quest
+Stunt Racer 64
+WCW Nitro
+Big Mountain 2000
+NHL Breakaway 99
+John Romero's Daikatana
+Dual Heroes
+Donald Duck - Goin' Quackers
+In-Fisherman - Bass Hunter 64
+Brunswick Circuit Pro Bowling
+International Track & Field 2000
+Wide-Boy64 AGB
+Bassmasters 2000
+Batman Beyond - Return of the Joker
+Polaris SnoCross
+Wide-Boy64 CGB
+40 Winks
+Battlezone - Rise of the Black Dogs
+Batman of the Future - Return of the Joker
+Super Bowling
+Olympic Hockey 98
+Waialae Country Club - True Golf Classics
+Air Boarder 64
+G.A.S.P!! Fighters' NEXTream
+Rakugakids
+Holy Magic Century
+Power Rangers - Lightspeed Rescue
+Razor Freestyle Scooter
+Mike Piazza's Strike Zone
+WCW Backstage Assault
+Rally Challenge 2000
+Clay Fighter - Sculptor's Cut
+Duck Dodgers Starring Daffy Duck
+EEPROM & SRAM Erase Program
+Superman - The New Superman Aventures
+Deadly Arts
+Daffy Duck Starring as Duck Dodgers
+Donald Duck - Quack Attack
+F-1 World Grand Prix II
+International Track & Field - Summer Games
+Michael Owen's WLS 2000
+Monaco Grand Prix - Racing Simulation 2
+Rugrats - Treasure Hunt
+Taz Express
+Twisted Edge - Snowboarding
+Mia Hamm Soccer 64
+NHL Blades of Steel '99
+Carmageddon 64
+Superman
+Transformers - Beast Wars Transmetals
+HSV Adventure Racing!
+PGA European Tour
+F1 Racing Championship
+Centre Court Tennis
+FIFA 64
+NHL Pro 99
+PGA European Tour Golf
+Premier Manager 64
+TG Rally 2

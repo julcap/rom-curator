@@ -1,0 +1,275 @@
+import contextlib
+import io
+import os
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from romtop import cli, core, dos  # noqa: E402
+from romtop.systems import SYSTEMS  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def run(func, *args):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        try:
+            func(*args)
+            code = 0
+        except SystemExit as e:
+            code = e.code or 0
+            if isinstance(code, str):
+                out.write(code)
+    return code, out.getvalue()
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve()
+        self.src, self.dst, self.removed = self.root / "nas", self.root / "romm", self.root / "removed"
+        self.src.mkdir()
+        self.dst.mkdir()
+
+    def put(self, base, name, data=None):
+        p = base / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data if data is not None else os.urandom(200))
+        return p
+
+    def tool(self, system, command, *extra):
+        args = [command, "--dst", str(self.dst)]
+        if command != "undo":
+            args += ["--src", str(self.src)]
+        if command in ("prune", "undo"):
+            args += ["--removed", str(self.removed)]
+        if command == "copy":
+            args += ["--keep-free", "0"]
+        return run(cli.main, system, args + list(extra))
+
+    def names(self, folder):
+        return sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+
+
+class Titles(unittest.TestCase):
+    def test_same_game(self):
+        for a, b in (("Legend of Zelda, The - A Link to the Past (USA)", "The Legend of Zelda: A Link to the Past"),
+                     ("Final Fantasy VII", "Final Fantasy 7"), ("Pokémon Snap", "Pokemon Snap"),
+                     ("Tony Hawk's Pro Skater 2", "Tony Hawks Pro Skater 2"), ("Q & A", "Q and A")):
+            self.assertEqual(core.key(a), core.key(b))
+
+    def test_other_game(self):
+        for a, b in (("Mega Man X", "Mega Man X2"), ("Tekken", "Tekken 2"), ("Final Fantasy VI", "Final Fantasy VII")):
+            self.assertNotEqual(core.key(a), core.key(b))
+
+    def test_lists(self):
+        for s in SYSTEMS:
+            games = core.read_list(ROOT / "lists" / f"{s}.txt")
+            self.assertGreaterEqual(len(games), 250, s)
+            self.assertLessEqual(len(games), 400, s)
+            seen = {}
+            for g in games:
+                for k in {core.key(n) for n in g}:
+                    self.assertNotIn(k, seen, f"{s}: {g} and {seen.get(k)}")
+                    seen[k] = g
+
+
+class Help(unittest.TestCase):
+    def test_every_script(self):
+        for s in SYSTEMS:
+            self.assertTrue((ROOT / f"{s}.py").is_file())
+            for args in (["-h"], ["--help"], ["copy", "-h"], ["prune", "-h"], ["undo", "-h"], ["list", "-h"]):
+                code, out = run(cli.main, s, args)
+                self.assertEqual(code, 0)
+                self.assertIn("usage", out)
+        for args in (["-h"], ["pack", "--help"]):
+            self.assertEqual(run(dos.main, args)[0], 0)
+
+
+class Copy(Base):
+    def test_preview_changes_nothing(self):
+        self.put(self.src, "USA/Super Metroid (Japan, USA) (En,Ja).sfc")
+        code, out = self.tool("snes", "copy")
+        self.assertEqual(code, 0, out)
+        self.assertIn("To copy: 1 games", out)
+        self.assertEqual(self.names(self.dst), [])
+
+    def test_best_version(self):
+        self.put(self.src, "Europe/Super Mario World (Europe) (Rev 1).sfc")
+        self.put(self.src, "USA/Super Mario World (USA).sfc")
+        self.put(self.src, "USA/Super Mario World (USA) (Virtual Console).sfc")
+        self.put(self.src, "USA/Super Mario World (USA) (Beta).sfc")
+        self.put(self.src, "USA/F-Zero (USA) (Pirate).sfc")
+        self.tool("snes", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), ["Super Mario World (USA).sfc"])
+
+    def test_newest_revision(self):
+        self.put(self.src, "USA/F-Zero (USA).sfc")
+        self.put(self.src, "USA/F-Zero (USA) (Rev 1).sfc")
+        self.tool("snes", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), ["F-Zero (USA) (Rev 1).sfc"])
+
+    def test_region_order(self):
+        self.put(self.src, "Europe/F-Zero (Europe).sfc")
+        self.put(self.src, "USA/F-Zero (USA).sfc")
+        self.tool("snes", "copy", "--apply", "--prefer", "europe,usa")
+        self.assertEqual(self.names(self.dst), ["F-Zero (Europe).sfc"])
+
+    def test_discs_stay_together(self):
+        for d in (1, 2, 3):
+            self.put(self.src, f"USA/Final Fantasy VII (USA) (Disc {d}).chd")
+        self.tool("psx", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), [f"Final Fantasy VII (USA)/Final Fantasy VII (USA) (Disc {d}).chd"
+                                                for d in (1, 2, 3)])
+
+    def test_cue_and_gdi(self):
+        self.put(self.src, "USA/Tekken 3 (USA).cue", b'FILE "Tekken 3 (USA).bin" BINARY\n')
+        self.put(self.src, "USA/Tekken 3 (USA).bin")
+        self.tool("psx", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), ["Tekken 3 (USA)/Tekken 3 (USA).bin", "Tekken 3 (USA)/Tekken 3 (USA).cue"])
+        d = self.root / "dcnas"
+        self.put(d, "USA/Shenmue (USA)/Shenmue (USA).gdi", b'2\n1 0 4 2352 "track01.bin" 0\n2 756 0 2352 track02.raw 0\n')
+        self.put(d, "USA/Shenmue (USA)/track01.bin")
+        self.put(d, "USA/Shenmue (USA)/track02.raw")
+        self.src = d
+        self.tool("dreamcast", "copy", "--apply")
+        self.assertIn("Shenmue (USA)/track02.raw", self.names(self.dst))
+
+    def test_broken_cue_uses_other_version(self):
+        self.put(self.src, "USA/Tekken 3 (USA).cue", b'FILE "gone.bin" BINARY\n')
+        self.put(self.src, "Europe/Tekken 3 (Europe).PBP")
+        self.tool("psx", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), ["Tekken 3 (Europe).PBP"])
+
+    def test_skips_other_name_already_there(self):
+        self.put(self.dst, "Super Probotector - Alien Rebels (Europe).sfc")
+        self.put(self.src, "USA/Contra III - The Alien Wars (USA).sfc")
+        code, out = self.tool("snes", "copy", "--apply")
+        self.assertIn("1 in RomM", out)
+        self.assertEqual(len(self.names(self.dst)), 1)
+
+    def test_no_room_and_rerun(self):
+        self.put(self.src, "USA/F-Zero (USA).sfc", b"x" * 3000)
+        code, out = self.tool("snes", "copy", "--apply", "--max-gb", "0.000001")
+        self.assertIn("1 no room", out)
+        self.tool("snes", "copy", "--apply")
+        code, out = self.tool("snes", "copy", "--apply")
+        self.assertIn("0 copied, 0 failed", out)
+
+    def test_extra(self):
+        self.put(self.src, "USA/My Own Game (USA).sfc")
+        extra = self.put(self.root, "extra.txt", b"My Own Game\n")
+        self.tool("snes", "copy", "--apply", "--extra", str(extra))
+        self.assertEqual(self.names(self.dst), ["My Own Game (USA).sfc"])
+
+    def test_top(self):
+        self.put(self.src, "USA/Ardy Lightfoot (USA).sfc")
+        self.assertIn("To copy: 0", self.tool("snes", "copy")[1])
+        self.assertIn("To copy: 1", self.tool("snes", "copy", "--top", "400")[1])
+        self.assertNotEqual(self.tool("snes", "copy", "--top", "0")[0], 0)
+
+    def test_empty_nas(self):
+        code, out = self.tool("snes", "copy")
+        self.assertNotEqual(code, 0)
+        self.assertIn("mounted", out)
+
+    def test_source_unchanged(self):
+        self.put(self.src, "USA/F-Zero (USA).sfc")
+        before = {p: (self.src / p).read_bytes() for p in self.names(self.src)}
+        self.tool("snes", "copy", "--apply")
+        self.assertEqual(before, {p: (self.src / p).read_bytes() for p in self.names(self.src)})
+
+
+class Prune(Base):
+    def setUp(self):
+        super().setUp()
+        for n in ("Super Metroid (USA).sfc", "Unknown Thing (USA).sfc", "Only Here (USA).sfc", "notes.txt"):
+            self.put(self.dst, n)
+        self.put(self.src, "USA/Unknown Thing (USA).7z")
+
+    def test_preview(self):
+        code, out = self.tool("snes", "prune")
+        self.assertIn("To move out: 1", out)
+        self.assertEqual(len(self.names(self.dst)), 4)
+
+    def test_apply_and_undo(self):
+        before = self.names(self.dst)
+        self.tool("snes", "prune", "--apply")
+        self.assertEqual(self.names(self.dst), ["Only Here (USA).sfc", "Super Metroid (USA).sfc", "notes.txt"])
+        self.tool("snes", "undo")
+        self.assertEqual(len(self.names(self.dst)), 3)
+        self.tool("snes", "undo", "--apply")
+        self.assertEqual(self.names(self.dst), before)
+
+    def test_keep_file(self):
+        keep = self.put(self.root, "keep.txt", b"Unknown Thing\n")
+        self.assertIn("To move out: 0", self.tool("snes", "prune", "--keep", str(keep))[1])
+
+    def test_not_on_nas(self):
+        self.assertIn("To move out: 2", self.tool("snes", "prune", "--not-on-nas")[1])
+
+    def test_folders_and_discs(self):
+        self.put(self.dst, "Final Fantasy VII (USA)/a (Disc 1).chd")
+        self.put(self.dst, "Final Fantasy VIII (USA) (Disc 1).7z")
+        self.put(self.dst, "Boring (USA)/Boring (USA).cue")
+        self.put(self.src, "USA/Boring (USA).chd")
+        self.tool("psx", "prune", "--apply")
+        left = self.names(self.dst)
+        self.assertIn("Final Fantasy VII (USA)/a (Disc 1).chd", left)
+        self.assertIn("Final Fantasy VIII (USA) (Disc 1).7z", left)
+        self.assertNotIn("Boring (USA)/Boring (USA).cue", left)
+
+
+class Folders(Base):
+    def test_found_by_name(self):
+        conf = cli.settings(SYSTEMS["psp"])
+        for n in ("PlayStation", "PlayStation 2", "PlayStation Portable/Games"):
+            (self.root / "Collection/Sony" / n).mkdir(parents=True)
+        for n in ("Nintendo Entertainment System", "Super Nintendo Entertainment System", "Nintendo 64", "GameCube"):
+            (self.root / "Collection/Nintendo" / n).mkdir(parents=True)
+        for n in ("Mega Drive", "Master System", "Game Gear", "Sega Saturn", "Dreamcast", "Mega-CD"):
+            (self.root / "Collection/Sega" / n).mkdir(parents=True)
+        want = {"psp": "Games", "psx": "PlayStation", "ps2": "PlayStation 2", "nes": "Nintendo Entertainment System",
+                "snes": "Super Nintendo Entertainment System", "n64": "Nintendo 64", "gamecube": "GameCube",
+                "megadrive": "Mega Drive", "mastersystem": "Master System", "gamegear": "Game Gear",
+                "saturn": "Sega Saturn", "dreamcast": "Dreamcast"}
+        conf["collection"] = str(self.root / "Collection")
+        for s, folder in want.items():
+            self.assertEqual(cli.find_src(SYSTEMS[s], None, conf).name, folder)
+
+    def test_romm_folder(self):
+        conf = cli.settings(SYSTEMS["megadrive"])
+        conf["romm"] = str(self.dst)
+        self.assertEqual(cli.find_dst(SYSTEMS["megadrive"], None, conf).name, "genesis")
+        (self.dst / "megadrive").mkdir()
+        self.assertEqual(cli.find_dst(SYSTEMS["megadrive"], None, conf).name, "megadrive")
+
+
+class Dos(Base):
+    def test_pack(self):
+        self.put(self.src, "One.pc/DATA.DAT")
+        self.put(self.src, "One.pc/GAME/GAME.EXE")
+        self.put(self.src, "One.pc/dosbox.bat")
+        self.put(self.src, "Two.pc/GAME.EXE")
+        self.put(self.src, "Text.pc/readme.txt")
+        out = self.root / "packed"
+        run(dos.main, ["pack", str(self.src), str(out)])
+        self.assertFalse(out.exists())
+        run(dos.main, ["pack", str(self.src), str(out), "--apply"])
+        self.assertEqual(self.names(out), ["One.zip", "Two.zip"])
+        with zipfile.ZipFile(out / "One.zip") as z:
+            self.assertEqual(z.namelist(), ["One.zip"])
+            with zipfile.ZipFile(io.BytesIO(z.read("One.zip"))) as inner:
+                self.assertIn("AUTOBOOT.DBP", inner.namelist())
+                self.assertIn("GAME/GAME.EXE", inner.namelist())
+        code, text = run(dos.main, ["pack", str(out), str(self.root / "again"), "--apply"])
+        self.assertIn("already packed", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

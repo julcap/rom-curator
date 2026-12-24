@@ -1,0 +1,332 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Soulcalibur
+Shenmue
+Jet Grind Radio | Jet Set Radio
+Sonic Adventure 2
+Sonic Adventure
+Skies of Arcadia
+Crazy Taxi
+Marvel vs. Capcom 2 | Marvel vs. Capcom 2 - New Age of Heroes
+Power Stone 2
+Power Stone
+Resident Evil - Code - Veronica | Resident Evil Code - Veronica
+Phantasy Star Online
+Shenmue II
+Ikaruga
+Rez
+Space Channel 5
+ChuChu Rocket!
+Samba de Amigo
+Virtua Tennis
+Virtua Tennis 2 | Tennis 2K2
+Street Fighter III - 3rd Strike | Street Fighter III - Third Strike
+Capcom vs. SNK 2 - Millionaire Fighting 2001 | Capcom vs. SNK 2
+Capcom vs. SNK
+Marvel vs. Capcom - Clash of Super Heroes
+Dead or Alive 2
+Virtua Fighter 3tb
+House of the Dead 2, The
+Grandia II
+MSR - Metropolis Street Racer | Metropolis Street Racer
+Quake III Arena
+Unreal Tournament
+Crazy Taxi 2
+Ecco the Dolphin - Defender of the Future
+Rayman 2 - The Great Escape
+Tony Hawk's Pro Skater 2
+Tony Hawk's Pro Skater
+Bangai-O
+Garou - Mark of the Wolves | Fatal Fury - Mark of the Wolves
+Project Justice | Project Justice - Rival Schools 2
+Mars Matrix
+Gunbird 2
+Giga Wing
+Giga Wing 2
+Zero Gunner 2
+Border Down
+Under Defeat
+Trizeal
+Psyvariar 2 - The Will to Fabricate | Psyvariar 2
+Cannon Spike
+Cosmic Smash
+Seaman
+Daytona USA 2001 | Daytona USA
+Sega Rally 2 - Sega Rally Championship | Sega Rally 2
+F355 Challenge - Passione Rossa | Ferrari F355 Challenge
+Le Mans 24 Hours | Test Drive Le Mans
+Hydro Thunder
+San Francisco Rush 2049
+Speed Devils
+Re-Volt
+Wacky Races
+Toy Commander
+Fur Fighters
+Bomberman Online
+MDK2
+Soul Reaver - Legacy of Kain | Legacy of Kain - Soul Reaver
+Tomb Raider - The Last Revelation
+Alone in the Dark - The New Nightmare
+Blue Stinger
+Carrier
+D2
+Illbleed
+Resident Evil 2
+Resident Evil 3 - Nemesis
+Dino Crisis
+Headhunter
+Outtrigger
+Confidential Mission
+Silver
+Evolution - The World of Sacred Device
+Evolution 2 - Far Off Promise
+Record of Lodoss War
+Elemental Gimmick Gear
+Time Stalkers
+Sega Bass Fishing
+NBA 2K1
+NBA 2K
+NFL 2K1
+NFL 2K
+NBA 2K2
+Virtua Athlete 2000
+Virtua Striker 2
+Sega GT
+Mr. Driller
+Super Magnetic Neo
+Sonic Shuffle
+King of Fighters, The - Dream Match 1999
+King of Fighters, The - Evolution
+King of Fighters 2002, The
+Last Blade 2, The - Heart of the Samurai | Last Blade 2, The
+Guilty Gear X
+
+# == 101 to 326
+Street Fighter Alpha 3
+Tech Romancer
+JoJo's Bizarre Adventure
+Gauntlet Legends
+Spider-Man
+Star Wars - Episode I - Racer | Star Wars Episode I - Racer
+Worms World Party
+Worms Armageddon
+Typing of the Dead, The
+Dynamite Cop
+Zombie Revenge
+Tom Clancy's Rainbow Six with Eagle Watch Missions | Tom Clancy's Rainbow Six incl. Eagle Watch Missions | Rainbow Six
+4x4 Evo | 4x4 Evolution
+Sega Marine Fishing
+Rippin' Riders | Rippin' Riders Snowboarding
+Slave Zero
+Armada
+Stupid Invaders
+Charge 'n Blast
+Heavy Metal - Geomatrix
+Maken X
+Berserk | Sword of the Berserk - Guts' Rage
+Tokyo Xtreme Racer
+Shadow Man
+Dave Mirra Freestyle BMX
+Bust-A-Move 4
+Grand Theft Auto 2
+Ultimate Fighting Championship
+Ready 2 Rumble Boxing
+Silent Scope
+Phantasy Star Online Ver. 2
+Chicken Run
+18 Wheeler - American Pro Trucker
+Looney Tunes - Space Race
+Mat Hoffman's Pro BMX
+Deep Fighter
+StarLancer
+Street Fighter III - Double Impact
+TrickStyle
+Wetrix+
+Vanishing Point
+Urban Chaos
+Soldier of Fortune
+Star Wars - Episode I - Jedi Power Battles
+Coaster Works
+Tomb Raider Chronicles
+Railroad Tycoon II
+Wild Metal
+4 Wheel Thunder
+AeroWings
+AeroWings 2 - Airstrike
+Ooga Booga
+Sydney 2000
+Psychic Force 2012
+Tokyo Xtreme Racer 2
+ECW Hardcore Revolution
+Frogger 2 - Swampy's Revenge
+PenPen TriIcelon
+MagForce Racing
+AirForce Delta
+Ready 2 Rumble Boxing - Round 2
+Iron Aces
+Hoyle Casino
+Speed Devils - Online Racing
+Super Runabout - San Francisco Edition
+Alien Front Online
+Ms. Pac-Man Maze Madness
+Incoming
+NFL Blitz 2000
+Nightmare Creatures II
+Plasma Sword - Nightmare of Bilstein
+Flag to Flag
+Sports Jam
+Mortal Kombat Gold
+NFL 2K2
+Next Tetris, The - On-Line Edition
+Sega Smash Pack - Volume 1
+Q-bert
+Fighting Force 2
+Army Men - Sarge's Heroes
+UEFA Striker
+Kao the Kangaroo
+Hidden & Dangerous
+KISS Psycho Circus - The Nightmare Child
+Monaco Grand Prix
+ESPN International Track & Field
+Vigilante 8 - 2nd Offense
+Fighting Vipers 2
+Atari Anniversary Edition
+NHL 2K2
+Expendable
+NHL 2K
+Tony Hawk's Skateboarding
+Bang! Gunship Elite
+Striker Pro 2000
+Xtreme Sports
+WWF Attitude
+World Series Baseball 2K2
+F1 World Grand Prix
+Draconus - Cult of the Wyrm
+Omikron - The Nomad Soul
+NBA Showtime - NBA on NBC
+Razor Freestyle Scooter
+POD - Speedzone
+Namco Museum
+NBA Hoopz
+Disney's 102 Dalmatians - Puppies to the Rescue
+South Park - Chef's Luv Shack
+Jeremy McGrath Supercross 2000
+Sonic Adventure 2 - The Trial
+Tom Clancy's Rainbow Six - Rogue Spear + Mission Pack - Urban Operations
+Next Tetris, The
+Caesars Palace 2000 - Millennium Gold Edition
+Roadsters
+TNN Motorsports Hardcore Heat
+NFL Blitz 2001
+Grinch, The
+Walt Disney World Quest - Magical Racing Tour
+Midway's Greatest Arcade Hits - Volume 1
+Conflict Zone
+Evil Dead - Hail to the King
+ECW Anarchy Rulz
+Sega Bass Fishing 2
+Disney's Dinosaur
+Floigan Bros. - Episode 1
+Red Dog - Superior Firepower
+Spec Ops II - Omega Squad
+Surf Rocket Racers
+Suzuki Alstare - Extreme Racing
+Tee Off
+Ring, The - Terror's Realm
+Death Crimson OX
+SnoCross Championship Racing
+Who Wants to Be a Millionaire
+Dragon Riders - Chronicles of Pern
+Maximum Pool
+NCAA College Football 2K2 - Road to the Rose Bowl
+Industrial Spy - Operation Espionage
+Gundam Side Story 0079 - Rise from the Ashes
+Championship Surfer
+WWF Royal Rumble
+Buggy Heat
+Sega Extreme Sports
+Virtua Athlete 2K
+Virtua Striker 2 Ver. 2000.1
+Spirit of Speed 1937
+Dreamon Volume 10
+Nomad Soul, The
+Disney's Donald Duck - Goin' Quackers
+Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue!
+Centipede
+Evil Twin - Cyprien's Chronicles
+Reel Fishing + Wild
+Cyber Troopers - Virtual-On - Oratorio Tangram
+Midway's Greatest Arcade Hits - Volume 2
+Prince of Persia - Arabian Nights
+Seventh Cross Evolution
+Sonic Adventure - Limited Edition
+Who Wants to Beat Up a Millionaire
+Soul Fighter
+Stunt GP
+Aqua GT
+Deadly Skies
+Disney's Donald Duck - Quack Attack
+Dragons Blood
+Dreamon Collection 2
+Dreamon Collection 3
+Dreamon Collection 4
+Dreamon Volume 1
+Dreamon Volume 11
+Dreamon Volume 12
+Dreamon Volume 13
+Dreamon Volume 14
+Dreamon Volume 15
+Dreamon Volume 16
+Dreamon Volume 17
+Dreamon Volume 18
+Dreamon Volume 19
+Dreamon Volume 2
+Dreamon Volume 20
+Dreamon Volume 21
+Dreamon Volume 22
+Dreamon Volume 3
+Dreamon Volume 4
+Dreamon Volume 5
+Dreamon Volume 6
+Dreamon Volume 7
+Dreamon Volume 8
+Dreamon Volume 9
+Ducati World
+European Super League
+Exhibition of Speed
+Freestyle Scooter
+GK - Giant Killers
+Jimmy White's 2 - Cueball
+Millennium Soldier - Expendable
+MoHo
+POD 2 - Multiplayer Online
+PenPen
+Planet Ring
+Racing Simulation - Monaco Grand Prix
+Racing Simulation 2 - Monaco Grand Prix On-Line
+Snow Surfers
+Tokyo Highway Challenge
+Tokyo Highway Challenge 2
+Toy Racer
+World Series Baseball 2K1
+Max Steel - Covert Missions
+MTV Sports - Skateboarding featuring Andy Macdonald
+South Park Rally
+Ducati World - Racing Challenge
+Disney-Pixar Buzz Lightyear of Star Command
+F1 World Grand Prix for Dreamcast
+F1 World Grand Prix II for Dreamcast
+UEFA Dream Soccer
+F1 Racing Championship
+NFL Quarterback Club 2000
+90 Minutes - Sega Championship Football
+Pro Pinball Trilogy
+Sega Worldwide Soccer 2000
+Sega Worldwide Soccer 2000 - Euro Edition
+V-Rally 2 - Expert Edition
+Virtua Tennis - Sega Professional Tennis
+Virtua Tennis 2 - Sega Professional Tennis
+NFL QB Club 2001
+ESPN NBA 2Night

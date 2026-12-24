@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Sonic The Hedgehog 2
+Sonic The Hedgehog
+Streets of Rage 2 | Streets of Rage II
+Sonic The Hedgehog 3
+Sonic & Knuckles
+Gunstar Heroes
+Phantasy Star IV | Phantasy Star IV - The End of the Millennium
+Shining Force II
+Shining Force
+Golden Axe
+Streets of Rage
+Comix Zone
+Castlevania - Bloodlines | Castlevania - The New Generation
+Contra - Hard Corps | Probotector
+Aladdin | Disney's Aladdin
+Shinobi III - Return of the Ninja Master
+Revenge of Shinobi, The
+Rocket Knight Adventures
+Ristar
+Beyond Oasis | Story of Thor, The
+Landstalker | Landstalker - The Treasures of King Nole
+Earthworm Jim
+Earthworm Jim 2
+ToeJam & Earl
+Street Fighter II' - Special Champion Edition
+Super Street Fighter II
+Mortal Kombat II
+Mortal Kombat
+Ultimate Mortal Kombat 3
+Ecco the Dolphin
+Ecco - The Tides of Time
+Dynamite Headdy
+Vectorman
+Vectorman 2
+Alien Soldier
+Phantasy Star II
+Phantasy Star III - Generations of Doom
+Thunder Force IV | Lightening Force - Quest for the Darkstar
+Thunder Force III
+MUSHA - Metallic Uniframe Super Hybrid Armor | M.U.S.H.A. | Musha Aleste
+Road Rash
+Road Rash II
+Road Rash 3
+NBA Jam - Tournament Edition
+NBA Jam
+NHL '94 | NHL 94
+FIFA International Soccer
+Lion King, The
+Castle of Illusion Starring Mickey Mouse
+World of Illusion Starring Mickey Mouse and Donald Duck
+QuackShot Starring Donald Duck
+Mickey Mania - The Timeless Adventures of Mickey Mouse
+Golden Axe II
+Golden Axe III
+Streets of Rage 3
+Altered Beast
+Ghouls'n Ghosts
+Strider
+Shadow Dancer - The Secret of Shinobi
+Teenage Mutant Ninja Turtles - The Hyperstone Heist | Teenage Mutant Hero Turtles - The Hyperstone Heist
+Sonic Spinball | Sonic The Hedgehog Spinball
+Dr. Robotnik's Mean Bean Machine
+Sonic 3D Blast | Sonic 3D Blast - Flickies' Island
+Flashback - The Quest for Identity | Flashback
+Another World | Out of This World
+Prince of Persia
+Lemmings
+Micro Machines
+Micro Machines 2 - Turbo Tournament
+Micro Machines - Turbo Tournament 96
+Cannon Fodder
+Mega Bomberman
+Columns
+Wonder Boy in Monster World
+Monster World IV
+Light Crusader
+Pulseman
+Alisia Dragoon
+Eternal Champions
+General Chaos
+Zombies Ate My Neighbors | Zombies
+Boogerman - A Pick and Flick Adventure
+James Pond II - Codename Robocod | James Pond II
+Skitchin' | Skitchin
+Outrun | OutRun
+OutRunners
+Super Hang-On
+Virtua Racing
+Super Monaco GP
+Desert Strike - Return to the Gulf
+Jungle Strike
+Urban Strike
+Kid Chameleon
+Rolling Thunder 2
+ESWAT - City under Siege
+Alien 3
+Gargoyles
+Jurassic Park
+X-Men 2 - Clone Wars
+X-Men
+
+# == 101 to 400
+Spider-Man vs. the Kingpin | Spider-Man
+Batman Returns
+Rainbow Islands - Extra
+Chakan
+Decap Attack | Decapattack
+Mega Turrican
+Tiny Toon Adventures - Buster's Hidden Treasure
+Theme Park
+Dune - The Battle for Arrakis | Dune II - Battle for Arrakis
+Warsong
+Herzog Zwei
+Sensible Soccer
+International Superstar Soccer Deluxe
+Puggsy
+Mr. Nutz
+Cool Spot
+Marvel Land
+Bonanza Bros.
+Alien Storm
+Mortal Kombat 3
+Virtua Fighter 2
+Samurai Shodown
+Fatal Fury
+Fatal Fury 2
+Teenage Mutant Ninja Turtles - Tournament Fighters
+Lost Vikings, The
+Rock n' Roll Racing
+Mercs
+Forgotten Worlds
+Gaiares
+Gynoug | Wings of Wor
+Eliminate Down
+Sagaia | Darius II
+Raiden Trad
+Truxton
+Fire Shark
+Hellfire
+Zero Wing
+Grind Stormer
+Sol-Deace
+Arrow Flash
+Bio-Hazard Battle
+Air Buster
+Granada
+Elemental Master
+Trouble Shooter
+Panorama Cotton
+Thunder Fox
+Valis III
+Valis
+El Viento
+Earnest Evans
+Exile
+Traysia
+Ys III
+Sword of Vermilion
+Shining in the Darkness
+Rings of Power
+Might and Magic - Gates to Another World | Might and Magic II
+Pirates! Gold
+Starflight
+Crusader of Centy | Soleil
+Wonder Boy III - Monster Lair
+Alex Kidd in the Enchanted Castle
+ToeJam & Earl in Panic on Funkotron
+Bubsy in Claws Encounters of the Furred Kind
+Bubsy II
+Aero the Acro-Bat
+Zero the Kamikaze Squirrel
+Socket
+Greendog - The Beached Surfer Dude!
+Ooze, The
+Garfield - Caught in the Act
+Taz-Mania
+Tiny Toon Adventures - ACME All-Stars
+Animaniacs
+Jungle Book, The
+Pinocchio
+Toy Story
+Maui Mallard | Donald in Maui Mallard
+Pocahontas
+Bonkers
+TaleSpin
+Ariel the Little Mermaid
+Fantasia
+Sparkster
+Batman
+Batman - Revenge of the Joker
+Adventures of Batman & Robin, The
+Batman Forever
+Justice League Task Force
+Death and Return of Superman, The
+Captain America and the Avengers
+Spider-Man and Venom - Maximum Carnage
+Venom - Spider-Man - Separation Anxiety
+Incredible Hulk, The
+Jurassic Park - Rampage Edition
+Lost World, The - Jurassic Park
+RoboCop versus The Terminator
+Terminator, The
+Terminator 2 - The Arcade Game | T2 - The Arcade Game
+Lethal Enforcers
+Lethal Enforcers II - Gun Fighters
+Predator 2
+Mighty Morphin Power Rangers
+Mighty Morphin Power Rangers - The Movie
+Ghostbusters
+Moonwalker | Michael Jackson's Moonwalker
+Dick Tracy
+Home Alone
+Asterix and the Great Rescue
+Asterix and the Power of the Gods
+Smurfs, The
+Tintin in Tibet | Tintin au Tibet
+Cosmic Spacehead
+Fantastic Dizzy
+Mega-Lo-Mania
+Populous
+Syndicate
+PowerMonger | Powermonger
+Lemmings 2 - The Tribes
+Humans, The
+Krusty's Super Fun House
+Pitfall - The Mayan Adventure
+Chuck Rock
+Chuck Rock II - Son of Chuck
+Bloodshot | Battle Frenzy
+Zero Tolerance
+Sub-Terrania
+Red Zone
+Mutant League Football
+Mutant League Hockey
+Mega Man - The Wily Wars | Rockman Mega World
+Paperboy
+Paperboy 2
+Marble Madness
+Ms. Pac-Man
+Pac-Man 2 - The New Adventures
+Pac-Attack | Pac-Panic
+Tetris
+Columns III
+Puyo Puyo
+Puyo Puyo Tsuu
+Klax
+Super Fantasy Zone
+Space Harrier II
+After Burner II
+G-LOC - Air Battle
+Galaxy Force II
+Thunder Blade | Super Thunder Blade
+Super Monaco GP II | Ayrton Senna's Super Monaco GP II
+F-22 Interceptor
+LHX Attack Chopper
+Combat Cars
+Lotus Turbo Challenge
+Lotus II
+Hard Drivin'
+Race Drivin'
+Micro Machines Military
+Newman Haas IndyCar Featuring Nigel Mansell
+F1 | F1 - World Championship Edition
+NBA Live 95
+NBA Showdown '94
+Barkley Shut Up and Jam!
+NHL Hockey
+NHL '95
+NHL 96
+Madden NFL '94
+John Madden Football
+John Madden Football '92
+FIFA Soccer 95
+FIFA Soccer 96
+Ultimate Soccer
+Pete Sampras Tennis
+PGA Tour Golf II
+World Series Baseball
+WWF Royal Rumble
+WWF Raw
+WWF Super WrestleMania
+WWF WrestleMania - The Arcade Game
+Greatest Heavyweights
+Evander Holyfield's 'Real Deal' Boxing
+Shaq Fu
+ClayFighter
+Primal Rage
+Weaponlord
+Two Crude Dudes
+Final Zone
+Shadow of the Beast
+Shadow of the Beast II
+Heavy Nova
+Vapor Trail
+Verytex
+Undead Line
+Mystic Defender
+DJ Boy
+Last Battle
+Toki - Going Ape Spit
+Atomic Robo-Kid
+Midnight Resistance
+Ranger-X
+Gain Ground
+Crack Down
+X-Perts
+Triple Play 96
+Demolition Man
+Judge Dredd
+True Lies
+Cutthroat Island
+Scooby Doo Mystery
+Beavis and Butt-Head | MTV's Beavis and Butt-Head
+Simpsons, The - Bart vs. the Space Mutants
+Wayne's World
+Normy's Beach Babe-O-Rama
+Radical Rex
+Risky Woods
+Wiz 'n' Liz
+Wolverine - Adamantium Rage
+Zool
+Dragon - The Bruce Lee Story
+Dragon's Fury
+Dragon's Revenge
+Psycho Pinball
+Crue Ball
+Rambo III
+Worms
+Fantasy Zone
+Frogger
+Jewel Master
+Battletoads
+Joe & Mac
+Dynamite Duke
+Phelios
+Sunset Riders
+World Class Leader Board
+Zool - Ninja of the 'Nth' Dimension
+Tecmo Super Bowl
+Advanced Busterhawk Gley Lancer
+Burning Force
+California Games
+Flintstones, The
+Pac-Mania
+Splatterhouse 2
+Super Smash T.V.
+Ultracore
+Arcus Odyssey
+F-22 Interceptor - Advanced Tactical Fighter
+Gods
+Immortal, The
+King of the Monsters
+McDonald's Treasure Land Adventure
+Mig-29 Fighter Pilot
+Olympic Gold
+OutRun 2019
+Side Pocket
+Speedball 2
+Spider-Man - X-Men - Arcade's Revenge
+Super Hydlide
+Sword of Sodan
+Tinhead
+Shadowrun
+Monopoly
+Art Alive
+Beast Wrestler
+Chiki Chiki Boys
+Darius - Extra Version
+Dino Land
+Mad Stalker - Full Metal Forth
+P-47 II MD
+Puzzle & Action - Ichidanto-R
+Quad Challenge
+Second Samurai
+Sonic & Knuckles + Sonic The Hedgehog
+Speedball 2 - Brutal Deluxe
+Splatterhouse 3
+Star Mobile
+Steel Talons
+Stone Protectors
+Syd of Valis
+Winter Challenge
+Xenon 2 - Megablast
+Punisher, The
+Body Count
+Duke Nukem 3D
+Arcade Legends Sega Mega Drive
+Arcade Legends Street Fighter II' - Special Champion Edition
+Beastball
+Blockout
+Cascade
+Cyberball
+Darius
+Foreman for Real
+Hoops Shut Up and Jam 2
+Hoops Shut Up and Jam!
+Jim Power - The Lost Dimension in 3D
+Pit-Fighter
+Ren & Stimpy Show Presents, The - Stimpy's Invention
+Sanrin San-chan - Spatter
+Sonic & Knuckles + Sonic The Hedgehog 2
+Sonic & Knuckles + Sonic The Hedgehog 2 + Sonic The Hedgehog 3

@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+God of War - Chains of Olympus
+God of War - Ghost of Sparta
+Metal Gear Solid - Peace Walker
+Crisis Core - Final Fantasy VII
+Lumines - Puzzle Fusion | Lumines
+Grand Theft Auto - Vice City Stories
+Grand Theft Auto - Liberty City Stories
+Monster Hunter Freedom Unite | Monster Hunter Portable 2nd G
+Persona 3 Portable | Shin Megami Tensei - Persona 3 Portable
+Patapon
+Daxter
+WipEout Pulse
+WipEout Pure
+Final Fantasy Tactics - The War of the Lions
+Castlevania - The Dracula X Chronicles
+LocoRoco
+Tactics Ogre - Let Us Cling Together
+Kingdom Hearts - Birth by Sleep
+Tekken 6
+Tekken - Dark Resurrection
+Burnout Legends
+Ridge Racer
+Gran Turismo
+Jeanne d'Arc
+Legend of Heroes - Trails in the Sky
+Soulcalibur - Broken Destiny
+Patapon 2
+Patapon 3
+LocoRoco 2
+Lumines II
+Valkyria Chronicles II
+Dissidia - Final Fantasy
+Dissidia 012 - Duodecim Final Fantasy | Dissidia 012 Final Fantasy | Dissidia 012 - Final Fantasy | Dissidia 012 [Duodecim] - Final Fantasy
+Final Fantasy IV - The Complete Collection | Final Fantasy IV - Complete Collection
+Final Fantasy | Final Fantasy - Anniversary Edition
+Final Fantasy II | Final Fantasy II - Anniversary Edition
+Final Fantasy Type-0 | Final Fantasy Reishiki
+Star Ocean - Second Evolution
+Star Ocean - First Departure
+Valkyrie Profile - Lenneth
+Persona | Shin Megami Tensei - Persona
+Persona 2 - Innocent Sin | Shin Megami Tensei - Persona 2 - Innocent Sin
+Lunar - Silver Star Harmony
+Ys Seven
+Ys - The Oath in Felghana
+Ys I & II Chronicles
+Disgaea - Afternoon of Darkness
+Disgaea 2 - Dark Hero Days
+Phantasy Star Portable 2
+Phantasy Star Portable
+Half-Minute Hero
+Wild Arms XF
+God Eater Burst | Gods Eater Burst
+Metal Gear Solid - Portable Ops | Metal Gear Solid - Portable Ops Plus
+Metal Gear Acid | Metal Gear Ac!d
+Metal Gear Acid 2 | Metal Gear Ac!d 2
+Syphon Filter - Dark Mirror
+Syphon Filter - Logan's Shadow
+Killzone - Liberation
+Resistance - Retribution
+MotorStorm - Arctic Edge
+Ratchet & Clank - Size Matters
+Secret Agent Clank
+Jak and Daxter - The Lost Frontier
+MediEvil - Resurrection
+Ape Escape - On the Loose | Ape Escape P
+Silent Hill - Origins | Silent Hill Zero
+Silent Hill - Shattered Memories
+Tomb Raider - Legend | Lara Croft Tomb Raider - Legend
+Tomb Raider - Anniversary | Lara Croft Tomb Raider - Anniversary
+Mega Man - Powered Up | Rockman Rockman
+Mega Man - Maverick Hunter X | Irregular Hunter X
+Ultimate Ghosts 'n Goblins | Goku Makaimura
+Gradius Collection | Gradius Portable
+Parodius Portable
+Street Fighter Alpha 3 MAX | Street Fighter Zero 3 Double Upper
+Darkstalkers Chronicle - The Chaos Tower | Vampire Chronicle - The Chaos Tower
+Guilty Gear XX Accent Core Plus
+BlazBlue - Continuum Shift II
+King of Fighters Collection - The Orochi Saga
+Metal Slug Anthology | Metal Slug Complete
+Metal Slug XX
+Capcom Classics Collection Remixed
+Namco Museum Battle Collection
+Sega Genesis Collection | Sega Mega Drive Collection
+OutRun 2006 - Coast 2 Coast
+Ridge Racer 2 | Ridge Racers 2
+Burnout Dominator
+Midnight Club 3 - DUB Edition
+Everybody's Golf | Hot Shots Golf - Open Tee
+Everybody's Golf 2 | Hot Shots Golf - Open Tee 2
+Everybody's Tennis | Hot Shots Tennis - Get a Grip
+Virtua Tennis 3
+Star Wars - Battlefront II
+Pursuit Force
+Prinny - Can I Really Be the Hero | Prinny - Can I Really Be the Hero! | Prinny - Can I Really Be the Hero?
+Puzzle Quest - Challenge of the Warlords
+Echochrome
+Crush
+Gitaroo Man Lives!
+
+# == 101 to 400
+LEGO Star Wars II - The Original Trilogy
+Lemmings
+LittleBigPlanet
+Medal of Honor - Heroes
+Spider-Man 2
+Need for Speed - Most Wanted - 5-1-0
+Need for Speed - Carbon - Own the City
+Grand Theft Auto - Chinatown Wars
+Medal of Honor - Heroes 2
+Ace Combat X - Skies of Deception
+LEGO Indiana Jones - The Original Adventures
+Need for Speed - Underground Rivals
+Star Wars - The Force Unleashed
+Star Wars - Battlefront - Renegade Squadron
+Sims 2, The
+Monster Hunter Freedom 2
+Simpsons Game, The
+SOCOM - U.S. Navy SEALs - Fireteam Bravo
+Call of Duty - Roads to Victory
+Tony Hawk's Underground 2 Remix
+Assassin's Creed - Bloodlines
+SOCOM - U.S. Navy SEALs - Fireteam Bravo 2
+LEGO Harry Potter - Years 1-4
+Sonic Rivals
+Untold Legends - Brotherhood of the Blade
+Need for Speed - Shift
+Sims 2, The - Pets
+Need for Speed - ProStreet
+Need for Speed - Undercover
+Marvel - Ultimate Alliance
+Coded Arms
+Sonic Rivals 2
+Warriors, The
+Twisted Metal - Head-On
+Fight Night Round 3
+Worms - Open Warfare 2
+MX vs. ATV Untamed
+Crash of the Titans
+Madden NFL 06
+FIFA Soccer 09
+Invizimals
+ModNation Racers
+X-Men Legends II - Rise of Apocalypse
+SOCOM - U.S. Navy SEALs - Fireteam Bravo 3
+3rd Birthday, The
+Transformers - The Game
+WWE SmackDown vs. Raw 2007
+Rock Band Unplugged
+Worms - Open Warfare
+FIFA Soccer 08
+FIFA Soccer 10
+PaRappa the Rapper
+Sims 2, The - Castaway
+NBA Live 06
+Mortal Kombat - Unchained
+Tony Hawk's Project 8
+ATV Offroad Fury - Blazin' Trails
+FIFA Soccer 07
+ATV Offroad Fury Pro
+Dragon Ball Z - Shin Budokai
+SSX on Tour
+Juiced - Eliminator
+WWE SmackDown vs. Raw 2008
+Crazy Taxi - Fare Wars
+WWE SmackDown vs. Raw 2006
+Madden NFL 08
+Tom Clancy's Rainbow Six - Vegas
+LEGO Star Wars III - The Clone Wars
+FIFA Soccer 11
+Iron Man
+Harry Potter and the Goblet of Fire
+Monster Hunter Freedom
+Ben 10 - Alien Force - Vilgax Attacks
+Sid Meier's Pirates!
+Buzz! Master Quiz
+Star Wars - Battlefront - Elite Squadron
+Crash Tag Team Racing
+Manhunt 2
+FlatOut - Head On
+Bomberman
+Yu-Gi-Oh! 5D's - Tag Force 4
+Tales of the World - Radiant Mythology
+Juiced 2 - Hot Import Nights
+Tom Clancy's Ghost Recon - Advanced Warfighter 2
+LEGO Indiana Jones 2 - The Adventure Continues
+Madden NFL 07
+Capcom Classics Collection Reloaded
+Harry Potter and the Order of the Phoenix
+Winning Eleven - Pro Evolution Soccer 2007
+Madden NFL 09
+Virtua Tennis - World Tour
+Gangs of London
+Every Extend Extra
+WWE SmackDown vs. Raw 2009
+Pursuit Force - Extreme Justice
+Tiger Woods PGA Tour 06
+Guilty Gear Judgment
+Thrillville - Off the Rails
+Ben 10 - Protector of Earth
+Tiger Woods PGA Tour 07
+World Tour Soccer
+Naruto - Ultimate Ninja Heroes
+Space Invaders Extreme
+WWE SmackDown vs. Raw 2010
+Pirates of the Caribbean - Dead Man's Chest
+Brothers in Arms - D-Day
+Prince of Persia - The Forgotten Sands
+NBA Live 08
+Field Commander
+Thrillville
+Dungeon Siege - Throne of Agony
+Madden NFL 10
+Tiger Woods PGA Tour 08
+Army of Two - The 40th Day
+Marvel Nemesis - Rise of the Imperfects
+Myst
+NBA Live 07
+GripShift
+Infected
+IL-2 Sturmovik - Birds of Prey
+Spider-Man 3
+Star Wars - The Clone Wars - Republic Heroes
+Harry Potter and the Half-Blood Prince
+Tom Clancy's EndWar
+Tiger Woods PGA Tour 10
+Yu-Gi-Oh! GX - Tag Force 2
+Me & My Katamari
+Crash - Mind over Mutant
+Dynasty Warriors
+Jackass - The Game
+Ben 10 - Alien Force
+Con, The
+Michael Jackson - The Experience
+Lord of the Rings, The - Tactics
+300 - March to Glory
+Naruto Shippuden - Ultimate Ninja Impact
+NBA Live 09
+2010 FIFA World Cup South Africa
+Shaun White Snowboarding
+Def Jam - Fight for NY - The Takeover
+Death Jr.
+NBA Street Showdown
+Scarface - Money. Power. Respect.
+Dragon Ball Z - Shin Budokai - Another Road
+Warhammer 40,000 - Squad Command
+PixelJunk Monsters - Deluxe
+Beaterator
+Naruto - Ultimate Ninja Heroes 2 - The Phantom Fortress
+Exit
+LEGO Harry Potter - Years 5-7
+Tom Clancy's Splinter Cell - Essentials
+Mercury Meltdown
+NBA Live 10
+Naruto Shippuden - Ultimate Ninja Heroes 3
+Gun Showdown
+Dead Head Fred
+Prince of Persia - Rival Swords
+Star Wars - Lethal Alliance
+Dante's Inferno
+Harvest Moon - Hero of Leaf Valley
+Valhalla Knights
+Midway Arcade Treasures - Extended Play
+Fat Princess - Fistful of Cake
+Marvel Super Hero Squad
+Activision Hits Remixed
+Justice League Heroes
+Go! Sudoku
+NFL Street 2 - Unleashed
+Pac-Man World 3
+UEFA Champions League 2006-2007
+Transformers - Revenge of the Fallen
+Carol Vorderman's Sudoku
+Tokobot
+UFC Undisputed 2010
+Archer Maclean's Mercury
+Prince of Persia - Revelations
+Dynasty Warriors - Strikeforce
+Eragon
+MLB 06 - The Show
+Ace Combat - Joint Assault
+Rengoku - The Tower of Purgatory
+Chessmaster - The Art of Learning
+Golden Compass, The
+Frogger - Helmet Chaos
+Kingdom of Paradise
+What Did I Do to Deserve This, My Lord! 2
+PQ - Practical Intelligence Quotient
+Innocent Life - A Futuristic Harvest Moon
+Spider-Man - Friend or Foe
+Bust-A-Move - Deluxe
+Adventures to Go!
+Sega Rally Revo
+Dungeons & Dragons - Tactics
+Metal Gear Solid - Digital Graphic Novel
+Hammerin' Hero
+Aliens vs. Predator - Requiem
+Dead or Alive - Paradise
+Marvel - Ultimate Alliance 2
+PoPoLoCrois
+Naruto Shippuden - Kizuna Drive
+Tenchu - Shadow Assassins
+Open Season
+NCAA Football 07
+Warriors Orochi
+Iron Man 2
+MTX Mototrax
+X-Men Origins - Wolverine
+UEFA Euro 2008 - Austria-Switzerland
+NHL 07
+Pipe Mania
+MLB 07 - The Show
+TMNT
+Bomberman Land
+MX vs. ATV Reflex
+Cloudy with a Chance of Meatballs
+Coded Arms - Contagion
+Indiana Jones and the Staff of Kings
+WWE SmackDown vs. Raw 2011
+Scrabble
+My Spanish Coach
+Lord of Arcana
+Valhalla Knights 2
+Fate-Extra
+EyePet
+Taito Legends Power-Up
+Yu-Gi-Oh! 5D's - Tag Force 5
+Samurai Warriors - State of War
+Death Jr. II - Root of Evil
+Viewtiful Joe - Red Hot Rumble
+Ape Escape Academy
+Ben 10 - Ultimate Alien - Cosmic Destruction
+Crimson Gem Saga
+Chili Con Carnage
+Invizimals - Shadow Zone
+Hannah Montana - Rock Out the Show
+NFL Street 3
+Undead Knights
+PES 2009 - Pro Evolution Soccer
+Hustle, The - Detroit Streets
+Mytran Wars
+Puzzle Challenge - Crosswords and More!
+SNK Arcade Classics Vol. 1
+Warriors of the Lost Empire
+Harvey Birdman - Attorney at Law
+Brave Story - New Traveler
+Tiger Woods PGA Tour
+Driver 76
+Frantix
+Tom Clancy's Ghost Recon - Predator
+Dungeon Maker II - The Hidden War
+Monster Jam - Urban Assault
+Gladiator Begins
+Bounty Hounds
+Dirt 2
+Obscure - The Aftermath
+Ghost Rider
+Hot Wheels - Ultimate Racing
+Generation of Chaos
+MLB 09 - The Show
+Bigs, The
+F1 2009
+Ghost in the Shell - Stand Alone Complex
+Neopets - Petpet Adventures - The Wand of Wishing
+Ultimate Board Game Collection
+Lord of the Rings, The - Aragorn's Quest
+Diner Dash - Sizzle & Serve
+Riviera - The Promised Land
+Blade Dancer - Lineage of Light
+Race Driver 2006
+Alien Syndrome
+Naruto Shippuden - Legends - Akatsuki Rising
+Shadow of Destiny
+Yu-Gi-Oh! GX - Tag Force
+Split-Second
+MLB
+Tiger Woods PGA Tour 09
+Astonishia Story
+Warriors Orochi 2
+Downstream Panic!
+Harvest Moon - Boy & Girl
+Micro Machines V4
+Atari Classics Evolved
+Rengoku II - The Stairway to H.E.A.V.E.N.
+Hot Brain
+Dead to Rights - Reckoning
+Scooby-Doo! Who's Watching Who
+Xiaolin Showdown
+Ultimate Block Party
+G.I. Joe - The Rise of Cobra
+R-Type Command
+Godfather, The - Mob Wars
+DJ Max Portable 3
+Bigs 2, The
+Cube
+Surf's Up
+Dynasty Warriors Vol. 2
+NCAA Football 10
+Star Trek - Tactical Assault
+Kenka Bancho - Badass Rumble
+Hard Rock Casino

@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Legend of Zelda, The - The Wind Waker
+Super Smash Bros. Melee | Super Smash Bros. - Melee
+Metroid Prime
+Resident Evil 4
+Super Mario Sunshine
+Mario Kart - Double Dash!!
+Legend of Zelda, The - Twilight Princess
+Paper Mario - The Thousand-Year Door
+Pikmin
+Pikmin 2
+Luigi's Mansion
+F-Zero GX
+Animal Crossing
+Eternal Darkness - Sanity's Requiem
+Metroid Prime 2 - Echoes
+Viewtiful Joe
+Tales of Symphonia
+Fire Emblem - Path of Radiance
+Skies of Arcadia Legends | Skies of Arcadia - Legends
+Soulcalibur II
+Metal Gear Solid - The Twin Snakes
+Resident Evil
+Resident Evil 0 | Resident Evil Zero
+Star Wars Rogue Squadron II - Rogue Leader | Star Wars - Rogue Squadron II - Rogue Leader
+Super Monkey Ball
+Super Monkey Ball 2
+Mario Power Tennis
+Mario Golf - Toadstool Tour
+Mario Party 4
+Mario Party 5
+Mario Party 6
+Mario Party 7
+Super Mario Strikers | Mario Smash Football
+Wave Race - Blue Storm
+1080 Avalanche | 1080 - Avalanche
+Kirby Air Ride
+Star Fox Adventures
+Star Fox - Assault | Star Fox Assault
+Donkey Konga
+Donkey Kong - Jungle Beat | Donkey Kong Jungle Beat
+WarioWare, Inc. - Mega Party Game$!
+Wario World
+Pokemon Colosseum
+Pokemon XD - Gale of Darkness
+Pokemon Channel
+Pokemon Box - Ruby & Sapphire
+Sonic Adventure 2 - Battle | Sonic Adventure 2 Battle
+Sonic Adventure DX - Director's Cut
+Sonic Heroes
+Sonic Mega Collection
+Sonic Gems Collection
+Shadow the Hedgehog
+Sonic Riders
+Ikaruga
+Legend of Zelda, The - Four Swords Adventures
+Legend of Zelda, The - Collector's Edition
+Legend of Zelda, The - Ocarina of Time & Master Quest
+Killer7
+Prince of Persia - The Sands of Time
+Beyond Good & Evil
+TimeSplitters 2
+TimeSplitters - Future Perfect
+Burnout 2 - Point of Impact
+Burnout
+Need for Speed - Underground
+Need for Speed - Most Wanted
+SSX 3
+SSX Tricky
+Tony Hawk's Pro Skater 3
+Tony Hawk's Pro Skater 4
+Tony Hawk's Underground
+Harvest Moon - A Wonderful Life
+Harvest Moon - Another Wonderful Life
+Baten Kaitos - Eternal Wings and the Lost Ocean
+Baten Kaitos Origins
+Final Fantasy Crystal Chronicles | Final Fantasy - Crystal Chronicles
+Phantasy Star Online Episode I & II | Phantasy Star Online - Episode I & II
+Geist
+Battalion Wars
+Chibi-Robo! | Chibi-Robo
+Odama
+Viewtiful Joe 2
+Billy Hatcher and the Giant Egg
+Capcom vs. SNK 2 EO | Capcom vs. SNK 2 EO - Millionaire Fighting 2001
+Naruto - Clash of Ninja 2
+Dragon Ball Z - Budokai
+Dragon Ball Z - Budokai 2
+Simpsons, The - Hit & Run
+Simpsons, The - Road Rage
+Nickelodeon SpongeBob SquarePants - Battle for Bikini Bottom | SpongeBob SquarePants - Battle for Bikini Bottom
+Hitman 2 - Silent Assassin
+Splinter Cell | Tom Clancy's Splinter Cell
+Star Wars Rogue Squadron III - Rebel Strike | Star Wars - Rogue Squadron III - Rebel Strike
+Lord of the Rings, The - The Return of the King
+Spider-Man 2
+Ultimate Spider-Man
+Crazy Taxi
+Bomberman Generation
+Mega Man X Collection
+Mega Man Anniversary Collection
+
+# == 101 to 400
+Dance Dance Revolution - Mario Mix
+Gun
+Resident Evil 2
+Resident Evil 3 - Nemesis
+Rayman 3 - Hoodlum Havoc
+LEGO Star Wars II - The Original Trilogy
+LEGO Star Wars - The Video Game
+Wallace & Gromit in Project Zoo
+Need for Speed - Underground 2
+Medal of Honor - Frontline
+Harry Potter and the Chamber of Secrets
+Lord of the Rings, The - The Two Towers
+Crash Bandicoot - The Wrath of Cortex
+Shrek 2
+Sims, The
+Sims, The - Bustin' Out
+Medal of Honor - Rising Sun
+Mortal Kombat - Deadly Alliance
+X-Men Legends
+Enter the Matrix
+Need for Speed - Hot Pursuit 2
+Tony Hawk's American Wasteland
+Godzilla - Destroy All Monsters Melee
+Need for Speed - Carbon
+Call of Duty 2 - Big Red One
+Madden NFL 2005
+Urbz, The - Sims in the City
+Star Wars - The Clone Wars
+Sims 2, The
+Prince of Persia - Warrior Within
+Madden NFL 2004
+Tak and the Power of Juju
+Harry Potter - Quidditch World Cup
+Call of Duty - Finest Hour
+Star Wars - Bounty Hunter
+Madden NFL 06
+Def Jam - Vendetta
+Prince of Persia - The Two Thrones
+Teenage Mutant Ninja Turtles
+Spyro - Enter the Dragonfly
+Lord of the Rings, The - The Third Age
+Medal of Honor - European Assault
+Harry Potter and the Goblet of Fire
+Mario Superstar Baseball
+Def Jam - Fight for NY
+NBA Street Vol. 2
+Chronicles of Narnia, The - The Lion, the Witch and the Wardrobe
+Sims 2, The - Pets
+Turok - Evolution
+Madden NFL 2003
+Dave Mirra Freestyle BMX 2
+Fight Night Round 2
+Donkey Konga 2
+Naruto - Clash of Ninja
+X-Men Legends II - Rise of Apocalypse
+NBA Live 2005
+Pac-Man World 2
+Hulk
+Tony Hawk's Underground 2
+SpyHunter
+WWE Day of Reckoning
+Crash Nitro Kart
+Batman - Vengeance
+SSX on Tour
+Madden NFL 07
+Madden NFL 2002
+NBA Live 06
+GoldenEye - Rogue Agent
+NFL Street
+Bratz - Rock Angelz
+True Crime - New York City
+NBA Street
+True Crime - Streets of LA
+Scooby-Doo! Night of 100 Frights
+Harry Potter and the Prisoner of Azkaban
+Lemony Snicket's A Series of Unfortunate Events
+Spyro - A Hero's Tail
+Star Wars - Jedi Knight II - Jedi Outcast
+Fantastic 4
+NBA Street V3
+Ty the Tasmanian Tiger
+Ice Age 2 - The Meltdown
+Incredible Hulk, The - Ultimate Destruction
+Freedom Fighters
+ATV - Quad Power Racing 2
+NBA Live 2003
+Dead to Rights
+Baldur's Gate - Dark Alliance
+WWE WrestleMania XIX
+Sphinx and the Cursed Mummy
+Tom Clancy's Splinter Cell - Chaos Theory
+Robotech - Battlecry
+Legend of Spyro, The - A New Beginning
+Tetris Worlds
+WWE WrestleMania X8
+Marvel Nemesis - Rise of the Imperfects
+Tiger Woods PGA Tour 2003
+Metal Arms - Glitch in the System
+Disney's Extreme Skate Adventure
+Knockout Kings 2003
+Spider-Man
+Namco Museum
+Ty the Tasmanian Tiger 2 - Bush Rescue
+Harvest Moon - Magical Melody
+Tom Clancy's Splinter Cell - Pandora Tomorrow
+MVP Baseball 2005
+NFL 2K3
+Bloody Roar - Primal Fury
+BloodRayne
+Batman Begins
+Rocky
+NFL Street 2
+WWE Day of Reckoning 2
+Mega Man X - Command Mission
+Tiger Woods PGA Tour 2004
+Power Rangers - Dino Thunder
+Phantasy Star Online Episode III - C.A.R.D. Revolution
+Freekstyle
+Namco Museum 50th Anniversary
+XIII
+Conflict - Desert Storm
+Mortal Kombat - Deception
+Disney's Chicken Little
+Yu-Gi-Oh! The Falsebound Kingdom
+Harry Potter and the Sorcerer's Stone
+Scooby-Doo! Unmasked
+Midway Arcade Treasures 2
+Monopoly Party
+Teen Titans
+Teenage Mutant Ninja Turtles 2 - Battle Nexus
+Gladius
+Scooby-Doo! Mystery Mayhem
+Monster House
+NASCAR Thunder 2003
+Tiger Woods PGA Tour 2005
+Aggressive Inline
+MVP Baseball 2004
+Open Season
+FIFA Soccer 07
+Pitfall - The Lost Expedition
+X-Men - Next Dimension
+Midway Arcade Treasures
+Red Faction II
+Spartan - Total Warrior
+Smuggler's Run - Warzones
+Gauntlet - Dark Legacy
+Rampage - Total Destruction
+Legends of Wrestling II
+NCAA Football 2003
+Robots
+NCAA Football 2005
+Kelly Slater's Pro Surfer
+Tom Clancy's Ghost Recon
+NHL 2003
+Die Hard - Vendetta
+Pac-Man World 3
+Grim Adventures of Billy & Mandy, The
+Rogue Ops
+NHL Hitz 2002
+Hunter - The Reckoning
+NCAA Football 2004
+FIFA Soccer 2005
+Crash Tag Team Racing
+Spawn - Armageddon
+Bratz - Forever Diamondz
+NHL 2004
+I-Ninja
+Tiger Woods PGA Tour 06
+Mat Hoffman's Pro BMX 2
+Summoner - A Goddess Reborn
+Defender
+Legends of Wrestling
+Pac-Man Fever
+Nickelodeon Party Blast
+Lost Kingdoms
+Big Mutha Truckers
+18 Wheeler - American Pro Trucker
+Charlie and the Chocolate Factory
+Alien Hominid
+Second Sight
+ZooCube
+Frogger Beyond
+Top Gun - Combat Zones
+Tom Clancy's Ghost Recon 2
+FIFA Soccer 2002
+Tom Clancy's Rainbow Six 3
+Reign of Fire
+Starsky & Hutch
+Bionicle
+Superman - Shadow of Apokolips
+Fairly OddParents, The - Breakin' da Rules
+XGIII - Extreme G Racing
+Vexx
+Nicktoons Unite!
+X2 - Wolverine's Revenge
+NASCAR 2005 - Chase for the Cup
+Tom Clancy's Rainbow Six - Lockdown
+Custom Robo
+Street Hoops
+Looney Tunes - Back in Action
+Pac-Man Vs.
+Worms 3D
+Wreckless - The Yakuza Missions
+Mission - Impossible - Operation Surma
+2002 FIFA World Cup
+Scorpion King, The - Rise of the Akkadian
+NHL 06
+BMX XXX
+Super Monkey Ball Adventure
+Fairly OddParents, The - Shadow Showdown
+Bomberman Jetters
+Terminator 3 - The Redemption
+Buffy the Vampire Slayer - Chaos Bleeds
+Batman - Rise of Sin Tzu
+Hot Wheels - World Race
+Disney's Magical Mirror Starring Mickey Mouse
+Goblin Commander - Unleash the Horde
+Nicktoons - Battle for Volcano Island
+Hello Kitty - Roller Rescue
+XGRA - Extreme G Racing Association
+Sega Soccer Slam
+MLB SlugFest 2003
+FIFA Soccer 2003
+Ed, Edd n Eddy - The Mis-Edventures
+Hot Wheels - Velocity X
+Happy Feet
+Frogger's Adventures - The Rescue
+Taz - Wanted
+NHL Hitz 2003
+MX SuperFly
+Mystic Heroes
+Puyo Pop Fever
+Curious George
+Cel Damage
+Digimon Rumble Arena 2
+Dark Summit
+King Arthur
+Dr. Muto
+All-Star Baseball 2002
+NHL 2005
+Major League Baseball 2K6
+Italian Job, The
+FIFA Soccer 2004
+R-Racing Evolution
+Home Run King
+Dragon Ball Z - Sagas
+Beach Spikers - Virtua Beach Volleyball
+Lost Kingdoms II
+Gotcha Force
+NFL Blitz 2003
+4x4 Evo 2
+Minority Report - Everybody Runs
+Scaler
+Ant Bully, The
+Teenage Mutant Ninja Turtles 3 - Mutant Nightmare
+Big Air Freestyle
+Serious Sam - Next Encounter
+Zoids - Battle Legends
+SRS - Street Racing Syndicate
+Digimon World 4
+Worms Blast
+Black & Bruised
+Future Tactics - The Uprising
+Rayman Arena
+Evolution Worlds
+Disney's Tarzan - Untamed
+Beyblade VForce - Super Tournament Battle
+Jeremy McGrath Supercross World
+RoadKill
+Shrek Extra Large
+NASCAR - Dirt to Daytona
+Midway Arcade Treasures 3
+Micro Machines
+Drome Racers
+Batman - Dark Tomorrow
+Polar Express, The
+Outlaw Golf
+Amazing Island
+NFL Blitz 2002
+Viewtiful Joe - Red Hot Rumble
+Disney's Party
+Freestyle Metal X
+Army Men - Sarge's War
+Whirl Tour
+TMNT
+Intellivision Lives!
+Evolution Skateboarding
+Carmen Sandiego - The Secret of the Stolen Drums
+Tom Clancy's Splinter Cell - Double Agent
+Dragon's Lair 3D - Return to the Lair
+RedCard 20-03
+Ribbit King
+WWE Crush Hour
+Disney's Winnie the Pooh's Rumbly Tumbly Adventure
+Catwoman
+Conflict - Desert Storm II - Back to Baghdad
+Cabela's Dangerous Hunts 2
+TMNT - Mutant Melee
+ESPN MLS ExtraTime 2002
+Ultimate Muscle - Legends vs. New Generation

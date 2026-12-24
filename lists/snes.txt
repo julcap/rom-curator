@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Super Mario World
+Legend of Zelda, The - A Link to the Past
+Super Metroid
+Chrono Trigger
+Super Mario Kart
+Donkey Kong Country 2 - Diddy's Kong Quest
+Final Fantasy III | Final Fantasy VI
+Super Mario World 2 - Yoshi's Island
+Street Fighter II Turbo
+Donkey Kong Country
+Super Mario All-Stars
+Super Mario RPG - Legend of the Seven Stars | Super Mario RPG
+EarthBound | Mother 2 - Gyiyg no Gyakushuu
+Mega Man X | Rockman X
+Secret of Mana | Seiken Densetsu 2
+Tetris Attack | Panel de Pon
+Super Castlevania IV
+Contra III - The Alien Wars | Super Probotector - Alien Rebels
+Star Fox | Starwing
+F-Zero
+Donkey Kong Country 3 - Dixie Kong's Double Trouble!
+Kirby Super Star | Kirby's Fun Pak
+Super Punch-Out!!
+Final Fantasy II
+Teenage Mutant Ninja Turtles IV - Turtles in Time | Teenage Mutant Hero Turtles IV - Turtles in Time
+Super Street Fighter II
+Super Bomberman 2
+Super Bomberman
+Super Ghouls'n Ghosts
+Pilotwings
+SimCity
+Mega Man X2 | Rockman X2
+Mega Man X3 | Rockman X3
+Earthworm Jim
+Earthworm Jim 2
+Killer Instinct
+Mortal Kombat II
+Ultimate Mortal Kombat 3
+Mortal Kombat 3
+Street Fighter II
+Street Fighter Alpha 2
+Illusion of Gaia | Illusion of Time
+Terranigma
+ActRaiser
+Soul Blazer
+Lufia II - Rise of the Sinistrals | Lufia
+Lufia & The Fortress of Doom
+Breath of Fire
+Breath of Fire II
+Ogre Battle - The March of the Black Queen
+Secret of Evermore
+Zombies Ate My Neighbors | Zombies
+Sunset Riders
+Legend of the Mystical Ninja, The
+U.N. Squadron
+Super R-Type
+R-Type III - The Third Lightning
+Axelay
+Gradius III
+Cybernator
+Aladdin | Disney's Aladdin
+Lion King, The
+Mickey no Magical Adventure | Magical Quest Starring Mickey Mouse, The
+Kirby's Dream Land 3
+Kirby's Dream Course
+Harvest Moon
+Star Ocean
+Tales of Phantasia
+Seiken Densetsu 3
+Final Fantasy V
+Fire Emblem - Monshou no Nazo
+Live A Live
+Bahamut Lagoon
+Front Mission
+Super Star Wars
+Super Star Wars - The Empire Strikes Back
+Super Star Wars - Return of the Jedi
+Stunt Race FX
+Top Gear
+Rock n' Roll Racing
+Micro Machines
+NBA Jam - Tournament Edition
+NBA Jam
+International Superstar Soccer Deluxe
+Super Tennis
+Lemmings
+Lost Vikings, The
+Prince of Persia
+Another World | Out of This World
+Flashback - The Quest for Identity | Flashback
+Blackthorne
+Shadowrun
+Demon's Crest
+Pocky & Rocky
+Final Fight
+Final Fight 3
+Super Double Dragon
+Battletoads in Battlemaniacs
+Teenage Mutant Ninja Turtles - Tournament Fighters | Teenage Mutant Hero Turtles - Tournament Fighters
+Super Turrican
+
+# == 101 to 400
+Wild Guns
+Joe & Mac
+Cool Spot
+Mr. Nutz
+Bust-A-Move | Puzzle Bobble
+Tetris & Dr. Mario
+Goof Troop
+Super Off Road
+DOOM
+Animaniacs
+Mario Paint
+Smash T.V. | Super Smash T.V.
+Plok
+Final Fight 2
+Mega Man 7
+Mortal Kombat
+Jurassic Park
+Fatal Fury Special
+Fatal Fury 2
+Samurai Shodown
+Art of Fighting
+World Heroes
+Super Bomberman 3
+Castlevania - Dracula X
+ActRaiser 2
+Metal Marines
+Alien 3
+Batman Returns
+Jungle Strike
+Jungle Book, The
+Super Adventure Island
+Super Adventure Island II
+Populous
+Space Megaforce
+Super Aleste
+Darius Twin
+Phalanx
+Pop'n TwinBee
+Parodius
+Biometal
+Raiden Trad
+Arcana
+Brain Lord
+7th Saga, The
+Paladin's Quest
+Inindo - Way of the Ninja
+Uncharted Waters
+Aerobiz
+Aerobiz Supersonic
+Robotrek
+E.V.O. Search for Eden
+Final Fantasy Mystic Quest | Mystic Quest Legend
+Wing Commander
+King of Dragons, The
+Knights of the Round
+Captain Commando
+Magic Sword
+Rushing Beat
+Rival Turf!
+Brawl Brothers
+Peace Keepers, The
+Legend
+Pocky & Rocky 2
+Skyblazer
+Hagane - The Final Conflict
+Run Saber
+Ninja Warriors
+Metal Warriors
+Super Battletank
+Sparkster
+Claymates
+Super Bonk
+Joe & Mac 2 - Lost in the Tropics
+Congo's Caper
+Spanky's Quest
+Pac-Man 2 - The New Adventures
+Pac-Attack
+Super Puyo Puyo 2
+Kirby's Avalanche | Kirby's Ghost Trap
+Wario's Woods
+Yoshi's Cookie
+Yoshi's Safari
+Super Scope 6
+Mario's Time Machine
+Mario Is Missing!
+Tiny Toon Adventures - Buster Busts Loose!
+Speedy Gonzales - Los Gatos Bandidos
+Donald Duck no Mahou no Boushi
+Maui Mallard in Cold Shadow
+Bonkers
+Toy Story
+Great Circus Mystery Starring Mickey & Minnie, The
+Boogerman - A Pick and Flick Adventure
+Bubsy in - Claws Encounters of the Furred Kind
+Aero the Acro-Bat
+Aero the Acro-Bat 2
+Zero the Kamikaze Squirrel
+Pitfall - The Mayan Adventure
+Lost Vikings 2
+Wolfenstein 3-D
+Alien vs Predator
+Spider-Man and Venom - Maximum Carnage
+Spider-Man - Venom - Separation Anxiety | Venom - Spider-Man - Separation Anxiety
+X-Men - Mutant Apocalypse
+Marvel Super Heroes - War of the Gems
+Adventures of Batman & Robin, The
+Batman Forever
+Death and Return of Superman, The
+Mighty Morphin Power Rangers
+Mighty Morphin Power Rangers - The Fighting Edition
+Mighty Morphin Power Rangers - The Movie
+Clay Fighter
+Primal Rage
+Dragon Ball Z - Super Butouden 2
+Dragon Ball Z - Super Butouden
+Dragon Ball Z - Super Butouden 3
+Dragon Ball Z - Hyper Dimension
+Ranma 1-2 - Hard Battle
+WWF Royal Rumble
+WWF Raw
+WWF Super WrestleMania
+NHL '94
+Madden NFL '94
+Ken Griffey Jr. Presents Major League Baseball
+International Superstar Soccer
+FIFA International Soccer
+Super Soccer
+Tecmo Super Bowl
+NCAA Basketball
+Top Gear 2
+Top Gear 3000
+Road Runner's Death Valley Rally
+Biker Mice from Mars
+Street Racer
+Uniracers
+Exhaust Heat
+Nigel Mansell's World Championship Racing
+Micro Machines 2 - Turbo Tournament
+Cannon Fodder
+SimAnt
+Syndicate
+Theme Park
+Dungeon Master
+Eye of the Beholder
+Ultima - The False Prophet
+Ultima - The Black Gate
+Drakkhen
+Clock Tower
+Troddlers
+Krusty's Super Fun House
+Simpsons, The - Bart's Nightmare
+Ren & Stimpy Show, The - Veediots!
+Addams Family, The
+Home Alone
+Hook
+Indiana Jones' Greatest Adventures
+Jurassic Park Part 2 - The Chaos Continues
+Terminator 2 - Judgment Day
+RoboCop 3
+RoboCop versus The Terminator
+Star Trek - Starfleet Academy - Starship Bridge Simulator
+Lethal Enforcers
+Operation Thunderbolt
+Strike Gunner S.T.G
+Thunder Spirits
+Earth Defense Force
+D-Force
+Romancing SaGa 3
+Romancing SaGa 2
+Dragon Quest V - Tenkuu no Hanayome
+Dragon Quest VI - Maboroshi no Daichi
+Dragon Quest III - Soshite Densetsu e...
+Fire Emblem - Thracia 776
+Fire Emblem - Seisen no Keifu
+Rudra no Hihou
+Treasure Hunter G
+Tactics Ogre - Let Us Cling Together
+Super Bomberman 4
+Super Bomberman 5
+Umihara Kawase
+Rockman & Forte
+Gokujou Parodius
+Super Famicom Wars
+Spider-Man
+Space Invaders
+Ms. Pac-Man
+Fatal Fury
+Romance of the Three Kingdoms IV - Wall of Fire
+Desert Strike - Return to the Gulf
+Super Batter Up
+Frogger
+Monopoly
+Smurfs, The
+Lagoon
+New Horizons
+Taz-Mania
+Saturday Night Slam Masters
+SimEarth - The Living Planet
+Romance of the Three Kingdoms III - Dragon of Destiny
+Worms
+Tetris 2
+Lord of Darkness
+Mega Man Soccer
+Casper
+River City Girls Zero
+Trials of Mana
+Urban Strike
+Zool - Ninja of the 'Nth' Dimension
+Nobunaga's Ambition
+Chessmaster, The
+Revolution X
+Romance of the Three Kingdoms II
+Capcom's Soccer Shootout
+Bubsy II
+First Samurai
+Ghoul Patrol
+Humans, The
+Iron Commando
+Jim Power - The Lost Dimension in 3D
+Side Pocket
+Stone Protectors
+Super Battletank 2
+True Lies
+Mr. Do!
+Incredible Hulk, The
+Mickey Mania - The Timeless Adventures of Mickey Mouse
+Judge Dredd
+Ardy Lightfoot
+Blues Brothers, The
+California Games II
+Carrier Aces
+Clay Fighter 2 - Judgment Clay
+Dragon View
+Fighter's History
+Flintstones, The - The Treasure of Sierra Madrock
+Foreman for Real
+Full Throttle - All-American Racing
+GP-1
+Gourmet Warriors
+HyperZone
+Incantation
+Justice League Task Force
+King of the Monsters
+Lemmings 2 - The Tribes
+Magical Drop II
+Mask, The
+MechWarrior
+Operation Logic Bomb - The Ultimate Search & Destroy
+Pac-In-Time
+Pinocchio
+Power Piggs of the Dark Age
+Radical Rex
+Rendering Ranger R2
+Return of Double Dragon
+Rise of the Robots
+SimCity 2000 - The Ultimate City Simulator
+Sonic Blast Man
+Space Ace
+Spider-Man - X-Men - Arcade's Revenge
+Spindizzy Worlds
+Stargate
+Super Game Boy
+T2 - The Arcade Game
+Timecop
+Ultraman
+Utopia - The Creation of a Nation
+Virtual Bart
+Warlock
+WeaponLord
+World Cup USA 94
+Assault Suits Valken
+Battle Cars
+Chaos Engine, The
+Contra Spirits
+Darius Force
+Daze Before Christmas
+Ignition Factor, The
+Juusou Kihei Valken
+Libble Rabble
+R-Type III
+Skuljagger - Revolt of the Westicans
+Star Fox 2
+Super Goal! 2
+Top Racer
+Top Racer 2
+Top Racer Crossroads
+X Zone
+Yamaneko Bubsy no Daibouken
+Virtual Soccer
+Battletoads-Double Dragon
+Justice Ninja Casey
+Lethal Weapon
+Mr. Tuff
+Super Turrican 2
+Tinhead
+Turn and Burn - No-Fly Zone
+Wheel of Fortune
+Thomas the Tank Engine & Friends
+FIFA - Road to World Cup 98
+Zoop

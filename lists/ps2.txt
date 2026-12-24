@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Grand Theft Auto - San Andreas
+Shadow of the Colossus
+Metal Gear Solid 3 - Snake Eater
+Resident Evil 4
+God of War II
+God of War
+Grand Theft Auto - Vice City
+Final Fantasy X
+Metal Gear Solid 2 - Sons of Liberty
+Ico
+Okami
+Kingdom Hearts II
+Kingdom Hearts
+Devil May Cry 3 - Dante's Awakening | Devil May Cry 3 - Dante's Awakening - Special Edition
+Silent Hill 2 | Silent Hill 2 - Director's Cut
+Gran Turismo 4
+Gran Turismo 3 - A-Spec
+Grand Theft Auto III
+Persona 4 | Shin Megami Tensei - Persona 4
+Persona 3 FES | Shin Megami Tensei - Persona 3 FES
+Final Fantasy XII
+Ratchet & Clank - Up Your Arsenal | Ratchet & Clank 3
+Ratchet & Clank - Going Commando | Ratchet & Clank 2 - Locked and Loaded
+Ratchet & Clank
+Jak and Daxter - The Precursor Legacy
+Jak II | Jak II - Renegade
+Jak 3
+Sly Cooper and the Thievius Raccoonus | Sly Raccoon
+Sly 2 - Band of Thieves
+Sly 3 - Honor Among Thieves
+Burnout 3 - Takedown
+Burnout Revenge
+Devil May Cry
+Tekken 5
+Tekken Tag Tournament
+Tekken 4
+Soulcalibur II
+Soulcalibur III
+Dragon Quest VIII - Journey of the Cursed King | Dragon Quest - The Journey of the Cursed King
+Katamari Damacy
+We Love Katamari
+Guitar Hero
+Guitar Hero II
+Guitar Hero III - Legends of Rock
+Bully | Canis Canem Edit
+Black
+TimeSplitters 2
+TimeSplitters - Future Perfect
+Max Payne
+Max Payne 2 - The Fall of Max Payne
+Prince of Persia - The Sands of Time
+Prince of Persia - Warrior Within
+Prince of Persia - The Two Thrones
+Viewtiful Joe
+Beyond Good & Evil
+Psychonauts
+Hitman 2 - Silent Assassin
+Hitman - Blood Money
+Hitman - Contracts
+Need for Speed - Most Wanted
+Need for Speed - Underground 2
+Need for Speed - Underground
+Midnight Club 3 - DUB Edition Remix | Midnight Club 3 - DUB Edition
+SSX 3
+SSX Tricky
+Tony Hawk's Pro Skater 3
+Tony Hawk's Underground
+Tony Hawk's Pro Skater 4
+Tony Hawk's Underground 2
+Silent Hill 3
+Fatal Frame II - Crimson Butterfly | Project Zero II - Crimson Butterfly
+Fatal Frame | Project Zero
+Resident Evil - Code - Veronica X
+Onimusha - Warlords
+Onimusha 2 - Samurai's Destiny
+Onimusha 3 - Demon Siege
+Final Fantasy X-2
+Shin Megami Tensei - Nocturne | Shin Megami Tensei - Lucifer's Call
+Shin Megami Tensei - Digital Devil Saga
+Disgaea - Hour of Darkness
+Disgaea 2 - Cursed Memories
+Rogue Galaxy
+Dark Cloud 2 | Dark Chronicle
+Dark Cloud
+Suikoden III
+Suikoden V
+Xenosaga Episode I - Der Wille zur Macht
+Odin Sphere
+Star Ocean - Till the End of Time
+Tales of the Abyss
+Zone of the Enders - The 2nd Runner
+Ace Combat 04 - Shattered Skies | Ace Combat - Distant Thunder
+Ace Combat 5 - The Unsung War | Ace Combat - Squadron Leader
+Ace Combat Zero - The Belkan War | Ace Combat - The Belkan War
+Gradius V
+R-Type Final
+Star Wars - Battlefront II
+Star Wars - Battlefront
+Medal of Honor - Frontline
+Call of Duty 3
+
+# == 101 to 400
+SOCOM - U.S. Navy SEALs | SOCOM - U.S. Navy Seals
+Twisted Metal - Black
+Rez
+Amplitude
+Frequency
+Virtua Fighter 4 - Evolution
+Street Fighter - Anniversary Collection | Street Fighter Anniversary Collection
+Guilty Gear X2
+Marvel vs. Capcom 2 | Marvel vs. Capcom 2 - New Age of Heroes
+Dragon Ball Z - Budokai Tenkaichi 3
+Dragon Ball Z - Budokai 3
+Pro Evolution Soccer 5
+PES 6 - Pro Evolution Soccer | Pro Evolution Soccer 6 | Pro Evolution Soccer 4
+Wipeout Fusion | WipEout Fusion
+LEGO Star Wars II - The Original Trilogy
+Simpsons, The - Hit & Run
+Crash Bandicoot - The Wrath of Cortex
+Klonoa 2 - Lunatea's Veil
+Maximo - Ghosts to Glory
+Ape Escape 2
+Ape Escape 3
+God Hand
+Killer7
+Mercenaries | Mercenaries - Playground of Destruction
+Red Dead Revolver
+Mafia
+Manhunt
+Warriors, The
+Spider-Man 2
+Ultimate Spider-Man
+Lord of the Rings, The - The Two Towers
+Lord of the Rings, The - The Return of the King
+Tom Clancy's Splinter Cell
+Grand Theft Auto - Liberty City Stories
+Crazy Taxi
+Medal of Honor - Rising Sun
+Sonic Heroes
+SOCOM II - U.S. Navy SEALs
+SpyHunter
+Harry Potter and the Chamber of Secrets
+Sims, The
+Call of Duty 2 - Big Red One
+Midnight Club - Street Racing
+Need for Speed - Hot Pursuit 2
+Enter the Matrix
+Sonic Mega Collection Plus
+Call of Duty - Finest Hour
+Getaway, The
+Star Wars - Starfighter
+Sims, The - Bustin' Out
+Red Faction
+Mortal Kombat - Deadly Alliance
+Burnout 2 - Point of Impact
+Def Jam - Vendetta
+Shinobi
+Grand Theft Auto - Vice City Stories
+ATV Offroad Fury 2
+Madden NFL 06
+Def Jam - Fight for NY
+Need for Speed - ProStreet
+Madden NFL 07
+Madden NFL 2005
+Baldur's Gate - Dark Alliance
+Madden NFL 2004
+Need for Speed - Carbon
+Urbz, The - Sims in the City
+Tony Hawk's American Wasteland
+Mortal Kombat - Deception
+Simpsons, The - Road Rage
+Dragon Ball Z - Budokai 2
+SSX
+Guitar Hero World Tour
+Medal of Honor - European Assault
+X-Men Legends
+Virtua Fighter 4
+WWE SmackDown! vs. Raw 2006
+Tom Clancy's Splinter Cell - Pandora Tomorrow
+NBA Live 2005
+Midnight Club II
+Dragon Ball Z - Budokai
+Fight Night 2004
+Shrek 2
+MX Unleashed
+Star Wars - The Force Unleashed
+Stuntman
+SOCOM 3 - U.S. Navy SEALs
+Gun
+Pac-Man World 2
+NBA Street
+LEGO Indiana Jones - The Original Adventures
+Fight Night Round 3
+Fight Night Round 2
+ATV Offroad Fury
+Madden NFL 2003
+Madden NFL 2002
+Scarface - The World Is Yours
+Red Faction II
+Knockout Kings 2002
+State of Emergency
+Dead to Rights
+NBA Live 06
+Rock Band
+SOCOM - U.S. Navy SEALs - Combined Assault
+Tom Clancy's Splinter Cell - Chaos Theory
+NBA Live 2004
+Dynasty Warriors 4
+Half-Life
+WWE SmackDown vs. Raw 2007
+Devil May Cry 2
+World Soccer Winning Eleven 9
+Transformers
+Getaway, The - Black Monday
+MX vs. ATV Unleashed
+ESPN NFL 2K5
+Crash Nitro Kart
+EyeToy - Play
+WWE SmackDown! Here Comes the Pain
+NBA Street Vol. 2
+ATV Offroad Fury 3
+Burnout
+Silent Hill - Shattered Memories
+Smuggler's Run
+Star Wars - Bounty Hunter
+Splashdown
+Hulk
+Simpsons Game, The
+True Crime - Streets of LA
+NBA Live 2003
+WWE SmackDown vs. Raw 2008
+Tenchu - Wrath of Heaven
+Dave Mirra Freestyle BMX 2
+Guitar Hero - Aerosmith
+Yu-Gi-Oh! The Duelists of the Roses
+Scooby-Doo! Night of 100 Frights
+WWE SmackDown! vs. Raw
+50 Cent - Bulletproof
+WWE SmackDown! Shut Your Mouth
+Mortal Kombat - Armageddon
+Sims 2, The
+FIFA Soccer 2005
+Freekstyle
+FIFA Soccer 08
+Tak and the Power of Juju
+Harry Potter - Quidditch World Cup
+Killzone
+Namco Museum 50th Anniversary
+Rocky
+Star Wars - Jedi Starfighter
+SSX on Tour
+World Soccer Winning Eleven 8 - International
+Knockout Kings 2001
+Metal Gear Solid 3 - Subsistence
+World Soccer Winning Eleven 7 - International
+Baldur's Gate - Dark Alliance II
+Tiger Woods PGA Tour 2004
+NHL 2002
+Dragon Ball Z - Budokai Tenkaichi
+Marvel - Ultimate Alliance
+Need for Speed - Undercover
+True Crime - New York City
+Destroy All Humans!
+Midway Arcade Treasures
+Time Crisis 3
+Namco Museum
+Winning Eleven - Pro Evolution Soccer 2007
+Star Wars - Episode III - Revenge of the Sith
+FIFA Soccer 2003
+FIFA Soccer 06
+FIFA Soccer 07
+Time Crisis II
+NFL 2K3
+Ty the Tasmanian Tiger
+Unreal Tournament
+FIFA Soccer 2004
+Tom Clancy's Rainbow Six 3
+Area 51
+Freedom Fighters
+Dynasty Warriors 3
+MVP Baseball 2005
+Spyro - Enter the Dragonfly
+Battlefield 2 - Modern Combat
+Tom Clancy's Ghost Recon
+Kessen
+Teenage Mutant Ninja Turtles
+Lord of the Rings, The - The Fellowship of the Ring
+Gauntlet - Dark Legacy
+Lord of the Rings, The - The Third Age
+Dirge of Cerberus - Final Fantasy VII
+WWF SmackDown! Just Bring It
+Resident Evil - Outbreak
+Godfather, The
+Brothers in Arms - Road to Hill 30
+X-Men Legends II - Rise of Apocalypse
+Tiger Woods PGA Tour 2005
+Dragon Ball Z - Budokai Tenkaichi 2
+Rock Band 2
+Tom Clancy's Ghost Recon - Jungle Storm
+Metal Gear Solid 2 - Substance
+Tiger Woods PGA Tour 2003
+NFL Street
+Turok - Evolution
+Tokyo Xtreme Racer - Zero
+NFL Street 2
+Sonic Riders
+Harry Potter and the Goblet of Fire
+Tom Clancy's Ghost Recon 2
+Xenosaga Episode II - Jenseits von Gut und Bose
+Secret Weapons over Normandy
+World Soccer Winning Eleven 6 - International
+Supercar Street Challenge
+Matrix, The - Path of Neo
+Sonic Unleashed
+Mega Man Anniversary Collection
+Chronicles of Narnia, The - The Lion, the Witch and the Wardrobe
+Conflict - Desert Storm
+Kingdom Hearts - Re-Chain of Memories
+Armored Core 2
+Mark of Kri, The
+Silent Hill 4 - The Room
+Ratchet - Deadlocked
+Thrillville
+Mortal Kombat - Shaolin Monks
+War of the Monsters
+Rayman 3 - Hoodlum Havoc
+Cabela's Dangerous Hunts
+Harry Potter and the Prisoner of Azkaban
+Robotech - Battlecry
+Ridge Racer V
+Castlevania - Lament of Innocence
+Punisher, The
+NCAA Football 06
+Headhunter
+Jak and Daxter - The Lost Frontier
+Kill Switch
+Syphon Filter - The Omega Strain
+Cabela's Big Game Hunter
+Colin McRae Rally 3
+Dance Dance Revolution Extreme
+MotorStorm - Arctic Edge
+ESPN College Hoops 2K5
+Summoner
+SingStar Pop
+Midway Arcade Treasures 2
+Sled Storm
+Tony Hawk's Project 8
+Batman - Vengeance
+Shadow the Hedgehog
+Crash Twinsanity
+Incredible Hulk, The - Ultimate Destruction
+Bouncer, The
+Monopoly
+MX 2002 featuring Ricky Carmichael
+Call of Duty - World at War - Final Fronts
+Tony Hawk's Proving Ground
+Mat Hoffman's Pro BMX 2
+Tiger Woods PGA Tour 06
+Dynasty Warriors 5
+Transformers - The Game
+Champions - Return to Arms
+Suffering, The
+Dynasty Warriors 2
+Sphinx and the Cursed Mummy
+ATV - Quad Power Racing 2
+Naruto - Ultimate Ninja
+NCAA Football 2004
+Sky Odyssey
+Secret Agent Clank
+Tetris Worlds
+Seek and Destroy
+Street Hoops
+Tiger Woods PGA Tour 07
+NCAA Football 07
+Full Spectrum Warrior
+Capcom vs. SNK 2 - Mark of the Millennium 2001
+Samurai Warriors
+Driv3r
+Star Wars - The Clone Wars
+Tourist Trophy - The Real Riding Simulator
+Corvette
+Hasbro Family Game Night
+Activision Anthology
+SingStar '80s
+Guitar Hero - Metallica
+Contra - Shattered Soldier
+Oni
+TimeSplitters
+Crash - Mind over Mutant
+Return to Castle Wolfenstein - Operation Resurrection
+Armored Core 3
+Viewtiful Joe 2
+Thing, The
+Aggressive Inline
+Manhunt 2
+XIII
+Kessen II
+MVP Baseball 2004
+Legacy of Kain - Defiance
+Rumble Roses
+Sims 2, The - Pets
+Lemony Snicket's A Series of Unfortunate Events

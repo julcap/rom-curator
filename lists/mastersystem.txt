@@ -1,0 +1,290 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Alex Kidd in Miracle World
+Sonic The Hedgehog
+Wonder Boy III - The Dragon's Trap
+Phantasy Star
+Castle of Illusion Starring Mickey Mouse
+Sonic The Hedgehog 2
+Sonic Chaos | Sonic The Hedgehog Chaos
+Asterix
+Golvellius | Golvellius - Valley of Doom
+Wonder Boy in Monster Land
+Wonder Boy
+Golden Axe Warrior
+Shinobi
+R-Type
+Ninja Gaiden
+Psycho Fox
+Double Dragon
+Land of Illusion Starring Mickey Mouse
+Lucky Dime Caper Starring Donald Duck, The
+Fantasy Zone
+Fantasy Zone II | Fantasy Zone II - The Tears of Opa-Opa
+Power Strike
+Power Strike II
+Ys - The Vanished Omens | Ys
+Kenseiden
+Out Run
+Hang-On
+Hang-On & Safari Hunt
+Space Harrier
+After Burner
+Zillion
+Zillion II - The Tri Formation
+Master of Darkness
+Ultima IV - Quest of the Avatar
+Miracle Warriors - Seal of the Dark Lord
+Spellcaster
+Alex Kidd in Shinobi World
+Alex Kidd - The Lost Stars
+Alex Kidd - High-Tech World
+Bubble Bobble | Final Bubble Bobble
+Rainbow Islands | Rainbow Islands - The Story of Bubble Bobble 2
+New Zealand Story, The
+Streets of Rage
+Streets of Rage II
+Golden Axe
+Altered Beast
+Rastan
+Black Belt
+Ghouls'n Ghosts
+Strider
+Mercs
+Forgotten Worlds
+Prince of Persia
+Lemmings
+Micro Machines
+Columns
+Penguin Land
+California Games
+World Grand Prix
+Great Volleyball
+Great Soccer
+Sensible Soccer
+Super Kick Off
+World Class Leader Board
+Tennis Ace
+Quartet
+Choplifter
+Astro Warrior
+Aztec Adventure | Aztec Adventure - The Golden Road to Paradise
+Kung Fu Kid
+Vigilante
+Gangster Town
+Operation Wolf
+Wanted
+Marksman Shooting & Trap Shooting
+Rampage
+Rambo - First Blood Part II
+Rambo III
+Shadow Dancer | Shadow Dancer - The Secret of Shinobi
+Cyborg Hunter
+Time Soldiers
+Aleste | Aleste 2
+Sagaia
+Renegade
+Speedball
+Speedball 2
+Populous
+Gauntlet
+Paperboy
+Marble Madness
+Road Rash
+Desert Strike
+Ms. Pac-Man
+Pac-Mania
+Spy vs. Spy
+Submarine Attack
+Enduro Racer
+Super Monaco GP
+Ayrton Senna's Super Monaco GP II
+Taito Chase H.Q. | Chase H.Q.
+
+# == 101 to 284
+Galaxy Force
+Thunder Blade
+Danan - The Jungle Fighter
+Cloud Master
+Teddy Boy
+My Hero
+Pro Wrestling
+Mortal Kombat
+Mortal Kombat II
+Batman Returns
+Jurassic Park
+Aladdin | Disney's Aladdin
+Lion King, The
+Deep Duck Trouble Starring Donald Duck
+Ecco the Dolphin
+Dynamite Headdy
+Asterix and the Great Rescue
+Asterix and the Secret Mission
+Smurfs, The
+Tom and Jerry - The Movie
+Star Wars
+Sonic Spinball
+Dr. Robotnik's Mean Bean Machine
+Spider-Man
+Cool Spot
+Monopoly
+Alien 3
+James Pond 2 - Codename RoboCod
+Rocky
+Alien Syndrome
+Action Fighter
+Captain Silver
+Ghost House
+Lord of the Sword
+Ninja, The
+Space Harrier 3-D
+Blade Eagle 3-D
+Bomber Raid
+Zaxxon 3-D
+Secret Command
+Wimbledon
+Ghostbusters
+Strider II
+Aerial Assault
+Dragon Crystal
+E-SWAT
+G-LOC - Air Battle
+Jungle Book, The
+Psychic World
+Slap Shot
+Super Off Road
+Super Smash T.V.
+Taz-Mania
+Wonder Boy in Monster World
+Zool - Ninja of the 'Nth' Dimension
+Casino Games
+Dead Angle
+Dick Tracy
+F-16 Fighter
+Fantasy Zone - The Maze
+Global Defense
+Maze Hunter 3-D
+Michael Jackson's Moonwalker
+Missile Defense 3-D
+Parlour Games
+Poseidon Wars 3-D
+R.C. Grand Prix
+Rescue Mission
+Shanghai
+Shooting Gallery
+TransBot
+Incredible Hulk, The
+F-16 Fighting Falcon
+OutRun 3-D
+Where in the World is Carmen Sandiego
+Assault City
+Astro Warrior & Pit Pot
+Chuck Rock II - Son of Chuck
+James Bond 007 - The Duel
+Olympic Gold
+Pit-Fighter
+Predator 2
+Terminator, The
+Winter Olympics
+Xenon 2 - Megablast
+Super Tennis
+Alf
+Hang On & Astro Warrior
+King's Quest - Quest for the Crown
+Montezuma's Revenge Featuring Panama Joe
+Impossible Mission
+KLAX
+Superman - The Man of Steel
+Ace of Aces
+Addams Family, The
+Air Rescue
+Alien Storm
+Arcade Smash Hits
+Back to the Future Part II
+Back to the Future Part III
+Bank Panic
+Battle Out Run
+Bonanza Bros.
+Bram Stoker's Dracula
+Buggy Run
+California Games II
+Champions of Europe
+Cheese Cat-astrophe Starring Speedy Gonzales
+Chuck Rock
+Cosmic Spacehead
+Cyber Shinobi, The
+Daffy Duck in Hollywood
+Desert Speedtrap Starring Road Runner and Wile E. Coyote
+Double Hawk
+Dragon - The Bruce Lee Story
+Dynamite Duke
+Dynamite Dux
+Fantastic Dizzy
+Fire & Forget II
+Flash, The
+Flintstones, The
+GP Rider
+Gain Ground
+Global Gladiators
+Golfamania
+Heavyweight Champ
+Heroes of the Lance
+Home Alone
+Incredible Crash Dummies, The
+Indiana Jones and the Last Crusade
+Krusty's Fun House
+Laser Ghost
+Line of Fire
+Marksman Shooting & Trap Shooting & Safari Hunt
+Masters of Combat
+Ottifants, The
+OutRun Europa
+Putt & Putter
+Rampart
+RoboCop 3
+RoboCop Versus The Terminator
+Running Battle
+Schtroumpfs Autour du Monde, Les
+Scramble Spirits
+Sega Chess
+Shadow of the Beast
+Simpsons, The - Bart vs. The Space Mutants
+Simpsons, The - Bart vs. The World
+Space Gun
+Special Criminal Investigation
+Spider-Man - Return of the Sinister Six
+Summer Games
+Super Space Invaders
+T2 - The Arcade Game
+Tecmo World Cup '93
+Terminator 2 - Judgment Day
+Trivial Pursuit - Genus Edition
+Wimbledon II
+Wolfchild
+World Cup Italia '90
+World Cup USA 94
+World Games
+Great Baseball
+Great Golf
+Great Basketball
+Great Football
+World Soccer
+Joe Montana Football
+Great Ice Hockey
+James 'Buster' Douglas Knockout Boxing
+Reggie Jackson Baseball
+Sports Pad Football
+Walter Payton Football
+American Baseball
+American Pro Football
+Andre Agassi Tennis
+Basketball Nightmare
+Championship Hockey
+F1
+George Foreman's KO Boxing
+PGA Tour Golf
+Sega World Tournament Golf
+Ultimate Soccer
+WWF Wrestlemania - Steel Cage Challenge

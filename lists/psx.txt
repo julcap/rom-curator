@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Final Fantasy VII
+Metal Gear Solid
+Castlevania - Symphony of the Night | Akumajou Dracula X - Gekka no Yasoukyoku
+Resident Evil 2 | Biohazard 2
+Gran Turismo 2
+Tekken 3
+Crash Bandicoot - Warped | Crash Bandicoot 3 - Warped | Crash Bandicoot 3
+Final Fantasy IX
+Silent Hill
+Tony Hawk's Pro Skater 2 | Tony Hawk's Skateboarding 2
+Spyro - Year of the Dragon | Spyro 3 - Year of the Dragon | Spyro the Dragon 3 - Year of the Dragon
+Chrono Cross
+Final Fantasy VIII
+Final Fantasy Tactics
+Vagrant Story
+Resident Evil - Director's Cut | Resident Evil - Director's Cut - Dual Shock Ver. | Resident Evil Director's Cut Dual Shock | Resident Evil | Biohazard
+Tomb Raider
+Gran Turismo
+Crash Bandicoot 2 - Cortex Strikes Back | Crash Bandicoot 2
+Crash Bandicoot
+Spyro the Dragon
+Spyro 2 - Ripto's Rage! | Spyro 2 - Gateway to Glimmer | Spyro the Dragon 2 - Gateway to Glimmer
+Crash Team Racing | CTR - Crash Team Racing
+Resident Evil 3 - Nemesis | Biohazard 3 - Last Escape
+WipEout XL | WipEout 2097
+WipEout 3 - Special Edition | WipEout 3
+WipEout
+Oddworld - Abe's Oddysee | Abe's Oddysee
+Oddworld - Abe's Exoddus | Abe's Exoddus
+PaRappa the Rapper
+Tomb Raider II | Tomb Raider II - Starring Lara Croft
+Xenogears
+Suikoden II
+Suikoden
+Tekken 2
+Soul Blade | Soul Edge
+Tony Hawk's Pro Skater | Tony Hawk's Skateboarding
+Twisted Metal 2 | Twisted Metal World Tour
+Twisted Metal
+Driver - You Are the Wheelman | Driver
+Dino Crisis
+Dino Crisis 2
+Parasite Eve
+Parasite Eve II
+Legend of Dragoon
+Medal of Honor
+Medal of Honor - Underground
+Syphon Filter
+Syphon Filter 2
+Ape Escape
+MediEvil
+MediEvil II
+Rayman
+Rayman 2 - The Great Escape
+Legacy of Kain - Soul Reaver
+Blood Omen - Legacy of Kain
+Ridge Racer
+Ridge Racer Type 4 | R4 - Ridge Racer Type 4
+Rage Racer
+Ridge Racer Revolution
+Colin McRae Rally
+Colin McRae Rally 2.0
+Worms Armageddon
+Worms
+Bust-A-Move 4 | Puzzle Bobble 4
+Mega Man X4 | Rockman X4
+Mega Man Legends | Rockman Dash
+Mega Man 8 | Mega Man 8 - Anniversary Edition | Rockman 8
+Street Fighter Alpha 3 | Street Fighter Zero 3
+Einhaender | Einhander
+R-Type Delta
+R-Types
+Tenchu - Stealth Assassins
+Tenchu 2 - Birth of the Stealth Assassins
+Grand Theft Auto
+Grand Theft Auto 2 | GTA 2
+Doom
+Quake II
+Command & Conquer - Red Alert
+Command & Conquer
+Theme Hospital
+Theme Park
+Diablo
+Micro Machines V3
+Destruction Derby
+Destruction Derby 2
+ISS Pro Evolution
+ISS Pro Evolution 2
+FIFA - Road to World Cup 98 | FIFA 98 - Road to World Cup
+Klonoa - Door to Phantomile
+Tombi! | Tomba!
+Tombi! 2 | Tomba! 2 - The Evil Swine Return
+Alundra
+Wild Arms
+Breath of Fire III
+Breath of Fire IV
+Valkyrie Profile
+Star Ocean - The Second Story | Star Ocean 2
+Grandia
+Lunar - Silver Star Story Complete
+
+# == 101 to 400
+Vib-Ribbon
+Intelligent Qube | Kurushi | I.Q - Intelligent Qube
+Tomb Raider III | Tomb Raider III - Adventures of Lara Croft
+Tomb Raider - The Last Revelation
+Tomb Raider Chronicles
+Metal Gear Solid - VR Missions | Metal Gear Solid - Special Missions
+Syphon Filter 3
+Crash Bash
+Alone in the Dark - The New Nightmare
+Fear Effect
+Fear Effect 2 - Retro Helix
+Clock Tower
+Clock Tower II - The Struggle Within
+Overblood
+Galerians
+Countdown Vampires
+Nightmare Creatures
+Nightmare Creatures II
+Hellnight | Dark Messiah
+Koudelka
+D
+Echo Night
+Resident Evil Survivor
+Deathtrap Dungeon | Ian Livingstone's Deathtrap Dungeon
+MDK
+Die Hard Trilogy
+Die Hard Trilogy 2 - Viva Las Vegas
+Time Crisis
+Time Crisis - Project Titan
+Point Blank
+Point Blank 2
+Point Blank 3
+Disruptor
+Alien Trilogy
+Final Doom
+Duke Nukem - Total Meltdown | Duke Nukem
+Duke Nukem - Time to Kill
+Duke Nukem - Land of the Babes
+PowerSlave | Exhumed
+Forsaken
+Descent
+Descent Maximum
+Colony Wars
+Colony Wars - Vengeance
+Colony Wars III - Red Sun | Colony Wars - Red Sun
+G-Police
+G-Police - Weapons of Justice | G-Police 2 - Weapons of Justice
+Ace Combat 2
+Ace Combat 3 - Electrosphere
+Air Combat
+Warhawk | Warhawk - The Red Mercury Missions
+Omega Boost
+Armored Core
+Armored Core - Project Phantasma
+Armored Core - Master of Arena
+MechWarrior 2 | MechWarrior 2 - Arcade Combat Edition
+Jet Moto | Jet Rider
+Jet Moto 2 | Jet Rider 2
+Rollcage
+Rollcage Stage II
+Hi-Octane
+Need for Speed | Road & Track Presents - The Need for Speed
+Need for Speed II
+Need for Speed III - Hot Pursuit
+Need for Speed - High Stakes | Need for Speed - Road Challenge
+Need for Speed - Porsche Unleashed | Need for Speed - Porsche 2000
+V-Rally - Championship Edition | V-Rally - 97 Championship Edition | Need for Speed - V-Rally
+V-Rally 2 - Championship Edition | Need for Speed - V-Rally 2 | V-Rally 2
+TOCA Touring Car Championship | TOCA Championship Racing
+TOCA 2 - Touring Car Challenge | TOCA 2 - Touring Cars | Jarrett & Labonte Stock Car Racing
+TOCA World Touring Cars
+Formula 1
+Formula 1 97 | Formula 1 - Championship Edition
+Driver 2 | Driver 2 - The Wheelman Is Back | Driver 2 - Back on the Streets
+Vigilante 8
+Vigilante 8 - 2nd Offense
+Twisted Metal III
+Twisted Metal 4
+Rogue Trip - Vacation 2012
+Moto Racer
+Moto Racer 2
+Road Rash
+Road Rash 3-D
+Cool Boarders
+Cool Boarders 2
+Cool Boarders 3
+1Xtreme | ESPN Extreme Games
+2Xtreme
+3Xtreme
+Speed Freaks | Speed Punks
+Circuit Breakers
+Micro Maniacs
+Re-Volt
+Motor Toon Grand Prix 2 | Motor Toon Grand Prix
+LEGO Racers
+Wacky Races | Wacky Races - Starring Dastardly & Muttley
+Tony Hawk's Pro Skater 3
+Tony Hawk's Pro Skater 4
+Dave Mirra Freestyle BMX
+Mat Hoffman's Pro BMX
+Knockout Kings 2000
+Ready 2 Rumble Boxing
+Ready 2 Rumble Boxing - Round 2
+WWF SmackDown!
+WWF SmackDown! 2 - Know Your Role
+NBA Jam - Tournament Edition | NBA Jam T.E.
+NBA Live 2000
+Everybody's Golf | Hot Shots Golf
+Everybody's Golf 2 | Hot Shots Golf 2
+FIFA 99
+FIFA 2000
+Actua Soccer 2 | VR Soccer 2
+Sensible Soccer
+International Superstar Soccer Pro 98 | ISS Pro 98
+Anna Kournikova's Smash Court Tennis | Smash Court Tennis
+All Star Tennis 99
+Tekken
+Bloody Roar
+Bloody Roar II | Bloody Roar II - Bringer of the New Age
+Battle Arena Toshinden
+Battle Arena Toshinden 2
+Dead or Alive
+Rival Schools - United by Fate
+Bushido Blade
+Bushido Blade 2
+Tobal No. 1
+Tobal 2
+Ehrgeiz - God Bless the Ring
+Guilty Gear
+Street Fighter Alpha - Warriors' Dreams
+Street Fighter Alpha 2
+Street Fighter EX Plus Alpha
+Street Fighter EX2 Plus
+Street Fighter Collection
+Street Fighter Collection 2 | Capcom Generations
+Marvel vs. Capcom - Clash of Super Heroes
+Marvel Super Heroes vs. Street Fighter
+X-Men vs. Street Fighter
+X-Men - Mutant Academy 2
+Darkstalkers - The Night Warriors
+Darkstalkers 3 | Vampire Savior - EX Edition
+Super Puzzle Fighter II Turbo
+Pocket Fighter
+JoJo's Bizarre Adventure
+King of Fighters '95
+King of Fighters '99
+Samurai Shodown III - Blades of Blood | Samurai Shodown III
+Mortal Kombat Trilogy
+Mortal Kombat 4
+Mortal Kombat 3
+Dragon Ball GT - Final Bout
+Dragon Ball Z - Ultimate Battle 22
+Gundam Battle Assault
+Psychic Force
+Destrega
+Mega Man X5 | Rockman X5
+Mega Man X6 | Rockman X6
+Mega Man Legends 2 | Rockman Dash 2 - Episode 2 - Ooinaru Isan
+Misadventures of Tron Bonne
+Strider 2 | Strider Hiryuu 2
+Contra - Legacy of War
+Gunners Heaven | Rapid Reload
+Castlevania Chronicles
+Metal Slug X
+Metal Slug | Metal Slug - Super Vehicle-001
+One
+Apocalypse
+Loaded
+Re-Loaded
+Assault - Retribution | Assault
+In the Hunt
+Raiden Project
+RayStorm
+RayCrisis
+G-Darius
+Gradius Gaiden
+Thunder Force V | Thunder Force V - Perfect System
+Philosoma
+Pandemonium! | Pandemonium
+Pandemonium 2
+Gex
+Gex - Enter the Gecko
+Gex 3 - Deep Cover Gecko
+Croc - Legend of the Gobbos
+Croc 2
+Jersey Devil
+Heart of Darkness
+Skullmonkeys
+Neverhood | Klaymen Klaymen - Neverhood no Nazo | Klaymen Klaymen
+Lomax | Adventures of Lomax
+Rayman Rush
+Earthworm Jim 2
+Jumping Flash!
+Jumping Flash! 2
+Jumping Flash! 3 | Robbit Mon Dieu
+Bugs Bunny - Lost in Time
+Bugs Bunny & Taz - Time Busters
+Hercules | Hercules Action Game | Disney's Hercules Action Game | Disney's Hercules
+Tarzan | Disney's Tarzan
+Toy Story 2 | Toy Story 2 - Buzz Lightyear to the Rescue! | Disney-Pixar Toy Story 2 - Buzz Lightyear to the Rescue!
+Bug's Life | Disney-Pixar A Bug's Life
+Spider-Man
+Spider-Man 2 - Enter - Electro
+Batman Beyond - Return of the Joker | Batman of the Future - Return of the Joker
+Star Wars - Episode I - The Phantom Menace
+Star Wars - Episode I - Jedi Power Battles
+Star Wars - Dark Forces
+Star Wars - Masters of Teraes Kasi | Star Wars - Masters of Teras Kasi
+Star Wars - Rebel Assault II - The Hidden Empire
+Harry Potter and the Philosopher's Stone | Harry Potter and the Sorcerer's Stone
+Tomorrow Never Dies | 007 - Tomorrow Never Dies
+World Is Not Enough | 007 - The World Is Not Enough
+Mission - Impossible | Mission Impossible
+Urban Chaos
+Fighting Force
+Fighting Force 2
+Gauntlet Legends
+Crusaders of Might and Magic
+Akuji the Heartless
+Hogs of War
+Worms World Party
+Lemmings & Oh No! More Lemmings
+3D Lemmings | Lemmings 3D
+Lost Vikings 2 | Norse by Norsewest - The Return of the Lost Vikings
+Bubble Bobble also featuring Rainbow Islands | Bubble Bobble featuring Rainbow Islands
+Bomberman World
+Bomberman Party Edition | Bomberman
+Bishi Bashi Special
+Puzzle Star Sweep | Star Sweep
+Bust-A-Move 2 - Arcade Edition | Puzzle Bobble 2
+Bust-A-Move 99 | Bust-A-Move '99 | Puzzle Bobble 3 DX | Bust-A-Move 3 DX
+Tetris Plus
+Next Tetris
+Magical Drop III | Magical Drop III + Wonderful
+Devil Dice | XI
+Kula World | Roll Away
+Pac-Man World | Pac-Man World 20th Anniversary
+Namco Museum Vol. 1 | Namco Museum Volume 1
+Namco Museum Vol. 3 | Namco Museum Volume 3
+Missile Command
+Frogger
+Um Jammer Lammy
+Bust a Groove
+Bust a Groove 2
+Dance Dance Revolution | Dancing Stage
+Incredible Crisis
+Mr. Driller
+No One Can Stop Mr. Domino
+Broken Sword - The Shadow of the Templars | Circle of Blood
+Broken Sword II - The Smoking Mirror
+Discworld
+Discworld II - Missing Presumed...!? | Discworld II - Mortality Bytes!
+Discworld Noir
+Myst
+Riven - The Sequel to Myst
+Blazing Dragons
+Command & Conquer - Red Alert - Retaliation
+Warcraft II - The Dark Saga
+Warhammer - Dark Omen
+Dune 2000
+Populous - The Beginning
+Civilization II
+SimCity 2000
+Constructor
+Syndicate Wars
+X-COM - UFO Defense | X-COM - Enemy Unknown
+X-COM - Terror from the Deep
+Front Mission 3
+Vandal Hearts
+Vandal Hearts II
+Kartia - The Word of Fate
+Tactics Ogre
+Hoshigami - Ruining Blue Earth
+Final Fantasy Origins
+Final Fantasy Chronicles | Final Fantasy Chronicles - Chrono Trigger
+Final Fantasy Chronicles - Final Fantasy IV
+Final Fantasy Anthology | Final Fantasy Anthology - Final Fantasy VI | Final Fantasy VI
+Final Fantasy Anthology - Final Fantasy V
+Chocobo Racing
+Chocobo's Dungeon 2
+Threads of Fate | Dewprism
+Brave Fencer Musashi
+SaGa Frontier
+SaGa Frontier 2
+Legend of Mana
+Tales of Destiny
+Tales of Destiny II | Tales of Eternia
+Lunar 2 - Eternal Blue Complete
+Arc the Lad Collection | Arc the Lad Collection - Arc the Lad
+Wild Arms 2 | Wild ARMs - 2nd Ignition
+Alundra 2 - A New Legend Begins | Alundra 2
+Persona | Revelations - Persona
+Persona 2 - Eternal Punishment
+Persona 2 - Tsumi | Persona 2 - Tsumi - Innocent Sin
+Dragon Warrior VII | Dragon Quest VII - Eden no Senshi-tachi
+King's Field
+King's Field II
+Shadow Madness
+Jade Cocoon - Story of the Tamamayu
+Azure Dreams

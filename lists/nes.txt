@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Super Mario Bros. 3
+Super Mario Bros.
+Legend of Zelda, The
+Mega Man 2 | Rockman 2 - Dr. Wily no Nazo
+Contra | Probotector
+Castlevania
+Metroid
+Tetris
+Super Mario Bros. 2 | Super Mario USA
+Punch-Out!! | Mike Tyson's Punch-Out!!
+Castlevania III - Dracula's Curse
+Kirby's Adventure
+Final Fantasy
+Mega Man 3 | Rockman 3 - Dr. Wily no Saigo!
+Ninja Gaiden | Shadow Warriors
+Teenage Mutant Ninja Turtles III - The Manhattan Project
+Teenage Mutant Ninja Turtles II - The Arcade Game | Teenage Mutant Hero Turtles II - The Arcade Game
+DuckTales
+Zelda II - The Adventure of Link
+Bubble Bobble
+Double Dragon II - The Revenge
+Dr. Mario
+Donkey Kong
+Pac-Man
+Galaga | Galaga - Demons of Death
+Excitebike
+Duck Hunt
+Super Mario Bros. + Duck Hunt | Super Mario Bros. - Duck Hunt
+Battletoads
+Ninja Gaiden II - The Dark Sword of Chaos
+River City Ransom | Street Gangs
+Bionic Commando
+Blaster Master | Blue Shadow
+Mega Man
+Mega Man 4
+Mega Man 5
+Mega Man 6
+Castlevania II - Simon's Quest
+Dragon Warrior
+Dragon Warrior III
+Dragon Warrior IV
+Crystalis
+StarTropics
+Gradius
+Life Force | Life Force - Salamander
+Super C | Probotector II - Return of the Evil Forces
+Double Dragon
+Double Dragon III - The Sacred Stones
+Ghosts'n Goblins
+Batman | Batman - The Video Game
+Batman - Return of the Joker
+Chip 'n Dale Rescue Rangers | Chip 'n Dale - Rescue Rangers
+Chip 'n Dale Rescue Rangers 2 | Chip 'n Dale - Rescue Rangers 2
+Darkwing Duck
+DuckTales 2
+TaleSpin
+Little Nemo - The Dream Master
+Adventure Island
+Adventure Island 2 | Adventure Island II
+Metal Gear
+Maniac Mansion
+Rygar
+Faxanadu
+Kid Icarus
+Gauntlet
+Paperboy
+Marble Madness
+R.C. Pro-Am
+Micro Machines
+Ice Climber
+Balloon Fight
+Mario Bros.
+Donkey Kong Jr.
+Donkey Kong 3
+Ice Hockey
+Tecmo Super Bowl
+Tecmo Bowl
+Blades of Steel
+Nintendo World Cup
+Super Dodge Ball
+Track & Field
+Double Dribble
+Kung Fu
+Spy Hunter
+Jackal
+1942
+1943 - The Battle of Midway
+Commando
+Gun.Smoke
+Trojan
+Strider
+Snake Rattle n Roll
+Solstice - The Quest for the Staff of Demnos
+Lode Runner
+Solomon's Key
+Adventures of Lolo
+Yoshi | Mario & Yoshi
+Yoshi's Cookie
+Puzznic
+Wario's Woods
+
+# == 101 to 400
+Prince of Persia
+Lemmings
+Rainbow Islands
+Shadowgate
+Ninja Gaiden III - The Ancient Ship of Doom
+Power Blade
+Shatterhand
+Vice - Project Doom
+Journey to Silius
+Sweet Home
+Gremlins 2 - The New Batch
+Mighty Final Fight
+Teenage Mutant Ninja Turtles | Teenage Mutant Hero Turtles
+Tiny Toon Adventures
+Felix the Cat
+Joe & Mac
+Smash T.V.
+Rampage
+Zanac
+Xevious
+Kickle Cubicle
+Rush'n Attack
+Adventure Island 3
+Adventures of Lolo 2
+Adventures of Lolo 3
+Little Samson
+Bucky O'Hare
+Batman Returns
+Bomberman
+Bomberman II
+Kid Kool and the Quest for the Seven Wonder Herbs
+Dragon Warrior II
+Final Fantasy III
+Mother
+Zoda's Revenge - StarTropics II
+Willow
+Legacy of the Wizard
+Guardian Legend, The
+Astyanax
+Wizards & Warriors
+Ironsword - Wizards & Warriors II
+Kabuki - Quantum Fighter
+Low G Man - The Low Gravity Man
+Metal Storm
+Monster Party
+Monster in My Pocket
+Totally Rad
+Whomp 'Em
+G.I. Joe - The Atlantis Factor
+Captain America and the Avengers
+Snake's Revenge
+Rad Racer
+Rad Racer II
+Pro Wrestling
+WWF WrestleMania
+Baseball Stars
+Bases Loaded
+R.B.I. Baseball
+Skate or Die!
+Skate or Die 2 - The Search for Double Trouble
+California Games
+World Class Track Meet
+Arch Rivals - A Basketbrawl!
+Kings of the Beach - Professional Beach Volleyball
+Golf
+NES Open Tournament Golf
+Baseball
+Tennis
+Soccer
+Volleyball
+Pinball
+Pin Bot
+High Speed
+Gyromite
+Hogan's Alley
+Wild Gunman
+Clu Clu Land
+Popeye
+Wrecking Crew
+Urban Champion
+Mach Rider
+Tetris 2
+Hatris
+Pipe Dream
+Klax
+Qix
+Dig Dug
+Dig Dug II
+Mappy-Land
+Ms. Pac-Man
+Millipede
+Joust
+Defender II
+Burgertime | BurgerTime
+Bump'n'Jump
+Elevator Action
+Bubble Bobble Part 2
+Fantasy Zone
+Alpha Mission
+1943
+Tiger-Heli
+Twin Cobra
+Sky Shark
+Gun-Nac
+Crisis Force
+Recca | Summer Carnival '92 - Recca
+Section Z
+Legendary Wings
+Ikari Warriors
+Iron Tank - The Invasion of Normandy
+Guerrilla War
+P.O.W. - Prisoners of War
+Heavy Barrel
+Bad Dudes
+Renegade
+Target - Renegade
+Bad News Baseball
+Crash 'n' the Boys - Street Challenge
+Shadow of the Ninja
+Wrath of the Black Manta
+Ninja Crusaders
+Karnov
+Kid Niki - Radical Ninja
+Mickey Mousecapade
+Little Mermaid, The
+Rescue - The Embassy Mission
+Goonies II, The
+Goonies, The
+Back to the Future
+Terminator 2 - Judgment Day
+RoboCop
+Predator
+Alien 3
+Top Gun
+Top Gun - The Second Mission
+Jaws
+Star Wars
+Star Wars - The Empire Strikes Back
+Indiana Jones and the Temple of Doom
+Simpsons, The - Bart vs. the Space Mutants
+Jurassic Park
+Home Alone
+Addams Family, The
+Fester's Quest
+Friday the 13th
+Nightmare on Elm Street, A
+Dr. Jekyll and Mr. Hyde
+Deja Vu
+Uninvited
+Princess Tomato in the Salad Kingdom
+Nobunaga's Ambition
+Romance of the Three Kingdoms
+Gemfire
+North & South
+Defender of the Crown
+Pirates!
+Battle of Olympus, The
+Ultima - Exodus
+Wizardry - Proving Grounds of the Mad Overlord
+Magician
+Swords and Serpents
+Boulder Dash
+Mighty Bomb Jack
+Milon's Secret Castle
+Clash at Demonhead
+Golgo 13 - Top Secret Episode
+Air Fortress
+Abadox - The Deadly Inner War
+Burai Fighter
+Captain Skyhawk
+Cobra Triangle
+Stinger
+TwinBee
+Zen - Intergalactic Ninja
+Toki
+Yo! Noid
+M.C. Kids
+Pac-Land
+Rolling Thunder
+Spy vs. Spy
+Super Spike V'Ball
+Mad Max
+Mission - Impossible
+Rollergames
+Ufouria - The Saga
+Mr. Gimmick | Gimmick!
+Over Horizon
+Banana Prince
+New Ghostbusters II
+Asterix
+Smurfs, The
+Noah's Ark
+Elite
+Kick Off
+World Champ
+Donkey Kong Classics
+Star Soldier
+Athena
+Aladdin
+Lion King, The
+City Connection
+Jungle Book, The
+Monopoly
+Teenage Mutant Ninja Turtles - Tournament Fighters
+Mappy
+Galaxian
+Wacky Races
+Star Luster
+10-Yard Fight
+8 Eyes
+Knight Rider
+Ninja JaJaMaru-kun
+RoboCop 2
+Sky Kid
+Spelunker
+Warpman
+Dragon's Lair
+Adventures of Rad Gravity, The
+Airwolf
+Akumajou Densetsu
+BattleCity
+Die Hard
+Dig Dug II - Trouble in Paradise
+Dragon Buster
+Dragon Spirit - The New Legend
+Eliminator Boat Duel
+F-15 Strike Eagle
+Flintstones, The - The Rescue of Dino & Hoppy
+Goal!
+Hook
+Hudson Hawk
+Jetsons, The - Cogswell's Caper
+Karate Champ
+Rampart
+Robin Hood - Prince of Thieves
+Rod Land
+Side Pocket
+Star Force
+Sword Master
+Chessmaster, The
+Nightshade
+Operation Wolf
+Akumajou Dracula
+Akumajou Special - Boku Dracula-kun
+Bad Street Brawler
+Battle Chess
+David Crane's A Boy and His Blob - Trouble on Blobolonia
+Dragon Buster II - Yami no Fuuin
+Druaga no Tou
+Exploding Fist
+Immortal, The
+Mappy Kids
+MetalMech - Man & Machine
+Motor City Patrol
+Pac-Man - Championship Edition
+Pizza Pop!
+Ripple Island
+Silver Surfer
+Splatterhouse - Wanpaku Graffiti
+Stanley - The Search for Dr. Livingston
+Super Xevious - Gump no Nazo
+Titan
+Xevious - The Avenger
+Wheel of Fortune
+Adventures of Bayou Billy, The
+Arabian
+Barbie
+Battletoads-Double Dragon
+Burnin Rubber
+Firework Thrower Kantaro's 53 Stations of the Toukaido
+Hunt for Red October, The
+Jaws - Enhanced Edition
+Jaws - Retro Edition
+Kid Dracula
+S.C.A.T. - Special Cybernetic Attack Team
+Silent Service
+Stack-Up
+Thunderbolt Fighting Plane
+Tower of Druaga, The
+Track & Field II
+Wing of Madoola, The
+Untouchables, The
+Ghostbusters II
+Jeopardy!
+Ghostbusters
+Addams Family, The - Pugsley's Scavenger Hunt
+Adventures in the Magic Kingdom
+Alfred Chicken
+Anticipation
+Athletic World
+Attack of the Killer Tomatoes
+Barker Bill's Trick Shooting
+Battleship
+Best of the Best - Championship Karate
+Bigfoot
+Blues Brothers, The
+Bram Stoker's Dracula
+Capcom's Gold Medal Challenge '92
+Captain Planet and the Planeteers
+Castelian

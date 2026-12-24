@@ -1,0 +1,349 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+NiGHTS into Dreams...
+Panzer Dragoon Saga
+Panzer Dragoon II Zwei | Panzer Dragoon Zwei
+Guardian Heroes
+Sega Rally Championship
+Virtua Fighter 2
+Radiant Silvergun
+Dragon Force
+Shining Force III
+Virtua Cop
+Virtua Cop 2
+Panzer Dragoon
+Saturn Bomberman
+Burning Rangers
+Shining the Holy Ark
+Daytona USA
+Fighters Megamix
+Die Hard Arcade | Dynamite Deka
+X-Men vs. Street Fighter
+Vampire Savior - The Lord of Vampire
+Street Fighter Alpha 2 | Street Fighter Zero 2
+Street Fighter Zero 3
+Marvel Super Heroes vs. Street Fighter
+Marvel Super Heroes
+Night Warriors - Darkstalkers' Revenge | Vampire Hunter - Darkstalkers' Revenge
+Albert Odyssey - Legend of Eldean
+Magic Knight Rayearth
+Shining Wisdom
+Legend of Oasis, The | Story of Thor 2, The
+Dark Savior
+Clockwork Knight - Pepperouchau's Adventure | Clockwork Knight
+Clockwork Knight 2 - Pepperouchau's Adventure | Clockwork Knight 2
+Bug!
+Astal
+Sonic R
+Sonic Jam
+Sonic 3D Blast | Sonic 3D - Flickies' Island
+House of the Dead, The
+Virtua Fighter
+Virtua Fighter Kids
+Fighting Vipers
+Last Bronx
+Athlete Kings | Decathlete
+Winter Heat
+Manx TT Super Bike | Manx TT SuperBike
+Sega Touring Car Championship
+Sega Ages | Sega Ages - Volume 1
+Tomb Raider
+Resident Evil
+Mr. Bones
+Powerslave | Exhumed
+Duke Nukem 3D
+Quake
+Doom
+Enemy Zero
+D
+Deep Fear
+Alien Trilogy
+Loaded
+Castlevania | Akumajou Dracula X - Gekka no Yasoukyoku
+Dungeons & Dragons Collection
+Princess Crown
+Grandia
+Lunar - Silver Star Story
+Langrisser III
+Sakura Taisen
+Sakura Taisen 2 - Kimi, Shinitamou Koto Nakare
+Magical Night Dreams - Cotton 2 | Cotton 2
+Magical Night Dreams - Cotton Boomerang | Cotton Boomerang
+Batsugun
+DoDonPachi
+Battle Garegga
+Soukyuugurentai
+Hyper Duel
+Layer Section | Galactic Attack
+Thunder Force V
+Darius Gaiden
+Gradius Deluxe Pack | Salamander Deluxe Pack Plus
+In the Hunt
+Metal Slug - Super Vehicle-001 | Metal Slug
+King of Fighters '95, The
+King of Fighters '97, The
+Samurai Shodown IV | Samurai Spirits - Amakusa Kourin
+Real Bout Garou Densetsu Special
+Gouketsuji Ichizoku 3 - Groove on Fight | Groove on Fight
+Mortal Kombat II
+Ultimate Mortal Kombat 3
+Street Fighter - The Movie
+Super Puzzle Fighter II Turbo
+Baku Baku Animal - World Zookeeper Contest | Baku Baku
+Bust-A-Move 2 - Arcade Edition | Puzzle Bobble 2X
+Bust-A-Move 3 | Puzzle Bobble 3
+Worms
+Rayman
+Earthworm Jim 2
+Mega Man X4
+Mega Man 8 | Mega Man 8 - Anniversary Collector's Edition
+Mega Man X3 | Rockman X3
+Wipeout | WipEout
+Wipeout XL | WipEout 2097
+
+# == 101 to 343
+Destruction Derby
+Road & Track Presents - The Need for Speed | Need for Speed, The
+Command & Conquer
+Warcraft II - The Dark Saga
+SimCity 2000
+Theme Park
+Iron Storm
+Sega Worldwide Soccer '98 - Club Edition | Sega Worldwide Soccer 97
+NBA Jam - Tournament Edition
+NBA Action 98
+Steep Slope Sliders
+Road Rash
+Galaxy Fight
+Three Dirty Dwarves
+Scud - The Disposable Assassin
+Shinobi Legions | Shinobi-X
+Gex
+Croc - Legend of the Gobbos
+Silhouette Mirage
+Keio Flying Squadron 2
+Street Fighter Alpha - Warriors' Dreams
+Myst
+X-Men - Children of the Atom
+Street Fighter Collection
+Parodius
+Mortal Kombat Trilogy
+Wing Arms
+Gungriffon
+Battle Arena Toshinden Remix
+Blazing Heroes
+Daytona USA - Championship Circuit Edition
+Soviet Strike
+Tetris Plus
+Virtual Hydlide
+Die Hard Trilogy
+Blazing Dragons
+FIFA - Road to World Cup 98
+Riven - The Sequel to Myst
+High Velocity - Mountain Racing Challenge
+Area 51
+Golden Axe - The Duel
+Lost World, The - Jurassic Park
+Tunnel B1
+Bubble Bobble also featuring Rainbow Islands
+Space Jam
+Casper
+Horde, The
+Virtua Fighter Remix
+F1 Challenge
+Lunacy
+Virtua Racing
+Impact Racing
+Crow, The - City of Angels
+Revolution X - Music Is the Weapon
+Andretti Racing
+Off-World Interceptor Extreme
+Black Dawn
+Primal Rage
+Cyberia
+Iron Man & X-O Manowar in Heavy Metal
+Striker 96
+Spot Goes to Hollywood
+3D Lemmings
+Magic Carpet
+Batman Forever - The Arcade Game
+Robo Pit
+Amok
+Battle Monsters
+BlackFire
+Christmas Nights into Dreams...
+Courier Crisis - The Saga of the Modern Fatalist
+Crimewave
+Ghen War
+Hi-Octane
+Rise 2 - Resurrection
+Sky Target
+Rampage - World Tour
+Contra - Legacy of War
+Shellshock
+Crusader - No Remorse
+Battle Stations
+Scorcher
+Norse by Norsewest - The Return of the Lost Vikings
+Hang-On GP
+Hexen
+Incredible Hulk, The - The Pantheon Saga
+Mass Destruction
+Maximum Force
+Blast Chamber
+Shockwave Assault
+Skeleton Warriors
+Space Hulk - Vengeance of the Blood Angels
+Johnny Bazookatone
+Robotica
+Crypt Killer
+Darklight Conflict
+DragonHeart - Fire & Steel
+Arcade's Greatest Hits - The Atari Collection 1
+Battle Arena Toshinden URA - Ultimate Revenge Attack
+Blam! Machinehead
+Bug Too!
+Cyber Speedway
+Discworld II - Missing Presumed...!
+Highway 2000
+Mansion of Hidden Souls, The
+MechWarrior 2 - 31st Century Combat - Arcade Combat Edition
+Mystaria - The Realms of Lore
+Slam 'n Jam '96 featuring Magic & Kareem - Signature Edition
+Tempest 2000
+Virtual On - Cyber Troopers
+Krazy Ivan
+Defcon 5
+Darius II
+Grid Runner
+BrainDead 13
+Virtual Casino
+TNN Motor Sports Hardcore 4x4
+Break Point
+Chaos Control
+Mighty Hits
+StarFighter 3000
+Titan Wars
+Virtua Fighter CG Portrait Collection
+Whizz
+Romance of the Three Kingdoms IV - Wall of Fire
+Thunderstrike 2
+Center Ring Boxing
+Winning Post
+Bottom of the 9th
+Bases Loaded '96 - Double Header
+NHL 97
+Independence Day
+True Pinball
+NASCAR 98
+Corpse Killer - Graveyard Edition
+Sega Saturn Choice Cuts
+Alone in the Dark - One-Eyed Jack's Revenge
+WWF In Your House
+College Slam
+Criticom
+Atlantis - The Lost Tales
+Firestorm - Thunderhawk 2
+Photo CD Operating System
+Machine Head
+Star Fighter
+Hi-Octane - The Track Fights Back!
+Grand Slam
+Herc's Adventures
+Olympic Soccer
+Arcade's Greatest Hits
+BattleSport
+Cleaning Kit for Sega Saturn
+Congo - The Movie - The Lost City of Zinj
+Creature Shock - Special Edition
+Dark Legend
+Daytona USA C.C.E. Net Link Edition
+Defcon 5 - Peace Has a Price...
+Double Switch
+Heir of Zendor - The Legend and the Land
+P.T.O. - Pacific Theater of Operations II
+Quarterback Attack
+Sega Saturn Bootleg II - On the Road
+Sega Screams Volume 2
+Shanghai - Triple-Threat
+Solar Eclipse
+Ten Pin Alley
+Virtual On - Cyber Troopers Net Link Edition
+PGA Tour 97
+Street Racer
+NBA Jam Extreme
+NFL Quarterback Club '97
+FIFA Soccer 96
+Frank Thomas Big Hurt Baseball
+NHL Powerplay '96
+Alone in the Dark - Jack Is Back
+Frankenstein - Through the Eyes of the Monster
+Grid Run
+Hang On GP '96
+Hardcore 4x4
+Hebereke's Popoitto
+Independence Day - The Game
+International Victory Goal
+Jewels of the Oracle
+Lost Vikings 2 - Norse by Norsewest
+Preview Sega Saturn Vol. 1
+Robotica - Cybernation Revolt
+Sega Flash Vol. 1
+Sega Flash Vol. 5
+Shinobi-X - Shin Shinobi Den
+Swagman
+Terry Pratchett's Discworld
+Tilt!
+Torico
+Trash It
+UEFA Euro 96 - England
+Z
+WWF WrestleMania - The Arcade Game
+NBA Live 98
+NFL Quarterback Club '96
+Virtual Open Tennis
+World Series Baseball II
+World Series Baseball
+Madden NFL 98
+Madden NFL 97
+World Cup Golf - Professional Edition
+NBA Live 97
+NHL 98
+Pro-Pinball
+Sega Flash Vol. 3
+Pebble Beach Golf Links
+NBA Action
+NHL All-Star Hockey
+NHL All-Star Hockey 98
+Sega Flash Vol. 2
+Sega Flash Vol. 4
+Sega Flash Vol. 6
+Sega Flash Vol. 7
+Valora Valley Golf
+Hyper 3-D Pinball
+Actua Golf
+Pinball Graffiti
+Sea Bass Fishing
+FIFA 97
+NFL '97
+World Series Baseball 98
+VR Golf '97
+FIFA Soccer 97
+Jonah Lomu Rugby
+3D Baseball
+All-Star Baseball '97 Featuring Frank Thomas
+Break Point Tennis
+Last Gladiators - Digital Pinball
+Minnesota Fats - Pool Legend
+Sega Rally Championship Plus Netlink Edition
+VR Soccer
+Worldwide Soccer '98
+Worldwide Soccer - Sega International Victory Goal Edition
+Actua Soccer - Club Edition
+Digital Pinball
+Formula Karts - Special Edition
+Victory Boxing
+Virtual Golf
+World League Soccer '98
