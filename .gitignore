@@ -1,5 +1,10 @@
 __pycache__/
 *.pyc
-*.csv
 config.ini
 .DS_Store
+.idea/
+# results and move logs
+/logs/
+/*.txt
+/*.json
+/*.csv
