@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from .systems import System
+
 ROMAN = {"ii": "2", "iii": "3", "iv": "4", "vi": "6", "vii": "7", "viii": "8",
          "ix": "9", "xi": "11", "xii": "12", "xiii": "13"}
 SMALL_WORDS = {"the", "a", "an", "and", "of"}
@@ -34,10 +36,51 @@ REGION_FOLDERS = {r.lower(): r for r in (
 REGIONS = tuple(r for r in REGION_FOLDERS if r != "unknown")
 ENGLISH = {"usa", "world", "europe", "uk", "united kingdom", "australia", "canada", "ireland", "new zealand", "unknown"}
 
+# GameCube and Wii: six characters, the fourth is the region.
+DISC_ID = re.compile(r"[\[(]([A-Z0-9]{3}([A-Z])[A-Z0-9]{2})[\])]")
+DISC_REGION = {"E": "USA", "P": "Europe", "X": "Europe", "Y": "Europe", "J": "Japan", "K": "Korea", "U": "Australia",
+               "D": "Germany", "F": "France", "I": "Italy", "S": "Spain", "R": "Russia", "W": "Taiwan"}
+# Wii U and Switch: sixteen characters, which also say if it is a game, an update or DLC.
+TITLE_ID = re.compile(r"[\[(]([0-9A-F]{16})[\])]", re.I)
+ADDON = re.compile(r"[\[(](?![^\])]*(?:\+|\bbase\b))[^\])]*\b(?:update|upd|dlc|patch)\b[^\])]*[\])]", re.I)
+ADDON_FOLDER = re.compile(r"^[_ ]*(updates?|dlcs?|patches)$", re.I)
+PACKAGE = re.compile(r"\s*\[[^\]]*\b(?:NSP|NSZ|XCI|XCZ|WUX|WUD|WUA)\b[^\]]*\]", re.I)
+
+
+def is_addon(path: Path, system: System) -> bool:
+    """Updates and DLC carry the name of the game, but they are not the game."""
+    if system.ids != "title":
+        return False
+    m = TITLE_ID.search(path.stem)
+    if m:
+        t = m.group(1).lower()
+        return not t.endswith("000") if t.startswith("01") else t.startswith(("0005000e", "0005000c"))
+    return bool(ADDON.search(path.stem) or ADDON_FOLDER.match(path.parent.name))
+
+
+def label(path: Path, top: Path, system: System) -> Tuple[str, bool]:
+    """The name to read title and region from, and whether it had to come from the folder."""
+    stem, from_folder = re.sub(r"\.nkit$", "", path.stem, flags=re.I), False
+    folder = path.parent.name if path.parent != top else ""
+    if system.ids == "disc":
+        if re.fullmatch(r"[A-Z0-9]{6}", stem) and stem in folder:
+            title = re.sub(rf"^{stem}_|\s*[\[(]{stem}[\])]", "", folder).strip()
+            stem, from_folder = f"{title} [{stem}]", True
+        m = DISC_ID.search(stem)
+        if m and m.group(2) in DISC_REGION and regions(stem) == ("unknown",):
+            stem += f" ({DISC_REGION[m.group(2)]})"
+    elif system.ids == "title":
+        if PACKAGE.search(folder) and not TITLE_ID.search(stem):
+            title = PACKAGE.sub("", folder).replace("_", " ").strip()
+            if title and key(title) != key(stem):
+                stem, from_folder = title, True
+        stem = re.sub(r"\[([^\]]*)\]", lambda t: f"({t[1]})" if regions(f"({t[1]})") != ("unknown",) else t[0], stem)
+    return stem, from_folder
+
 
 def key(title: str) -> str:
     """Compare titles without caring about case, punctuation, tags or word order of 'The'."""
-    text = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
+    text = unicodedata.normalize("NFKD", re.sub("[™®©]", "", title)).encode("ascii", "ignore").decode().lower()
     text = re.sub(r"[\(\[][^\)\]]*[\)\]]", " ", text).replace("&", " and ").replace("'", "")
     words = [ROMAN.get(w, w) for w in re.split(r"[^a-z0-9]+", text) if w]
     return "".join([w for w in words if w not in SMALL_WORDS] or words)
@@ -71,6 +114,7 @@ class Item:
     disc: int
     order: tuple  # higher is better
     name: str
+    save_as: str = ""  # a better file name, if the file itself has none
 
 
 @dataclass
@@ -81,6 +125,7 @@ class Choice:
     discs: int
     incomplete: bool
     size: int = field(default=0)
+    save_as: str = ""
 
     @property
     def english(self) -> bool:
@@ -90,17 +135,18 @@ class Choice:
 Index = Dict[str, Dict[tuple, List[Item]]]
 
 
-def index(folder: Path, formats: Tuple[str, ...], discs: bool) -> Index:
+def index(folder: Path, system: System) -> Index:
     """Find every game below a folder: title key, then version, then files."""
     games: Index = defaultdict(lambda: defaultdict(list))
     for root, dirs, files in os.walk(folder):
         dirs[:] = sorted(d for d in dirs if not d.startswith((".", "@", "#", "_")))
         for name in sorted(files):
             path = Path(root) / name
-            stem, ext = path.stem, path.suffix.lower()
-            if ext not in formats or name.startswith(".") or JUNK.search(name):
+            ext = path.suffix.lower()
+            if ext not in system.formats or name.startswith(".") or JUNK.search(name) or is_addon(path, system):
                 continue
-            disc, clean = split_disc(stem) if discs else (0, stem)
+            stem, from_folder = label(path, folder, system)
+            disc, clean = split_disc(stem) if system.discs else (0, stem)
             clean = re.sub(r"\s+", " ", REV.sub("", clean)).strip(" -_")
             k = key(clean)
             if not k:
@@ -110,15 +156,20 @@ def index(folder: Path, formats: Tuple[str, ...], discs: bool) -> Index:
             if len(home.parts) > 1 and key(split_disc(home.name)[1]) == k:
                 home = home.parent  # the game has a folder of its own
             rev = REV.search(stem)
-            order = (not REISSUE.search(stem), rev.group(1).lower() if rev else "", -len(name))
+            order = (not REISSUE.search(stem), rev.group(1).lower() if rev else "", 
+                     path.stat().st_size if from_folder else 0, -len(name))
             where = regions(stem, rel.parts[0] if len(rel.parts) > 1 else "")
-            games[k][(where, ext, str(home))].append(Item(path, disc, order, clean))
+            games[k][(where, ext, str(home))].append(
+                Item(path, disc, order, clean, stem + ext if from_folder else ""))
     return games
 
 
 def needed_files(path: Path) -> Optional[List[Path]]:
     """All files one disc needs, or None if one of them is missing."""
     ext = path.suffix.lower()
+    if ext == ".wbfs":  # large games can be split: game.wbfs, game.wbf1, game.wbf2
+        return [path] + sorted(p for p in path.parent.iterdir()
+                               if p.stem == path.stem and re.fullmatch(r"\.wbf[1-9]", p.suffix, re.I))
     if ext in (".cue", ".gdi"):
         text = path.read_text(encoding="utf-8", errors="replace")
         if ext == ".cue":
@@ -162,7 +213,7 @@ def choose(versions: Dict[tuple, List[Item]], prefer: List[str], formats: Tuple[
         if all(parts):
             files = list(dict.fromkeys(f for p in parts for f in p))
             return Choice(best[min(best)].name, where, files, len(best), rank[0],
-                          sum(f.stat().st_size for f in files))
+                          sum(f.stat().st_size for f in files), best[min(best)].save_as)
     return None
 
 

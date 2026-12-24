@@ -77,7 +77,7 @@ class Titles(unittest.TestCase):
     def test_lists(self):
         for s in SYSTEMS:
             games = core.read_list(ROOT / "lists" / f"{s}.txt")
-            self.assertGreaterEqual(len(games), 250, s)
+            self.assertGreaterEqual(len(games), 180, s)
             self.assertLessEqual(len(games), 400, s)
             seen = {}
             for g in games:
@@ -371,6 +371,15 @@ class Collection(Base):
                      "wrong region folder: USA/Quake", "track without a cue or gdi file: USA/Loose"):
             self.assertIn(text, out)
 
+    def test_one_region_folder(self):
+        self.put(self.src, "Europe/Terranigma (Europe).sfc")
+        self.src = self.src / "Europe"
+        code, out = self.tool("snes", "organize", "--apply")
+        self.assertTrue(code)
+        self.assertIn("is a region folder", out)
+        self.assertEqual(self.names(self.src), ["Terranigma (Europe).sfc"])
+        self.assertIn("No problems found", self.tool("snes", "check")[1])
+
     def test_read_only_collection(self):
         self.put(self.src, "Tekken 3 (USA).chd")
         with mock.patch("os.access", return_value=False):
@@ -379,22 +388,132 @@ class Collection(Base):
         self.assertEqual(self.names(self.src), ["Tekken 3 (USA).chd"])
 
 
+class Nintendo(Base):
+    """Names with an ID, updates and DLC, and split images."""
+    ACNH = "Animal Crossing New Horizons"
+
+    def test_switch_copies_the_game_only(self):
+        d = f"{self.ACNH} [NSP + update + DLC]/{self.ACNH} "
+        self.put(self.src, d + "[World] [En,Ja,Fr] [01006F8002326000].nsp")
+        self.put(self.src, d + "[World] [01006F8002326800][v131072].nsp", b"x" * 900)
+        self.put(self.src, d + "[Happy Home Paradise] [01006F8002327001].nsp")
+        self.put(self.src, "Celeste [NSP]/Celeste (Update).nsp")
+        self.put(self.src, "Celeste [NSP]/Celeste [DLC].nsp")
+        self.put(self.src, "Hades/Hades [Base + Update].nsp")
+        self.tool("switch", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), [self.ACNH + " [World] [En,Ja,Fr] [01006F8002326000].nsp",
+                                                "Hades [Base + Update].nsp"])
+        self.assertIn("Celeste", self.tool("switch", "missing")[1])
+        self.assertNotIn("Animal Crossing", self.tool("switch", "missing")[1])
+        self.assertIn("To move out: 0", self.tool("switch", "prune")[1])
+
+    def test_switch_name_from_folder(self):
+        self.put(self.src, "Super_Mario_Odyssey [NSP + update]/abc-smo.nsp", b"x" * 500)
+        self.put(self.src, "Super_Mario_Odyssey [NSP + update]/abc-smou.nsp", b"x" * 50)
+        out = self.tool("switch", "duplicates", "--apply")[1]
+        self.assertIn("do not say what they are", out)
+        self.assertEqual(len(self.names(self.src)), 2)
+        self.tool("switch", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), ["Super Mario Odyssey.nsp"])
+        self.assertEqual((self.dst / "Super Mario Odyssey.nsp").stat().st_size, 500)
+
+    def test_switch_duplicates(self):
+        self.put(self.src, "a/Hades [World] [0100535012974000][v0].nsp")
+        self.put(self.src, "b/Hades [World] [0100535012974000].xci")
+        self.put(self.src, "a/Hades [World] [0100535012974800][v65536].nsp")
+        self.put(self.src, "a/Work From Home [World] [01004330248F6000].nsp")
+        self.put(self.src, "b/Work from Home [World] [0100120018F4C000].nsp")
+        self.assertIn("another ID", self.tool("switch", "duplicates", "--apply")[1])
+        for n in ("a/Work From Home [World] [01004330248F6000].nsp", "b/Work from Home [World] [0100120018F4C000].nsp"):
+            (self.src / n).unlink()
+        self.assertEqual(self.names(self.src), ["a/Hades [World] [0100535012974000][v0].nsp",
+                                                "a/Hades [World] [0100535012974800][v65536].nsp"])
+
+    def test_switch_updates_stay_with_the_game(self):
+        for n in ("Hades [NSP]/Hades [World] [0100535012974000].nsp", "Hades [NSP]/Hades [0100535012974800].nsp",
+                  "Hades [NSP]/DLC/Hades [0100535012975001].nsp", "Celeste [NSP]/Celeste [01002B30028F6000].nsp",
+                  "Celeste [NSP]/Celeste [01002B30028F6800].nsp", "Loose [01002B30028F6800].nsp"):
+            self.put(self.src, n)
+        self.tool("switch", "organize", "--apply")
+        self.assertEqual(self.names(self.src), sorted((
+            "World/Hades [NSP]/Hades [World] [0100535012974000].nsp", "World/Hades [NSP]/Hades [0100535012974800].nsp",
+            "World/Hades [NSP]/DLC/Hades [0100535012975001].nsp", "Unknown/Celeste [NSP]/Celeste [01002B30028F6000].nsp",
+            "Unknown/Celeste [NSP]/Celeste [01002B30028F6800].nsp", "Loose [01002B30028F6800].nsp")))
+        self.assertIn("0 files to move", self.tool("switch", "organize")[1])
+
+    def test_wiiu(self):
+        self.put(self.src, "USA/Project Zero - Maiden of Black Water (Europe) (En,Fr,De).wux")
+        self.put(self.src, "USA/Splatoon (USA) [0005000010176900].wua")
+        self.put(self.src, "USA/Splatoon (USA) [0005000E10176900].wua")
+        self.tool("wiiu", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), ["Project Zero - Maiden of Black Water (Europe) (En,Fr,De).wux",
+                                                "Splatoon (USA) [0005000010176900].wua"])
+        self.assertIn("1 to Europe", self.tool("wiiu", "organize")[1])
+
+    def test_wii_ids_and_split_images(self):
+        for n in ("Mario Kart Wii [RMCE01]/RMCE01.wbfs", "Mario Kart Wii [RMCE01]/RMCE01.wbf1",
+                  "RMGP01_Super Mario Galaxy/RMGP01.wbfs", "Punch-Out!! (USA).nkit.iso"):
+            self.put(self.src, n)
+        self.tool("wii", "copy", "--apply")
+        self.assertEqual(self.names(self.dst), [
+            "Mario Kart Wii [RMCE01] (USA)/RMCE01.wbf1", "Mario Kart Wii [RMCE01] (USA)/RMCE01.wbfs",
+            "Punch-Out!! (USA).nkit.iso", "Super Mario Galaxy [RMGP01] (Europe).wbfs"])
+        self.assertIn("3 in RomM", self.tool("wii", "copy")[1])
+        self.tool("wii", "organize", "--apply")
+        self.assertEqual(self.names(self.src), [
+            "Europe/RMGP01_Super Mario Galaxy/RMGP01.wbfs", "USA/Mario Kart Wii [RMCE01]/RMCE01.wbf1",
+            "USA/Mario Kart Wii [RMCE01]/RMCE01.wbfs", "USA/Punch-Out!! (USA).nkit.iso"])
+
+
 class Folders(Base):
     def test_found_by_name(self):
         conf = cli.settings(SYSTEMS["psp"])
         for n in ("PlayStation", "PlayStation 2", "PlayStation Portable/Games"):
             (self.root / "Collection/Sony" / n).mkdir(parents=True)
-        for n in ("Nintendo Entertainment System", "Super Nintendo Entertainment System", "Nintendo 64", "GameCube"):
+        for n in ("Nintendo Entertainment System", "Super Nintendo Entertainment System", "Nintendo 64", "GameCube",
+                  "Wii", "Wii U", "Nintendo Switch", "Nintendo Switch 2"):
             (self.root / "Collection/Nintendo" / n).mkdir(parents=True)
         for n in ("Mega Drive", "Master System", "Game Gear", "Sega Saturn", "Dreamcast", "Mega-CD"):
             (self.root / "Collection/Sega" / n).mkdir(parents=True)
         want = {"psp": "Games", "psx": "PlayStation", "ps2": "PlayStation 2", "nes": "Nintendo Entertainment System",
                 "snes": "Super Nintendo Entertainment System", "n64": "Nintendo 64", "gamecube": "GameCube",
+                "wii": "Wii", "wiiu": "Wii U", "switch": "Nintendo Switch",
                 "megadrive": "Mega Drive", "mastersystem": "Master System", "gamegear": "Game Gear",
                 "saturn": "Sega Saturn", "dreamcast": "Dreamcast"}
         conf["collection"] = str(self.root / "Collection")
         for s, folder in want.items():
             self.assertEqual(cli.find_src(SYSTEMS[s], None, conf).name, folder)
+
+    def test_relative_and_full_paths(self):
+        games, romm = self.root / "Collection/Nintendo/SNES Best", self.root / "library"
+        self.put(games, "Chrono Trigger (USA).sfc")
+        self.put(self.src, "EarthBound (USA).sfc")
+        romm.mkdir()
+        ini = self.root / "config.ini"
+
+        def copy(*args):
+            with mock.patch.object(cli, "ROOT", self.root):
+                return run(cli.main, "snes", ["copy", "--apply", "--keep-free", "0", *args])
+
+        shutil.copytree(ROOT / "lists", self.root / "lists")
+        ini.write_text(f"[DEFAULT]\ncollection = {self.root / 'Collection'}\nromm = {romm}\n")
+        copy("--src", "Nintendo/SNES Best", "--dst", "mine")
+        self.assertEqual(self.names(romm), ["mine/Chrono Trigger (USA).sfc"])
+        # the same in a system section of config.ini
+        with open(ini, "a") as fh:
+            fh.write("[snes]\nsrc = Nintendo/SNES Best\ndst = other\n")
+        copy()
+        self.assertEqual(self.names(romm / "other"), ["Chrono Trigger (USA).sfc"])
+        # one of each
+        copy("--src", str(self.src), "--dst", "mixed")
+        self.assertEqual(self.names(romm / "mixed"), ["EarthBound (USA).sfc"])
+        # full paths do not need the folders in config.ini
+        ini.write_text("[DEFAULT]\ncollection = /does/not/exist\nromm = /does/not/exist\n")
+        copy("--src", str(self.src), "--dst", str(self.dst))
+        self.assertEqual(self.names(self.dst), ["EarthBound (USA).sfc"])
+        code, out = copy("--src", "Nintendo", "--dst", str(self.dst))
+        self.assertIn("/does/not/exist/Nintendo", out)
+        self.assertTrue(code)
 
     def test_romm_folder(self):
         conf = cli.settings(SYSTEMS["megadrive"])

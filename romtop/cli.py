@@ -84,10 +84,12 @@ def parser(system: System, conf):
             c.add_argument("--top", type=int, default=top, metavar="N", help="how many games of the list to use")
         if src:
             c.add_argument("--src", metavar="DIR", default=conf.get("src"),
-                           help="games folder in the collection (found by itself if not given)")
+                           help="games folder: a full path, or a path inside the collection folder set in config.ini "
+                                "(found by itself if not given)")
         if dst:
             c.add_argument("--dst", metavar="DIR", default=conf.get("dst"),
-                           help="games folder in RomM (found by itself if not given)")
+                           help="RomM folder: a full path, or a path inside the romm folder set in config.ini "
+                                "(found by itself if not given)")
         if out:
             c.add_argument("-o", "--output", metavar="OUT",
                            help=f"write the result to a file: txt, json or csv makes {system.name}_{name}.txt "
@@ -143,9 +145,14 @@ def parser(system: System, conf):
     return p
 
 
+def inside(base, given):
+    """A full path is used as it is, any other path starts at the base folder from config.ini."""
+    return Path(base).expanduser() / Path(given).expanduser()
+
+
 def find_src(system: System, given, conf):
     if given:
-        path = Path(given)
+        path = inside(conf["collection"], given)
         if not path.is_dir():
             fail(f"collection folder not found: {path}")
         return path.resolve()
@@ -164,7 +171,7 @@ def find_src(system: System, given, conf):
 
 def find_dst(system: System, given, conf):
     if given:
-        return Path(given).resolve()
+        return inside(conf["romm"], given).resolve()
     base = Path(conf["romm"])
     if not base.is_dir():
         fail(f"RomM library not found: {base}")
@@ -220,7 +227,7 @@ def apart(*folders):
 
 def read_source(system, src):
     print(f"Collection: {src}")
-    games = core.index(src, system.formats, system.discs)
+    games = core.index(src, system)
     if not games:
         fail("no games found in the collection. Is the NAS mounted?")
     return games
@@ -231,7 +238,7 @@ def copy(system, a, conf):
     apart(src, dst)
     games = read_source(system, src)
     print(f"RomM:       {dst}")
-    have = core.index(dst, system.formats, system.discs)
+    have = core.index(dst, system)
     print(f"{len(games)} games in the collection, {len(have)} in RomM.\n")
     wanted = load_list(system, a.top) + (core.read_list(Path(a.extra)) if a.extra else [])
     prefer = [p.strip().lower() for p in a.prefer.split(",") if p.strip()]
@@ -302,7 +309,7 @@ def copy_files(todo, dst, owner):
     for n, (row, game) in enumerate(todo, 1):
         print(f"[{n}/{len(todo)}] {game.name} ({gb(game.size)})", flush=True)
         single = len(game.files) == 1
-        final = dst / (game.files[0].name if single else game.name)
+        final = dst / ((game.save_as or game.files[0].name) if single else game.name)
         part = dst / f".{final.name}.part"
         try:
             if final.exists():
@@ -339,7 +346,7 @@ def entries(system, folder):
         if p.is_dir():
             yield p, core.key(core.split_disc(p.name)[1] if system.discs else p.name)
         else:
-            stem = p.stem
+            stem = core.label(p, folder, system)[0]
             ok = p.suffix.lower() in system.formats
             yield p, core.key(core.split_disc(stem)[1] if system.discs else stem) if ok else None
 
@@ -430,7 +437,7 @@ def undo(system, a, conf):
 def show(system, a, conf):
     wanted = load_list(system, a.top)
     dst = find_dst(system, a.dst, conf)
-    have = core.index(dst, system.formats, system.discs)
+    have = core.index(dst, system)
     games = read_source(system, find_src(system, a.src, conf))
     rows = []
     print()
@@ -576,6 +583,8 @@ def duplicates(system, a, conf):
 
 def organize(system, a, conf):
     src = find_src(system, a.src, conf)
+    if src.name.lower() in core.REGION_FOLDERS:
+        fail(f"{src} is a region folder. Give the folder above it, so that games can move between regions.")
     if a.apply:
         writable(src)
     units, _ = scan(system, src)
@@ -614,11 +623,12 @@ def check(system, a, conf):
     for u in units:
         if u.size == 0:
             problem("empty file", u.path)
-        if u.regions == ("unknown",):
+        if u.regions == ("unknown",) and not u.addon:
             problem("no region", u.path)
     for f in loose:
         problem("track without a cue or gdi file", f)
-    for f in dict.fromkeys(old for old, _ in col.region_moves(units, src)):
+    one_region = src.name.lower() in core.REGION_FOLDERS
+    for f in dict.fromkeys(old for old, _ in ([] if one_region else col.region_moves(units, src))):
         problem("wrong region folder", f)
     rows.sort(key=lambda r: (r["problem"], r["file"]))
     lines = [f"{r['problem']}: {r['file']}" for r in rows]

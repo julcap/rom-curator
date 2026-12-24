@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Super Mario Galaxy
+Super Mario Galaxy 2
+Legend of Zelda, The - Skyward Sword
+Legend of Zelda, The - Twilight Princess
+Mario Kart Wii
+Super Smash Bros. Brawl
+New Super Mario Bros. Wii
+Donkey Kong Country Returns
+Xenoblade Chronicles
+Metroid Prime Trilogy
+Metroid Prime 3 - Corruption
+Wii Sports
+Wii Sports Resort
+Punch-Out!!
+Kirby's Return to Dream Land | Kirby's Adventure Wii
+Kirby's Epic Yarn
+Super Paper Mario
+Okami
+Resident Evil 4 - Wii Edition
+Zack & Wiki - Quest for Barbaros' Treasure
+Muramasa - The Demon Blade
+Last Story, The
+Pandora's Tower
+Sin & Punishment - Star Successor | Sin & Punishment - Successor of the Skies
+No More Heroes
+No More Heroes 2 - Desperate Struggle
+MadWorld
+Fire Emblem - Radiant Dawn
+Little King's Story
+Boy and His Blob, A
+Silent Hill - Shattered Memories
+Fragile Dreams - Farewell Ruins of the Moon
+Red Steel 2
+GoldenEye 007
+Monster Hunter Tri | Monster Hunter 3 Tri
+Tatsunoko vs. Capcom - Ultimate All-Stars
+Wario Land - Shake It! | Wario Land - The Shake Dimension
+WarioWare - Smooth Moves
+Rhythm Heaven Fever | Beat the Beat - Rhythm Paradise
+Mario Party 8
+Mario Party 9
+Mario Strikers Charged | Mario Strikers Charged Football
+Mario Super Sluggers
+Super Mario All-Stars | Super Mario All-Stars - 25th Anniversary Edition
+Pikmin
+Pikmin 2
+Metroid - Other M
+Trauma Center - Second Opinion
+Trauma Center - New Blood
+Trauma Team
+House of the Dead, The - Overkill
+House of the Dead 2 & 3 Return, The
+Resident Evil - The Umbrella Chronicles
+Resident Evil - The Darkside Chronicles
+Dead Space - Extraction
+Rayman Raving Rabbids
+Rayman Raving Rabbids 2
+Rayman Origins
+Sonic Colors | Sonic Colours
+Sonic Unleashed
+Sonic and the Secret Rings
+Sonic and the Black Knight
+Boom Blox
+Boom Blox - Bash Party
+Klonoa
+Epic Mickey | Disney Epic Mickey
+de Blob
+de Blob 2
+Elebits | Eledees
+Endless Ocean
+Endless Ocean - Blue World | Endless Ocean 2 - Adventures of the Deep
+Excite Truck
+ExciteBots - Trick Racing
+Animal Crossing - City Folk | Animal Crossing - Let's Go to the City
+Wii Party
+Wii Play
+Wii Play - Motion
+Wii Fit
+Wii Fit Plus
+Wii Music
+Big Brain Academy - Wii Degree | Big Brain Academy for Wii
+Link's Crossbow Training
+PokePark Wii - Pikachu's Adventure
+PokePark 2 - Wonders Beyond
+Pokemon Battle Revolution
+Battalion Wars 2
+Disaster - Day of Crisis
+Fatal Frame - Mask of the Lunar Eclipse | Project Zero 2 - Wii Edition
+Zangeki no Reginleiv
+Rune Factory - Frontier
+Rune Factory - Tides of Destiny | Rune Factory - Oceans
+Harvest Moon - Animal Parade
+Harvest Moon - Tree of Tranquility
+Arc Rise Fantasia
+Final Fantasy Fables - Chocobo's Dungeon
+Final Fantasy Crystal Chronicles - The Crystal Bearers
+Tales of Symphonia - Dawn of the New World
+Dragon Quest Swords - The Masked Queen and the Tower of Mirrors
+Deadly Creatures
+Castlevania Judgment
+
+# == 101 to 400
+Lost in Shadow | Shadow Tower - A Shadow's Tale
+Cursed Mountain
+Resident Evil Archives - Resident Evil
+Resident Evil Archives - Resident Evil Zero
+Call of Duty - World at War
+Call of Duty - Modern Warfare - Reflex Edition | Call of Duty - Modern Warfare - Reflex
+Call of Duty - Black Ops
+Call of Duty - Modern Warfare 3
+Conduit, The
+Conduit 2
+Red Steel
+Metal Slug Anthology
+SNK Arcade Classics Vol. 1
+King of Fighters Collection, The - The Orochi Saga
+Samurai Shodown Anthology
+Guilty Gear XX Accent Core
+Guilty Gear XX Accent Core Plus
+Ghost Squad
+Gunblade NY & L.A. Machineguns Arcade Hits Pack
+NiGHTS - Journey of Dreams
+Super Monkey Ball - Banana Blitz
+Super Monkey Ball - Step & Roll
+Samba de Amigo
+Sega Superstars Tennis
+Sonic & Sega All-Stars Racing | Sonic & SEGA All-Stars Racing
+Mario & Sonic at the Olympic Games
+Mario & Sonic at the Olympic Winter Games
+Mario & Sonic at the London 2012 Olympic Games
+Sega Bass Fishing
+Dokapon Kingdom
+Fortune Street | Boom Street
+Donkey Kong - Barrel Blast | Donkey Kong - Jet Race
+Donkey Kong - Jungle Beat
+Mario Power Tennis
+Kirby's Dream Collection - Special Edition
+LEGO Star Wars - The Complete Saga
+LEGO Star Wars III - The Clone Wars
+LEGO Batman - The Videogame
+LEGO Batman 2 - DC Super Heroes
+LEGO Indiana Jones - The Original Adventures
+LEGO Indiana Jones 2 - The Adventure Continues
+LEGO Harry Potter - Years 1-4
+LEGO Harry Potter - Years 5-7
+LEGO Pirates of the Caribbean - The Video Game
+LEGO Lord of the Rings, The
+Star Wars - The Force Unleashed
+Star Wars - The Force Unleashed II
+Star Wars - The Clone Wars - Lightsaber Duels
+Guitar Hero III - Legends of Rock
+Guitar Hero - World Tour
+Guitar Hero - Aerosmith
+Guitar Hero - Metallica
+Guitar Hero 5
+Rock Band
+Rock Band 2
+Rock Band 3
+Beatles, The - Rock Band
+Just Dance
+Just Dance 2
+Just Dance 3
+Just Dance 4
+Bully - Scholarship Edition
+Godfather, The - Blackhand Edition
+Scarface - The World Is Yours
+Manhunt 2
+Tenchu - Shadow Assassins
+Prince of Persia - The Forgotten Sands
+Prince of Persia - Rival Swords
+Lara Croft Tomb Raider - Anniversary | Tomb Raider - Anniversary
+Tomb Raider - Underworld
+Alone in the Dark
+Obscure - The Aftermath
+Ju-On - The Grudge
+Calling
+Dead Rising - Chop Till You Drop
+Mercury Meltdown Revolution
+Marble Saga - Kororinpa
+Kororinpa - Marble Mania | Kororinpa
+Bust-A-Move Bash!
+Tetris Party Deluxe
+Bomberman Land
+Opoona
+Phantom Brave - We Meet Again
+Valhalla Knights - Eldar Saga
+Sakura Wars - So Long, My Love
+Baroque
+Shiren the Wanderer
+Soulcalibur Legends
+Castle of Shikigami III
+Ultimate Shooting Collection
+Dragon Ball Z - Budokai Tenkaichi 2
+Dragon Ball Z - Budokai Tenkaichi 3
+Naruto Shippuden - Clash of Ninja Revolution 3
+Bleach - Shattered Blade
+Mortal Kombat - Armageddon
+SSX Blur
+Need for Speed - Nitro
+Shaun White Snowboarding - Road Trip
+We Love Golf!
+Tiger Woods PGA Tour 10
+Mushroom Men - The Spore Wars
+Ghostbusters - The Video Game
+Goosebumps HorrorLand
+Rabbids Go Home
+Rayman Raving Rabbids - TV Party
+MySims
+MySims Kingdom
+MySims Agents
+Fishing Resort
+Ivy the Kiwi
+Max & the Magic Marker
+Trackmania | TrackMania
+Broken Sword - Shadow of the Templars - The Director's Cut
+Agatha Christie - And Then There Were None
+Another Code - R - A Journey into Lost Memories
+Sam & Max - Season One
+Sam & Max - Beyond Time and Space
+Driver - San Francisco
+Spider-Man - Shattered Dimensions
+Marvel - Ultimate Alliance
+Marvel - Ultimate Alliance 2
+X-Men Origins - Wolverine
+Batman - The Brave and the Bold - The Videogame
+Medal of Honor - Heroes 2
+Medal of Honor - Vanguard
+Brothers in Arms - Double Time
+One Piece - Unlimited Adventure
+Sengoku Basara - Samurai Heroes
+Samurai Warriors 3
+Samurai Warriors - Katana
+Captain Rainbow
+Earth Seeker
+Rock Revolution
+Skylanders - Swap Force
+Skylanders - Giants
+Call of Duty 3
+Skylanders - Spyro's Adventure
+Disney Infinity
+Monopoly
+Need for Speed - Carbon
+Just Dance 2014
+NBA Jam
+Need for Speed - ProStreet
+Carnival Games
+Michael Jackson - The Experience
+Band Hero
+DJ Hero
+Sims 2, The - Castaway
+Go Vacation
+Simpsons Game, The
+Mario Sports Mix
+Hasbro Family Game Night
+Ben 10 - Protector of Earth
+Zumba Fitness
+EA Sports Active - More Workouts
+My Fitness Coach
+Disney Sing It - Pop Hits
+Skate It
+DJ Hero 2
+Skylanders - Trap Team
+Tiger Woods PGA Tour 09 - All-Play
+Harry Potter and the Half-Blood Prince
+WWE SmackDown vs. Raw 2008
+EA Playground
+Pictionary
+Cooking Mama - Cook Off
+Zumba Fitness 2
+Nerf N-Strike
+Harry Potter and the Order of the Phoenix
+Cabela's Big Game Hunter 2010
+Transformers - The Game
+Top Spin 3
+Trivial Pursuit
+Need for Speed - Undercover
+Rockstar Games Presents Table Tennis
+Naruto - Clash of Ninja Revolution
+Biggest Loser, The
+Sims 3, The
+Bakugan - Battle Brawlers
+Guitar Hero - Warriors of Rock
+uDraw Studio
+Smarty Pants
+Hasbro Family Game Night 2
+Tiger Woods PGA Tour 08
+Legend of Spyro, The - Dawn of the Dragon
+Real Heroes - Firefighter
+Sims 2, The - Pets
+WWE SmackDown vs. Raw 2009
+Disney Sing It - High School Musical 3 - Senior Year
+Game Party
+Madden NFL 10
+Raving Rabbids - Travel in Time
+Spider-Man 3
+Nerf N-Strike Elite
+Monopoly Streets
+Madden NFL 08
+Just Dance 2015
+Dance Dance Revolution - Hottest Party
+We Ski
+Madden NFL 07
+Cabela's Big Game Hunter
+Deca Sports
+Thrillville - Off the Rails
+Crash - Mind over Mutant
+WWE SmackDown vs. Raw 2010
+Blazing Angels - Squadrons of WWII
+Madden NFL 13
+Drawn to Life - The Next Chapter
+Disney Sing It
+Madden NFL 09 - All-Play
+Sonic Riders - Zero Gravity
+Green Day - Rock Band
+Scooby-Doo! First Frights
+Deal or No Deal
+Crash of the Titans
+Cooking Mama - World Kitchen
+Monster 4x4 - World Circuit
+Puzzle Quest - Challenge of the Warlords
+Tony Hawk - Ride
+Ben 10 - Alien Force - Vilgax Attacks
+Mini Ninjas
+Tiger Woods PGA Tour 11
+Disney Sing It - Family Hits
+MySims Racing
+SimCity Creator
+LEGO Rock Band
+Disney Princess - Enchanted Journey
+Star Wars - The Clone Wars - Republic Heroes
+Iron Man
+Wheel of Fortune
+MX vs. ATV Untamed
+Chronicles of Narnia, The - Prince Caspian
+Carnival Games - MiniGolf
+Your Shape featuring Jenny McCarthy
+Monster Lab
+Disney Universe
+Jillian Michaels' Fitness Ultimatum 2009
+Bigs, The
+Guitar Hero - Smash Hits
+TV Show King Party
+Overlord - Dark Legend
+Need for Speed - Hot Pursuit
+My Word Coach
+Indiana Jones and the Staff of Kings
+FIFA Soccer 11
+Shaun White Snowboarding - World Stage
+Nickelodeon Fit
+Namco Museum Remix
+Ben 10 - Alien Force
+Marvel Super Hero Squad
+Teenage Mutant Ninja Turtles - Smash-Up
+Game Party 3
+Just Dance 2016
+Big Beach Sports
+Madden NFL 11
+007 - Quantum of Solace
+Naruto - Clash of Ninja Revolution 2
+Order Up!
+FaceBreaker K.O. Party
+MySims SkyHeroes
+WWE SmackDown vs. Raw 2011
+Just Dance Kids
+Gold's Gym - Cardio Workout
+Black Eyed Peas Experience, The
+Pac-Man Party
+Active Life - Outdoor Challenge
+We Cheer
+Game Party 2
+Spore Hero
+Disney Tangled
+Deer Drive
+Final Fantasy Crystal Chronicles - Echoes of Time
+Iron Man 2
+Transformers - Revenge of the Fallen
+Golden Compass, The
+Spectrobes - Origins
+Tiger Woods PGA Tour 07
+SimAnimals
+Monster Jam - Urban Assault
+2010 FIFA World Cup South Africa
+Imagine - Party Babyz
+TMNT
+Winter Sports - The Ultimate Challenge
+Incredible Hulk, The
+Lord of the Rings, The - Aragorn's Quest
+Monster High - Ghoul Spirit
+We Ski & Snowboard
+World of Zoo
+Sky Crawlers, The - Innocent Aces
+GT Pro Series
+Tony Hawk's Downhill Jam
+Harry Potter and the Deathly Hallows - Part 2
+Deca Sports 2
+Petz - Catz 2
+Spiderwick Chronicles, The
+Cabela's Dangerous Hunts 2011
+Biggest Loser Challenge, The
+Need for Speed - The Run
+Disney Sing It - Party Hits
+Cabela's Outdoor Adventures

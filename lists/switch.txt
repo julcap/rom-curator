@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Legend of Zelda, The - Breath of the Wild | Legend of Zelda BotW, The
+Legend of Zelda, The - Tears of the Kingdom | Legend of Zelda TotK, The
+Super Mario Odyssey
+Mario Kart 8 Deluxe
+Super Smash Bros. Ultimate
+Animal Crossing - New Horizons
+Metroid Dread
+Super Mario Bros. Wonder
+Xenoblade Chronicles 3
+Splatoon 3
+Fire Emblem - Three Houses
+Hades
+Hollow Knight
+Stardew Valley
+Celeste
+Pikmin 4
+Super Mario 3D World + Bowser's Fury
+Luigi's Mansion 3
+Xenoblade Chronicles 2
+Xenoblade Chronicles - Definitive Edition | Xenoblade Chronicles
+Xenoblade Chronicles X - Definitive Edition
+Legend of Zelda, The - Link's Awakening
+Legend of Zelda, The - Echoes of Wisdom
+Legend of Zelda, The - Skyward Sword HD
+Metroid Prime Remastered
+Metroid Prime 4 - Beyond
+Kirby and the Forgotten Land
+Pokemon Legends - Arceus
+Pokemon Scarlet
+Pokemon Violet
+Pokemon Sword
+Pokemon Shield
+Pokemon - Let's Go, Pikachu!
+Pokemon - Let's Go, Eevee!
+Pokemon Legends - Z-A
+Bayonetta 3
+Bayonetta 2
+Astral Chain
+Octopath Traveler
+Octopath Traveler II
+Triangle Strategy
+Live A Live
+Super Mario RPG
+Paper Mario - The Thousand-Year Door
+Paper Mario - The Origami King
+Donkey Kong Country - Tropical Freeze
+Captain Toad - Treasure Tracker
+New Super Mario Bros. U Deluxe
+Super Mario Maker 2
+Super Mario 3D All-Stars
+Super Mario Party
+Super Mario Party Jamboree | Mario Party Jamboree
+Mario Party Superstars
+Mario + Rabbids Kingdom Battle
+Mario + Rabbids Sparks of Hope
+Mario & Luigi - Brothership
+Splatoon 2
+ARMS
+Fire Emblem Engage
+Fire Emblem Warriors - Three Hopes
+Hyrule Warriors - Age of Calamity
+Hyrule Warriors - Definitive Edition
+Monster Hunter Rise
+Monster Hunter Generations Ultimate | Monster Hunter XX
+Persona 5 Royal
+Shin Megami Tensei V
+Shin Megami Tensei V - Vengeance
+Dragon Quest XI S - Echoes of an Elusive Age - Definitive Edition | Dragon Quest XI S - Echoes of an Elusive Age
+Dragon Quest III HD-2D Remake
+Dragon Quest Builders 2
+Witcher 3, The - Wild Hunt | Witcher 3, The - Wild Hunt - Complete Edition | Witcher 3, The - Wild Hunt - Light Edition
+Elder Scrolls V, The - Skyrim | Elder Scrolls V, The - Skyrim Anniversary Edition
+DOOM
+DOOM Eternal
+Dark Souls - Remastered
+Diablo III - Eternal Collection
+Disco Elysium - The Final Cut
+Dead Cells
+Slay the Spire
+Cuphead
+Undertale
+Balatro
+Into the Breach
+Shovel Knight - Treasure Trove
+Ori and the Blind Forest - Definitive Edition
+Ori and the Will of the Wisps
+Tetris 99
+Ring Fit Adventure
+Kirby Star Allies
+Kirby's Return to Dream Land Deluxe
+Yoshi's Crafted World
+Tetris Effect - Connected
+Advance Wars 1+2 - Re-Boot Camp
+13 Sentinels - Aegis Rim
+Unicorn Overlord
+Hollow Knight - Silksong
+Okami HD | Okami
+NieR - Automata The End of YoRHa Edition | NieR - Automata
+Portal - Companion Collection | Portal
+Minecraft
+
+# == 101 to 400
+Prince of Persia - The Lost Crown
+Persona 4 Golden
+Persona 3 Portable
+Persona 5 Strikers
+Shin Megami Tensei III Nocturne HD Remaster
+Catherine - Full Body
+Ys VIII - Lacrimosa of DANA
+Ys IX - Monstrum Nox
+Ys Origin
+Ys X - Nordics
+Legend of Heroes, The - Trails of Cold Steel III
+Legend of Heroes, The - Trails from Zero
+Legend of Heroes, The - Trails to Azure
+Legend of Heroes, The - Trails into Reverie
+Final Fantasy VII
+Final Fantasy VIII Remastered
+Final Fantasy IX
+Final Fantasy X/X-2 HD Remaster
+Final Fantasy XII The Zodiac Age
+Final Fantasy
+Final Fantasy II
+Final Fantasy III
+Final Fantasy IV
+Final Fantasy V
+Final Fantasy VI
+Crisis Core - Final Fantasy VII - Reunion
+World of Final Fantasy Maxima
+Chocobo's Mystery Dungeon Every Buddy!
+Chrono Cross - The Radical Dreamers Edition
+Collection of Mana
+Trials of Mana
+Legend of Mana
+Romancing SaGa 2 - Revenge of the Seven
+Bravely Default II
+Dragon Quest
+Dragon Quest II - Luminaries of the Legendary Line
+Dragon Quest III - The Seeds of Salvation
+Dragon Quest Builders
+Dragon Quest Monsters - The Dark Prince
+Dragon Quest I & II HD-2D Remake
+Ni no Kuni - Wrath of the White Witch
+Ni no Kuni II - Revenant Kingdom - Prince's Edition
+Tales of Vesperia - Definitive Edition
+Tales of Symphonia Remastered
+Pokemon Brilliant Diamond
+Pokemon Shining Pearl
+Pokken Tournament DX
+New Pokemon Snap
+Pokemon Mystery Dungeon - Rescue Team DX
+Detective Pikachu Returns
+Fire Emblem Warriors
+Famicom Detective Club - The Missing Heir
+Famicom Detective Club - The Girl Who Stands Behind
+Emio - The Smiling Man - Famicom Detective Club
+Another Code - Recollection
+Princess Peach - Showtime!
+Mario vs. Donkey Kong
+Mario Tennis Aces
+Mario Golf - Super Rush
+Mario Strikers - Battle League
+Mario & Sonic at the Olympic Games Tokyo 2020
+Luigi's Mansion 2 HD
+Donkey Kong Country Returns HD
+Pikmin 3 Deluxe
+Pikmin 1 | Pikmin
+Pikmin 2
+WarioWare - Get It Together!
+WarioWare - Move It!
+Snipperclips - Cut It Out, Together!
+1-2-Switch
+Nintendo Switch Sports
+Clubhouse Games - 51 Worldwide Classics | 51 Worldwide Games
+Miitopia
+Marvel Ultimate Alliance 3 - The Black Order
+Bayonetta
+Bayonetta Origins - Cereza and the Lost Demon
+Wonderful 101, The - Remastered
+Daemon X Machina
+Monster Hunter Stories 2 - Wings of Ruin
+Resident Evil
+Resident Evil 0
+Resident Evil 4
+Resident Evil 5
+Resident Evil Revelations
+Resident Evil Revelations 2
+Devil May Cry
+Devil May Cry 3 Special Edition
+Dragon's Dogma - Dark Arisen
+Phoenix Wright - Ace Attorney Trilogy
+Great Ace Attorney Chronicles, The
+Apollo Justice - Ace Attorney Trilogy
+Ace Attorney Investigations Collection
+Ghost Trick - Phantom Detective
+Street Fighter 30th Anniversary Collection
+Marvel vs. Capcom Fighting Collection - Arcade Classics
+Capcom Fighting Collection
+Mega Man 11
+Mega Man Legacy Collection
+Mega Man Legacy Collection 2
+Mega Man X Legacy Collection
+Mega Man X Legacy Collection 2
+Mega Man Zero/ZX Legacy Collection
+Mega Man Battle Network Legacy Collection Vol. 1
+Mega Man Battle Network Legacy Collection Vol. 2
+Ghosts 'n Goblins Resurrection
+Castlevania Anniversary Collection
+Castlevania Advance Collection
+Castlevania Dominus Collection
+Contra Anniversary Collection
+Metal Gear Solid - Master Collection Version | Metal Gear Solid - Master Collection Vol. 1
+Super Bomberman R 2
+Bloodstained - Ritual of the Night
+Bloodstained - Curse of the Moon
+Bloodstained - Curse of the Moon 2
+Sonic Mania
+Sonic Frontiers
+Sonic Superstars
+Sonic Origins
+Sonic Colors - Ultimate
+Sonic X Shadow Generations
+Team Sonic Racing
+Super Monkey Ball Banana Rumble
+Puyo Puyo Tetris
+Puyo Puyo Tetris 2
+Valkyria Chronicles
+Valkyria Chronicles 4
+Streets of Rage 4
+Teenage Mutant Ninja Turtles - Shredder's Revenge
+Teenage Mutant Ninja Turtles - The Cowabunga Collection
+Dragon Ball FighterZ
+Dragon Ball Xenoverse 2 | Dragon Ball Xenoverse 2 for Nintendo Switch
+Dragon Ball Z - Kakarot + A New Power Awakens Set | Dragon Ball Z - Kakarot
+Mortal Kombat 11
+Mortal Kombat 1
+BlazBlue - Cross Tag Battle
+Crash Bandicoot N. Sane Trilogy
+Crash Bandicoot 4 - It's About Time
+Crash Team Racing Nitro-Fueled | Crash Team Racing
+Spyro Reignited Trilogy
+Rayman Legends - Definitive Edition
+Assassin's Creed - The Rebel Collection
+Assassin's Creed - The Ezio Collection
+Immortals Fenyx Rising
+South Park - The Fractured but Whole | South Park - The Fractured but Whole - Standard Edition
+South Park - The Stick of Truth
+BioShock Remastered
+BioShock 2 Remastered
+BioShock Infinite - The Complete Edition
+Borderlands 2
+Borderlands - The Pre-Sequel
+Borderlands - Game of the Year Edition
+XCOM 2 Collection
+Sid Meier's Civilization VI
+L.A. Noire
+Red Dead Redemption
+Grand Theft Auto - San Andreas - The Definitive Edition
+Grand Theft Auto - Vice City - The Definitive Edition
+Grand Theft Auto III - The Definitive Edition
+Batman - Arkham Knight
+Batman - Arkham City
+Batman - Arkham Asylum
+Hogwarts Legacy
+LEGO Star Wars - The Skywalker Saga
+LEGO City Undercover
+LEGO Marvel Super Heroes
+LEGO Marvel Super Heroes 2
+LEGO Harry Potter Collection
+LEGO DC Super-Villains
+Star Wars - Knights of the Old Republic
+Star Wars - Knights of the Old Republic II - The Sith Lords
+Star Wars Jedi Knight - Jedi Academy
+Star Wars Episode I Racer
+Alien - Isolation
+Wolfenstein II - The New Colossus
+DOOM 3
+DOOM 64
+DOOM II
+Quake
+Quake II
+Dying Light - Platinum Edition | Dying Light
+Metro 2033 Redux
+Metro - Last Light Redux
+Sniper Elite 4
+Outlast | Outlast - Bundle of Terror
+Little Nightmares - Complete Edition
+Little Nightmares II
+Inside
+Limbo
+Hellblade - Senua's Sacrifice
+What Remains of Edith Finch
+Firewatch
+Return of the Obra Dinn
+Outer Wilds
+Subnautica
+Subnautica - Below Zero
+No Man's Sky
+Terraria
+Don't Starve - Nintendo Switch Edition
+Binding of Isaac, The - Afterbirth+ | Binding of Isaac, The - Repentance
+Enter the Gungeon
+Darkest Dungeon
+Hotline Miami Collection
+Katana ZERO
+Vampire Survivors
+Risk of Rain 2
+Risk of Rain Returns
+Moonlighter
+Rogue Legacy
+Rogue Legacy 2
+Spelunky
+Spelunky 2
+Hyper Light Drifter | Hyper Light Drifter - Special Edition
+CrossCode
+Tunic
+Death's Door
+Eastward
+Sea of Stars
+Chained Echoes
+Omori
+Deltarune
+To the Moon
+Oxenfree
+Night in the Woods
+VA-11 Hall-A | VA-11 Hall-A - Cyberpunk Bartender Action
+Unpacking
+Short Hike, A
+Untitled Goose Game
+Gris
+Neva
+Spiritfarer
+Cocoon
+Animal Well
+Blasphemous
+Blasphemous 2
+Axiom Verge
+Guacamelee! 2
+Guacamelee! Super Turbo Championship Edition
+Steamworld Dig 2
+Steamworld Heist | SteamWorld Heist - Ultimate Edition
+Shantae and the Pirate's Curse
+Shantae and the Seven Sirens
+Messenger, The
+Monster Boy and the Cursed Kingdom
+Wonder Boy - The Dragon's Trap
+Ender Lilies - Quietus of the Knights
+Dave the Diver
+Dredge
+Overcooked! 2
+Overcooked - Special Edition
+Overcooked! All You Can Eat
+Human - Fall Flat
+Rocket League
+Golf Story
+Slime Rancher - Plortable Edition
+My Time at Portia
+Story of Seasons - Friends of Mineral Town
+Story of Seasons - A Wonderful Life
+Rune Factory 4 Special
+Disney Dreamlight Valley
+Disney Illusion Island
+Cult of the Lamb
+Stray
+Baba Is You
+Braid, Anniversary Edition
+Fez
+Crypt of the NecroDancer | Crypt of the NecroDancer - Nintendo Switch Edition
+Cadence of Hyrule - Crypt of the NecroDancer Featuring The Legend of Zelda
+Theatrhythm Final Bar Line
+Hatsune Miku - Project DIVA Mega Mix
+Danganronpa - Trigger Happy Havoc Anniversary Edition
+AI - The Somnium Files
+World Ends with You, The - Final Remix
+NEO - The World Ends with You
+No More Heroes
+No More Heroes 2 - Desperate Struggle
+No More Heroes III
+Atelier Ryza - Ever Darkness & the Secret Hideout
+Disgaea 5 Complete
+Ikaruga
+Tactics Ogre - Reborn
+Kingdom Come - Deliverance - Royal Edition
+Divinity - Original Sin 2 - Definitive Edition
+Baldur's Gate and Baldur's Gate II - Enhanced Editions
+Planescape - Torment and Icewind Dale - Enhanced Editions
+Torchlight II
+Bastion
+Transistor
+Suikoden I&II HD Remaster Gate Rune and Dunan Unification Wars
+Eiyuden Chronicle - Hundred Heroes
+Lunar Remastered Collection
+Fantasy Life i - The Girl Who Steals Time
+F-ZERO 99
+Burnout Paradise Remastered
+GRID Autosport
+Cruis'n Blast
+Tony Hawk's Pro Skater 1 + 2
+Katamari Damacy Reroll
+We Love Katamari Reroll+ Royal Reverie
+Klonoa Phantasy Reverie Series
+Pac-Man World Re-Pac

@@ -14,6 +14,7 @@ class System:
     romm: Tuple[str, ...]        # RomM folder names, the default one first
     formats: Tuple[str, ...]     # best format first
     discs: bool = False
+    ids: str = ""                # "disc": names like [RMCE01], "title": names like [0100000000010000]
 
 
 CD = (".chd", ".pbp") + ARCHIVES + (".cue", ".ccd", ".iso", ".bin", ".img")
@@ -30,7 +31,16 @@ SYSTEMS = {s.name: s for s in (
            (".z64", ".n64", ".v64") + ARCHIVES),
     System("gamecube", "Nintendo GameCube", "Nintendo",
            r"game ?cube", ("ngc", "gamecube", "gc"),
-           (".rvz", ".ciso", ".gcz", ".iso", ".gcm") + ARCHIVES, True),
+           (".rvz", ".ciso", ".gcz", ".iso", ".gcm") + ARCHIVES, True, "disc"),
+    System("wii", "Nintendo Wii", "Nintendo",
+           r"^(nintendo )?wii$", ("wii",),
+           (".rvz", ".wbfs", ".wia", ".ciso", ".gcz", ".iso") + ARCHIVES, True, "disc"),
+    System("wiiu", "Nintendo Wii U", "Nintendo",
+           r"^(nintendo )?wii ?u$", ("wiiu",),
+           (".wua", ".wux", ".wud") + ARCHIVES, False, "title"),
+    System("switch", "Nintendo Switch", "Nintendo",
+           r"^(nintendo )?switch$", ("switch",),
+           (".nsp", ".xci", ".nsz", ".xcz") + ARCHIVES, False, "title"),
     System("psx", "PlayStation", "Sony",
            r"^(sony )?(playstation|playstation 1|ps1|psx)$", ("psx", "ps1", "ps"), CD, True),
     System("ps2", "PlayStation 2", "Sony",

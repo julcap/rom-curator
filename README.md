@@ -56,7 +56,15 @@ Collection/
         USA/
 ```
 
-Region folders are optional, and `organize` creates them for you. Games are recognized by the title in the file name, so names in the style of No Intro and Redump work best, for example `Chrono Trigger (USA).zip`. Upper and lower case, punctuation, `The` at the start or the end, and Roman or normal numbers make no difference.
+A script finds its own system: it looks in the folder of the maker for a folder with the name of the system, and uses the `Games` folder inside it if there is one. If it cannot tell which folder is right, it stops and asks for `--src`.
+
+**All regions are searched.** A script looks in the games folder and in every folder below it, so you never have to name the regions. Region folders are optional, and `organize` creates them for you.
+
+**The region of a game** comes from its file name, such as `(USA)` or `(Europe)`. If the name has none, it comes from the region folder.
+
+**Skipped folders:** folders that start with `.`, `@`, `#` or `_`, such as `@eaDir` on a Synology NAS or `_to_delete`.
+
+**Names:** games are recognized by the title in the file name, so names in the style of No Intro and Redump work best, for example `Chrono Trigger (USA).zip`. Upper and lower case, punctuation, `The` at the start or the end, and Roman or normal numbers make no difference.
 
 ## Systems
 
@@ -66,6 +74,9 @@ Region folders are optional, and `organize` creates them for you. Games are reco
 | `snes.py` | Super Nintendo | 400 | `snes` |
 | `n64.py` | Nintendo 64 | 319 | `n64` |
 | `gamecube.py` | Nintendo GameCube | 400 | `ngc` |
+| `wii.py` | Nintendo Wii | 400 | `wii` |
+| `wiiu.py` | Nintendo Wii U | 181 | `wiiu` |
+| `switch.py` | Nintendo Switch | 400 | `switch` |
 | `psx.py` | PlayStation | 400 | `psx` |
 | `ps2.py` | PlayStation 2 | 400 | `ps2` |
 | `psp.py` | PlayStation Portable | 400 | `psp` |
@@ -88,6 +99,9 @@ If you have the same version of a game in more than one format, the first one in
 | Super Nintendo | `sfc`, `smc`, `zip`, `7z` |
 | Nintendo 64 | `z64`, `n64`, `v64`, `zip`, `7z` |
 | Nintendo GameCube | `rvz`, `ciso`, `gcz`, `iso`, `gcm`, `zip`, `7z` |
+| Nintendo Wii | `rvz`, `wbfs`, `wia`, `ciso`, `gcz`, `iso`, `zip`, `7z` |
+| Nintendo Wii U | `wua`, `wux`, `wud`, `zip`, `7z` |
+| Nintendo Switch | `nsp`, `xci`, `nsz`, `xcz`, `zip`, `7z` |
 | PlayStation | `chd`, `pbp`, `zip`, `7z`, `cue`, `ccd`, `iso`, `bin`, `img` |
 | PlayStation 2 | `chd`, `cso`, `iso`, `zip`, `7z`, `cue`, `bin` |
 | PlayStation Portable | `cso`, `iso`, `chd`, `zip`, `7z`, `pbp` |
@@ -96,6 +110,18 @@ If you have the same version of a game in more than one format, the first one in
 | Sega Game Gear | `gg`, `zip`, `7z` |
 | Sega Saturn | `chd`, `pbp`, `zip`, `7z`, `cue`, `ccd`, `iso`, `bin`, `img` |
 | Sega Dreamcast | `chd`, `gdi`, `cdi`, `zip`, `7z`, `cue`, `iso`, `bin` |
+
+### Wii, Wii U and Switch
+
+These systems have their own habits, so the scripts treat them a little differently:
+
+* **Names with an ID:** the region of a Wii game can also come from its ID, such as `Mario Kart Wii [RMCE01]`. If a file only has an ID or a meaningless name, the title comes from its folder, such as `Mario Kart Wii [RMCE01]/RMCE01.wbfs` or `Super Mario Odyssey [NSP]/abc.nsp`.
+* **Split Wii games:** `wbfs` and `wbf1` files stay together.
+* **Updates and DLC:** `copy` takes only the game itself, so add updates and DLC yourself. The scripts recognize them by the ID in the name, by `[Update]` or `[DLC]`, or by a folder with that name. `organize` keeps them with their game, and `duplicates` leaves them alone. Games with the same name but another ID are only shown.
+* **Folder games:** Wii U games that are unpacked into `code`, `content` and `meta` folders are not supported.
+* **Size:** these games are big, so look at the total in the preview first. `--max-gb` sets a limit.
+
+RomM can store these games, but its normal browser player cannot run them. Download them and play them on another device.
 
 ## Commands
 
@@ -130,18 +156,39 @@ python3 all.py missing --top 100
 python3 all.py check -o json              # one file per system
 ```
 
+`all.py` takes the same commands and options, except the ones that name one folder or file: `--src`, `--dst`, `--extra` and `-o` with a file name.
+
 ### copy
 
-Copies games from the list to RomM. It takes one version per game, skips what RomM already has, and keeps the discs of a game together.
+Copies games from the list to RomM. It skips what RomM already has and keeps the discs of a game together. Betas, demos and hacks are never copied.
+
+```bash
+python3 psx.py copy --top 100                               # preview
+python3 psx.py copy --top 100 --prefer europe,usa,japan     # European versions first
+python3 psx.py copy --src Sony/PlayStation/Games/Europe     # European versions only
+```
+
+You get one version of each game. If the collection has more, these rules decide, in this order:
+
+1. A complete game, with no missing discs
+2. The region that comes first in `prefer`
+3. An original release, before a rerelease or an unlicensed one
+4. The best [file format](#file-formats)
+5. The newest revision
+
+`prefer` only sets the order, it leaves nothing out. A game that you only have from Japan is still copied, and the preview says `not an English version`. To leave other regions out, point `--src` at one region folder.
 
 | Option | What it does |
 |---|---|
 | `--apply` | Really copy |
 | `--top N` | Use the first N games of the list |
 | `--prefer usa,europe,japan` | Region order, best first |
+| `--src DIR` | Copy from this folder, see [Paths](#paths) |
+| `--dst DIR` | Copy to this folder, see [Paths](#paths) |
 | `--extra FILE` | Copy more titles, one per line in a text file |
 | `--max-gb GB` | Choose at most this much |
 | `--keep-free PERCENT` | Leave this part of the disk free |
+| `--owner UID:GID` | Owner of the copies when you use `sudo` |
 | `-o OUT` | Write the result to a file |
 
 ### prune
@@ -219,6 +266,8 @@ Games/Europe/Terranigma (Europe).zip
 
 The first region in the file name decides, so `(USA, Europe)` goes to `USA`. A game without a region in its name stays in the region folder it is in, or goes to `Unknown`. The files of a disc stay together, and existing files are never overwritten.
 
+Point it at the games folder, not at one region folder. In a region folder it stops, because the games have nowhere to move to.
+
 ```bash
 python3 snes.py organize                      # preview
 python3 snes.py organize --apply
@@ -273,17 +322,38 @@ Add a section with the name of the script to change a setting for that system. A
 | `src` | The games folder of this system in the collection |
 | `dst` | The games folder of this system in RomM |
 
-You only need `src` and `dst` if a script cannot find the folder by itself.
+You only need `src` and `dst` if a script cannot find the folder by itself, or if you want to use another one. See [Paths](#paths) for how to write them.
 
 ```ini
 [psp]
-src = /path/to/collection/Sony/PSP
+src = Sony/PSP/Games
 prefer = europe,usa,japan
 ```
 
 ### One run only
 
 Options on the command line win over `config.ini`: `--src`, `--dst`, `--prefer`, `--keep-free`, `--owner`, `--removed` and `--to-delete`. Add `--help` to a command to see which ones it takes.
+
+### Paths
+
+`src` and `dst` work the same way in `config.ini` and on the command line:
+
+| Path | Where it points |
+|---|---|
+| Relative, such as `Nintendo/Wii/Games` | `src` starts at the `collection` folder, `dst` at the `romm` folder |
+| Absolute, such as `/mnt/usb/wii` | Exactly there. The folders in `config.ini` are not used |
+
+```bash
+python3 wii.py copy --src Nintendo/Wii/Games/Europe --dst wii   # inside the configured folders
+python3 wii.py copy --src /mnt/usb/wii --dst /srv/games/wii     # exactly these folders
+python3 wii.py copy --src /mnt/usb/wii --dst wii                # one of each
+```
+
+* A relative path never starts at the folder you are in, not even with `./` in front. Watch out for tab completion, which fills in paths from the folder you are in.
+* `src` includes all folders below it. `Sony/PlayStation/Games` covers every region, `Sony/PlayStation/Games/Europe` only one.
+* An absolute path replaces only that one folder. Other settings, such as `keep_free` and `prefer`, still come from `config.ini`.
+* `copy` creates the `dst` folder if it does not exist, but the folder above it has to be there.
+* Use absolute paths for `removed` and `to_delete`.
 
 ### Disk space on a Kubernetes node
 
@@ -300,9 +370,11 @@ Contra III - The Alien Wars | Super Probotector - Alien Rebels
 How they were made:
 
 * **Top 100:** chosen by hand. This is an opinion, not an official ranking.
-* **After that:** a second hand picked part for NES, SNES, Mega Drive and PlayStation. The rest is ordered by a score from sales figures, review scores, and how many regions and other systems a game was released on.
+* **After that:** a second hand picked part for NES, SNES, Wii, Mega Drive and PlayStation. The rest is ordered by a score from sales figures, review scores, and how many regions and other systems a game was released on.
 * For Master System and Game Gear there is hardly any sales data, so the order after the first 100 is rough.
-* Titles were checked against the No Intro and Redump name lists.
+* Wii U has all English disc releases. Games that were only sold in the eShop are not on the list.
+* Switch is chosen by hand completely, because there is no open sales data for it.
+* Titles were checked against the No Intro and Redump name lists, for Wii U against GameTDB, and for Switch against titledb.
 
 ## DOS
 

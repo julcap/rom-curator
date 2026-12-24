@@ -11,7 +11,7 @@ from typing import Dict, FrozenSet, List, Optional, Tuple
 from . import core
 from .systems import System
 
-SHEETS = (".cue", ".gdi", ".ccd")
+SHEETS = (".cue", ".gdi", ".ccd", ".wbfs")
 TRACK = re.compile(r"\(track \d+\)|^track\s*\d+$", re.I)
 
 
@@ -29,6 +29,9 @@ class Unit:
     rev: str
     junk: bool              # beta, demo, hack and so on
     broken: bool            # files that belong to it are missing
+    addon: bool = False     # an update or DLC
+    title_id: str = ""
+    vague: bool = False     # the file name says nothing, the title comes from the folder
 
     @property
     def ext(self):
@@ -68,11 +71,13 @@ def region_folder(regions: Tuple[str, ...]) -> str:
     return core.REGION_FOLDERS.get(regions[0], "Unknown")
 
 
-def _tags(text: str) -> FrozenSet[str]:
+def _tags(text: str, system: System) -> FrozenSet[str]:
     out, region_seen = set(), False
     for tag in re.findall(r"\(([^)]*)\)|\[([^\]]*)\]", text):
         t = re.sub(r"\s+", " ", (tag[0] or tag[1]).strip().lower())
-        if not t or t == "!":
+        if not t or t == "!" or (system.ids == "title" and re.fullmatch(r"[0-9a-f]{16}|v0", t)):
+            continue
+        if system.ids == "disc" and core.DISC_ID.fullmatch(tag[0] and f"({tag[0]})" or f"[{tag[1]}]"):
             continue
         if not region_seen and core.regions(f"({t})") != ("unknown",):
             region_seen = True
@@ -102,7 +107,9 @@ def scan(src: Path, system: System) -> Tuple[List[Unit], List[Path]]:
         for f in files:
             if f in taken or f.suffix.lower() not in system.formats:
                 continue
-            stem = f.stem
+            stem, vague = core.label(f, src, system)
+            addon = core.is_addon(f, system)
+            title_id = core.TITLE_ID.search(stem) if system.ids == "title" else None
             if system.discs and f not in sheets and TRACK.search(stem):
                 loose.append(f)
                 continue
@@ -114,8 +121,10 @@ def scan(src: Path, system: System) -> Tuple[List[Unit], List[Path]]:
             units.append(Unit(
                 path=f, files=(sheets.get(f) or [f]), key=core.key(name), name=name,
                 regions=core.regions(stem, rel.parts[0] if rel.parts else ""), tagged=tagged,
-                tags=_tags(stem[:m.start()] if m else stem), disc=disc, rev=rev.group(1).lower() if rev else "",
-                junk=bool(core.JUNK.search(f.name)), broken=f in sheets and sheets[f] is None))
+                tags=_tags(stem[:m.start()] if m else stem, system), disc=disc, rev=rev.group(1).lower() if rev else "",
+                junk=addon or bool(core.JUNK.search(f.name)), broken=f in sheets and sheets[f] is None,
+                addon=addon, title_id=title_id.group(1).lower() if title_id else "",
+                vague=vague and system.ids == "title"))
     return units, loose
 
 
@@ -164,6 +173,10 @@ def _doubles(group: List[Version]) -> Optional[Double]:
         why = "no complete copy"
     elif any(u.broken for v in extra for u in v.units):
         why = "a copy with missing tracks"
+    elif any(u.vague for v in group for u in v.units):
+        why = "the file names do not say what they are"
+    elif len({u.title_id for v in group for u in v.units if u.title_id}) > 1:
+        why = "the same name, but another ID"
     elif len({v.discs == [0] for v in group}) > 1:
         why = "one file against several discs"
     elif len({_spelling(v) for v in group}) > 1:
@@ -215,6 +228,11 @@ def region_moves(units: List[Unit], src: Path) -> List[Tuple[Path, Path]]:
     folders = {d.name.lower(): d.name for d in src.iterdir() if d.is_dir()}
     # A disc with missing tracks stays where it is, so that its files are not split up.
     broken = {(u.path.parent, u.path.stem) for u in units if u.broken}
+    # Updates and DLC stay with their game.
+    games: Dict[Path, set] = defaultdict(set)
+    for u in units:
+        if not u.addon:
+            games[u.path.parent].add(region_folder(u.regions) if u.tagged else "")
     out = []
     for u in units:
         if (u.path.parent, u.path.stem) in broken:
@@ -224,6 +242,16 @@ def region_moves(units: List[Unit], src: Path) -> List[Tuple[Path, Path]]:
         if inside and not u.tagged:
             continue  # no region in the name: trust the folder
         want = region_folder(u.regions if u.tagged else ("unknown",))
+        if u.addon:
+            # One region in the folder: go with the game. Otherwise only its own region counts.
+            own = [src.joinpath(*parts[:n]) for n in range(len(parts) - 1, 1 if inside else 0, -1)]
+            near = next((games[d] for d in own if d in games), set())
+            if len(near) == 1:
+                want = next(iter(near)) or ("" if inside else "Unknown")
+            elif not u.tagged:
+                want = ""
+            if not want:
+                continue
         if inside and parts[0].lower() == want.lower():
             continue
         target = src / folders.get(want.lower(), want)

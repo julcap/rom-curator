@@ -1,0 +1,187 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Legend of Zelda, The - Breath of the Wild
+Super Mario 3D World
+Mario Kart 8
+Super Smash Bros. for Wii U
+Splatoon
+Legend of Zelda, The - The Wind Waker HD
+Legend of Zelda, The - Twilight Princess HD
+Super Mario Maker
+Xenoblade Chronicles X
+Bayonetta 2
+Bayonetta
+Pikmin 3
+Donkey Kong Country - Tropical Freeze
+New Super Mario Bros. U
+New Super Luigi U
+New Super Mario Bros. U + New Super Luigi U
+Captain Toad - Treasure Tracker
+Wonderful 101, The
+Yoshi's Woolly World
+Hyrule Warriors
+Tokyo Mirage Sessions FE
+Pokken Tournament
+Nintendo Land
+Paper Mario - Color Splash
+Star Fox Zero
+Star Fox Guard
+Kirby and the Rainbow Curse | Kirby and the Rainbow Paintbrush
+Mario Party 10
+Mario Tennis - Ultra Smash
+Fatal Frame - Maiden of Black Water | Project Zero - Maiden of Black Water
+Monster Hunter 3 Ultimate
+ZombiU
+Rayman Legends
+Shovel Knight
+Minecraft - Wii U Edition
+Mighty No. 9
+Need for Speed - Most Wanted U | Need for Speed - Most Wanted | Need for Speed - Most Wanted U - A Criterion Game
+Deus Ex - Human Revolution - Director's Cut
+Batman - Arkham City - Armored Edition | Batman - Arkham City - Armoured Edition
+Batman - Arkham Origins
+Assassin's Creed III
+Assassin's Creed IV - Black Flag
+Mass Effect 3 - Special Edition | Mass Effect 3
+Darksiders II
+Darksiders - Warmastered Edition
+Ninja Gaiden 3 - Razor's Edge
+Tekken Tag Tournament 2 - Wii U Edition | Tekken Tag Tournament 2
+Sonic & All-Stars Racing Transformed
+Sonic Lost World
+Sonic Boom - Rise of Lyric
+Mario & Sonic at the Rio 2016 Olympic Games
+Mario & Sonic at the Sochi 2014 Olympic Winter Games
+LEGO City Undercover
+LEGO Marvel Super Heroes
+LEGO Marvel Avengers | LEGO Marvel's Avengers
+LEGO Batman 2 - DC Super Heroes
+LEGO Batman 3 - Beyond Gotham
+LEGO Dimensions
+LEGO Jurassic World
+LEGO Star Wars - The Force Awakens
+LEGO Movie Videogame, The
+LEGO Hobbit, The
+Wii Sports Club
+Wii Party U
+Wii Fit U
+Game & Wario
+Animal Crossing - amiibo Festival
+Art Academy - Home Studio | Art Academy - Atelier
+Resident Evil - Revelations
+Splinter Cell - Blacklist | Tom Clancy's Splinter Cell - Blacklist
+Call of Duty - Black Ops II
+Call of Duty - Ghosts
+Watch Dogs | Watch_Dogs
+Injustice - Gods Among Us
+Disney Infinity
+Disney Infinity 3.0 Edition | Disney Infinity 3.0 - Play Without Limits
+Disney Infinity 2.0 Edition | Disney Infinity 2.0 - Play Without Limits | Disney Infinity - Marvel Super Heroes
+Skylanders - Swap Force
+Skylanders - Trap Team
+Skylanders - SuperChargers
+Skylanders - Imaginators
+Skylanders - Giants
+Epic Mickey 2 - The Power of Two | Disney Epic Mickey 2 - The Power of Two
+DuckTales - Remastered
+Amazing Spider-Man, The - Ultimate Edition | Amazing Spider-Man, The
+Amazing Spider-Man 2, The
+Scribblenauts Unlimited
+Scribblenauts Unmasked - A DC Comics Adventure
+Terraria
+Just Dance 2014
+Just Dance 2015
+Just Dance 2016
+Just Dance 4
+SiNG Party
+NES Remix Pack
+Cabela's Big Game Hunter - Pro Hunts
+007 Legends
+Tank! Tank! Tank!
+Transformers - Prime - The Game
+Transformers - Rise of the Dark Spark
+
+# == 101 to 181
+Warriors Orochi 3 Hyper
+Devil's Third
+Rodea the Sky Soldier
+Runbow - Deluxe Edition
+Axiom Verge
+Giana Sisters - Twisted Dreams - Director's Cut
+Adventure Time - Finn & Jake Investigations
+Adventure Time - Explore the Dungeon Because I Don't Know!
+ABC Wipeout - Create & Crash | Wipeout - Create & Crash
+Fast & Furious - Showdown
+F1 Race Stars - Powered Up Edition
+FIFA Soccer 13 | FIFA 13
+Madden NFL 13
+NBA 2K13
+Guitar Hero Live
+Sniper Elite V2
+Walking Dead, The - Survival Instinct
+Angry Birds Star Wars
+One Piece - Unlimited World Red
+Your Shape - Fitness Evolved 2013
+Rabbids Land
+Game Party Champions
+ESPN Sports Connection
+How to Train Your Dragon 2
+Marvel Avengers - Battle for Earth
+Smurfs 2, The
+Pac-Man and the Ghostly Adventures 2
+Fast Racing Neo
+Pac-Man and the Ghostly Adventures
+Penguins of Madagascar
+SpongeBob SquarePants - Plankton's Robotic Revenge
+Croods, The - Prehistoric Party!
+Zumba Fitness - World Party
+Disney Planes - Fire & Rescue
+Monster High - 13 Wishes
+Turbo - Super Stunt Squad
+Funky Barn
+Barbie & Her Sisters - Puppy Rescue
+Book of Unwritten Tales 2, The
+Angry Birds Trilogy
+Legend of Kay - Anniversary
+Disney Planes
+Wheel of Fortune
+Monster High - New Ghoul in School
+Kung Fu Panda - Showdown of Legendary Legends
+Ben 10 - Omniverse 2
+Barbie Dreamhouse Party
+Ben 10 - Omniverse
+Cabela's Dangerous Hunts 2013
+Cars 3 - Driven to Win
+Family Party - 30 Great Games - Obstacle Arcade
+Hello Kitty Kruisers
+Hot Wheels - World's Best Driver
+Minecraft - Story Mode - A Telltale Games Series - The Complete Adventure
+Phineas and Ferb - Quest for Cool Stuff
+Rise of the Guardians
+Snoopy's Grand Adventure
+SteamWorld Collection
+Jeopardy!
+Just Dance - Disney Party 2
+Sports Connection
+ABC Wipeout 3
+Shakedown - Hawaii
+Shantae - Half-Genie Hero
+Voice, The - I Want You
+Tumblestone
+Teslagrad
+Baila Latino
+Cocoto Magic Circus 2
+Finding Teddy II - Definitive Edition
+Fit Music for Wii U
+Hunter's Trophy 2 - Europa
+Jett Tailfin
+Luv Me Buddies - Wonderland
+Shmup Collection
+Just Dance 2017
+Just Dance 2018
+Just Dance 2019
+Just Dance Kids 2014
+Brunswick Pro Bowling
+Rapala Pro Bass Fishing
