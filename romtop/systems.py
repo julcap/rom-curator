@@ -13,6 +13,7 @@ class System:
     formats: Tuple[str, ...]     # best format first
     discs: bool = False
     zip: bool = False            # cartridge games, which every emulator can read from a zip
+    packed: bool = False         # DOS: a game is a folder or a zip, and has to be packed for RomM
     ids: str = ""                # "disc": names like [RMCE01], "title": names like [0100000000010000]
 
 
@@ -47,4 +48,5 @@ SYSTEMS = {s.name: s for s in (
     System("saturn", "Sega Saturn", "Sega", CD, True),
     System("dreamcast", "Sega Dreamcast", "Sega",
            (".chd", ".gdi", ".cdi") + ARCHIVES + (".cue", ".iso", ".bin"), True),
+    System("dos", "DOS", "PC", (".zip",), packed=True),
 )}

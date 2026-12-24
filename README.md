@@ -87,7 +87,7 @@ Collection/
 | `gamegear.py` | Sega Game Gear | 283 | `gamegear` |
 | `saturn.py` | Sega Saturn | 343 | `saturn` |
 | `dreamcast.py` | Sega Dreamcast | 326 | `dc` |
-| `dos.py` | DOS | packs games, no list | `dos` |
+| `dos.py` | DOS | 400 | `dos` |
 
 Some lists are shorter than 400 because the system does not have more English releases. For those, the list is close to the complete library.
 
@@ -505,12 +505,27 @@ How they were made:
 * **After that:** a second hand picked part for NES, SNES, Wii, Mega Drive and PlayStation. The rest is ordered by a score from sales figures, review scores, and how many regions and other systems a game was released on.
 * For Master System and Game Gear there is hardly any sales data, so the order after the first 100 is rough.
 * Wii U has all English disc releases. Games that were only sold in the eShop are not on the list.
-* Switch is chosen by hand completely, because there is no open sales data for it.
-* Titles were checked against the No Intro and Redump name lists, for Wii U against GameTDB, and for Switch against titledb.
+* Switch and DOS are chosen by hand completely, because there is no open sales data for them.
+* Titles were checked against the No Intro and Redump name lists, for Wii U against GameTDB, for Switch against titledb, and for DOS mostly against the DOS list of the libretro database.
 
 ## DOS
 
-DOS games need to be packed in a special way to start in RomM's browser player. `dos.py` does that:
+DOS games need to be packed in a special way to start in RomM's browser player. `dos.py` works like the other scripts, and packs the games while it copies them:
+
+```bash
+python3 dos.py copy --top 100                    # preview
+python3 dos.py copy --top 100 --apply            # copy, and pack where needed
+python3 dos.py missing --top 400 -o txt          # write dos_missing.txt, a list of the games to look for
+```
+
+* **What counts as a game:** a zip, a folder called `Game.pc`, or a folder with a program (`exe`, `com` or `bat`) directly in it. Names such as `Alone_In_The_Dark` are recognized.
+* **Packing is automatic.** `copy` looks inside each game. If it is packed the right way already, it is only copied. If not, it is packed on the way. The collection itself does not change.
+* **Games that are in RomM already** but not packed are packed again. The old ones move to `<removed>/dos-before-packing`.
+* **Broken files** and games without a DOS program are not copied. `missing` counts them as missing.
+* **Start menu:** a `Game.pc` folder with a `dosbox.bat` starts by itself. Use `--no-autostart` to always get the menu.
+* **Commands:** `copy`, `prune`, `undo`, `list`, `missing`, `search` and `config`. The commands that change the collection are not there for DOS.
+
+To pack a whole folder without looking at the list:
 
 ```bash
 python3 dos.py pack /path/to/dos /path/to/packed            # preview
@@ -525,7 +540,7 @@ python3 dos.py pack /path/to/dos /path/to/packed --apply
 |---|---|
 | `snes.py`, `psx.py` and so on | One script per system |
 | `all.py` | Runs a command for every system |
-| `dos.py` | Packs DOS games |
+| `romtop/dos.py` | Packs DOS games |
 | `lists/` | The ranked games per system |
 | `keep/` | Games that `prune` leaves alone, one file per system |
 | `logs/` | What `duplicates`, `organize` and `zip` moved, needed for `revert`. Not stored in git |

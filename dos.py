@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""DOS: pack games for the browser player. See --help and docs/DOS.md."""
-from romtop.dos import main
+"""DOS: copy, prune, undo and list games. See --help."""
+from romtop.cli import main
 
 if __name__ == "__main__":
-    main()
+    main("dos")

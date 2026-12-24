@@ -17,7 +17,14 @@ DOS games often fail in RomM's browser player even when the files are fine. Thes
 | Zip inside a zip | Menu with all programs of the game |
 | Zip inside a zip, with a start file | The game starts by itself |
 
-`dos.py` does this for a whole folder:
+`dos.py copy` does this for you while it copies games from the collection to RomM, and also packs games again that are in RomM in the wrong form:
+
+```bash
+python3 dos.py copy --top 100
+python3 dos.py copy --top 100 --apply
+```
+
+To do it for any folder, without looking at the list of games:
 
 ```bash
 python3 dos.py pack /path/to/dos /path/to/dos-packed                    # preview
@@ -27,7 +34,7 @@ python3 dos.py pack /path/to/dos /path/to/dos-packed --apply            # pack a
 
 If a `.pc` folder has a `dosbox.bat`, the script also adds the start file `AUTOBOOT.DBP`, so the game starts without the menu. Use `--no-autostart` if you prefer the menu.
 
-Then replace the games in RomM's `dos` folder with the packed ones and scan the platform again. Without a start file, choose the game's `.EXE` in the menu, not `SETUP` or `INSTALL`.
+After `pack`, replace the games in RomM's `dos` folder with the packed ones yourself. Then scan the platform again. Without a start file, choose the game's `.EXE` in the menu, not `SETUP` or `INSTALL`.
 
 ## 2. The game crashes while loading
 

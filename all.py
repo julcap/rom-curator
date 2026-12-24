@@ -2,7 +2,7 @@
 """Run one command for every system. See --help."""
 import sys
 
-from romtop.cli import config_all, main, overview
+from romtop.cli import COMMANDS, commands_of, config_all, main, overview
 from romtop.systems import SYSTEMS
 
 HELP = """usage: all.py command [options]
@@ -30,6 +30,8 @@ def run(argv):
         config_all(argv[1:])
     failed = []
     for name, system in SYSTEMS.items():
+        if argv[0] in COMMANDS and argv[0] not in commands_of(system):
+            continue
         print(f"\n=== {system.title} ===")
         try:
             main(name, argv)

@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from romtop import cli, core, dos  # noqa: E402
+from romtop import cli, core  # noqa: E402
 from romtop.systems import SYSTEMS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,12 +92,14 @@ class Help(unittest.TestCase):
             self.assertTrue((ROOT / f"{s}.py").is_file())
             for args in (["-h"], ["--help"], ["copy", "-h"], ["prune", "-h"], ["undo", "-h"], ["list", "-h"],
                          ["missing", "-h"], ["zip", "-h"], ["search", "-h"], ["duplicates", "-h"], ["organize", "-h"], ["check", "-h"], ["revert", "-h"]):
+                if args[0] in cli.COMMANDS and args[0] not in cli.commands_of(SYSTEMS[s]):
+                    continue
                 code, out = run(cli.main, s, args)
                 self.assertEqual(code, 0)
                 self.assertIn("usage", out)
         import re
         flags = set()
-        for c in cli.COMMANDS:
+        for c in cli.commands_of(SYSTEMS["psx"]):
             flags |= set(re.findall(r"--[a-z-]+", run(cli.main, "psx", [c, "-h"])[1]))
         main_help = run(cli.main, "psx", ["-h"])[1]
         self.assertGreater(len(flags), 15)
@@ -107,11 +109,11 @@ class Help(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             import all as all_systems
             self.assertEqual(all_systems.run(["-h"]), 0)
-        for c in set(cli.COMMANDS) - {"revert"}:
+        for c in set(cli.COMMANDS) - {"revert", "pack"}:
             self.assertIn(f"  {c} ", out.getvalue())
         self.assertIn("--region", out.getvalue())
         for args in (["-h"], ["pack", "--help"]):
-            self.assertEqual(run(dos.main, args)[0], 0)
+            self.assertEqual(run(cli.main, "dos", args)[0], 0)
 
 
 class Copy(Base):
@@ -786,6 +788,90 @@ class Config(Base):
 
 
 class Dos(Base):
+    def packed(self, path):
+        """The files in the inner zip."""
+        with zipfile.ZipFile(path) as z:
+            self.assertEqual(z.namelist(), [path.name])
+            with zipfile.ZipFile(io.BytesIO(z.read(path.name))) as inner:
+                return sorted(inner.namelist())
+
+    def zip(self, base, name, *files):
+        path = base / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(path, "w") as z:
+            for f in files:
+                z.writestr(f, b"x")
+        return path
+
+    def dos(self, command, *args):
+        removed = ["--removed", str(self.root / "removed")] if command in ("copy", "prune", "undo") else []
+        return self.tool("dos", command, *removed, *args)
+
+    def test_copy_packs_what_is_not_right(self):
+        self.put(self.src, "Alone_In_The_Dark.pc/INDARK.EXE")
+        self.put(self.src, "Alone_In_The_Dark.pc/dosbox.bat")
+        self.put(self.src, "Alone_In_The_Dark.pc/DATA/TOOL.EXE")
+        self.put(self.src, "A/Doom/DOOM.EXE")
+        self.zip(self.src, "Lemmings (1991).zip", "LEMMINGS.EXE")
+        self.zip(self.src, "Prince of Persia.zip", "Prince of Persia.zip")
+        self.zip(self.src, "Loom.zip", "readme.txt")
+        self.put(self.src, "Syndicate.zip", b"broken")
+        before = self.names(self.src)
+        out = self.dos("copy")[1]
+        self.assertIn("will be packed, starts by itself", out)
+        self.assertIn("no DOS program inside", out)
+        self.assertEqual(self.names(self.dst), [])
+        code, out = self.dos("copy", "--apply")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.names(self.dst), ["Alone In The Dark.zip", "Doom.zip", "Lemmings (1991).zip", "Prince of Persia.zip"])
+        self.assertEqual(self.names(self.src), before)
+        self.assertEqual(self.packed(self.dst / "Alone In The Dark.zip"),
+                         ["AUTOBOOT.DBP", "DATA/TOOL.EXE", "INDARK.EXE", "dosbox.bat"])
+        self.assertEqual(self.packed(self.dst / "Doom.zip"), ["DOOM.EXE"])
+        self.assertEqual(self.packed(self.dst / "Lemmings (1991).zip"), ["LEMMINGS.EXE"])
+        self.assertEqual((self.dst / "Prince of Persia.zip").read_bytes(), (self.src / "Prince of Persia.zip").read_bytes())
+        self.assertIn("To copy: 0", self.dos("copy")[1])
+
+    def test_repacks_what_is_in_romm(self):
+        self.put(self.src, "Doom.pc/DOOM.EXE")
+        self.put(self.dst, "Doom.pc/DOOM.EXE")
+        self.zip(self.dst, "Lemmings.zip", "LEMMINGS.EXE")
+        before = self.names(self.dst)
+        self.assertIn("To repack: 2", self.dos("copy")[1])
+        self.assertEqual(self.names(self.dst), before)
+        self.assertEqual(self.dos("copy", "--apply")[0], 0)
+        self.assertEqual(self.names(self.dst), ["Doom.zip", "Lemmings.zip"])
+        self.assertEqual(self.packed(self.dst / "Lemmings.zip"), ["LEMMINGS.EXE"])
+        self.assertEqual(self.names(self.root / "removed"), [f"{self.dst.name}-before-packing/{n}" for n in before])
+        self.assertIn("Nothing to put back", self.dos("undo")[1])
+        self.assertNotIn("To repack", self.dos("copy")[1])
+
+    def test_missing_list_search_and_prune(self):
+        self.put(self.src, "Doom.pc/DOOM.EXE")
+        self.put(self.src, "My Own Game.pc/GAME.EXE")
+        self.put(self.src, "Syndicate.zip", b"broken")
+        self.put(self.dst, "Doom.pc/DOOM.EXE")
+        self.put(self.dst, "My Own Game.pc/GAME.EXE")
+        out = self.root / "wanted.txt"
+        self.assertIn("99 of the top 100 missing", self.dos("missing", "--top", "100", "-o", str(out))[1])
+        self.assertNotIn("DOOM\n", out.read_text())
+        self.assertIn("Lemmings\n", out.read_text())
+        self.assertIn("Syndicate", out.read_text())
+        self.assertIn("in dst      DOOM", self.dos("list")[1])
+        self.assertIn("in src  Doom.pc", self.dos("search", "doom")[1])
+        self.dos("prune", "--apply")
+        self.assertEqual(self.names(self.dst), ["Doom.pc/DOOM.EXE"])
+        self.dos("undo", "--apply")
+        self.assertEqual(len(self.names(self.dst)), 2)
+
+    def test_found_in_the_pc_folder(self):
+        base = self.root / "Collection"
+        for n in ("PC/dos/Doom.pc/DOOM.EXE", "Microsoft/Xbox/x.iso"):
+            self.put(base, n)
+        conf = cli.settings(SYSTEMS["dos"])
+        conf["collection"] = str(base)
+        self.assertEqual(cli.find_src(SYSTEMS["dos"], None, conf), (base / "PC/dos").resolve())
+
     def test_pack(self):
         self.put(self.src, "One.pc/DATA.DAT")
         self.put(self.src, "One.pc/GAME/GAME.EXE")
@@ -793,16 +879,16 @@ class Dos(Base):
         self.put(self.src, "Two.pc/GAME.EXE")
         self.put(self.src, "Text.pc/readme.txt")
         out = self.root / "packed"
-        run(dos.main, ["pack", str(self.src), str(out)])
+        run(cli.main, "dos", ["pack", str(self.src), str(out)])
         self.assertFalse(out.exists())
-        run(dos.main, ["pack", str(self.src), str(out), "--apply"])
+        run(cli.main, "dos", ["pack", str(self.src), str(out), "--apply"])
         self.assertEqual(self.names(out), ["One.zip", "Two.zip"])
         with zipfile.ZipFile(out / "One.zip") as z:
             self.assertEqual(z.namelist(), ["One.zip"])
             with zipfile.ZipFile(io.BytesIO(z.read("One.zip"))) as inner:
                 self.assertIn("AUTOBOOT.DBP", inner.namelist())
                 self.assertIn("GAME/GAME.EXE", inner.namelist())
-        code, text = run(dos.main, ["pack", str(out), str(self.root / "again"), "--apply"])
+        code, text = run(cli.main, "dos", ["pack", str(out), str(self.root / "again"), "--apply"])
         self.assertIn("already packed", text)
 
 

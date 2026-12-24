@@ -151,12 +151,46 @@ def walk(folder: Path):
         yield root, dirs, files
 
 
+def dos_title(path: Path) -> str:
+    """Alone_In_The_Dark.pc is Alone In The Dark."""
+    name = re.sub(r"\.(pc|zip)$", "", path.name, flags=re.I)
+    return re.sub(r"\s+", " ", name.replace("_", " ")).strip()
+
+
+def dos_games(folder: Path):
+    """DOS games are zips, folders called Game.pc, or folders with a program directly in them."""
+    for root, dirs, files in walk(folder):
+        here = Path(root)
+        if here != folder and (here.suffix.lower() == ".pc" or
+                               any(f.lower().endswith((".exe", ".com", ".bat")) for f in files)):
+            dirs[:] = []
+            yield here
+            continue
+        for f in sorted(files):
+            if f.lower().endswith(".zip") and not f.startswith("."):
+                yield here / f
+
+
+def tree_size(path: Path) -> int:
+    if path.is_dir():
+        return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
+    return path.stat().st_size
+
+
 Index = Dict[str, Dict[tuple, List[Item]]]
 
 
 def index(folder: Path, system: System) -> Index:
     """Find every game below a folder: title key, then version, then files."""
     games: Index = defaultdict(lambda: defaultdict(list))
+    if system.packed:
+        for path in dos_games(folder):
+            title = dos_title(path)
+            if key(title) and not JUNK.search(title):
+                order = (not REISSUE.search(title), "", 0, -len(title))
+                games[key(title)][(regions(title), ".zip", str(path.parent))].append(
+                    Item(path, 0, order, title, f"{title}.zip"))
+        return games
     for root, dirs, files in walk(folder):
         for name in sorted(files):
             path = Path(root) / name
@@ -231,7 +265,7 @@ def choose(versions: Dict[tuple, List[Item]], prefer: List[str], formats: Tuple[
         if all(parts):
             files = list(dict.fromkeys(f for p in parts for f in p))
             return Choice(best[min(best)].name, where, files, len(best), rank[0],
-                          sum(f.stat().st_size for f in files), best[min(best)].save_as)
+                          sum(tree_size(f) for f in files), best[min(best)].save_as)
     return None
 
 

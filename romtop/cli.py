@@ -16,6 +16,7 @@ from pathlib import Path
 from . import collection as col
 from . import config as cfg
 from . import core
+from . import dos
 from .config import IN_COLLECTION, IN_ROMM
 from .systems import ARCHIVES, SYSTEMS, System
 
@@ -80,7 +81,7 @@ def all_options(commands, leave_out=()):
     for name, c in commands.items():
         for act in c._actions:
             flag = act.option_strings[-1] if act.option_strings else act.dest
-            if flag == "--help" or flag in leave_out:
+            if flag == "--help" or flag in leave_out or act.help == argparse.SUPPRESS:
                 continue
             found.setdefault(flag, []).append((name, act))
     lines = []
@@ -262,6 +263,13 @@ def config_all(argv):
         fail(e)
 
 
+def commands_of(system):
+    """The commands that a system has."""
+    if system.packed:
+        return {"copy", "prune", "undo", "list", "missing", "search", "pack", "config"}
+    return set(COMMANDS) - {"pack"}
+
+
 def overview(leave_out=()):
     """The commands and options for all.py, without values that differ per system."""
     system = next(iter(SYSTEMS.values()))
@@ -284,8 +292,11 @@ def parser(system: System, conf):
         prog=script, formatter_class=argparse.RawDescriptionHelpFormatter,
         description=f"Manage the {system.title} games in RomM.\n\n"
                     "Commands that move or copy games are a preview until you add --apply.\n"
-                    "Nothing is ever deleted, only moved. Only duplicates, organize, zip and\n"
-                    "revert can change the collection, all other commands just read it.",
+                    "Nothing is ever deleted, only moved. " +
+                    ("The collection is only read.\n"
+                     "copy packs each game so that the browser player can start it. See docs/DOS.md." if system.packed else
+                     "Only duplicates, organize, zip and\n"
+                     "revert can change the collection, all other commands just read it."),
         epilog=f"examples:\n"
                f"  python3 {script} copy                     preview copying the top 100\n"
                f"  python3 {script} copy --apply             copy the top 100\n"
@@ -298,10 +309,12 @@ def parser(system: System, conf):
                f"  python3 {script} list --in-src            top 100 games you could still copy\n"
                f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
                f"  python3 {script} missing -o json          write them to {system.name}_missing.json\n"
+               + ("  python3 dos.py missing --top 400 -o txt  write a list of the games to look for\n"
+                  "  python3 dos.py pack ~/in ~/out           preview packing a whole folder\n\n" if system.packed else
                f"  python3 {script} duplicates               find games you have twice\n"
                f"  python3 {script} organize                 sort the collection into region folders\n"
                f"  python3 {script} organize --src /mixed --layout \"Games/{{region}}\"   split one mixed folder\n"
-               f"  python3 {script} zip                      preview zipping all unzipped games\n\n"
+               f"  python3 {script} zip                      preview zipping all unzipped games\n\n") +
                f"Each command has its own help: python3 {script} copy --help")
     sub = p.add_subparsers(dest="command", metavar="command", required=True)
 
@@ -332,6 +345,11 @@ def parser(system: System, conf):
     c.add_argument("--title", action="append", metavar="NAME",
                    help="copy this game instead of the list, repeat it for more games")
     c.add_argument("--incomplete", action="store_true", help="also copy games with missing discs")
+    if system.packed:
+        c.add_argument("--no-autostart", action="store_true",
+                       help="always show the menu, even if the game has a dosbox.bat")
+        c.add_argument("--removed", metavar="DIR", default=conf["removed"],
+                       help="where games in RomM go when a packed version replaces them")
     c.add_argument("--extra", metavar="FILE", help="text file with more titles to copy, one per line")
     c.add_argument("--max-gb", type=float, metavar="GB", help="choose at most this much")
     c.add_argument("--keep-free", type=float, metavar="PERCENT", default=conf["keep_free"],
@@ -362,6 +380,18 @@ def parser(system: System, conf):
                    help="look per region, for example usa,europe: shows for each one which games you do not "
                         "have from that region (some were never released there)")
 
+    if system.packed:
+        c = sub.add_parser("pack", help="pack all games in a folder, without looking at the list", formatter_class=Help,
+                           description="Put each game in a zip inside a zip, the only form that starts in the browser. "
+                                       "The originals are only read, and files that already exist in the output folder "
+                                       "are never overwritten.")
+        c.add_argument("source", help="folder with the games")
+        c.add_argument("target", help="folder for the packed games, outside the source folder")
+        c.add_argument("--apply", action="store_true", help="really pack (without this it is a preview)")
+        c.add_argument("--limit", type=int, metavar="N", help="stop after N games, to test first")
+        c.add_argument("--no-autostart", action="store_true",
+                       help="always show the menu, even if the game has a dosbox.bat")
+
     c = command("duplicates", "find games that are in the collection more than once", src=True, dst=False,
                 apply="move the extra copies to the folder for duplicates (without this it only shows them)")
     c.add_argument("--match", choices=("exact", "loose", "content"), default="exact",
@@ -389,6 +419,14 @@ def parser(system: System, conf):
     c = command("revert", "undo what duplicates, organize or zip did", dst=False, out=False,
                 apply="really move (without this it is a preview)")
     c.add_argument("log", help="the log file that the command wrote")
+    for name in set(sub.choices) - commands_of(system):  # not for this system
+        del sub.choices[name]
+        sub._choices_actions = [x for x in sub._choices_actions if x.dest != name]
+    if system.packed:
+        # Region and missing discs mean nothing for DOS.
+        for name, flags in (("copy", ("--prefer", "--incomplete")), ("missing", ("--region",))):
+            for act in [x for x in sub.choices[name]._actions if set(flags) & set(x.option_strings)]:
+                act.help = argparse.SUPPRESS
     options = all_options(sub.choices)
     c = sub.add_parser("config", help="show or change the settings in config.ini")
     config_parser(c, script, system)
@@ -464,11 +502,11 @@ def system_folder(system: System, conf):
     if not base.is_dir():
         fail(f"collection not found: {base}. Is the NAS mounted?")
     maker = base / system.maker
-    look = maker if maker.is_dir() else base
+    look = [d for d in (maker, base) if d.is_dir()]
     names = folder_names(system, conf, IN_COLLECTION)
-    found = find_folder(look, names, system.maker)
+    found = next(filter(None, (find_folder(d, names, system.maker) for d in look)), None)
     if not found:
-        fail(f"no folder for {system.title} in {look}. Looked for: {', '.join(names)}.\n"
+        fail(f"no folder for {system.title} in {look[0]}. Looked for: {', '.join(names)}.\n"
              f"Add its name to [{IN_COLLECTION}] in config.ini, or give the folder with --src.")
     return found.resolve()
 
@@ -590,11 +628,19 @@ def copy(system, a, conf):
         room = min(room, a.max_gb * 1e9)
 
     rows, todo, total, used, titles, known = [], [], 0, set(), titles_of(games), list_keys(system)
+    repack = []
     for rank, names in enumerate(wanted, 1):
         keys = list(dict.fromkeys(core.key(n) for n in names))
         row = {"rank": rank, "game": names[0], "status": "", "region": "", "size": "", "note": ""}
         if any(k in have for k in keys):
             row["status"] = "in dst"
+            if system.packed:
+                here = [i for k in keys if k in have for items in have[k].values() for i in items]
+                states = [dos.inspect(i.path)[0] for i in here]
+                if "packed" not in states and "loose" in states:
+                    old = here[states.index("loose")]
+                    row.update(status="to repack", note="in RomM, but not packed")
+                    repack.append((row, old))
         elif any(k in used for k in keys):
             continue
         else:
@@ -611,10 +657,15 @@ def copy(system, a, conf):
             else:
                 k, best = min(found, key=lambda f: (f[1].incomplete, core.region_rank(f[1].regions, prefer)))
                 used.update(keys)
-                row.update(region=" ".join(best.regions), size=gb(best.size),
+                row.update(region="" if system.packed else " ".join(best.regions), size=gb(best.size),
                            note="a disc seems to be missing" if best.incomplete
                            else "" if best.english else "not an English version")
-                if best.incomplete and not a.incomplete:
+                state, start, why = dos.inspect(best.files[0]) if system.packed else ("", False, "")
+                if state == "loose":
+                    row["note"] = "will be packed" + (", starts by itself" if start and not a.no_autostart else "")
+                if state == "bad":
+                    row.update(status="unusable", note=why)
+                elif best.incomplete and not a.incomplete:
                     row["status"] = "incomplete"
                 elif total + best.size > room:
                     row["status"] = "no room"
@@ -641,19 +692,64 @@ def copy(system, a, conf):
         print(f"Not on the list, so prune would move it out again: {'; '.join(loose)}.\n"
               f"To prevent that, add the title to {kept}")
 
+    if repack:
+        print(f"To repack: {len(repack)} games that are in RomM already, but in a form that may not start.\n"
+              f"The old ones move to {before_packing(a, dst)}")
+
     failed = 0
     if a.apply:
-        failed = copy_files(todo, dst, a.owner)
+        failed = copy_files(todo, dst, a.owner, system, a)
+        if repack:
+            failed += repack_files(repack, dst, a)
     else:
         print("\nPreview only, nothing was copied. Add --apply to copy.")
     write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": a.top})
     return 1 if failed else 0
 
 
-def copy_files(todo, dst, owner):
-    uid = gid = None
+def owner_ids(owner):
     if hasattr(os, "geteuid") and os.geteuid() == 0:
-        uid, gid = map(int, owner.split(":"))
+        return tuple(map(int, owner.split(":")))
+    return None, None
+
+
+def before_packing(a, dst):
+    return Path(a.removed).resolve() / f"{dst.name}-before-packing"  # not where undo looks
+
+
+def repack_files(repack, dst, a):
+    """Replace games in RomM that are not packed. The old ones are moved away, not deleted."""
+    uid, gid = owner_ids(a.owner)
+    failed, away = 0, before_packing(a, dst)
+    apart(dst, away)
+    print()
+    for n, (row, item) in enumerate(repack, 1):
+        print(f"[{n}/{len(repack)}] repacking {item.name}", flush=True)
+        part, final = dst / f".{item.save_as}.part", dst / item.save_as
+        try:
+            if final.exists() and final != item.path:
+                raise OSError(f"{final.name} already exists in RomM")
+            dos.write(item.path, part, item.name, dos.inspect(item.path)[1] and not a.no_autostart)
+            if uid is not None:
+                os.chown(part, uid, gid)
+            os.chmod(part, 0o644)
+            if not move([item.path], away):
+                raise OSError(f"an older version is in {away} already")
+            part.rename(final)
+            row["status"] = "repacked"
+        except OSError as e:
+            failed += 1
+            row["status"], row["note"] = "failed", str(e)
+            print(f"      failed: {e}")
+        finally:
+            if part.exists():
+                part.unlink()
+    print(f"\n{len(repack) - failed} repacked, {failed} failed.")
+    return failed
+
+
+def copy_files(todo, dst, owner, system, a):
+    uid, gid = owner_ids(owner)
     if not dst.exists():
         dst.mkdir()
         if uid is not None:
@@ -672,7 +768,11 @@ def copy_files(todo, dst, owner):
             if not single:
                 part.mkdir(exist_ok=True)
                 made.append(part)
-            for f in game.files:
+            if system.packed and dos.inspect(game.files[0])[0] == "loose":
+                source = game.files[0]
+                dos.write(source, part, game.name, dos.inspect(source)[1] and not a.no_autostart)
+                made.append(part)
+            for f in [] if made and system.packed else game.files:
                 target = part if single else part / f.name
                 shutil.copyfile(f, target)
                 if target.stat().st_size != f.stat().st_size:
@@ -697,7 +797,10 @@ def entries(system, folder):
     for p in sorted(folder.iterdir()):
         if p.name.startswith((".", "@", "#")):
             continue
-        if p.is_dir():
+        if system.packed:
+            game = p.is_dir() or p.suffix.lower() == ".zip"
+            yield p, core.key(core.dos_title(p)) if game else None
+        elif p.is_dir():
             yield p, core.key(core.split_disc(p.name)[1] if system.discs else p.name)
         else:
             stem = core.label(p, folder, system)[0]
@@ -833,6 +936,11 @@ def missing(system, a, conf):
             fail(f"unknown region: {r}. Known: {', '.join(core.REGIONS)}")
     src = find_src(system, a.src, conf)
     units, _ = scan(system, src)
+    if system.packed:  # a file that cannot be played still has to be found somewhere else
+        listed = {core.key(n) for names in wanted for n in names}
+        for u in units:
+            if u.key in listed:
+                u.broken = dos.inspect(u.path)[0] == "bad"
     have = {}
     for v in col.versions([u for u in units if not u.junk], src, system):
         where, whole = have.setdefault(v.units[0].key, (set(), set()))
@@ -868,7 +976,9 @@ def missing(system, a, conf):
             print(title)
             lines.append(f"# {title}")
         for r in part:
-            note = "incomplete, a disc or track is missing" if r["status"] == "incomplete" else ""
+            note = "the file in the collection is broken or has no DOS program" if system.packed else \
+                "incomplete, a disc or track is missing"
+            note = note if r["status"] == "incomplete" else ""
             if region and r["have_regions"] and not note:
                 note = "you have: " + ", ".join(r["have_regions"])
             if r["similar"]:
@@ -1157,7 +1267,7 @@ def revert(system, a, conf):
 
 COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "search": search, "missing": missing,
             "duplicates": duplicates, "organize": organize, "zip": zip_games, "check": check, "revert": revert,
-            "config": config}
+            "config": config, "pack": lambda system, a, conf: dos.pack(a)}
 
 
 def main(name, argv=None):

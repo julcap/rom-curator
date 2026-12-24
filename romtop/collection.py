@@ -41,7 +41,7 @@ class Unit:
 
     @property
     def size(self):
-        return sum(f.stat().st_size for f in self.files)
+        return sum(core.tree_size(f) for f in self.files)
 
 
 @dataclass
@@ -91,6 +91,14 @@ def _tags(text: str, system: System) -> FrozenSet[str]:
 def scan(src: Path, system: System, skip: Optional[Path] = None) -> Tuple[List[Unit], List[Path]]:
     """All games below a folder, plus disc tracks that belong to no game."""
     units, loose = [], []
+    if system.packed:
+        for path in core.dos_games(src):
+            title = core.dos_title(path)
+            where = core.regions(title)
+            units.append(Unit(path=path, files=[path], key=core.key(title), name=title, regions=where,
+                              tagged=where != ("unknown",), tags=_tags(title, system), disc=0, rev="",
+                              junk=bool(core.JUNK.search(title)), broken=False))
+        return units, loose
     for root, dirs, names in core.walk(src):
         here = Path(root)
         dirs[:] = [d for d in dirs if here / d != skip]
@@ -144,7 +152,7 @@ def versions(units: List[Unit], src: Path, system: System) -> List[Version]:
         v = Version(group)
         u = group[0]
         top = u.path.relative_to(src).parts[0]
-        v.rank = (v.complete, len(v.discs), -system.formats.index(u.ext),
+        v.rank = (v.complete, len(v.discs), -system.formats.index(u.ext) if u.ext in system.formats else 0,
                   not any(core.REISSUE.search(x.path.name) for x in group),
                   max(x.rev for x in group), top == region_folder(u.regions), -len(u.path.name))
         out.append(v)

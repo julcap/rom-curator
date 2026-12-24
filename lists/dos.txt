@@ -1,0 +1,406 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+DOOM
+DOOM II - Hell on Earth | DOOM II
+Monkey Island 2 - LeChuck's Revenge | Monkey Island 2
+Secret of Monkey Island, The | Monkey Island
+Civilization | Sid Meier's Civilization
+X-COM - UFO Defense | UFO - Enemy Unknown | X-COM
+Day of the Tentacle | Maniac Mansion - Day of the Tentacle
+Indiana Jones and the Fate of Atlantis
+Prince of Persia
+Lemmings
+Duke Nukem 3D
+Warcraft II - Tides of Darkness | Warcraft II
+Warcraft - Orcs & Humans | Warcraft
+Command & Conquer
+Command & Conquer - Red Alert | Red Alert
+Dune II - The Building of a Dynasty | Dune II
+SimCity 2000
+SimCity
+Wolfenstein 3D
+Quake
+Master of Orion
+Master of Orion II - Battle at Antares | Master of Orion II
+Master of Magic
+Ultima VII - The Black Gate | Ultima VII
+Ultima Underworld - The Stygian Abyss | Ultima Underworld
+System Shock
+Star Wars - TIE Fighter | TIE Fighter
+Star Wars - X-Wing | X-Wing
+Star Wars - Dark Forces | Dark Forces
+Wing Commander
+Wing Commander II - Vengeance of the Kilrathi | Wing Commander II
+Wing Commander III - Heart of the Tiger | Wing Commander III
+Alone in the Dark
+Another World | Out of This World
+Flashback | Flashback - The Quest for Identity
+Commander Keen 4 - Secret of the Oracle | Commander Keen - Secret of the Oracle | Commander Keen 4
+Jazz Jackrabbit
+Worms
+Theme Park
+Theme Hospital
+Transport Tycoon Deluxe
+Dungeon Keeper
+Syndicate
+Populous
+Sam & Max Hit the Road | Sam & Max
+Full Throttle
+Dig, The
+Beneath a Steel Sky
+Gabriel Knight - Sins of the Fathers | Gabriel Knight
+Space Quest IV - Roger Wilco and the Time Rippers | Space Quest IV
+King's Quest VI - Heir Today, Gone Tomorrow | King's Quest VI
+Quest for Glory - So You Want to Be a Hero | Quest for Glory | Hero's Quest - So You Want to Be a Hero
+Leisure Suit Larry in the Land of the Lounge Lizards | Leisure Suit Larry
+Broken Sword - The Shadow of the Templars | Circle of Blood
+Simon the Sorcerer
+Legend of Kyrandia, The
+Loom
+Maniac Mansion
+Zak McKracken and the Alien Mindbenders
+Fallout
+Eye of the Beholder
+Pool of Radiance
+Lands of Lore - The Throne of Chaos | Lands of Lore
+Betrayal at Krondor
+Wasteland
+Elder Scrolls, The - Arena | Arena
+Elder Scrolls II, The - Daggerfall | Elder Scrolls, The - Daggerfall | Daggerfall
+Might and Magic - World of Xeen | World of Xeen
+Heroes of Might and Magic II - The Succession Wars | Heroes of Might and Magic II
+Dungeon Master
+Heretic
+Hexen - Beyond Heretic | Hexen
+Blood
+Shadow Warrior
+Rise of the Triad - Dark War | Rise of the Triad
+Descent
+Descent II
+Raptor - Call of the Shadows | Raptor
+Tyrian | Tyrian 2000
+Stunts | 4D Sports Driving
+Need for Speed, The
+Death Rally
+Railroad Tycoon | Sid Meier's Railroad Tycoon
+Pirates! | Sid Meier's Pirates!
+Pirates! Gold
+Colonization | Sid Meier's Colonization
+Frontier - Elite II | Elite II
+Wing Commander - Privateer | Privateer
+Star Control II | Star Control II - The Ur-Quan Masters
+Incredible Machine, The
+Scorched Earth
+Mortal Kombat
+One Must Fall 2097
+Lost Vikings, The
+Prince of Persia 2 - The Shadow & The Flame | Prince of Persia 2
+Tomb Raider
+Magic Carpet
+Little Big Adventure | Relentless - Twinsen's Adventure
+Cannon Fodder
+Jagged Alliance
+
+# == 101 to 400
+Transport Tycoon
+Populous II - Trials of the Olympian Gods | Populous II
+Heroes of Might and Magic
+Carmageddon
+Micro Machines
+Elite
+Duke Nukem
+Duke Nukem II
+Commander Keen 1 - Marooned on Mars | Commander Keen - Marooned on Mars | Commander Keen in Invasion of the Vorticons | Commander Keen
+Commander Keen 5 - The Armageddon Machine | Commander Keen 5
+Commander Keen 6 - Aliens Ate My Babysitter! | Commander Keen 6 | Commander Keen - Aliens Ate My Babysitter!
+Commander Keen - Keen Dreams | Keen Dreams
+Cosmo's Cosmic Adventure | Cosmo's Cosmic Adventure - Forbidden Planet
+Bio Menace
+Crystal Caves
+Secret Agent
+Hocus Pocus
+Monster Bash
+Halloween Harry | Alien Carnage
+Major Stryker
+Wacky Wheels
+Realms of Chaos
+Jill of the Jungle
+Xargon
+Epic Pinball
+Pinball Fantasies
+Pinball Dreams
+Jazz Jackrabbit - Holiday Hare
+ZZT
+Captain Comic | Adventures of Captain Comic, The
+God of Thunder
+Blake Stone - Aliens of Gold
+Blake Stone - Planet Strike
+Spear of Destiny
+Ken's Labyrinth
+Ultimate DOOM, The
+Final DOOM
+Strife | Strife - Quest for the Sigil
+Chasm - The Rift
+Redneck Rampage
+Terminal Velocity
+Star Wars - Rebel Assault | Rebel Assault
+Star Wars - Rebel Assault II - The Hidden Empire | Rebel Assault II
+Terminator, The - Future Shock
+Bioforge
+Cybermage - Darklight Awakening | Cybermage
+Ultima VII Part Two - Serpent Isle | Ultima VII Part 2 - Serpent Isle | Serpent Isle
+Ultima VI - The False Prophet | Ultima VI
+Ultima V - Warriors of Destiny | Ultima V
+Ultima IV - Quest of the Avatar | Ultima IV
+Ultima VIII - Pagan | Ultima VIII
+Ultima Underworld II - Labyrinth of Worlds | Ultima Underworld II
+Worlds of Ultima - The Savage Empire | Savage Empire, The
+Eye of the Beholder II - The Legend of Darkmoon | Eye of the Beholder II
+Eye of the Beholder III - Assault on Myth Drannor | Eye of the Beholder III
+Curse of the Azure Bonds
+Secret of the Silver Blades
+Pools of Darkness
+Champions of Krynn
+Death Knights of Krynn
+Gateway to the Savage Frontier
+Dark Sun - Shattered Lands
+Dark Sun - Wake of the Ravager
+Ravenloft - Strahd's Possession | Strahd's Possession
+Might and Magic II - Gates to Another World | Might and Magic II
+Might and Magic III - Isles of Terra | Might and Magic III
+Wizardry VI - Bane of the Cosmic Forge | Wizardry - Bane of the Cosmic Forge | Bane of the Cosmic Forge
+Wizardry VII - Crusaders of the Dark Savant | Wizardry - Crusaders of the Dark Savant | Crusaders of the Dark Savant
+Bard's Tale, The | Tales of the Unknown - Volume I - The Bard's Tale
+Bard's Tale II, The - The Destiny Knight
+Bard's Tale III, The - Thief of Fate
+Dragon Wars
+Realms of Arkania - Blade of Destiny
+Realms of Arkania - Star Trail
+Darklands
+Albion
+Anvil of Dawn
+Stonekeep
+Ishar - Legend of the Fortress
+Rogue
+NetHack
+Ancient Domains of Mystery | ADOM
+Starflight
+Starflight 2 - Trade Routes of the Cloud Nebula | Starflight 2
+Star Control
+Space Quest - The Sarien Encounter | Space Quest - Chapter I - The Sarien Encounter | Space Quest
+Space Quest II - Vohaul's Revenge | Space Quest II - Chapter II - Vohaul's Revenge | Space Quest II
+Space Quest III - The Pirates of Pestulon | Space Quest III
+Space Quest V - The Next Mutation | Space Quest V
+Space Quest 6 - Roger Wilco in the Spinal Frontier | Space Quest 6
+King's Quest | King's Quest - Quest for the Crown
+King's Quest II - Romancing the Throne | King's Quest II
+King's Quest III - To Heir Is Human | King's Quest III
+King's Quest IV - The Perils of Rosella | King's Quest IV
+King's Quest V - Absence Makes the Heart Go Yonder! | King's Quest V
+King's Quest VII - The Princeless Bride | King's Quest VII
+Quest for Glory II - Trial by Fire | Quest for Glory II
+Quest for Glory III - Wages of War | Quest for Glory III
+Quest for Glory IV - Shadows of Darkness | Quest for Glory - Shadows of Darkness | Quest for Glory IV
+Leisure Suit Larry Goes Looking for Love (in Several Wrong Places) | Leisure Suit Larry 2
+Leisure Suit Larry III - Passionate Patti in Pursuit of the Pulsating Pectorals | Leisure Suit Larry 3
+Leisure Suit Larry 5 - Passionate Patti Does a Little Undercover Work | Leisure Suit Larry 5
+Leisure Suit Larry 6 - Shape Up or Slip Out! | Leisure Suit Larry 6
+Leisure Suit Larry - Love for Sail! | Leisure Suit Larry 7
+Police Quest - In Pursuit of the Death Angel | Police Quest
+Police Quest II - The Vengeance | Police Quest II
+Police Quest III - The Kindred | Police Quest III
+Police Quest - Open Season | Daryl F. Gates' Police Quest - Open Season
+Conquests of the Longbow - The Legend of Robin Hood | Conquests of the Longbow
+Conquests of Camelot - The Search for the Grail | Conquests of Camelot
+Colonel's Bequest, The
+Dagger of Amon Ra, The
+Freddy Pharkas - Frontier Pharmacist
+Black Cauldron, The
+Manhunter - New York
+Phantasmagoria
+Beast Within, The - A Gabriel Knight Mystery
+Torin's Passage
+Indiana Jones and the Last Crusade - The Graphic Adventure | Indiana Jones and the Last Crusade
+Legend of Kyrandia, The - Hand of Fate | Legend of Kyrandia, The - Book Two - The Hand of Fate | Hand of Fate, The
+Legend of Kyrandia, The - Malcolm's Revenge | Legend of Kyrandia, The - Book 3 - Malcolm's Revenge | Malcolm's Revenge
+Simon the Sorcerer II - The Lion, the Wizard and the Wardrobe | Simon the Sorcerer II
+Discworld
+Discworld II - Missing Presumed...!? | Discworld II - Mortality Bytes! | Discworld II
+Lure of the Temptress
+Future Wars - Adventures in Time | Future Wars
+Operation Stealth | James Bond 007 - The Stealth Affair
+Cruise for a Corpse
+Goblins | Gobliiins
+Gobliins 2 - The Prince Buffoon | Gobliins 2
+Goblins Quest 3 | Goblins 3
+7th Guest, The
+11th Hour, The
+I Have No Mouth, and I Must Scream
+Dark Seed
+Harvester
+Eric the Unready
+Return to Zork
+Zork Nemesis - The Forbidden Lands | Zork Nemesis
+Zork I - The Great Underground Empire | Zork I
+Hitchhiker's Guide to the Galaxy, The
+Leather Goddesses of Phobos
+Inherit the Earth - Quest for the Orb
+Hook
+Flight of the Amazon Queen
+Rise of the Dragon
+Adventures of Willy Beamish, The
+Heart of China
+Lost Files of Sherlock Holmes, The | Lost Files of Sherlock Holmes, The - The Case of the Serrated Scalpel
+Tex Murphy - Under a Killing Moon | Under a Killing Moon
+Pandora Directive, The
+Star Trek - 25th Anniversary
+Star Trek - Judgment Rites
+Star Trek - The Next Generation - A Final Unity
+Dune
+Alone in the Dark 2
+Alone in the Dark 3
+Fade to Black
+Ecstatica
+BloodNet
+Teenagent
+Toonstruck
+Normality
+Little Big Adventure 2 | Twinsen's Odyssey
+Time Commando
+Lemmings 2 - The Tribes | Lemmings 2
+Oh No! More Lemmings
+Gods
+Xenon 2 - Megablast
+Speedball 2 - Brutal Deluxe
+Golden Axe
+Street Fighter II
+Super Street Fighter II Turbo
+Mortal Kombat II
+Mortal Kombat 3
+Budokan - The Martial Spirit
+Karateka
+Rayman
+Earthworm Jim
+Aladdin | Disney's Aladdin
+Lion King, The
+Jungle Book, The
+Superfrog
+Bubble Bobble
+Rick Dangerous
+Prehistorik
+Prehistorik 2
+Blues Brothers, The
+Supaplex
+Blockout
+Tetris
+Arkanoid
+Alley Cat
+Sopwith
+Dangerous Dave | Dangerous Dave in the Deserted Pirate's Hideout
+Dangerous Dave in the Haunted Mansion
+Oregon Trail
+Where in the World Is Carmen Sandiego?
+Lode Runner
+Lode Runner - The Legend Returns
+Boulder Dash
+Incredible Machine 2, The
+Test Drive
+Duel, The - Test Drive II | Test Drive II - The Duel
+Lotus - The Ultimate Challenge | Lotus III - The Ultimate Challenge
+Grand Prix | Formula One Grand Prix | World Circuit
+Grand Prix 2
+IndyCar Racing
+NASCAR Racing
+Indianapolis 500 - The Simulation
+Screamer
+Screamer 2
+Fatal Racing | Whiplash
+Destruction Derby
+Grand Theft Auto
+Out Run
+Skyroads
+Wipeout
+F-19 Stealth Fighter
+F-15 Strike Eagle II
+F-15 Strike Eagle III
+Gunship 2000
+Red Baron
+Aces of the Pacific
+Secret Weapons of the Luftwaffe
+Their Finest Hour - The Battle of Britain
+Falcon 3.0
+Strike Commander
+Comanche - Maximum Overkill | Comanche
+LHX Attack Chopper
+Silent Service II
+Aces of the Deep
+MechWarrior
+MechWarrior 2 - 31st Century Combat | MechWarrior 2
+Privateer 2 - The Darkening
+Wing Commander - Armada
+Wing Commander IV - The Price of Freedom | Wing Commander IV
+Wing Commander Academy
+Archon
+Magic Carpet 2 - The Netherworlds | Magic Carpet 2
+Syndicate Wars
+Crusader - No Remorse
+Crusader - No Regret
+Z
+Cannon Fodder 2
+X-COM - Terror from the Deep | X-COM 2 - Terror from the Deep
+X-COM - Apocalypse
+Jagged Alliance - Deadly Games
+Battle Isle
+History Line - 1914-1918
+Panzer General
+Steel Panthers
+Warlords II
+King's Bounty
+Centurion - Defender of Rome
+Defender of the Crown
+North & South
+Settlers, The | Serf City - Life Is Feudal
+Settlers II, The - Veni, Vidi, Vici | Settlers II, The
+Caesar
+Caesar II
+SimAnt - The Electronic Ant Colony | SimAnt
+SimEarth - The Living Planet | SimEarth
+SimFarm
+A-Train
+Capitalism Plus
+Patrician, The
+Covert Action | Sid Meier's Covert Action
+Castles II - Siege & Conquest
+Powermonger
+Mega Lo Mania
+Utopia - The Creation of a Nation
+Ascendancy
+Fantasy General
+Sensible World of Soccer
+Sensible Soccer
+FIFA International Soccer | FIFA Soccer
+California Games
+4D Boxing | 4D Sports Boxing
+NBA Jam
+Battle Chess
+Terra Nova - Strike Force Centauri
+Abuse
+Stargunner
+Raiden
+Alien Breed
+Alien Breed - Tower Assault
+D-Generation
+Chaos Engine, The
+Liero
+Triplane Turmoil
+Ghostbusters II
+Teenage Mutant Ninja Turtles
+Dreamweb
+Prisoner of Ice
+Shadow of the Comet | Call of Cthulhu - Shadow of the Comet
+Elvira - Mistress of the Dark | Elvira
+Elvira II - The Jaws of Cerberus
+Hi-Octane
+Stunt Island
