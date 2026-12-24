@@ -461,10 +461,14 @@ def layout(conf):
 
 
 def folder_names(system, conf, section):
-    names = [n.strip() for n in conf.parser[section].get(system.name, "").split(",") if n.strip()]
-    if not names or any("/" in n for n in names):
-        fail(f"{system.name} in [{section}] needs one or more folder names, separated by commas. "
-             "For a path, use src or dst.")
+    given = [n.strip() for n in conf.parser[section].get(system.name, "").split(",")]
+    names = [n for n in (re.sub(r"^(\./)+|/+$", "", n) for n in given) if n]  # ./DOS/ is just DOS
+    if not names:
+        fail(f"{system.name} in [{section}] needs one or more folder names, separated by commas.")
+    for n in names:
+        if "/" in n:
+            fail(f"{system.name} in [{section}] has a path: {n}. Only names work there, such as {n.split('/')[-1]}. "
+                 f"For a path, use: python3 {system.name}.py config set --{'src' if section == IN_COLLECTION else 'dst'} {n}")
     return names
 
 

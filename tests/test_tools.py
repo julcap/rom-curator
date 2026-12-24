@@ -682,9 +682,11 @@ class Folders(Base):
         conf = self.ini("")["snes"]
         self.assertIn("Super Nintendo", run(cli.find_src, SYSTEMS["snes"], None, conf)[1])
         self.assertIn("unknown system", run(self.ini, "[romm folders]\nsness = x\n")[1])
-        for wrong in ("", "Nintendo/SNES"):
+        for wrong, says in (("", "needs one or more"), ("SNES, Nintendo/SNES", "has a path: Nintendo/SNES")):
             conf = self.ini(f"[collection folders]\nsnes = {wrong}\n")["snes"]
-            self.assertIn("needs one or more", run(cli.find_src, SYSTEMS["snes"], None, conf)[1])
+            self.assertIn(says, run(cli.find_src, SYSTEMS["snes"], None, conf)[1])
+        conf = self.ini("[collection folders]\nsnes = ./Other/\n")["snes"]
+        self.assertEqual(cli.find_src(SYSTEMS["snes"], None, conf).name, "Other")
 
     def test_every_system_has_folder_names(self):
         for s in SYSTEMS.values():
