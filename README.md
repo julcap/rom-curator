@@ -87,6 +87,21 @@ Collection/
 | `gamegear.py` | Sega Game Gear | 283 | `gamegear` |
 | `saturn.py` | Sega Saturn | 343 | `saturn` |
 | `dreamcast.py` | Sega Dreamcast | 326 | `dc` |
+| `gb.py` | Game Boy | 400 | `gb` |
+| `gbc.py` | Game Boy Color | 400 | `gbc` |
+| `gba.py` | Game Boy Advance | 400 | `gba` |
+| `nds.py` | Nintendo DS | 400 | `nds` |
+| `virtualboy.py` | Virtual Boy | 24 | `virtualboy` |
+| `segacd.py` | Sega CD / Mega CD | 156 | `segacd` |
+| `sega32x.py` | Sega 32X | 30 | `sega32` |
+| `pcengine.py` | PC Engine / TurboGrafx 16 | 300 | `tg16` |
+| `atari2600.py` | Atari 2600 | 400 | `atari2600` |
+| `atari7800.py` | Atari 7800 | 59 | `atari7800` |
+| `lynx.py` | Atari Lynx | 74 | `lynx` |
+| `colecovision.py` | ColecoVision | 138 | `colecovision` |
+| `ngpc.py` | Neo Geo Pocket Color | 81 | `neo-geo-pocket-color` |
+| `neogeo.py` | Neo Geo | 153 | `neogeomvs` |
+| `arcade.py` | Arcade | 400 | `arcade` |
 | `dos.py` | DOS | 400 | `dos` |
 
 Some lists are shorter than 400 because the system does not have more English releases. For those, the list is close to the complete library.
@@ -112,6 +127,32 @@ If you have the same version of a game in more than one format, the first one in
 | Sega Game Gear | `gg`, `zip`, `7z` |
 | Sega Saturn | `chd`, `pbp`, `zip`, `7z`, `cue`, `ccd`, `iso`, `bin`, `img` |
 | Sega Dreamcast | `chd`, `gdi`, `cdi`, `zip`, `7z`, `cue`, `iso`, `bin` |
+| Game Boy | `gb`, `zip`, `7z` |
+| Game Boy Color | `gbc`, `gb`, `zip`, `7z` |
+| Game Boy Advance | `gba`, `zip`, `7z` |
+| Nintendo DS | `nds`, `zip`, `7z` |
+| Virtual Boy | `vb`, `vboy`, `zip`, `7z` |
+| Sega CD / Mega CD | `chd`, `zip`, `7z`, `cue`, `iso`, `bin` |
+| Sega 32X | `32x`, `zip`, `7z` |
+| PC Engine / TurboGrafx 16 | `pce`, `zip`, `7z` |
+| Atari 2600 | `a26`, `bin`, `zip`, `7z` |
+| Atari 7800 | `a78`, `bin`, `zip`, `7z` |
+| Atari Lynx | `lnx`, `lyx`, `zip`, `7z` |
+| ColecoVision | `col`, `rom`, `zip`, `7z` |
+| Neo Geo Pocket Color | `ngc`, `ngp`, `zip`, `7z` |
+| Neo Geo | `zip` |
+| Arcade | `zip` |
+
+### Arcade and Neo Geo
+
+* **File names are codes**, such as `mslug.zip` for Metal Slug. The lists have both, so you can search by title: `python3 neogeo.py search metal slug`.
+* **Never rename or mix these files.** Each set works only with the emulator version it was made for. `arcade.py` uses the MAME 2003 Plus set and `neogeo.py` the FinalBurn Neo set, which match the emulators in RomM's browser player.
+* **Neo Geo needs a BIOS:** upload `neogeo.zip` from the same set in RomM, as firmware of the Neo Geo platform.
+* **Fewer commands:** `duplicates`, `organize`, `zip` and `check` are not there for these two, because the sets have to stay as they are.
+
+### Systems that need a BIOS in RomM
+
+Sega CD, ColecoVision and Atari Lynx games do not start without their BIOS. Upload it in RomM, as firmware of that platform. The names are `bios_CD_U.bin`, `bios_CD_E.bin` and `bios_CD_J.bin` for Sega CD (one per region), `colecovision.rom` and `lynxboot.img`.
 
 ### Wii, Wii U and Switch
 
@@ -334,7 +375,7 @@ python3 all.py zip                            # preview for all systems
 * Each zip is read back and compared with the original before anything is moved.
 * The originals go to the folder set as `to_delete`. You need space for both until you delete them yourself.
 * If a zip with that name exists already, the game is skipped.
-* This is for cartridge systems (NES, SNES, Nintendo 64, Mega Drive, Master System and Game Gear) and for [DOS](#dos). Disc games are left alone, because an emulator has to unpack the whole game before it starts. Formats such as `chd` and `rvz` are compressed and play directly.
+* This is for all cartridge systems, such as SNES and Game Boy, and for [DOS](#dos). Disc games are left alone, because an emulator has to unpack the whole game before it starts. Formats such as `chd` and `rvz` are compressed and play directly.
 
 ### check
 
@@ -505,7 +546,9 @@ How they were made:
 * **After that:** a second hand picked part for NES, SNES, Wii, Mega Drive and PlayStation. The rest is ordered by a score from sales figures, review scores, and how many regions and other systems a game was released on.
 * For Master System and Game Gear there is hardly any sales data, so the order after the first 100 is rough.
 * Wii U has all English disc releases. Games that were only sold in the eShop are not on the list.
-* Switch and DOS are chosen by hand completely, because there is no open sales data for them.
+* Switch, DOS, Arcade and Neo Geo are chosen by hand completely, because there is no open sales data for them.
+* Small systems have fewer games. Sega 32X, Virtual Boy, Atari 7800, Atari Lynx, ColecoVision, Sega CD and Neo Geo Pocket Color have nearly all their official releases, the best ones first.
+* Arcade titles were checked against the game list of MAME 2003 Plus, Neo Geo against FinalBurn Neo.
 * Titles were checked against the No Intro and Redump name lists, for Wii U against GameTDB, for Switch against titledb, and for DOS mostly against the DOS list of the libretro database.
 
 ## DOS
