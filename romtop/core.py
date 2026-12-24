@@ -86,6 +86,15 @@ def key(title: str) -> str:
     return "".join([w for w in words if w not in SMALL_WORDS] or words)
 
 
+def matches(query: str, name: str) -> bool:
+    """Search: every word has to be the start of a word in the name, or the whole text is somewhere in it."""
+    if key(query) and key(query) in key(name):
+        return True
+    words = [key(w) for w in re.split(r"[^\w']+", name) if key(w)]
+    wanted = [key(w) for w in re.split(r"[^\w']+", query) if key(w) and w.lower() not in SMALL_WORDS]
+    return bool(wanted) and all(any(w == q or (w.startswith(q) and not q.isdigit()) for w in words) for q in wanted)
+
+
 def regions(name: str, folder: str = "") -> Tuple[str, ...]:
     for tag in re.findall(r"\(([^)]*)\)", name):
         found = [SHORT.get(p, p) for p in (x.strip().lower() for x in tag.split(","))]

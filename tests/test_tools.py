@@ -150,6 +150,57 @@ class Copy(Base):
         self.assertEqual(self.names(self.dst), [f"Final Fantasy VII (USA)/Final Fantasy VII (USA) (Disc {d}).chd"
                                                 for d in (1, 2, 3)])
 
+    def test_one_title(self):
+        for n in ("Tekken 3 (USA).chd", "Hugo 2 (Europe).chd", "Gran Turismo 2 (USA).chd"):
+            self.put(self.src, n)
+        out = self.tool("psx", "copy", "--title", "tekken III", "--title", "Hugo 2", "--apply")[1]
+        self.assertEqual(self.names(self.dst), ["Hugo 2 (Europe).chd", "Tekken 3 (USA).chd"])
+        self.assertIn("prune would move it out again: Hugo 2.", out)
+        self.assertIn("similar: Gran Turismo 2 (USA)", self.tool("psx", "copy", "--title", "Turismo")[1])
+        self.assertIn("in dst      Tekken 3", self.tool("psx", "copy", "--title", "Tekken 3")[1])
+        # another name from the list
+        self.put(self.src, "Super Probotector - Alien Rebels (Europe).sfc")
+        self.assertIn("1 to copy", self.tool("snes", "copy", "--title", "Contra III - The Alien Wars")[1])
+
+    def test_incomplete_only_when_asked(self):
+        self.put(self.src, "Metal Gear Solid (USA) (Disc 1).chd")
+        out = self.tool("psx", "copy", "--apply")[1]
+        self.assertEqual(self.names(self.dst), [])
+        self.assertIn("incomplete  Metal Gear Solid", out)
+        self.tool("psx", "copy", "--apply", "--incomplete")
+        self.assertEqual(self.names(self.dst), ["Metal Gear Solid (USA) (Disc 1).chd"])
+
+    def test_similar_names(self):
+        self.put(self.src, "Castlevania - Symphony of the Nite (USA).chd")
+        self.put(self.src, "Tekken 2 (USA).chd")
+        self.put(self.src, "Magical Drop (Japan).chd")
+        self.assertNotIn("similar: Magical Drop", self.tool("psx", "missing", "--top", "400")[1])
+        for command in ("missing", "list", "copy"):
+            lines = self.tool("psx", command)[1].splitlines()
+            line = next(x for x in lines if "Castlevania - Symphony of the Night" in x)
+            self.assertIn("similar: Castlevania - Symphony of the Nite", line)
+            self.assertNotIn("similar", next(x for x in lines if x.split("  [")[0].endswith(" Tekken 3")))
+
+    def test_search(self):
+        for n in ("USA/Final Fantasy VII (USA) (Disc 1).chd", "USA/Final Fantasy VII (USA) (Disc 2).chd",
+                  "Europe/Final Fantasy VII (Europe) (Disc 1).chd", "USA/Final Fantasy VIII (USA) (Disc 1).chd",
+                  "USA/Tekken 3 (USA) (Beta).chd", "USA/Hugo 2 (Europe).chd"):
+            self.put(self.src, n)
+        self.put(self.dst, "Hugo 2 (Europe).chd")
+        out = self.tool("psx", "search", "final", "fantasy", "7")[1]
+        self.assertIn("2 discs", out)
+        self.assertIn("incomplete", out)
+        self.assertNotIn("VIII", out)
+        self.assertIn("beta, demo or hack", self.tool("psx", "search", "tekken")[1])
+        out = self.tool("psx", "search", "hugo")[1]
+        self.assertIn("in src  USA/Hugo 2", out)
+        self.assertIn("in dst  Hugo 2", out)
+        self.assertIn("not on the list", out)
+        self.assertIn("  missing", self.tool("psx", "search", "silent hill")[1])
+        self.assertEqual(self.tool("psx", "search", "zzzz")[0], 1)
+        self.put(self.src, "Contra III - The Alien Wars (USA).sfc")
+        self.assertIn("in src", self.tool("snes", "search", "probotector")[1])
+
     def test_cue_and_gdi(self):
         self.put(self.src, "USA/Tekken 3 (USA).cue", b'FILE "Tekken 3 (USA).bin" BINARY\n')
         self.put(self.src, "USA/Tekken 3 (USA).bin")
@@ -173,7 +224,7 @@ class Copy(Base):
         self.put(self.dst, "Super Probotector - Alien Rebels (Europe).sfc")
         self.put(self.src, "USA/Contra III - The Alien Wars (USA).sfc")
         code, out = self.tool("snes", "copy", "--apply")
-        self.assertIn("1 in RomM", out)
+        self.assertIn("1 in dst", out)
         self.assertEqual(len(self.names(self.dst)), 1)
 
     def test_no_room_and_rerun(self):
@@ -233,8 +284,8 @@ class Prune(Base):
         keep = self.put(self.root, "keep.txt", b"Unknown Thing\n")
         self.assertIn("To move out: 0", self.tool("snes", "prune", "--keep", str(keep))[1])
 
-    def test_not_on_nas(self):
-        self.assertIn("To move out: 2", self.tool("snes", "prune", "--not-on-nas")[1])
+    def test_not_in_src(self):
+        self.assertIn("To move out: 2", self.tool("snes", "prune", "--not-in-src")[1])
 
     def test_folders_and_discs(self):
         self.put(self.dst, "Final Fantasy VII (USA)/a (Disc 1).chd")
@@ -286,6 +337,22 @@ class Collection(Base):
         os.chdir(self.root)
         self.tool("snes", "missing", "-o", "json")
         self.assertTrue((self.root / "snes_missing.json").is_file())
+
+    def test_list_filters(self):
+        self.put(self.dst, "Tekken 3 (USA).chd")
+        self.put(self.src, "Gran Turismo 2 (USA).chd")
+        self.put(self.src, "Metal Gear Solid (USA) (Disc 1).chd")
+
+        def shown(*args):
+            out = self.tool("psx", "list", "--top", "400", *args)[1]
+            self.assertIn("1 in dst", out)
+            return [n for n in ("Tekken 3", "Gran Turismo 2", "Metal Gear Solid", "Silent Hill")
+                    if any(x.endswith("  " + n) for x in out.splitlines())]
+        self.assertEqual(shown("--missing"), ["Metal Gear Solid", "Silent Hill"])
+        self.assertEqual(shown("--in-src"), ["Gran Turismo 2"])
+        self.assertEqual(shown("--in-dst", "--in-src"), ["Tekken 3", "Gran Turismo 2"])
+        self.assertEqual(len(shown()), 4)
+        self.assertIn("incomplete  Metal Gear Solid", self.tool("psx", "list", "--top", "400")[1])
 
     def test_incomplete_game_is_missing(self):
         self.put(self.src, "USA/Final Fantasy VII (USA) (Disc 1).chd")
@@ -473,7 +540,7 @@ class Nintendo(Base):
         self.assertEqual(self.names(self.dst), [
             "Mario Kart Wii [RMCE01] (USA)/RMCE01.wbf1", "Mario Kart Wii [RMCE01] (USA)/RMCE01.wbfs",
             "Punch-Out!! (USA).nkit.iso", "Super Mario Galaxy [RMGP01] (Europe).wbfs"])
-        self.assertIn("3 in RomM", self.tool("wii", "copy")[1])
+        self.assertIn("3 in dst", self.tool("wii", "copy")[1])
         self.tool("wii", "organize", "--apply")
         self.assertEqual(self.names(self.src), [
             "Europe/RMGP01_Super Mario Galaxy/RMGP01.wbfs", "USA/Mario Kart Wii [RMCE01]/RMCE01.wbf1",

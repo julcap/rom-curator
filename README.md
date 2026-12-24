@@ -131,6 +131,7 @@ RomM can store these games, but its normal browser player cannot run them. Downl
 | `prune` | Move games that are not on the list out of RomM | RomM |
 | `undo` | Put back what `prune` moved | RomM |
 | `list` | Show the list and where each game is | reads both |
+| `search` | Find a game by part of its name | reads both |
 | `missing` | Show games from the list that the collection lacks | reads the collection |
 | `duplicates` | Find games you have more than once | collection |
 | `organize` | Sort games into region folders | collection |
@@ -167,6 +168,7 @@ Copies games from the list to RomM. It skips what RomM already has and keeps the
 python3 psx.py copy --top 100                               # preview
 python3 psx.py copy --top 100 --prefer europe,usa,japan     # European versions first
 python3 psx.py copy --src Sony/PlayStation/Games/Europe     # European versions only
+python3 psx.py copy --title "Tekken 3"                      # one game instead of the list
 ```
 
 You get one version of each game. If the collection has more, these rules decide, in this order:
@@ -179,6 +181,10 @@ You get one version of each game. If the collection has more, these rules decide
 
 `prefer` only sets the order, it leaves nothing out. A game that you only have from Japan is still copied, and the preview says `not an English version`. To leave other regions out, point `--src` at one region folder.
 
+* **One game:** `--title` needs the whole title, but not the region. If it finds nothing, it shows similar names. Use `search` if you are not sure of the title.
+* **Games that are not on the list:** `prune` moves them out again, unless you add them to the `keep` file. `copy` tells you when that applies.
+* **Incomplete games** are skipped, unless you add `--incomplete`. Games with missing tracks are never copied.
+
 | Option | What it does |
 |---|---|
 | `--apply` | Really copy |
@@ -186,6 +192,8 @@ You get one version of each game. If the collection has more, these rules decide
 | `--prefer usa,europe,japan` | Region order, best first |
 | `--src DIR` | Copy from this folder, see [Paths](#paths) |
 | `--dst DIR` | Copy to this folder, see [Paths](#paths) |
+| `--title NAME` | Copy this game instead of the list. Repeat it for more games |
+| `--incomplete` | Also copy games with missing discs |
 | `--extra FILE` | Copy more titles, one per line in a text file |
 | `--max-gb GB` | Choose at most this much |
 | `--keep-free PERCENT` | Leave this part of the disk free |
@@ -201,7 +209,7 @@ python3 psx.py prune --top 400               # preview
 sudo python3 psx.py prune --top 400 --apply  # move them
 ```
 
-* A game only moves if the NAS has it too. `--not-on-nas` turns that check off.
+* A game only moves if the collection has it too. `--not-in-src` turns that check off.
 * To keep a game anyway, add its title to `keep/psx.txt`.
 * The games go to the folder set as `removed`. The space is only free after you delete that folder yourself.
 
@@ -215,11 +223,34 @@ sudo python3 psx.py undo --apply
 
 ### list
 
-Shows the ranked list and whether each game is in RomM, on the NAS or missing.
+Shows the ranked list and whether each game is `in dst` (RomM), `in src` (the collection, but not RomM), `incomplete` (discs or tracks are missing in the collection) or `missing`.
 
 ```bash
 python3 n64.py list --top 100
+python3 n64.py list --top 100 --in-src       # what you could still copy
 ```
+
+| Option | Shows only games that are |
+|---|---|
+| `--missing` | in neither place, or incomplete in the collection |
+| `--in-src` | in the collection, but not in RomM |
+| `--in-dst` | in RomM |
+
+You can combine them. The difference with the `missing` command: that one looks only at the collection, so it also shows games that RomM has but the collection lacks.
+
+### search
+
+Shows where a game is, in which versions, and its place on the list.
+
+```bash
+python3 psx.py search final fantasy 7
+python3 all.py search tekken                  # in all systems
+```
+
+* The beginning of each word is enough, and `7` also finds `VII`.
+* Other names from the list count too, so `probotector` also finds Contra.
+* Updates, DLC, betas and incomplete games are shown as such.
+* If the machine cannot reach RomM, it searches only the collection.
 
 ### missing
 
@@ -231,6 +262,8 @@ python3 snes.py missing --top 200 --region usa,europe
 ```
 
 A game counts as missing if no region has it, or if discs or tracks are missing. With `--region` it looks at each region on its own and tells you which other regions you do have. Some games were never released in a region, so not every gap can be filled.
+
+If the collection has a game with almost the same name, it is shown as `similar`. That is often a misspelled file name: rename the file, or add its name after a `|` in the list.
 
 The txt file has one title per line, ready to use as a shopping list or with `copy --extra`.
 

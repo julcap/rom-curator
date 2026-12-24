@@ -289,9 +289,12 @@ def parser(system: System, conf):
                f"  python3 {script} copy                     preview copying the top 100\n"
                f"  python3 {script} copy --apply             copy the top 100\n"
                f"  python3 {script} copy --top 400 --apply   copy the most popular 400\n"
+               f"  python3 {script} copy --title \"Name\"      preview copying one game\n"
+               f"  python3 {script} search part of a name    where a game is, and in which versions\n"
                f"  python3 {script} prune --top 400          preview moving out all other games\n"
                f"  python3 {script} undo --apply             put the games that were moved out back\n"
                f"  python3 {script} list --top 100           show the top 100 and what you have\n"
+               f"  python3 {script} list --in-src            top 100 games you could still copy\n"
                f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
                f"  python3 {script} missing -o json          write them to {system.name}_missing.json\n"
                f"  python3 {script} duplicates               find games you have twice\n"
@@ -323,6 +326,9 @@ def parser(system: System, conf):
     c = command("copy", "copy games from the collection to RomM", src=True, top=100,
                 apply="really copy (without this it is a preview)")
     c.add_argument("--prefer", metavar="REGIONS", default=conf["prefer"], help="region order, best first")
+    c.add_argument("--title", action="append", metavar="NAME",
+                   help="copy this game instead of the list, repeat it for more games")
+    c.add_argument("--incomplete", action="store_true", help="also copy games with missing discs")
     c.add_argument("--extra", metavar="FILE", help="text file with more titles to copy, one per line")
     c.add_argument("--max-gb", type=float, metavar="GB", help="choose at most this much")
     c.add_argument("--keep-free", type=float, metavar="PERCENT", default=conf["keep_free"],
@@ -333,7 +339,7 @@ def parser(system: System, conf):
                 apply="really move (without this it is a preview)")
     c.add_argument("--keep", metavar="FILE", default=str(ROOT / "keep" / f"{system.name}.txt"),
                    help="text file with titles to keep anyway, one per line")
-    c.add_argument("--not-on-nas", action="store_true",
+    c.add_argument("--not-in-src", action="store_true",
                    help="also move games that the collection does not have")
     c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games are moved to")
 
@@ -341,7 +347,11 @@ def parser(system: System, conf):
                 apply="really move (without this it is a preview)")
     c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games were moved to")
 
-    command("list", "show the ranked list and where each game is", src=True, top=100)
+    c = command("list", "show the ranked list and where each game is", src=True, top=100)
+    c.add_argument("--missing", action="store_true",
+                   help="show only games that are in neither place, or incomplete in the collection")
+    c.add_argument("--in-src", action="store_true", help="show only games that are in the collection, but not in RomM")
+    c.add_argument("--in-dst", action="store_true", help="show only games that are in RomM")
 
     c = command("missing", "show the games on the list that the collection does not have",
                 src=True, dst=False, top=100)
@@ -359,6 +369,9 @@ def parser(system: System, conf):
 
     command("organize", "sort the collection into region folders, such as Games/USA and Games/Europe",
             src=True, dst=False, apply="really move (without this it is a preview)")
+
+    c = command("search", "search for a game in the collection, in RomM and on the list", src=True)
+    c.add_argument("text", nargs="+", help="part of the title, such as: final fantasy 7")
 
     command("check", "find problems in the collection: missing discs or tracks, empty files, wrong region folder",
             src=True, dst=False)
@@ -509,6 +522,39 @@ def read_source(system, src):
     return games
 
 
+def similar(names, titles, known):
+    """Names in the collection that look like a misspelled version of this game."""
+    out = []
+    for k in {core.key(n) for n in names}:
+        close = [t for t in titles if t not in known and abs(len(t) - len(k)) <= 0.2 * len(k)]
+        for t in difflib.get_close_matches(k, close, 2, 0.85):
+            a, b = re.findall(r"\d+", k), re.findall(r"\d+", t)
+            sequel = a != b and (a and b or k[-1].isdigit() or t[-1].isdigit())  # Tekken 2 is not a misspelled Tekken
+            if not sequel and titles[t] not in out:
+                out.append(titles[t])
+    return out[:2]
+
+
+def list_keys(system):
+    return {core.key(n) for names in core.read_list(ROOT / "lists" / f"{system.name}.txt") for n in names}
+
+
+def titles_of(games):
+    """The key of each game in an index, with a name to show."""
+    return {k: next(iter(v.values()))[0].name for k, v in games.items()}
+
+
+def wanted_titles(system, titles):
+    """Games asked for by name. The list knows other names of a game, so they count too."""
+    known = core.read_list(ROOT / "lists" / f"{system.name}.txt")
+    out = []
+    for t in titles:
+        if not core.key(t):
+            fail("--title needs a name")
+        out.append(next((names for names in known if core.key(t) in {core.key(n) for n in names}), [t]))
+    return out
+
+
 def copy(system, a, conf):
     src, dst = find_src(system, a.src, conf), find_dst(system, a.dst, conf)
     apart(src, dst)
@@ -516,7 +562,8 @@ def copy(system, a, conf):
     print(f"RomM:       {dst}")
     have = core.index(dst, system)
     print(f"{len(games)} games in the collection, {len(have)} in RomM.\n")
-    wanted = load_list(system, a.top) + (core.read_list(Path(a.extra)) if a.extra else [])
+    wanted = wanted_titles(system, a.title) if a.title else load_list(system, a.top)
+    wanted += (core.read_list(Path(a.extra)) if a.extra else [])
     prefer = [p.strip().lower() for p in a.prefer.split(",") if p.strip()]
 
     if not dst.parent.is_dir():
@@ -526,28 +573,34 @@ def copy(system, a, conf):
     if a.max_gb is not None:
         room = min(room, a.max_gb * 1e9)
 
-    rows, todo, total, used, titles = [], [], 0, set(), list(games)
+    rows, todo, total, used, titles, known = [], [], 0, set(), titles_of(games), list_keys(system)
     for rank, names in enumerate(wanted, 1):
         keys = list(dict.fromkeys(core.key(n) for n in names))
         row = {"rank": rank, "game": names[0], "status": "", "region": "", "size": "", "note": ""}
         if any(k in have for k in keys):
-            row["status"] = "in RomM"
+            row["status"] = "in dst"
         elif any(k in used for k in keys):
             continue
         else:
             found = [(k, core.choose(games[k], prefer, system.formats)) for k in keys if k in games]
             found = [(k, c) for k, c in found if c]
-            if not found:
+            if not found and any(k in games for k in keys):
+                row.update(status="incomplete", note="tracks are missing")
+            elif not found:
                 row["status"] = "not found"
-                near = difflib.get_close_matches(keys[0], titles, 2, 0.85)
-                row["note"] = "similar: " + "; ".join(next(iter(games[n].values()))[0].name for n in near) if near else ""
+                near = similar(names, titles, known)
+                if a.title and not near:
+                    near = [n for n in titles.values() if core.matches(names[0], n)][:5]
+                row["note"] = "similar: " + "; ".join(near) if near else ""
             else:
                 k, best = min(found, key=lambda f: (f[1].incomplete, core.region_rank(f[1].regions, prefer)))
                 used.update(keys)
                 row.update(region=" ".join(best.regions), size=gb(best.size),
                            note="a disc seems to be missing" if best.incomplete
                            else "" if best.english else "not an English version")
-                if total + best.size > room:
+                if best.incomplete and not a.incomplete:
+                    row["status"] = "incomplete"
+                elif total + best.size > room:
                     row["status"] = "no room"
                 else:
                     row["status"] = "to copy"
@@ -556,12 +609,21 @@ def copy(system, a, conf):
         rows.append(row)
 
     for r in rows:
-        if r["status"] != "in RomM":
+        if r["status"] != "in dst" or a.title:
             extra = ", ".join(x for x in (r["region"], r["size"], r["note"]) if x)
-            print(f"{r['rank']:>4}  {r['status']:<9}  {r['game']}" + (f"  [{extra}]" if extra else ""))
+            print(f"{r['rank']:>4}  {r['status']:<10}  {r['game']}" + (f"  [{extra}]" if extra else ""))
     print("\n" + ", ".join(f"{n} {s}" for s, n in Counter(r["status"] for r in rows).items()))
     print(f"To copy: {len(todo)} games, {gb(total)}. "
           f"Disk: {gb(disk.free)} free of {gb(disk.total)}, keeping {a.keep_free:g}% free.")
+
+    if any(r["status"] == "incomplete" for r in rows):
+        print("Incomplete games are not copied. Add --incomplete to copy the ones with a missing disc anyway.")
+    kept = Path(ROOT / "keep" / f"{system.name}.txt")
+    keep = {core.key(n) for names in (core.read_list(kept) if kept.is_file() else []) for n in names}
+    loose = [r["game"] for r, _ in todo if a.title and core.key(r["game"]) not in known | keep]
+    if loose:
+        print(f"Not on the list, so prune would move it out again: {'; '.join(loose)}.\n"
+              f"To prevent that, add the title to {kept}")
 
     failed = 0
     if a.apply:
@@ -644,12 +706,12 @@ def prune(system, a, conf):
     elif a.keep != str(ROOT / "keep" / f"{system.name}.txt"):
         fail(f"file not found: {keep_file}")
     keep = {core.key(n) for names in wanted for n in names}
-    on_nas = set()
-    if not a.not_on_nas:
+    in_src = set()
+    if not a.not_in_src:
         src = find_src(system, a.src, conf)
         apart(src, dst)
         apart(src, away)
-        on_nas = set(read_source(system, src))
+        in_src = set(read_source(system, src))
     print(f"RomM:       {dst}\n")
 
     rows, go, total = [], [], 0
@@ -658,8 +720,8 @@ def prune(system, a, conf):
             status = "not a game"
         elif k in keep:
             status = "keep"
-        elif not a.not_on_nas and k not in on_nas:
-            status = "stays, not on NAS"
+        elif not a.not_in_src and k not in in_src:
+            status = "stays, not in src"
         else:
             status = "to move"
             total += size_of(p)
@@ -715,14 +777,26 @@ def show(system, a, conf):
     dst = find_dst(system, a.dst, conf)
     have = core.index(dst, system)
     games = read_source(system, find_src(system, a.src, conf))
-    rows = []
+    print(f"RomM:       {dst}")
+    show_only = {s for on, group in ((a.missing, ("missing", "incomplete")), (a.in_src, ("in src",)),
+                                     (a.in_dst, ("in dst",))) if on for s in group}
+    rows, counts, titles, known = [], Counter(), titles_of(games), list_keys(system)
     print()
     for rank, names in enumerate(wanted, 1):
         keys = {core.key(n) for n in names}
-        where = "in RomM" if keys & set(have) else "on NAS" if keys & set(games) else "missing"
-        rows.append({"rank": rank, "game": names[0], "status": where})
-        print(f"{rank:>4}  {where:<8}  {names[0]}")
-    print("\n" + ", ".join(f"{n} {s}" for s, n in Counter(r["status"] for r in rows).items()))
+        where = "missing"
+        if keys & set(have):
+            where = "in dst"
+        elif keys & set(games):
+            best = [core.choose(games[k], [], system.formats) for k in keys if k in games]
+            where = "in src" if any(b and not b.incomplete for b in best) else "incomplete"
+        counts[where] += 1
+        if show_only and where not in show_only:
+            continue
+        near = similar(names, titles, known) if where == "missing" else []
+        rows.append({"rank": rank, "game": names[0], "status": where, "similar": near})
+        print(f"{rank:>4}  {where:<10}  {names[0]}" + (f"  [similar: {'; '.join(near)}]" if near else ""))
+    print(f"\nTop {len(wanted)}: " + ", ".join(f"{n} {s}" for s, n in counts.items()))
     write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": a.top})
     return 0
 
@@ -749,6 +823,8 @@ def missing(system, a, conf):
         where.update(v.units[0].regions)
         if v.complete:
             whole.update(v.units[0].regions)
+    known = list_keys(system)
+    titles = {u.key: u.name for u in units if not u.junk}
     rows, lines = [], []
     for region in asked or [None]:
         part = []
@@ -764,7 +840,8 @@ def missing(system, a, conf):
                 ok, some = bool(whole), bool(found)
             if ok:
                 continue
-            row = {"rank": rank, "game": names[0], "other_names": names[1:],
+            near = [] if found else similar(names, titles, known)
+            row = {"rank": rank, "game": names[0], "other_names": names[1:], "similar": near,
                    "status": "incomplete" if some else "missing",
                    "have_regions": sorted(core.REGION_FOLDERS.get(r, r) for r in found)}
             if region:
@@ -778,6 +855,8 @@ def missing(system, a, conf):
             note = "incomplete, a disc or track is missing" if r["status"] == "incomplete" else ""
             if region and r["have_regions"] and not note:
                 note = "you have: " + ", ".join(r["have_regions"])
+            if r["similar"]:
+                note = "similar: " + "; ".join(r["similar"])
             print(f"{r['rank']:>4}  {r['game']}" + (f"  [{note}]" if note else ""))
             lines.append(" | ".join([r["game"]] + r["other_names"]))
         if region:
@@ -787,6 +866,58 @@ def missing(system, a, conf):
         print(f"\n{len(rows)} of the top {len(wanted)} missing.")
     write_output(a.output, rows, lines, {"system": system.name, "top": len(wanted)})
     return 0
+
+
+def search(system, a, conf):
+    text = " ".join(a.text)
+    if not core.key(text):
+        fail("give at least one letter or number to search for")
+    ranked = core.read_list(ROOT / "lists" / f"{system.name}.txt")
+    listed = {core.key(n): (rank, names) for rank, names in enumerate(ranked, 1) for n in names}
+    # Other names of a game count too, so a search for Probotector also finds Contra.
+    hits = {k for rank, names in listed.values() if any(core.matches(text, n) for n in names) for k in map(core.key, names)}
+    src = find_src(system, a.src, conf)
+    places = [("src", src)]
+    if a.dst or Path(conf["romm"]).is_dir():
+        places.append(("dst", find_dst(system, a.dst, conf)))
+    games = {}
+    for place, folder in places:
+        print(f"{'Collection:' if place == 'src' else 'RomM:      '} {folder}")
+        if not folder.is_dir():
+            continue
+        for v in col.versions(col.scan(folder, system)[0], folder, system):
+            u = v.units[0]
+            if u.key in hits or core.matches(text, u.name):
+                game = listed[u.key][1][0] if u.key in listed else re.sub(r"\s*[\(\[].*", "", u.name) or u.name
+                note = ("update or DLC" if u.addon else "beta, demo or hack" if u.junk
+                        else "" if v.complete else "incomplete")
+                games.setdefault(core.key(game), (game, []))[1].append((place, folder, v, note))
+    if len(places) == 1:
+        print("RomM:       not found here, so only the collection is searched")
+    for k in hits:
+        names = listed[k][1]
+        games.setdefault(core.key(names[0]), (names[0], []))
+    print()
+    rows, lines = [], []
+    order = {k: listed[k][0] if k in listed else len(ranked) + 1 for k in games}
+    for k in sorted(games, key=lambda k: (order[k], games[k][0])):
+        game, found = games[k]
+        rank = listed[k][0] if k in listed else None
+        lines.append(f"{game}  [{f'number {rank} on the list' if rank else 'not on the list'}]")
+        if not found:
+            lines.append("  missing")
+            rows.append({"game": game, "rank": rank, "where": "missing", "file": "", "regions": [], "size_bytes": 0, "note": ""})
+        for place, folder, v, note in sorted(found, key=lambda f: (f[0] == "dst", str(f[2].units[0].path))):
+            u = v.units[0]
+            file = str(u.path.relative_to(folder))
+            discs = f"{len(v.discs)} discs" if len(v.discs) > 1 else ""
+            about = ", ".join(x for x in (gb(v.size), discs, note) if x)
+            lines.append(f"  in {place}  {file}  ({about})")
+            rows.append({"game": game, "rank": rank, "where": f"in {place}", "file": file,
+                         "regions": [core.REGION_FOLDERS.get(r, r) for r in u.regions], "size_bytes": v.size, "note": note})
+    print("\n".join(lines) if lines else f"Nothing found for: {text}")
+    write_output(a.output, rows, lines, {"system": system.name, "search": text})
+    return 0 if rows else 1
 
 
 def writable(src):
@@ -931,7 +1062,7 @@ def revert(system, a, conf):
     return 0
 
 
-COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "missing": missing,
+COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "search": search, "missing": missing,
             "duplicates": duplicates, "organize": organize, "check": check, "revert": revert,
             "config": config}
 
