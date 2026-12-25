@@ -405,7 +405,7 @@ Dinosaur King
 Rooms - The Main Building
 Eragon
 
-# == 401 to 5140: all other known games
+# == 401 to 5072: all other known games
 LEGO Batman - The Videogame
 LEGO Pirates of the Caribbean - The Video Game
 Need for Speed - Most Wanted
@@ -1438,14 +1438,8 @@ Rollin' Rascals
 American Dragon - Jake Long - Attack of the Dark Dragon
 Freedom Wings
 C.O.R.E.
-Gardening Mama - Multiplayer
 James Cameron's Avatar - The Game
 Labyrinth
-Legend of Zelda - Spirit Tracks, The - Multiplayer
-Meteos - Vs. Anasaze
-Meteos - Vs. Firen
-Meteos - Vs. Geolyte
-Meteos - Vs. Oleana
 Phantasy Star 0
 Mega Man Star Force 2 - Zerker x Ninja
 Mega Man Star Force 2 - Zerker x Saurian
@@ -1625,11 +1619,8 @@ M. Night Shyamalan Film, An - The Last Airbender
 Margot's Bepuzzled!
 Monster High - Skultimate Roller Maze
 My Secret Diary
-New York Times Crosswords, The - Multiplayer
 Pass the Pigs - Let the Good Swines Roll!
 Planet 51 - The Game
-Planet 51 - The Game - Multiplayer
-Point Blank DS - Multiplayer
 Poptropica Adventures
 Ram Racing
 Rango
@@ -1640,7 +1631,6 @@ Strawberry Shortcake - The Four Seasons Cake
 Super Star Kartz
 Tao's Adventure - Curse of the Demon Seal
 Team Umizoomi
-Tetris Party Deluxe - Multiplayer
 ThunderCats
 Tigre, El - The Adventures of Manny Rivera
 TINCan! Escape
@@ -1689,8 +1679,6 @@ Backyard Hockey
 Emma in the Mountains
 Matchstick
 Make 10 - A Journey of Numbers
-Cooking Mama 2 - Cook Off
-Cooking Mama 3 - Multiplayer
 Lunar - Genesis
 Miami Crisis
 Ys Strategy
@@ -1717,7 +1705,6 @@ Junior Mystery Stories
 Mega Mindy
 My Pet Hotel 2
 Pic Pic
-Ping Pals - Multiplayer
 Real Adventures - Pet Vet
 Real Crimes - Jack the Ripper
 Successfully Learning Mathematics
@@ -1804,13 +1791,9 @@ Gummy Bears - Mini Golf
 4 Game Pack! - Battleship + Connect Four + Sorry! + Trouble
 4 Game Pack! - Clue + Aggravation + Perfection + Mouse Trap
 50 More Classic Games
-Advance Wars - Days of Ruin - Exclusive Movie - Battle
-Advance Wars - Days of Ruin - Exclusive Movie - Story
 Adventure Time - Hey Ice King! Why'd You Steal Our Garbage!!
 Again - Interactive Crime Novel
 America's Test Kitchen - Let's Get Cooking - Single Recipe Download Version
-Animal Crossing - City Folk - Moving Van
-Animal Crossing - City Folk - Suitcase
 Animal Paradise - Wild
 Astro Invaders
 Astrology DS - The Stars in Your Hands
@@ -1821,20 +1804,13 @@ Backyard Sports - Rookie Rush
 Bermuda Triangle - Saving the Coral
 Big Time Rush - Backstage Pass
 Bolt - Be-Awesome Edition
-Brain Age - Train Your Brain in Minutes a Day! - Calculation Battle x 30
-Brain Age 2 - More Training in Minutes a Day! - Vs. Training
 Brainstorm Series - Treasure Chase
 Brainstorm Series - Word Up
 Bratz - Fashion Boutique
 Bratz Kidz - Slumber Party
 Burger Bot
 Calvin Tucker's Redneck - Farm Animal Racing Tournament
-Castlevania - Portrait of Ruin - Preview Trailer
 Challenge Me - Math Workout
-Cooking Mama 2 - Dinner with Friends - Cook Off
-Cooking Mama 3 - Shop & Chop - Multiplayer
-Corvette Evolution GT - Multiplayer
-Crafting Mama - Multiplayer
 Crazy Chicken Adventure - The Pharaoh's Treasure
 Crazy Chicken Jump'n Run - Atlantis Quest
 Curling DS
@@ -1853,12 +1829,6 @@ DS Download Station Vol. 7
 DS Download Station Vol. 8
 DS Download Station Vol. 9
 Fairyland - Melody Magic
-Final Fantasy Fables - Chocobo Tales - Bonus Content
-Fossil Fighters - Gift Fossil - Air
-Fossil Fighters - Gift Fossil - Earth
-Fossil Fighters - Gift Fossil - Fire
-Fossil Fighters - Gift Fossil - Neutral
-Fossil Fighters - Gift Fossil - Water
 Foto Frenzy - Spot the Difference
 Garfield - A Tail of Two Kitties
 Girl Time - Everything You Need for a Hip, Happening Life!
@@ -1877,26 +1847,14 @@ Junior Brain Trainer - Math Edition
 Just in Time Translations - Say It in 6 Languages
 Kids Learn & Play - Pets & Vets Bundle
 Kids Learn - 2Think - A+ Edition
-Kids Learn - 2Think - A+ Edition - Multiplayer
 Kids Learn - Math and Spelling Bundle
 Kids Learn - Spelling and Grammar - A+ Edition
 Lalaloopsy - Carnival of Friends
-Legend of Zelda, The - Phantom Hourglass - Exclusive Movie 1
-Legend of Zelda, The - Phantom Hourglass - Exclusive Movie 2
-Legend of Zelda, The - Twilight Princess - Preview Trailer
-Legendary Starfy, The - Minigames
 Maboshi's Arcade
 Madagascar 2
 Madagascar 3
-Magnetica - Multiplayer
 Mama's Combo Pack - Volume 1
 Mama's Combo Pack - Volume 2
-Mega Man Star Force 2 - Battle Card - KngGrndeur
-Mega Man Star Force 2 - Battle Card - Le Mu
-Mega Man Star Force 2 - Brother - 1stMegaMan
-Mega Man Star Force 2 - Brother - L. M. Shin
-Mega Man Star Force 3 - Battle Card - AcidArrest
-Mega Man Star Force 3 - Battle Card - CrimsonMeteor
 Mimi's Party Fun!
 Monster Frenzy
 My Chinese Coach - Learn a New Language
@@ -1914,10 +1872,7 @@ My Virtual Tutor - Reading - K to 1st Grade
 My Virtual Tutor - Reading - Pre-K to Kindergarten
 My Weight Loss Coach - Improve Your Health
 My Word Coach - Improve Your Vocabulary
-My Word Coach - Improving Your Vocabulary - Multiplayer
-MySims SkyHeroes DS - Multiplayer
 Mystery Quest - Curse of the Ancient Spirits
-Nicktoons - Battle for Volcano Island - Multiplayer
 Nintendo DS Title Recommendation Program
 Nintendogs - Best Friends
 Nursery Mania
@@ -1929,7 +1884,6 @@ Petz - Horsez Family
 Petz - Nursery 2
 Photo Phantasy
 Pinkalicious - It's Party Time!
-Planet Puzzle League - Multiplayer
 Pokemon - Black Version + Pokemon - White Version
 Pokemon - HeartGold Version + Pokemon - SoulSilver Version
 Pokemon Mystery Dungeon - Explorers of Time + Pokemon Mystery Dungeon - Explorers of Darkness
@@ -1955,7 +1909,6 @@ Smart Boy's Gameroom 2
 Smart Girl's Playhouse 2
 Smart Girl's Playhouse Party
 Smart Kid's Gameclub
-Space Bust-a-Move - Multiplayer
 Spy Kids - All the Time in the World
 Squinkies - Surprise Inside
 Stitch Jam
@@ -2015,15 +1968,12 @@ Atlantic Quest
 3 in 1 - My Riding Stables - Life with Horses + My Pet Hotel 2 & + My Pet School
 3 in 1 - My Vet Practice & Riding Star & My Vet Practice in Australia
 Actionloop
-Actionloop - Multiplayer
 Addy - Do You Speak English
 Adventures of Pinocchio
 AFL Mascot Manor
 Allied Ace Pilots
 American Dragon - Jake Long
 Ancient Spirits - Columbus' Legacy
-Animal Crossing - Let's Go to the City - Moving Van
-Animal Crossing - Let's Go to the City - Suitcase
 Animal Kororo
 Animal Life - Africa
 Animal Life - Australia
@@ -2143,7 +2093,6 @@ Dolphin Trainer
 Donkey Xote
 Dora & Friends' - Pet Shelter
 Double Pack - Cradle of Rome + Cradle of Egypt
-Dr Kawashima's Brain Training - How Old Is Your Brain - Calculation Battle x 30
 Dr Reiner Knizia's Brainbenders
 Drachenspass mit Hexe Lilli
 Dragon Ball Z - Goku Densetsu
@@ -2171,7 +2120,6 @@ Enchanted Folk and the School of Wizardry
 Englisch Buddy
 English Buddy
 English Training - Have Fun Improving Your Skills - Dictation Sprint
-English Training - Have Fun Improving Your Skills - Vs. Vocabulary
 Equestrian Training
 Essential Sudoku DS
 Everything's Rosie
@@ -2381,7 +2329,6 @@ Moorhuhn Adventure - The Pharaoh's Treasure
 Moorhuhn DS
 Moorhuhn Jump'n Run - Atlantis
 More Brain Training from Dr Kawashima - How Old Is Your Brain
-More Brain Training from Dr Kawashima - How Old Is Your Brain - Vs. Training
 More TouchMaster
 Mr Bean
 Mummi og de Mystiske Hylene
@@ -2425,8 +2372,6 @@ My Spanish Coach - Level 2 - Improve Your Spanish
 My Vet Practice - In Australia
 My Vet Practice - In the Country
 My Word Coach - Develop Your Vocabulary
-My Word Coach - Develop Your Vocabulary - Multiplayer
-MySims SkyHeroes - Multiplayer
 Mystery Case Files - Prime Suspects
 Mystery Mansion
 Mystery Stories - Mountains of Madness
@@ -2504,7 +2449,6 @@ Professor Brainmaniac
 Professor Kageyama's Maths Training - The Hundred Cell Calculation Method
 Professor's Brain Trainer, The - Memory
 Project Rub
-Puzzle League DS - Multiplayer
 Puzzler World 2011
 Puzzler World 2012
 Puzzler World 2013
@@ -3384,7 +3328,6 @@ Cosmetick Paradise
 Cosmetick Paradise - Kirei no Mahou
 Cosmetick Paradise - Princess Life
 Craft Mama
-Craft Mama - Multiplayer
 Crash Bandicoot Festival
 Crayon Shin-chan - Arashi o Yobu Cinemaland Kachinko Gachinko Daikatsugeki!
 Crayon Shin-chan - Arashi o Yobu Nendororoon Daihenshin!
@@ -3423,7 +3366,6 @@ Denjirou Sensei no Fushigi na Jikkenshitsu
 Densetsu no Stafy - Taiketsu! Dile Kaizoku Dan
 Densetsu no Stafy 4
 Densetsu no Starfy - Taiketsu! Dile Kaizoku Dan - Minigame Multiplayer
-Densetsu no Starfy - Taiketsu! Dile Kaizoku Dan - Multiplayer
 Devil Survivor 2
 Devilish - Ball Bounder
 Digimon Story - Moonlight
@@ -3479,7 +3421,6 @@ Eibun Tadoku DS - Sekai no Bungaku Senshuu
 Eibun Tadoku DS - Sekai no Meisaku Douwa
 Eigo de Asobou - Mummy Talk DS
 Eigo ga Nigate na Otona no DS Training - Eigo Zuke - Dictation Sprint
-Eigo ga Nigate na Otona no DS Training - Eigo Zuke - Vs. Vocabulary
 Eigo ga Nigate na Otona no DS Training - Motto Eigo Zuke
 Eigo o Taberu Fushigi na Ikimono - Marsh
 Eigyoudou, The
@@ -3791,8 +3732,6 @@ Love Love Hamster
 Luminous Arc 2 - Will
 Luminous Arc 3 - Eyes
 Lyra no Bouken - Ougon no Rashinban
-Machi He Ikouyo - Doubutsu no Mori - Moving Van
-Machi He Ikouyo - Doubutsu no Mori - Suitcase
 Machi no Pet-ya-san DS - 200 Piki Wan-chan Daishuugou
 Machi no Pet-ya-san DS 2 - Wannyan 333-hiki Daishuugou!
 Made in Ore
@@ -4014,7 +3953,6 @@ Ouran Koukou Host Club DS
 Oyako de Asoberu DS Ehon - Ukkari Penelope
 Pachi & Slot Hisshoubon DS
 Panda-san Nikki
-Panel de Pon DS - Multiplayer
 Panpaka Panya-san
 Patto Tokeru! - India Suugaku Drill DS - Jiman Shitaku Naru Anzan Hou
 Penguin no Mondai - Saikyou Penguin Densetsu!
@@ -4301,7 +4239,6 @@ Tenohira Gakushuu - Zettai Onkan Training DS
 Tentai-Show, The
 Tentsunagi
 Tetris Party Premium
-Tetris Party Premium - Multiplayer
 Tetsudou Kentei DS
 Tetsudou Musume DS - Terminal Memory
 Tetsudou Seminar - JR Hen
@@ -4383,7 +4320,6 @@ Unknown Soldier - Mokuba no Houkou
 Unou Ikusei - IQ Breeder - Pet to Nakayoku IQ Lesson
 Unou Kaiten - Match Bou Puzzle DS
 Unou no Tatsujin - GunBulleTrainer
-Unou no Tatsujin - GunBulleTrainer - Multiplayer
 Unou no Tatsujin - Hirameki Kosodate My Angel
 Unou Nouryoku Check Machine - Touch de Unoo! DS
 Unou Tanren Unotan DS - Shichida Shiki Otona no Shun Kan Training
@@ -4596,7 +4532,6 @@ Deine Eigene Modenschau
 Denksport Varia
 Deutgo Sseugo Chinhaejineun - DS Yeongeo Sammaegyeong
 Deutgo Sseugo Chinhaejineun - DS Yeongeo Sammaegyeong - Dictation Sprint
-Deutgo Sseugo Chinhaejineun - DS Yeongeo Sammaegyeong - Vs. Vocabulary
 Deutsch 1.-4. Klasse - Fit fuers Gymnasium
 Deutsch 1.-4. Klasse 2012
 Deviens Miss France
@@ -4777,7 +4712,6 @@ Mabeop Cheonjamun DS 2 - Choehuui Hanja Mabeop
 Maeh Jongg DS
 Maeilmaeil - DS Dunoe Training
 Maeilmaeil Deoukdeo! - DS Dunoe Training
-Maeilmaeil Deoukdeo! - DS Dunoe Training - Vs. Training
 Magic Cheongkeuwa Mabeobui Seong
 MagicQ DS
 Magische Labyrinth, Das
@@ -5037,8 +4971,6 @@ Super Fahrschule
 Supervivientes
 T'choupi et Ses Amis
 Tank Beat 2 - Gyeokdol! Jeoncha Daejeon
-Taun-eulo - Nolleogayo Dongmul-ui Sup - Moving Van
-Taun-eulo - Nolleogayo Dongmul-ui Sup - Suitcase
 Tele 7 Jeux Inedits - Echecs
 Tele 7 Jeux Inedits - Mots Croises - La Selection des Meilleurs Mots Croises
 Tele 7 Jeux Inedits - Mots Fleches

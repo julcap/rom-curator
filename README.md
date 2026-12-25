@@ -75,22 +75,22 @@ Collection/
 | `nes` | Nintendo Entertainment System | 2,108 | `nes` |
 | `snes` | Super Nintendo | 2,159 | `snes` |
 | `n64` | Nintendo 64 | 502 | `n64` |
-| `gamecube` | Nintendo GameCube | 936 | `ngc` |
+| `gamecube` | Nintendo GameCube | 932 | `ngc` |
 | `wii` | Nintendo Wii | 2,130 | `wii` |
 | `wiiu` | Nintendo Wii U | 247 | `wiiu` |
-| `switch` | Nintendo Switch | 19,165 | `switch` |
-| `psx` | PlayStation | 5,821 | `psx` |
-| `ps2` | PlayStation 2 | 5,999 | `ps2` |
-| `psp` | PlayStation Portable | 2,792 | `psp` |
+| `switch` | Nintendo Switch | 19,090 | `switch` |
+| `psx` | PlayStation | 5,814 | `psx` |
+| `ps2` | PlayStation 2 | 5,988 | `ps2` |
+| `psp` | PlayStation Portable | 2,790 | `psp` |
 | `megadrive` | Sega Mega Drive / Genesis | 1,274 | `genesis` |
 | `mastersystem` | Sega Master System | 470 | `sms` |
 | `gamegear` | Sega Game Gear | 400 | `gamegear` |
-| `saturn` | Sega Saturn | 1,340 | `saturn` |
-| `dreamcast` | Sega Dreamcast | 890 | `dc` |
+| `saturn` | Sega Saturn | 1,333 | `saturn` |
+| `dreamcast` | Sega Dreamcast | 889 | `dc` |
 | `gb` | Game Boy | 1,358 | `gb` |
-| `gbc` | Game Boy Color | 1,361 | `gbc` |
+| `gbc` | Game Boy Color | 1,360 | `gbc` |
 | `gba` | Game Boy Advance | 2,077 | `gba` |
-| `nds` | Nintendo DS | 5,140 | `nds` |
+| `nds` | Nintendo DS | 5,072 | `nds` |
 | `virtualboy` | Virtual Boy | 24 | `virtualboy` |
 | `segacd` | Sega CD / Mega CD | 248 | `segacd` |
 | `sega32x` | Sega 32X | 34 | `sega32` |
@@ -101,8 +101,8 @@ Collection/
 | `colecovision` | ColecoVision | 140 | `colecovision` |
 | `ngpc` | Neo Geo Pocket Color | 83 | `neo-geo-pocket-color` |
 | `neogeo` | Neo Geo | 153 | `neogeomvs` |
-| `arcade` | Arcade | 2,390 | `arcade` |
-| `dos` | DOS | 13,809 | `dos` |
+| `arcade` | Arcade | 2,388 | `arcade` |
+| `dos` | DOS | 13,763 | `dos` |
 
 The name is what you give to `--system`. `python3 romtop.py systems` shows them too, and which ones have their folders.
 
@@ -285,7 +285,10 @@ python3 romtop.py favorites list   # of all systems
 * The title has to be on the list of the system. If it is not, similar titles are shown. `--anyway` adds it as it is, for example for a translated game.
 * `add` and `remove` change the file right away, without `--apply`. The games are in `favorites/snes.txt` and so on, which you can also edit yourself.
 * `list` and `missing` show the favorites too. `copy --title` leaves them out, because it is about one game.
+* `copy` says how many favorites the collection does not have, without naming them. `missing` shows which ones.
 * The files are part of the repo, so your choice goes along to your other machines with git.
+
+The repo comes with favorites for every system: the series that belong to it, such as Zelda, Sonic or Gran Turismo, and the puzzle games. Take out what you do not like, or delete a file to start without favorites for that system. The disc games among them need a lot of space, so look at the preview first.
 
 ### undo
 

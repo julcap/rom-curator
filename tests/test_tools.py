@@ -47,6 +47,10 @@ class Base(unittest.TestCase):
         self.src, self.dst, self.removed = self.root / "nas", self.root / "romm", self.root / "removed"
         self.src.mkdir()
         self.dst.mkdir()
+        # the favorites in the repo are a personal choice, so the tests do not depend on them
+        mine = mock.patch.object(cli, "favorites_file", lambda system: self.root / "favorites" / f"{system.name}.txt")
+        mine.start()
+        self.addCleanup(mine.stop)
 
     def put(self, base, name, data=None):
         p = base / name
@@ -92,6 +96,14 @@ class Titles(unittest.TestCase):
                 for k in {core.key(n) for n in g}:
                     self.assertFalse(k in seen, f"{s}: {g} and {seen.get(k)}")
                     seen[k] = g
+
+
+    def test_favorites_are_on_the_lists(self):
+        for s in SYSTEMS:
+            file = ROOT / "favorites" / f"{s}.txt"
+            known = {core.key(n) for g in core.read_list(ROOT / "lists" / f"{s}.txt") for n in g}
+            for names in core.read_list(file) if file.is_file() else []:
+                self.assertTrue(core.key(names[0]) in known, f"{s}: {names[0]}")
 
 
 class Help(unittest.TestCase):
@@ -877,6 +889,14 @@ class Favorites(Base):
         self.fav("add", "Super Mario World")
         self.assertIn("\nTop 1: 1 in src", self.tool("snes", "list", "--top", "1")[1])
         self.assertIn("[favorite", self.tool("snes", "list", "--top", "1")[1])
+
+    def test_favorites_that_are_not_in_the_collection(self):
+        self.fav("add", "Demon's Crest", "Super Metroid")
+        out = self.tool("snes", "copy", "--top", "1")[1]
+        self.assertNotIn("Demon's Crest", out)
+        self.assertIn("1 favorite is not in the collection", out)
+        self.assertIn("missing --top 1", out)
+        self.assertIn("Demon's Crest  [favorite", self.tool("snes", "missing", "--top", "1")[1])
 
     def test_title_copies_only_that_game(self):
         self.fav("add", self.last)

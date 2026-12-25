@@ -331,7 +331,7 @@ Virtua Tennis 2 - Sega Professional Tennis
 NFL QB Club 2001
 ESPN NBA 2Night
 
-# == 327 to 890: all other known games
+# == 327 to 889: all other known games
 Star Wars - Demolition
 Spawn - In the Demon's Hand
 Flashback
@@ -823,7 +823,6 @@ Super Magnetic Niuniu
 Super Magnetic Niuniu - Promotion Disc
 Super Producers - Mezase Show Biz Kai
 Super Puzzle Fighter II X for Matching Service
-Super Robot Taisen Alpha
 Super Speed Racing
 Super Street Fighter II X for Matching Service
 Sweet Season

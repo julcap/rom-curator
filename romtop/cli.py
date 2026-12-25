@@ -832,8 +832,11 @@ def copy(system, a, conf):
                     todo.append((row, best))
         rows.append(row)
 
+    top = min(a.top, len(ranked_list(system)))
+    absent = [] if a.title else [r for r in rows if r["favorite"] and r["status"] == "not found"
+                                 and not 0 < (r["rank"] or 0) <= top]
     for r in rows:
-        if r["status"] != "in dst" or a.title:
+        if (r["status"] != "in dst" or a.title) and r not in absent:
             extra = ", ".join(x for x in ("favorite" if r["favorite"] else "", r["region"], r["size"], r["note"]) if x)
             print(f"{r['rank'] or '':>5}  {r['status']:<10}  {r['game']}" + (f"  [{extra}]" if extra else ""))
     print("\n" + ", ".join(f"{n} {s}" for s, n in Counter(r["status"] for r in rows).items()))
@@ -845,6 +848,10 @@ def copy(system, a, conf):
         print(f"The {count['in dst']} games that are in {there} already are not shown above. To see them: "
               f"python3 {script_for(system)} list --in-dst" + ("" if a.top == 100 else f" --top {'all' if a.top == sys.maxsize else a.top}") +
               ("" if engine == "romm" else f" --dst {dst}"))
+    if absent:
+        print(f"{len(absent)} favorite{'s are' if len(absent) > 1 else ' is'} not in the collection, and not shown above. "
+              f"To see them: python3 {script_for(system)} missing" + ("" if a.top == 100 else
+              f" --top {'all' if a.top == sys.maxsize else a.top}"))
     if rows and count["not found"] == len(rows):
         print(f"None of these games were found. The collection folder has for example: "
               f"{'; '.join(sorted(titles.values())[:5])}.\nIf that is not what you expect, choose the folder with --src.")

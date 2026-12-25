@@ -405,7 +405,7 @@ Star Trek - Tactical Assault
 Kenka Bancho - Badass Rumble
 Hard Rock Casino
 
-# == 401 to 2792: all other known games
+# == 401 to 2790: all other known games
 LEGO Batman - The Videogame
 LEGO Pirates of the Caribbean - The Video Game
 Test Drive Unlimited
@@ -762,7 +762,6 @@ Hot Shots Shorties - Yellow Pack
 I Am an Air Traffic Controller - Airport Hero Tokyo
 Manic Monkey Mayhem
 Nickelodeon Avatar - The Last Airbender
-Patapon 3 - Digital Guide
 PQ2 - Practical Intelligence Quotient 2
 Ragnarok Tactics
 Rock Band Unplugged Lite
@@ -2679,7 +2678,6 @@ Left to Die in Zombhai
 Legend of Kunoichi
 Love Cupid
 M.O.Z.O.X. Space Salvager
-Mad Blocker Alpha
 Mahjong Artifacts
 Mahjong Solitaire
 Marbians, The

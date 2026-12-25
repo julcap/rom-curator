@@ -405,7 +405,7 @@ Psycho Soldier | psychos
 P.O.W. - Prisoners of War | pow
 Street Smart | streetsm
 
-# == 401 to 2390: all other known games
+# == 401 to 2388: all other known games
 Tekken 3
 Popeye
 JoJo's Bizarre Adventure | jojoba
@@ -530,7 +530,6 @@ Skull and Crossbones | skullxbo
 Space Firebird | spacefb
 Star Castle | starcas
 Street Fighter III 2nd Impact - Giant Attack | sfiii2
-Street Fighter Zero 2 Alpha | sfz2al
 Tetris atetris | atetris
 Triple Punch | triplep
 Wally wo Sagase! | wwallyj
@@ -1897,7 +1896,6 @@ Play Girls | plgirls
 Play Girls 2 | plgirls2
 PlayBall!
 Plump Pop
-Plus Alpha | plusalph
 Poitto!
 Poly-Play
 Poolshark | poolshrk

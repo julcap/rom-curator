@@ -405,7 +405,7 @@ Elvira II - The Jaws of Cerberus
 Hi-Octane
 Stunt Island
 
-# == 401 to 13809: all other known games
+# == 401 to 13763: all other known games
 Monopoly
 Microsoft Flight Simulator
 Stronghold
@@ -2473,8 +2473,6 @@ Demon Stalkers
 Deux Trois Quatre
 Diamond Dash
 Dominium
-DOOM Alpha
-DOOM Beta
 Doom2D
 Dot Valley
 Double Trouble
@@ -2550,7 +2548,6 @@ H-Tron
 HardBall II
 HardBall III
 Heartlight
-HedgeRow Beta
 Helious
 Hidden Fields
 High Rollers
@@ -2988,7 +2985,6 @@ Championship Backgammon
 Championship Blackjack
 Changes
 Charge of the Light Brigade, The
-Cheesy Invaders Beta
 Chekkers
 Chenard
 Cheon-gong Cheon-gi
@@ -3432,7 +3428,6 @@ MegaDestroyer Frantis
 MegaDschump
 MegaNIM
 Megapede
-Megapede'95 Beta
 Meister Mind
 Mens erger je niet
 Mensch Ärger' Dich Nicht!
@@ -3449,7 +3444,6 @@ Microsoft Decathlon
 Microsoft Flight Simulator - Designer
 Microsoft Flight Simulator 4.0
 Microsoft Gorillas
-Military Tetris Beta
 Mimi & The Mites
 Mind Boggle
 Mind Challenge Games I
@@ -3753,7 +3747,6 @@ Slob Zone 3D
 Slordax - The Unknown Enemy
 Slugger, The
 Smashing Pumpkins Into Small Pieces of Putrid Debris
-Smiley alpha
 Snackman
 Snake Pit
 Snake Snap!
@@ -3986,7 +3979,6 @@ Wilf
 WillyBoy
 Window Wizard
 Wing Commander II - Vengeance of the Kilrathi - Special Operations 1 vF1.3
-Wing Commander II - Vengeance of the Kilrathi - Speech Accessory Pack
 Wingstar
 Winter Olympiad '88
 Winter Supersports
@@ -4046,7 +4038,6 @@ Personal Challenge
 1000 Miglia
 1000 Miles
 10Rogue
-1933 vbeta
 1944 - Across the Rhine
 1990 - Die 94'er Edition
 20000 Leguas de Viaje Submarino
@@ -4430,7 +4421,6 @@ Dark Side of the Sun III
 Dark Woods
 Dark Woods 2
 Dark Woods 2 Remake
-Dark Woods 2 Remake beta
 Dark Woods 2 Remake prototype
 Darkest Night, The - Part I
 Darkness over Hemwick - Part 2 - The United Realms
@@ -4539,7 +4529,6 @@ Druid
 Dulles Tower
 Dungeon Explorer - Dungeon of the Beast
 Dungeon Hack v.90
-Dungeon Master II - Skullkeep Beta
 Dungeon of Aranak, The
 Dungeon of Death
 Dungeon of Doom
@@ -4697,7 +4686,6 @@ Galaxy Commando
 Gamblers Extreme Battle
 Game32k
 Gamez
-Gamma Wing beta
 Gaston Miller en El Caso del Idolo Peruan - Primera Parte
 Gates of Integrity
 Gateway to Another World
@@ -4819,7 +4807,6 @@ IndyCar Racing Special Edition
 Infernal Tome, The - ShardMoure Keep
 Inside Trader - The Authentic Stock Trading Game
 Inspecteur Banaan en de ontvoering van MaBella
-Inspector X beta
 Inspektor Griffu
 Instrument Flight Trainer, The
 Intelligent Creatures
@@ -5084,7 +5071,6 @@ Misja Harolda
 Mission - Mainframe
 Mission Supernova - Part 1 - The Destiny of Walter Bumble
 Mitad Oscura, La
-Mobile Rage Beta
 Moebius - The Orb of Celestial Harmony
 Mofa Shiji
 Molten Metal
@@ -5319,7 +5305,6 @@ Quest - Rise of the Necromancer
 Quest - The Dungeon Escape
 Quest 2 - The Forest Trap
 Quest for Adventure
-Quest for Glory II - Trial By Fire save restore patch
 Quest for Glory III - Der Lohn des Krieges
 Quest for the Time-Bird, The
 Quest for the Unicorn
@@ -5503,7 +5488,6 @@ SimCity vE1.12
 SimLife - Der genetische Spielplatz
 Simon the Sorcerer II - The Lion, the Wizard and the Wardrobe CD
 SimonSez
-Simpire Beta
 Simple Mad Lib
 SimRefinery
 Simulador Profesional de Fútbol
@@ -5528,7 +5512,6 @@ Slot33
 Sloty
 Sneakers - The Game
 Society 9
-Sojourn beta
 Solar Power
 Solar Winds - Galaxy
 Solitary Hill Mind
@@ -5651,7 +5634,6 @@ TerraBattles RPG Chapter 1
 Terradyne
 Terror - Fear the Unknown
 Terror en el Instituto
-Test Drive - Off-Road Alpha
 Test Drive II - The Collection
 Tex - Piombo Caldo
 Tex 01 - Mefisto
@@ -5781,7 +5763,6 @@ Ultima Underworld I & II
 Ultima Underworld II - Labyrinth of Worlds vF1.99S
 Ultima VII - La Porte Noire vFR1.2F
 Ultima VII - La puerta negra
-Ultima VII - Part Two - Serpent Isle Beta
 Ultimate Roulette
 Ultimate Universe
 Ultimuh MCMLXVII - Part 2 of the 39th Trilogy - The Quest for the Golden Amulet
@@ -5802,7 +5783,6 @@ Under The Gulf
 Unisim
 Universe 3
 Universe II
-Unlimited Adventures vBeta
 Untima IX - Descension
 Untitled
 Uomo Ragno n.1 - Il ritorno di Hobgoblin
@@ -6102,7 +6082,6 @@ Paragon
 3D-Ball
 3D-Mania
 3D-Miner
-3D-PacMan Beta
 3DWalls
 3Fold
 3X8
@@ -6180,7 +6159,6 @@ Adentrator
 Adskok
 Aduno
 Advance to Boardwalk
-Advanced Civilization Beta
 Advanced Dungeons & Dragons - Collectors Edition Vol.1
 Advanced Netwars
 Advanced Robot War
@@ -6379,7 +6357,6 @@ Attack On Altair
 Attax
 Atte
 Atte 2 3D
-Atte 3 Alpha
 Attila
 Aurora Borealis
 Authentic Taiwan Sixteen Mahjong
@@ -6888,7 +6865,6 @@ California Raisins, The
 Can't Stop
 Canasta
 Cannabis Land
-Cannon Fodder beta
 Cannon Fodder CD
 Cannonade
 Cannons
@@ -7209,7 +7185,6 @@ Corewar 88
 CoreWar Plus
 Corncob Deluxe
 Corona Magica, La
-Corridor 7 - Alien Invasion Beta
 Corridor 8 - Galactic Wars Prototype
 Corsa a ostacoli
 Cosimo
@@ -7373,7 +7348,6 @@ DDM Futbol '95
 De Cine
 De Muur
 Dead Game 96
-Deadline Beta
 Deadly Maze
 Death By Backgammon
 Death by Dark Shadows
@@ -7506,8 +7480,6 @@ Dongding Solitaire 777
 Donkey Island
 Donkey Kong PC
 DOOM 4 Vanilla
-DOOM II - Hell on Earth Beta
-DOOM Press Beta
 Doraon Neoguri
 Dork's Dreams
 Dos chess
@@ -7843,7 +7815,6 @@ Four-way
 Fourth Generation Deluxe, The
 Fourword
 Fowlplay
-FoX Beta
 Fox Collection, The
 Fox Ranger
 Fox Ranger II - Second Mission
@@ -8160,7 +8131,6 @@ Hellraider
 Helter Skelter
 Heretic - Episode One - City of the Damned
 Heretic - Shadow of the Serpent Raiders
-Heretic vBeta
 HerLand
 Hero - Before-After
 HERO - Pack 2.0
@@ -8178,7 +8148,6 @@ Hexa Hexa
 Hexagon
 Hexello
 Hexen - Beyond Heretic CD Version
-Hexen - Beyond Heretic Retail Store Beta
 Hexen - Deathkings of the Dark Citadel
 Hexen II - Hammer of Thyrion
 Hexes
@@ -8569,7 +8538,6 @@ Klondike Moon
 Klondike Pro
 Klondike Solitaire & Pyramid Solitaire
 KNAX Computerspiel, Das
-Knight Lore II - Wulryder alpha
 Knight's Tour
 KnightStalker
 Knobelkiste
@@ -8725,7 +8693,6 @@ Links - Championship Course - Prairie Dunes Country Club
 Links - Championship Course - Riviera Country Club
 Links - Fantasy Course - Devils Island
 Linkup I
-Lion King, The Beta
 Liptocoe
 Liquid War
 Liquid War 5
@@ -8835,7 +8802,6 @@ Magic Olymp
 Magic-Dia
 Magics I
 Magidash
-MagiDuck Beta
 Magister Magicus Supremus
 Magnetic
 Magnets
@@ -8990,7 +8956,6 @@ Meta-Pin
 Metal Qb
 Metal Rage - Defender of the Earth
 Metal Saver
-Metaltech - EarthSiege Speech Pack
 Meteor Storm
 Meteroid
 Metris
@@ -9161,7 +9126,6 @@ Moses Matchup
 Mosiax
 Mosquito
 Motas Da Morte, As
-Motor Blast alpha-beta
 Motor Glory
 Mountain Bike Racer
 MouseJet
@@ -9203,7 +9167,6 @@ Munchguy
 Mundial 98
 Mundial de Italia
 Munsters, The
-Murk IV - The return of Murk! Beta
 Murmel
 Mus Jongg
 Mushroom Mania
@@ -9478,7 +9441,6 @@ Pacamaze
 Pacdoom II
 Pacguy
 Pacho '98
-Pacific Strike - Speech Pack
 Pacific Strike vF1.18
 PACII
 Pack Man 2 - The Revenge
@@ -9880,7 +9842,6 @@ Quadrix
 Quadroid
 Quadromania PC
 Quadruple Memory
-Quake Deathmatch Test 1
 Quantoids of Nebulous IV
 Quantum Bricks
 Quarterback Attack vB12
@@ -10491,7 +10452,6 @@ SpaceTris
 SpaceWar 3D
 SpaceWar 4P
 SpaceWORM
-Spades Beta
 Spar
 Sparks Space Adventures
 Sparschwein-Spiel, Das
@@ -10573,7 +10533,6 @@ Star Circles
 Star Clash
 Star Commander - Part 1 - The Ancient Challenge
 Star Crusader - Bonus Missions Pack
-Star Crusader - Speech Pack
 Star Defense
 Star Destroyer
 Star Destroyer Episode I
@@ -10672,7 +10631,6 @@ Streetwolf 1
 Strength of Nations, The
 Strife - Quest for the Sigil CD
 Strike Commander - Tactical Operations vF2.1
-Strike Commander Speech Pack
 Strike Force
 Strike Squad 1.1 update patch
 Striker '95
@@ -10705,13 +10663,11 @@ SuJu
 Sumer
 Summer Practice
 Summix
-Sun Runner Beta
 Super 3D Tic Tac Toe
 Super ACiD Block Attack
 Super Action Ball
 Super Apocalypse Warriors
 Super Beemger
-Super Bomber Blast Beta
 Super Bowl Sunday
 Super Brain VIII
 Super Brain VIII - Part II - Progress
@@ -11273,7 +11229,6 @@ Ulf
 Ulises
 Ultima Underworld - The Stygian Abyss - Wing Commander II - Vengeance of the Kilrathi
 Ultima VII - Part Two - The Silver Seed
-Ultima VIII - Pagan - Speech Pack
 Ultimare
 Ultimate Backgammon
 Ultimate Cards
@@ -11465,7 +11420,6 @@ Win or Die
 Win, Lose or Draw Junior
 Wing Commander & Ultima VI - The False Prophet
 Wing Commander - Privateer - Righteous Fire
-Wing Commander - Privateer - Speech Pack
 Wing Commander Deluxe Edition vF3.1
 Wing Commander II - Vengeance of the Kilrathi - Special Operations 1 vF1.4
 Wing Commander II - Vengeance of the Kilrathi - Special Operations 2

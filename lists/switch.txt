@@ -405,7 +405,7 @@ We Love Katamari Reroll+ Royal Reverie
 Klonoa Phantasy Reverie Series
 Pac-Man World Re-Pac
 
-# == 401 to 19165: all other known games
+# == 401 to 19090: all other known games
 NAMCO MUSEUM
 STAR WARS - The Force Unleashed
 SAMURAI SHODOWN
@@ -457,7 +457,6 @@ Borderlands - The Handsome Collection
 Portal 2
 Romancing SaGa 2
 NARUTO SHIPPUDEN - Ultimate Ninja STORM 2
-Animal Crossing - New Horizons - Nintendo Switch 2 Edition
 Apex Legends
 Assassin's Creed III - Remastered
 BALAN WONDERWORLD
@@ -470,25 +469,18 @@ Digimon Story Time Stranger
 Disney Epic Mickey - Rebrushed
 DRAGON BALL - THE BREAKERS
 EA SPORTS FC 24
-EA SPORTS FC 24 Closed Beta
 EA SPORTS FC 25
 EA SPORTS FC 26
 EA SPORTS FC 27
 GOD EATER 3
 It Takes Two
-Legend of Zelda, The - Breath of the Wild - Nintendo Switch 2 Edition
-Legend of Zelda, The - Tears of the Kingdom - Nintendo Switch 2 Edition
 Little Nightmares III
-Metroid Prime 4 - Beyond - Nintendo Switch 2 Edition
 Monster Hunter Stories
 ODDWORLD - SOULSTORM
 Outer Worlds, The
-Pikmin 4 - Nintendo Switch 2 Edition + Dandori Academy
 Plucky Squire, The
-Red Dead Redemption - Nintendo Switch 2 Edition
 SnowRunner
 Sonic Racing - CrossWorlds
-Sonic Racing - CrossWorlds - Nintendo Switch 2 Edition
 Trials Rising Standard Edition
 Wreckfest
 Just Dance
@@ -505,7 +497,6 @@ Titan Quest
 Darksiders III
 Telling Lies
 Settlers, The - New Allies
-Knockout City Cross-Play Beta
 SHINOBI - Art of Vengeance
 Splatoon 3 + Nintendo Switch Online Individual Membership
 MX vs ATV All Out
@@ -522,9 +513,6 @@ Life is Strange - Double Exposure
 Pokémon Sword and Pokémon Shield Double Pack Digital Version
 R-Type Final 2
 Starlink - Battle for Atlas Digital Edition
-Xenoblade Chronicles - Definitive Edition - Nintendo Switch 2 Edition
-Xenoblade Chronicles 2 - Nintendo Switch 2 Edition
-Xenoblade Chronicles X - Definitive Edition - Nintendo Switch 2 Edition
 Plants vs. Zombies - Battle for Neighborville Complete Edition
 NINJA GAIDEN Sigma
 LEGO 2K Drive
@@ -539,7 +527,6 @@ Return to Monkey Island
 My Friend Pedro
 Chocobo GP Lite
 BioShock - The Collection
-Kirby and the Forgotten Land - Nintendo Switch 2 Edition + Star-Crossed World
 Need for Speed Hot Pursuit Remastered
 Biomutant
 Worms Rumble
@@ -548,7 +535,6 @@ Roller Champions
 Last Stop
 Expeditions - A MudRunner Game
 FINAL FANTASY XV POCKET EDITION HD
-Super Mario Party Jamboree - Nintendo Switch 2 Edition + Jamboree TV
 Hello Neighbor 2
 Call of Cthulhu
 Wanderstop
@@ -608,7 +594,6 @@ SNK VS. CAPCOM - THE MATCH OF THE MILLENNIUM
 Super Double Dragon
 VAMPYR
 GetsuFumaDen - Undying Moon
-Super Mario Bros. Wonder - Nintendo Switch 2 Edition + Meetup in Bellabel Park
 Persona 5 Tactica
 Astonishia Story
 SUPER CRAZY RHYTHM CASTLE
@@ -640,7 +625,6 @@ Tony Hawk's Pro Skater 3 + 4
 Double Dragon Advance
 Sports Party
 Agatha Christie - Hercule Poirot - The London Case
-Trials Rising Open Beta
 SUPER BOMBERMAN R ONLINE
 Crossing Souls
 Capcom Fighting Collection 2
@@ -648,7 +632,6 @@ Rhythm Heaven Groove
 LEGO Voyagers
 LEGO Voyagers Friend's Pass
 Smurfs, The - Dreams
-DRAGON BALL FIGHTERZ - Open Beta
 GUILTY GEAR
 SWORD ART ONLINE - FATAL BULLET Complete Edition
 Agatha Christie - Hercule Poirot - The First Cases
@@ -660,7 +643,6 @@ Artful Escape, The
 Rabbids - Party of Legends
 DAMON and BABY
 Indivisible
-Pokémon Legends - Z-A - Nintendo Switch 2 Edition
 RESEARCH and DESTROY
 Castlevania - Belmont's Curse
 Fitness Circuit
@@ -684,7 +666,6 @@ MONOPOLY for Nintendo Switch
 Wolfstride
 Monopoly - Star Wars Heroes vs. Villains
 SUPER BOMBERMAN COLLECTION
-PLANET ALPHA
 Risen
 Kingdom Two Crowns
 KILL IT WITH FIRE! 2
@@ -719,7 +700,6 @@ Murder Mystery Machine
 Longest Road on Earth, The
 PAC-MAN WORLD 2 Re-PAC
 Ogu and the Secret Forest
-Splatoon 3 - Splatfest World Premiere
 Brawlhalla
 Raven Remastered, The
 Prinny - Can I Really Be the Hero?
@@ -795,9 +775,7 @@ Attack on Titan 2
 Dynasty Warriors 9 Empires
 HARVESTELLA
 R-Type Tactics I • II Cosmos
-R-Type Tactics I • II Cosmos - Nintendo Switch 2 Edition
 RAIDOU Remastered - The Mystery of the Soulless Army
-Romancing SaGa 2 - Revenge of the Seven - Nintendo Switch 2 Edition
 Sacred 2 Remaster
 SNK HEROINES Tag Team Frenzy
 SUPER ROBOT WARS Y
@@ -872,8 +850,6 @@ JUMP FORCE - Deluxe Edition
 NARUTO SHIPPUDEN - Ultimate Ninja STORM 4 ROAD TO BORUTO
 NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS
 ONE PIECE - PIRATE WARRIORS 4
-ONE PIECE - PIRATE WARRIORS 4 Nintendo Switch 2 Edition
-SHUTEN ORDER - Nintendo Switch 2 Edition
 SWORD ART ONLINE - Hollow Realization Deluxe Edition
 SWORD ART ONLINE Alicization Lycoris
 SWORD ART ONLINE Fractured Daydream
@@ -889,7 +865,6 @@ Tales of Berseria Remastered
 Snufkin - Melody of Moominvalley
 Kirby Fighters 2
 STORY OF SEASONS - Grand Bazaar
-STORY OF SEASONS - Grand Bazaar - Nintendo Switch 2 Edition
 MudRunner - American Wilds
 Moving Out
 Super Kirby Clash
@@ -941,7 +916,6 @@ Space Adventure Cobra - The Awakening
 Gunbrella
 Syberia
 FINAL FANTASY TACTICS - The Ivalice Chronicles
-FINAL FANTASY TACTICS - The Ivalice Chronicles Nintendo Switch 2 Edition
 Graveyard Keeper
 UNTURNED
 Qliphah in Providence's Shadow
@@ -1010,7 +984,6 @@ Fate/EXTELLA LINK
 Freedom Planet 2
 Yu-Gi-Oh! RUSH DUEL - Dawn of the Battle Royale!!
 Moonlight Peaks
-Moonlight Peaks - Nintendo Switch 2 Edition
 SPY×ANYA - Operation Memories
 Loop8 - Summer of Gods
 Chasm - The Rift
@@ -1026,11 +999,9 @@ BLUE REFLECTION Quartet
 Hundred Line -Last Defense Academy-, The
 Romancing SaGa -Minstrel Song- Remastered
 STAR OCEAN THE SECOND STORY R
-STARBITES - Nintendo Switch 2 Edition
 Touhou - New World
 Neon Abyss
 Shadow Labyrinth
-Shadow Labyrinth Nintendo Switch 2 Edition
 CARRION
 My Universe - My Baby
 Book of Demons
@@ -1223,7 +1194,6 @@ Company of Heroes Collection
 Complex, The
 Dead by Daylight
 Dispatch
-Divinity - Original Sin 2 - Nintendo Switch 2 Edition
 Dying Light - Definitive Edition
 Five Nights at Freddy's - Help Wanted
 Fractured Worlds
@@ -1306,7 +1276,6 @@ SNK GALS' FIGHTERS
 Atelier Escha & Logy - Alchemists of the Dusk Sky DX
 Bee Simulator - The Hive
 Atelier Lulua ~The Scion of Arland~
-Super Mario Maker 2 - Media Review
 HOT WHEELS UNLEASHED
 Staffer Case - A Supernatural Mystery Adventure
 My Universe - Cooking Star Restaurant
@@ -1353,7 +1322,6 @@ Overtop
 Spellbreak
 Disney Villains Cursed Café
 Kemono Heroes
-Subnautica - Below Zero - Nintendo Switch 2 Edition
 Survivor - Castaway Island
 Sam & Max - Beyond Time and Space
 YU-NO - A girl who chants love at the bound of this world.
@@ -1364,9 +1332,7 @@ Azure Striker Gunvolt Trilogy Enhanced
 Date Everything!
 Between Time - Escape Room
 Tome of the Damned
-No Man's Sky - Nintendo Switch 2 Edition
 S.T.A.L.K.E.R. - Clear Sky
-LEGO Party! - Nintendo Switch 2 Edition
 McPixel 3
 Worldend Syndrome
 Big Crown - Showdown
@@ -1385,7 +1351,6 @@ Blind Fate - Edo no Yami
 Chernobylite Complete Edition
 Fortnite
 INAZUMA ELEVEN - Victory Road
-INAZUMA ELEVEN - Victory Road Nintendo Switch 2 Edition
 Legacy of Kain - Defiance Remastered
 Lord of the Rings, The - War in the North - Legacy Edition
 MotoGP22
@@ -1401,14 +1366,12 @@ Pokémon Sword + Pokémon Sword Expansion Pass
 Pokémon Violet + AOC bundle
 Red Faction Guerrilla Re-Mars-tered
 SOMA
-SOMA - Nintendo Switch 2 Edition
 Tormented Souls
 Warface - Clutch
 World War Z
 Redout 2
 MotoGP25
 Hades II
-Hades II - Nintendo Switch 2 Edition
 OVERPASS
 Langrisser I & II
 Earthfall - Alien Horde
@@ -1428,7 +1391,6 @@ Seven Doors
 GOD WARS The Complete Legend
 Beyond Blue
 Hunting Simulator 2
-Tamagotchi Plaza Nintendo Switch 2 Edition
 Saviors of Sapphire Wings / Stranger of Sword City Revisited
 Outward Definitive Edition
 AKIBA'S TRIP - Undead & Undressed Director's Cut
@@ -1456,7 +1418,6 @@ Astor - Blade of the Monolith
 LEGO Party!
 Chickenhare and the treasure of Spiking-beard
 Slice, Dice & Rice
-Subnautica - Nintendo Switch 2 Edition
 Hob - The Definitive Edition
 Trinity Trigger
 Disney/Pixar Toy Story - Retro Roundup!
@@ -1603,7 +1564,6 @@ Combat Ops - Arena
 Adam's Venture - Origins
 Maneater
 UFOPHILIA
-FANTASY LIFE i - The Girl Who Steals Time Nintendo Switch 2 Edition
 CASE 2 - Animatronics Survival
 Omensight - Definitive Edition
 Estranged - The Departure
@@ -1658,7 +1618,6 @@ Last Labyrinth -Lucidity Lost-
 Counter Attack
 Knockout Home Fitness
 Super Street - Racer
-Splatoon 2 - Splatfest World Premiere
 Ultra Age
 Split
 Korean Rail Celesti Express ITX-MAUM Taebaek Line
@@ -1671,14 +1630,11 @@ Ultros
 Bullet Strike
 Apex Heroines
 Gunvolt Chronicles - Luminous Avenger iX 1+2 Dual Collection
-Gunvolt Chronicles - Luminous Avenger iX 1+2 Dual Collection Nintendo Switch 2 Edition
 Lynked - Banner of the Spark
-Lynked - Banner of the Spark - Nintendo Switch 2 Edition
 Hello Kitty Island Adventure
 Gal Metal
 Bake ‘n Switch
 Rain World
-Disney Dreamlight Valley - Nintendo Switch 2 Edition
 Neoverse Trinity Edition
 Pocket Bravery
 River City Girls 2
@@ -1772,7 +1728,6 @@ Trine - Ultimate Collection
 Trine 4 - The Nightmare Prince
 Ice Age Scrat's Nutty Adventure!
 Uurnog Uurnlimited
-Wobbly Life - Nintendo Switch 2 Edition
 Selfloss
 Suicide Guy - The Lost Dreams
 Road 96 - Mile 0
@@ -1836,7 +1791,6 @@ Beasts of Maravilla Island
 STAR WARS - Hunters
 Lara Croft Collection, The
 Tails of Iron 2 - Whiskers of Winter
-Asphalt Legends - Nintendo Switch 2 Edition
 Grand Brix Shooter
 Darkest Dungeon II
 Gordian Quest
@@ -2060,7 +2014,6 @@ Construction Simulator 2 US - Console Edition
 Walking Dead, The - The Final Season - Season Pass
 Mato Anomalies
 MELTY BLOOD - TYPE LUMINA
-Factorio - Nintendo Switch 2 Edition
 YGGDRA UNION ~WE'LL NEVER FIGHT ALONE~
 MELTY BLOOD - TYPE LUMINA - Deluxe Edition
 Factorio
@@ -2394,7 +2347,6 @@ NEOGEO POCKET COLOR SELECTION Vol.2
 From Space
 Dungeon Clawler
 We Were Here Together
-Another Crab's Treasure - Nintendo Switch 2 Edition
 Windstorm - Start of a Great Friendship
 Another Crab's Treasure
 Children of Silentown
@@ -2458,7 +2410,6 @@ TRON - Identity
 Poppy Playtime - Chapter 3
 Omega Strikers
 Unrailed 2 - Back on Track
-Unrailed 2 - Back on Track - Nintendo Switch 2 Edition
 Palindrome Syndrome - Escape Room
 One Last Breath
 Young Souls
@@ -2598,14 +2549,12 @@ God bless, or Goddess
 Golem Gates
 Gungrave G.O.R.E Ultimate Enhanced Edition
 High On Life
-High On Life - Nintendo Switch 2 Edition
 Motesolo - No Girlfriend Since Birth
 Rebel Galaxy Outlaw
 Venatrix
 Wasteland 2 - Director's Cut
 Who Pressed Mute on Uncle Marcus?
 Rogue Lords
-Exit 8 Nintendo Switch 2 Edition, The
 Exit 8, The
 Echo Generation
 Vambrace - Cold Soul
@@ -2646,7 +2595,6 @@ YUMENIKKI -DREAM DIARY-
 Mad Rat Dead
 KinnikuNeko - SUPER MUSCLE CAT
 Cozy Grove - Camp Spirit
-Cozy Grove - Camp Spirit - Nintendo Switch 2 Edition
 Longing, The
 New York Mysteries - The Outbreak
 BEAST - Bio Exo Arena Suit Team
@@ -2685,7 +2633,6 @@ Liquor Store Simulator
 Jackbox Party Pack 9, The
 Batman - The Telltale Series
 Construction Simulator 4
-1000xRESIST - Nintendo Switch 2 Edition
 Fall of the New Age
 Teslagrad Remastered
 Broken Sword 5 - the Serpent's Curse
@@ -2775,7 +2722,6 @@ Return to Shironagasu Island
 Wonder Boy Asha in Monster World
 Wildshade - Unicorn Champions
 Guns, Gore and Cannoli
-Vigor - Closed Beta
 Arcade Archives THE OUTFOXIES
 Bendy and the Dark Revival
 KLETKA
@@ -2834,7 +2780,6 @@ Dog Man - Bark in Action
 Watcher Chronicles
 Star Trek Prodigy - Supernova
 Mermaid Mask, The
-Animal Crossing - New Horizons Island Transfer Tool
 Sniper Jarhead
 Korean Drone Flying Tour Gapyeong-gun
 Forgive Me Father
@@ -2995,7 +2940,6 @@ Next Up Hero
 Amazing Chicken Adventures
 Lumo
 Tiny Troopers Joint Ops XL
-Cozy Grove - Nintendo Switch 2 Edition
 STONE
 Cozy Grove
 Farm Together
@@ -3021,7 +2965,6 @@ Liberated - Enhanced Edition
 Crime Busters - Strike Area
 Arcade Archives Tecmo Stackers
 Tiny Terry's Turbo Trip
-Psikyo Shooting Stars Alpha
 Rough Justice '84
 Raiden III x MIKADO MANIAX
 HALF DEAD 3
@@ -3151,9 +3094,7 @@ BRIGANDINE The Legend of Runersia
 Eggy Party
 Skyforge
 Summer Sweetheart
-Trails in the Sky 1st Chapter - Nintendo Switch 2 Edition
 Trails in the Sky 2nd Chapter
-Trails in the Sky 2nd Chapter - Nintendo Switch 2 Edition
 TSUKIHIME -A piece of blue glass moon-
 Witch on the Holy Night
 Wizard101
@@ -3226,7 +3167,6 @@ Crazy Stars - Sport Climbing
 Korean Drone Flying Tour Sang-jog-am
 Wind Peaks
 Songbringer
-Splatoon 2 Global Testfire
 Troll and I
 GIGA WRECKER ALT.
 Korean Drone Flying Tour Hangang Park
@@ -3769,7 +3709,6 @@ Arcade Archives TRIO THE PUNCH
 Jelly Troops
 Mad Tower Tycoon
 Psyvariar 3
-Psyvariar 3 - Nintendo Switch 2 Edition
 Newt One
 Eldest Souls
 Korean Drone Flying Tour Siheung-si
@@ -3847,7 +3786,6 @@ Arcade Archives DIG DUG
 Arcade Archives GROWL
 Arcade Archives MOTOS
 Arcade Archives PAC & PAL
-Arcade Archives PLUS ALPHA
 Arcade Archives TECMO BOWL
 RACE - Rocket Arena Car Extreme
 Desta - The Memories Between
@@ -4792,7 +4730,6 @@ Arcade Archives Shusse Ozumo
 Arcade Archives URBAN CHAMPION
 Arcade Archives WILD WESTERN
 Cast n Chill
-Cast n Chill - Nintendo Switch 2 Edition
 GRISAIA PHANTOM TRIGGER 01 to 05
 Stanley Parable, The - Ultra Deluxe
 NanoApostle
@@ -4944,7 +4881,6 @@ Bahamut and the Waqwaq Tree
 Flipping Death
 Conquistadorio
 Laysara - Summit Kingdom
-Brotato - Nintendo Switch 2 Edition
 ISLANDERS - New Shores
 Snake.io
 HighScore Anomaly Shop
@@ -5143,7 +5079,6 @@ CLANNAD
 Jurassic Park Classic Games Collection
 CATTCH
 Final Vendetta
-Fitness Boxing 3 - Your Personal Trainer - Nintendo Switch 2 Edition
 Gunbrick - Reloaded
 Lost Ashford Ring, The
 Sticky Business
@@ -5259,7 +5194,6 @@ Shrink Rooms
 Rock of Ages 2 - Bigger & Boulder
 Capitals Quizzer
 Minishoot' Adventures
-Minishoot' Adventures - Nintendo Switch 2 Edition
 Retimed
 Arcade Archives BOSCONIAN
 Arcade Archives COSMO GANG THE VIDEO
@@ -5429,7 +5363,6 @@ PING REDUX
 Spider Solitaire
 Super Saurio Fly
 World of Outlaws - Dirt Racing '23 Edition
-Storm Lancers - Nintendo Switch 2 Edition
 Dark Days
 Storm Lancers
 Football Manager 2021 Touch
@@ -6611,7 +6544,6 @@ Kubi Adventures
 Spindle
 Princess Bubble Story
 Enigmatis - The Ghosts of Maple Creek
-Little Witch Nobeta
 Cats Visiting Historical Times
 Courier
 Me and gamer girl ゲーマー女子と引きこもり
@@ -6940,7 +6872,6 @@ Sven - Completely Screwed
 Jukai Maze
 Souls of Chronos
 Lunistice
-Citizen Sleeper - Nintendo Switch 2 Edition
 Kentucky Robo Chicken
 Warplanes - WW2 Dogfight
 GEORGIE-YOLKIE
@@ -8086,7 +8017,6 @@ Shadowblade Knight Symphony
 Farm Frenzy - Refreshed
 Dino Puzzler World
 Numolition
-Citizen Sleeper 2 - Starward Vector - Nintendo Switch 2 Edition
 Strongest TOFU, The
 Sun Shines Over Us, The
 Semispheres
@@ -8733,7 +8663,6 @@ Darkest Files, The
 Exit Slum 11
 Alchemic Jousts
 CLANNAD Side Stories
-Fall Guys Beta
 POLICE OFFICERS SIMULATOR
 Orwell - Ignorance is Strength
 Masked Devourer
@@ -8904,7 +8833,6 @@ Graceful Explosion Machine
 Journey Down, The - Chapter One
 Duck Life 9 - The Flock
 Simogo Legacy Collection
-Simogo Legacy Collection - Nintendo Switch 2 Edition
 Boot Hill Heroes
 Finnigan Fox
 THE Table Game
@@ -9108,7 +9036,6 @@ LOST BALLOONS - Airy mates
 Endocrisis
 VARLET Digital Deluxe Special App
 WWII AIRPLANE FIGHT - Battle War Squad
-RollerCoaster Tycoon Classic - Nintendo Switch 2 Edition
 Room of Depression
 Royal Pit
 Fantasy Maiden Wars - DREAM OF THE STRAY DREAMER -
@@ -10595,7 +10522,6 @@ My Summer Drive
 Star Hunter DX
 Mars Base
 Gnomes Garden 2
-Mario Tennis Aces Pre-launch Online Tournament
 CONTRABAND BORDER POLICE SIMULATOR
 Can I Not Fall for Idols?
 KILLALLZOMBIES
@@ -11069,7 +10995,6 @@ Knights of the Rogue Dungeon
 Alicia Griffith - Lakeside Murder Collector's Edition
 Hatsune Miku - The Planet Of Wonder And Fragments Of Wishes
 ZikSquare
-ALPHA
 Twin Blades of the Three Kingdoms
 Island Survive Simulator - Craft, Build, Grow
 Street Cat's Tale, A

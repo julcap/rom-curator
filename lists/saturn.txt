@@ -348,7 +348,7 @@ Victory Boxing
 Virtual Golf
 World League Soccer '98
 
-# == 344 to 1340: all other known games
+# == 344 to 1333: all other known games
 Pandemonium!
 Puyo Puyo Sun
 Super Robot Taisen F - Kanketsu-hen
@@ -437,12 +437,10 @@ World Heroes Perfect
 Zork I - The Great Underground Empire
 Gungriffon II
 Kekkon - Marriage
-Virtua Fighter CG Portrait Series Vol. 5 - Wolf Hawkfield
 Can Can Bunny Premiere 2
 Pro-Pinball - The Web
 Zoku Hatsukoi Monogatari - Shuugaku Ryokou
 Garou Densetsu 3 - Road to the Final Victory
-Virtua Fighter CG Portrait Series Vol. 6 - Lau Chan
 Haunted Casino
 Tokimeki Mahjong Paradise - Koi no Tenpai Beat
 Dennou Senki - Virtual On - Cyber Troopers
@@ -1244,11 +1242,6 @@ Vandal Hearts - Ushinawareta Kodai Bunmei
 Vatlva
 Victory Goal
 Victory Goal Worldwide Edition
-Virtua Fighter CG Portrait Series - The Final - Dural
-Virtua Fighter CG Portrait Series Vol. 10 - Jeffry McWild
-Virtua Fighter CG Portrait Series Vol. 7 - Shun Di
-Virtua Fighter CG Portrait Series Vol. 8 - Lion Rafale
-Virtua Fighter CG Portrait Series Vol. 9 - Kage Maru
 Virtua Photo Studio - Cameraman Simulation
 Virtual Kyoutei
 Virtual Kyoutei 2

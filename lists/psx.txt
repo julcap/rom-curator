@@ -405,7 +405,7 @@ Shadow Madness
 Jade Cocoon - Story of the Tamamayu
 Azure Dreams
 
-# == 401 to 5821: all other known games
+# == 401 to 5814: all other known games
 Asteroids
 Harry Potter and the Chamber of Secrets
 Wheel of Fortune
@@ -1046,7 +1046,6 @@ Panzer Front
 Pop n' Pop
 Puchi Carat
 Robo Pit 2
-Starblade Alpha
 StarFighter 3000
 Total Eclipse Turbo
 Whizz
@@ -1365,7 +1364,6 @@ All-Star Slammin' D-Ball
 Arc the Lad Collection - Arc Arena - Monster Tournament
 Arc the Lad Collection - Arc the Lad II
 Arc the Lad Collection - Arc the Lad III
-Arc the Lad Collection - The Making of Arc the Lad
 Asciiware Training CD
 Ballerburg - Castle Chaos
 Barbie - Gotta Have Games
@@ -1478,7 +1476,6 @@ RC Helicopter
 Re-Loaded - The Hardcore Sequel
 Rescue Copter
 Resident Evil 2 - Dual Shock Ver.
-Ridge Racer Bonus Turbo Mode Disc
 Risk - The Game of Global Domination
 Road Writer
 Rock 'Em Sock 'Em Robots Arena
@@ -1960,8 +1957,6 @@ Mobile Suit Gundam - Version 2.0
 MLB 2004
 Code Breaker
 Codebreaker D.J.
-GamePro Action Disc 1
-GamePro Action Disc 2
 RaceMaster - Gran Turismo Edition
 Darius Gaiden
 Gunbird
@@ -1999,7 +1994,6 @@ NFL GameDay 2004
 NFL GameDay 2003
 Namco Tennis Smash Court
 900X Golden Finger
-Cheat Factory for Final Fantasy IX
 Cheat Master Volume 1 - Fighting Master
 Cheat Master Volume 2 - Sports Master
 Cheat Master Volume 3 - RaceMaster
@@ -2502,7 +2496,6 @@ Stray Sheep - The Adventure of Poe & Merry
 Strider Hiryuu 1 & 2
 Super Hero Sakusen - Diedal no Yabou
 Super Robot Shooting
-Super Robot Taisen Alpha
 Taiho Shichau zo - You're Under Arrest
 Taikou Risshiden II
 Taikou Risshiden III

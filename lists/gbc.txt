@@ -405,7 +405,7 @@ Tweenies - Doodles' Bones
 Ken Griffey Jr.'s Slugfest
 Deer Hunter
 
-# == 401 to 1361: all other known games
+# == 401 to 1360: all other known games
 RoboCop
 Test Drive Le Mans
 Madden NFL 2002
@@ -1213,7 +1213,6 @@ Capcom Fight 2003
 Capcom vs SNK - Millennium Fight 2001
 Chao Jinhua - Shuma Baobei D-3
 Chao Jinhua - Shuma Baolong - Zuanshi Ban
-Chaoji Gedou 2001 Alpha
 Chaoji Yinsu de Xiaozi II - Super Sonik II
 Chaoren Tegong Dui
 Chongwu Xiao Jingling - Jiejin Ta Zhi Wang

@@ -405,7 +405,7 @@ Rumble Roses
 Sims 2, The - Pets
 Lemony Snicket's A Series of Unfortunate Events
 
-# == 401 to 5999: all other known games
+# == 401 to 5988: all other known games
 LEGO Star Wars - The Video Game
 Madden NFL 08
 LEGO Batman - The Videogame
@@ -2644,11 +2644,6 @@ Code Breaker - Redline Racing
 CodeBreaker Hero
 Electronic Gaming Monthly
 Fantasy Master - Cheat CD System
-GamePro Action Disc Apr 2004 - Vapor Trails
-GamePro Action Disc Aug 2003 - Tough Games - Hard Games for Hardcore Gamers!
-GamePro Action Disc Dec 2003 - The Making of Dragon Ball Z
-GamePro Action Disc Jun 2003 - The Games You Missed!
-GamePro Action Disc Oct 2003 - Metal Gear Solid 3
 GTA Cheat Master - III & Vice City
 Hot 100 Saves
 Max TV
@@ -2656,10 +2651,6 @@ Maxim - Instant Messenger
 Parental GameLock
 QCast Tuner - Digital Media Player Software for PlayStation 2
 Race Master GT - Cheat System
-Ultimate Codes Demonstrator
-Ultimate Codes for Medal of Honor - Frontline
-Ultimate Codes for Spider-Man
-Ultimate Codes for Use with Tom Clancy's Splinter Cell
 X-Port
 Xtreme FM
 Xtreme Sports Master
@@ -3195,7 +3186,6 @@ Cross Channel - To All People
 D-A - Black
 D-A - White
 D.C.P.S. - Da Capo - Plus Situation
-Dai-2-ji Super Robot Taisen Alpha
 Dear My Sun!! Musuko Ikusei Capriccio
 DearS
 DekaVoice
@@ -5727,7 +5717,6 @@ Jikkyou World Soccer 2000 - Final Edition
 J.League Pro Soccer Club o Tsukurou! 3
 World Soccer Winning Eleven 8 - Liveware Evolution
 AMF Xtreme Bowling 2006
-GamePro Action Disc Feb 2004 - Football Fantasies
 Max Media Manager
 World Soccer Winning Eleven 5 - Final Evolution
 J.League Pro Soccer Club o Tsukurou! '04
