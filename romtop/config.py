@@ -5,24 +5,28 @@ import re
 from pathlib import Path
 from typing import Dict, Optional
 
-IN_COLLECTION, IN_ROMM = "collection folders", "romm folders"
+IN_COLLECTION, IN_DESTINATION = "collection folders", "destination folders"
+# Names from before the settings were neutral. They still work, and set or unset replaces them.
+OLD_SETTINGS = {"rom_destination": "romm"}
+OLD_SECTIONS = {IN_DESTINATION: "romm folders"}
 HEADER = "# Your own settings. See config.example.ini for what each one means.\n"
 
 # Setting, what to type after the option, help, and whether it can be shared by all systems.
 SETTINGS = (
     ("src", "DIR", "games folder: a full path, or a path inside the collection folder", False),
-    ("dst", "DIR", "RomM folder: a full path, or a path inside the romm folder", False),
+    ("dst", "DIR", "where the games of this system go: a full path, or a path inside rom_destination", False),
     ("collection", "DIR", "base folder of the collection", True),
     ("layout", "LAYOUT", "where the games are in a system folder: Games/{region}, Games, {region} or .", True),
-    ("romm", "DIR", "base folder of the RomM library", True),
-    ("target", "TARGET", "what copy for all systems takes. romm: only what plays in the browser. all: everything", True),
+    ("rom_destination", "DIR", "base folder where the games go, such as the RomM library", True),
+    ("target", "TARGET", "what copy for all systems takes. romm: only what RomM plays in the browser. all: every system. "
+     "Not set: the same as romm", True),
     ("removed", "DIR", "where prune moves games to", True),
     ("to_delete", "DIR", "where duplicates moves extra copies to, and zip the originals", True),
     ("owner", "UID:GID", "owner of the copies when run as root", True),
     ("keep_free", "PERCENT", "part of the disk to leave free", True),
     ("prefer", "REGIONS", "region order, best first, separated by commas", True),
     ("collection_folders", "NAMES", "names of the system folder in the collection, separated by commas", False),
-    ("romm_folders", "NAMES", "names of the system folder in RomM, separated by commas", False),
+    ("destination_folders", "NAMES", "names of the system folder in rom_destination, separated by commas", False),
 )
 
 
@@ -34,8 +38,8 @@ def place(name: str, system: Optional[str]):
     """The section and the key of a setting in config.ini. No system means all systems."""
     if name == "collection_folders":
         return IN_COLLECTION, system
-    if name == "romm_folders":
-        return IN_ROMM, system
+    if name == "destination_folders":
+        return IN_DESTINATION, system
     return system or "DEFAULT", name
 
 
@@ -43,7 +47,24 @@ def read(path: Path) -> configparser.ConfigParser:
     """Only what the file itself says, with DEFAULT as an ordinary section."""
     conf = configparser.ConfigParser(default_section="\0", interpolation=None)
     conf.read(path, encoding="utf-8")
+    for new, old in OLD_SECTIONS.items():
+        if conf.has_section(old):
+            conf.read_dict({new: {**conf[old], **(conf[new] if conf.has_section(new) else {})}})
+            conf.remove_section(old)
+    for section in conf.sections():
+        for new, old in OLD_SETTINGS.items():
+            if conf.has_option(section, old):
+                conf[section].setdefault(new, conf[section][old])
+                conf.remove_option(section, old)
     return conf
+
+
+def old_names(path: Path):
+    """The old names that the file still uses, each with the new one."""
+    conf = configparser.ConfigParser(default_section="\0", interpolation=None)
+    conf.read(path, encoding="utf-8")
+    return [(f"[{old}]", f"[{new}]") for new, old in OLD_SECTIONS.items() if conf.has_section(old)] + \
+        [(old, new) for new, old in OLD_SETTINGS.items() if any(conf.has_option(s, old) for s in conf.sections())]
 
 
 def edit(text: str, section: str, key: str, value: Optional[str]) -> str:
@@ -78,6 +99,10 @@ def write(path: Path, changes: Dict[tuple, Optional[str]]):
     text = HEADER if new else path.read_text(encoding="utf-8")
     for (section, key), value in changes.items():
         text = edit(text, section, key, value)
+        if section in OLD_SECTIONS:
+            text = edit(text, OLD_SECTIONS[section], key, None)
+        if key in OLD_SETTINGS:
+            text = edit(text, section, OLD_SETTINGS[key], None)
     check = configparser.ConfigParser(default_section="\0", interpolation=None)
     check.read_string(text)
     for (section, key), value in changes.items():

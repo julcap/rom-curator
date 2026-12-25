@@ -17,7 +17,7 @@ from . import collection as col
 from . import config as cfg
 from . import core
 from . import dos
-from .config import IN_COLLECTION, IN_ROMM
+from .config import IN_COLLECTION, IN_DESTINATION
 from .systems import ARCHIVES, SYSTEMS, System
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,7 @@ TARGETS = {
 DEFAULTS = {
     "collection": "/mnt/emulators/Collection",
     "layout": "Games/{region}",
-    "romm": "/srv/nfs/romm/library/roms",
+    "rom_destination": "/srv/nfs/romm/library/roms",
     "target": "romm",
     "removed": "/srv/nfs/romm/removed",
     "to_delete": "/mnt/emulators/_to_delete",
@@ -52,7 +52,7 @@ def script_for(system):
 
 
 def target_of(conf, given=None):
-    target = (given or conf["target"]).strip().lower()
+    target = (given or conf["target"]).strip().lower() or DEFAULTS["target"]
     if target not in ("romm", "all") and not given:
         fail(f"cannot use target = {target} in config.ini. It can be romm or all.")
     return target
@@ -77,10 +77,10 @@ def settings(system: System):
     if not conf.read(FOLDERS, encoding="utf-8"):
         fail(f"file not found: {FOLDERS}")
     try:
-        conf.read(ROOT / "config.ini", encoding="utf-8")
+        conf.read_dict(cfg.read(ROOT / "config.ini"))
     except configparser.Error as e:
         fail(f"config.ini has a mistake: {e}")
-    for section in (IN_COLLECTION, IN_ROMM):
+    for section in (IN_COLLECTION, IN_DESTINATION):
         for name in set(conf[section]) - set(conf.defaults()) - set(SYSTEMS):
             fail(f"unknown system in [{section}]: {name}. Known: {', '.join(SYSTEMS)}")
     if not conf.has_section(system.name):
@@ -174,7 +174,7 @@ def valid(name, value, conf):
     value = value.strip()
     if not value or "\n" in value:
         fail(f"{cfg.flag(name)} needs a value. To remove a setting, use config unset.")
-    if name in ("collection", "romm", "removed", "to_delete"):
+    if name in ("collection", "rom_destination", "removed", "to_delete"):
         value = os.path.expanduser(value)
         if not os.path.isabs(value):
             fail(f"{cfg.flag(name)} has to be a full path, starting with /")
@@ -240,7 +240,7 @@ def config(system, a, conf):
         now = settings(system)
         for n, find in (("src", find_src), ("dst", find_dst)):
             if chosen.get(n) and a.action == "set":
-                base = now["collection" if n == "src" else "romm"]
+                base = now["collection" if n == "src" else "rom_destination"]
                 path = inside(base, now[n])
                 if not path.is_dir():
                     print(f"Note: this folder does not exist here: {path}")
@@ -251,6 +251,8 @@ def config_view(system, conf, own, usable, file):
     title = system.title if system else "all systems"
     print(f"Settings for {title}")
     print(f"File: {file}" + ("" if file.is_file() else " (does not exist yet, config set creates it)") + "\n")
+    for old, new in cfg.old_names(file):
+        print(f"Note: {old} in this file is the old name of {new}. It still works.\n")
     rows = []
     for n in usable:
         section, key = cfg.place(n, system.name if system else None)
@@ -271,7 +273,7 @@ def config_view(system, conf, own, usable, file):
         print(f"  {n:<19} {value:<{wide}}  {origin}".rstrip())
     if system:
         print("\nFolders used:")
-        for label, find, key in (("collection", find_src, "src"), ("RomM", find_dst, "dst")):
+        for label, find, key in (("collection", find_src, "src"), ("destination", find_dst, "dst")):
             try:
                 path = find(system, conf.get(key), conf)
                 print(f"  {label:<11} {path}" + ("" if path.is_dir() else "  (does not exist yet)"))
@@ -386,7 +388,7 @@ def parser(system: System, conf, script=None):
                                 "(found by itself if not given)")
         if dst:
             c.add_argument("--dst", metavar="DIR", default=conf.get("dst") or None,
-                           help="RomM folder: a full path, or a path inside the romm folder set in config.ini "
+                           help="where the games go: a full path, or a path inside rom_destination, set in config.ini "
                                 "(found by itself if not given)")
         if out:
             c.add_argument("-o", "--output", metavar="OUT",
@@ -511,7 +513,7 @@ def parser(system: System, conf, script=None):
                 f"options of config set, which saves them for the next time:\n{config_help(system)}\n\n"
                 "paths:\n"
                 "  A relative --src starts at the collection folder in config.ini, a relative --dst\n"
-                "  at the romm folder. An absolute path is used as it is. --src includes all\n"
+                "  in rom_destination. An absolute path is used as it is. --src includes all\n"
                 "  folders below it, so all regions are searched.\n\n"
                 "settings:\n"
                 f"  Folders and other settings are in config.ini, for all systems or in a [{system.name}]\n"
@@ -594,11 +596,11 @@ def system_folder(system: System, conf):
 
 def find_dst(system: System, given, conf):
     if given:
-        return inside(conf["romm"], given).resolve()
-    base = Path(conf["romm"])
+        return inside(conf["rom_destination"], given).resolve()
+    base = Path(conf["rom_destination"])
     if not base.is_dir():
         fail(f"RomM library not found: {base}")
-    names = folder_names(system, conf, IN_ROMM)
+    names = folder_names(system, conf, IN_DESTINATION)
     return (find_folder(base, names, system.maker) or base / names[0]).resolve()
 
 
@@ -785,7 +787,7 @@ def copy(system, a, conf):
     if engine != "romm" and (not a.dst or a.dst == conf.get("dst") or not Path(a.dst).expanduser().is_absolute()):
         fail(f"--target {engine} needs --dst with a full path, so that these games do not end up in RomM")
     src, dst = find_src(system, a.src, conf), find_dst(system, a.dst, conf)
-    if engine != "romm" and Path(conf["romm"]).resolve() in dst.parents:
+    if engine != "romm" and Path(conf["rom_destination"]).resolve() in dst.parents:
         fail(f"{dst} is in the RomM library, and RomM cannot start games made for {engine}")
     apart(src, dst)
     games = read_source(system, src)
@@ -1212,7 +1214,7 @@ def search(system, a, conf):
     hits = {k for rank, names in listed.values() if any(core.matches(text, n) for n in names) for k in map(core.key, names)}
     src = find_src(system, a.src, conf)
     places = [("src", src)]
-    if a.dst or Path(conf["romm"]).is_dir():
+    if a.dst or Path(conf["rom_destination"]).is_dir():
         places.append(("dst", find_dst(system, a.dst, conf)))
     games = {}
     for place, folder in places:

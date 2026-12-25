@@ -468,10 +468,10 @@ cp config.example.ini config.ini
 You can edit the file yourself, or let the `config` command do it:
 
 ```bash
-python3 romtop.py config set --collection /mnt/nas/Collection --romm /srv/romm/roms        # for all systems
-python3 romtop.py --system snes config set --src Nintendo/SNES/Games --prefer europe,usa   # for this system only
-python3 romtop.py --system snes config                                                     # what is used, and why
-python3 romtop.py --system snes config unset --prefer                                      # remove it again
+python3 romtop.py config set --collection /mnt/nas/Collection --rom-destination /srv/romm/roms   # for all systems
+python3 romtop.py --system snes config set --src Nintendo/SNES/Games --prefer europe,usa         # for this system only
+python3 romtop.py --system snes config                                                           # what is used, and why
+python3 romtop.py --system snes config unset --prefer                                            # remove it again
 ```
 
 | Action | What it does |
@@ -482,7 +482,8 @@ python3 romtop.py --system snes config unset --prefer                           
 
 * Without `--system`, it changes the settings that all systems share. With `--system nes,snes` only those two. A value for one system wins.
 * `set` and `unset` change `config.ini` right away, without `--apply`. They create the file if needed, keep your comments, and show the old and the new value.
-* Every setting below has an option with the same name, with `-` instead of `_`, such as `--keep-free`. The [folder names](#folder-names) are `--collection-folders` and `--romm-folders`.
+* Every setting below has an option with the same name, with `-` instead of `_`, such as `--keep-free`. The [folder names](#folder-names) are `--collection-folders` and `--destination-folders`.
+* The settings `romm` and `[romm folders]` from older versions still work. They are now called `rom_destination` and `[destination folders]`, and `set` replaces the old name when you change one.
 * Values that cannot work are refused. A `src` or `dst` folder that does not exist gives a note.
 
 ### Settings for all systems
@@ -493,7 +494,7 @@ Settings under `[DEFAULT]` apply to every system:
 |---|---|
 | `collection` | The collection on the NAS, with a folder per maker and system: `<collection>/<maker>/<system>` |
 | `layout` | Where the games are inside a system folder, see [Layout](#layout) |
-| `romm` | The RomM library, with one folder per platform |
+| `rom_destination` | Where the games go, such as the RomM library, with one folder per system |
 | `target` | What a copy for all systems takes: `romm` or `all`, see [What to copy for](#what-to-copy-for) |
 | `removed` | Where `prune` moves games to. It must be on the same disk as the RomM library, but outside it |
 | `to_delete` | Where `duplicates` moves extra copies to, and `zip` the originals. It must be on the same share as the collection, but outside the games folders |
@@ -523,12 +524,12 @@ Regions you can use in `prefer` are `usa`, `world`, `europe`, `uk`, `united king
 
 ### Folder names
 
-`collection` and `romm` are only the base folders. The names of the system folders inside them are in `folders.ini`, one line per system:
+`collection` and `rom_destination` are only the base folders. The names of the system folders inside them are in `folders.ini`, one line per system:
 
 | Section | What it is for |
 |---|---|
 | `[collection folders]` | The folder of the system in the collection: `<collection>/<maker>/<name>` |
-| `[romm folders]` | The folder of the system in RomM: `<romm>/<name>` |
+| `[destination folders]` | The folder of the system in the destination: `<rom_destination>/<name>` |
 
 To use other names, add the section and the line to your `config.ini`. It replaces the line for that system, all others stay as they are:
 
@@ -536,7 +537,7 @@ To use other names, add the section and the line to your `config.ini`. It replac
 [collection folders]
 snes = Super Nintendo, SuperNintendo, My SNES games
 
-[romm folders]
+[destination folders]
 snes = snes
 ```
 
@@ -574,7 +575,7 @@ Options on the command line win over `config.ini`: `--src`, `--dst`, `--target`,
 
 | Path | Where it points |
 |---|---|
-| Relative, such as `Nintendo/Wii/Games` | `src` starts at the `collection` folder, `dst` at the `romm` folder |
+| Relative, such as `Nintendo/Wii/Games` | `src` starts at the `collection` folder, `dst` at the `rom_destination` folder |
 | Absolute, such as `/mnt/usb/wii` | Exactly there. The folders in `config.ini` are not used |
 
 ```bash

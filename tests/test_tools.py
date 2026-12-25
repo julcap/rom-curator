@@ -595,7 +595,7 @@ class Folders(Base):
 
     def ini(self, text):
         (self.root / "config.ini").write_text(
-            f"[DEFAULT]\ncollection = {self.root / 'Collection'}\nromm = {self.dst}\n" + text)
+            f"[DEFAULT]\ncollection = {self.root / 'Collection'}\nrom_destination = {self.dst}\n" + text)
         with mock.patch.object(cli, "ROOT", self.root):
             return {s: cli.settings(SYSTEMS[s]) for s in ("snes", "gamecube")}
 
@@ -608,7 +608,7 @@ class Folders(Base):
         self.assertEqual(cli.find_src(snes, None, conf["snes"]).name, "super-nintendo")  # before SNES in the list
         self.assertEqual(cli.find_src(gc, None, conf["gamecube"]).name, "Nintendo - GameCube")
         self.assertEqual(cli.find_dst(snes, None, conf["snes"]), self.dst / "snes")
-        conf = self.ini("[collection folders]\nsnes = mygames\n[romm folders]\nsnes = best, sfam\n")
+        conf = self.ini("[collection folders]\nsnes = mygames\n[destination folders]\nsnes = best, sfam\n")
         self.assertEqual(cli.find_src(snes, None, conf["snes"]).name, "My Games")
         self.assertEqual(cli.find_dst(snes, None, conf["snes"]), self.dst / "best")
         (self.dst / "sfam").mkdir()
@@ -706,7 +706,7 @@ class Folders(Base):
         (self.root / "Collection/Nintendo/Other").mkdir(parents=True)
         conf = self.ini("")["snes"]
         self.assertIn("Super Nintendo", run(cli.find_src, SYSTEMS["snes"], None, conf)[1])
-        self.assertIn("unknown system", run(self.ini, "[romm folders]\nsness = x\n")[1])
+        self.assertIn("unknown system", run(self.ini, "[destination folders]\nsness = x\n")[1])
         for wrong, says in (("", "needs one or more"), ("SNES, Nintendo/SNES", "has a path: Nintendo/SNES")):
             conf = self.ini(f"[collection folders]\nsnes = {wrong}\n")["snes"]
             self.assertIn(says, run(cli.find_src, SYSTEMS["snes"], None, conf)[1])
@@ -716,7 +716,7 @@ class Folders(Base):
     def test_every_system_has_folder_names(self):
         for s in SYSTEMS.values():
             conf = cli.settings(s)
-            for section in (cli.IN_COLLECTION, cli.IN_ROMM):
+            for section in (cli.IN_COLLECTION, cli.IN_DESTINATION):
                 self.assertTrue(cli.folder_names(s, conf, section))
 
     def test_relative_and_full_paths(self):
@@ -731,7 +731,7 @@ class Folders(Base):
                 return run(cli.main, "snes", ["copy", "--apply", "--keep-free", "0", *args])
 
         shutil.copytree(ROOT / "lists", self.root / "lists")
-        ini.write_text(f"[DEFAULT]\ncollection = {self.root / 'Collection'}\nromm = {romm}\n")
+        ini.write_text(f"[DEFAULT]\ncollection = {self.root / 'Collection'}\nrom_destination = {romm}\n")
         copy("--src", "Nintendo/SNES Best", "--dst", "mine")
         self.assertEqual(self.names(romm), ["mine/Chrono Trigger (USA).sfc"])
         # the same in a system section of config.ini
@@ -743,7 +743,7 @@ class Folders(Base):
         copy("--src", str(self.src), "--dst", "mixed")
         self.assertEqual(self.names(romm / "mixed"), ["EarthBound (USA).sfc"])
         # full paths do not need the folders in config.ini
-        ini.write_text("[DEFAULT]\ncollection = /does/not/exist\nromm = /does/not/exist\n")
+        ini.write_text("[DEFAULT]\ncollection = /does/not/exist\nrom_destination = /does/not/exist\n")
         copy("--src", str(self.src), "--dst", str(self.dst))
         self.assertEqual(self.names(self.dst), ["EarthBound (USA).sfc"])
         code, out = copy("--src", "Nintendo", "--dst", str(self.dst))
@@ -752,7 +752,7 @@ class Folders(Base):
 
     def test_romm_folder(self):
         conf = cli.settings(SYSTEMS["megadrive"])
-        conf["romm"] = str(self.dst)
+        conf["rom_destination"] = str(self.dst)
         self.assertEqual(cli.find_dst(SYSTEMS["megadrive"], None, conf).name, "genesis")
         (self.dst / "megadrive").mkdir()
         self.assertEqual(cli.find_dst(SYSTEMS["megadrive"], None, conf).name, "megadrive")
@@ -794,7 +794,7 @@ class AllSystems(Base):
         self.romm.mkdir()
         shutil.copytree(ROOT / "lists", self.root / "lists")
         (self.root / "config.ini").write_text(
-            f"[DEFAULT]\ncollection = {self.collection}\nromm = {self.romm}\nkeep_free = 0\n")
+            f"[DEFAULT]\ncollection = {self.collection}\nrom_destination = {self.romm}\nkeep_free = 0\n")
         patch = mock.patch.object(cli, "ROOT", self.root)
         patch.start()
         self.addCleanup(patch.stop)
@@ -986,7 +986,7 @@ class Config(Base):
         games = self.root / "Collection/Nintendo/Old/Games"
         games.mkdir(parents=True)
         self.assertEqual(self.config(None, "set", "--collection", str(self.root / "Collection"),
-                                     "--romm", str(self.dst))[0], 0)
+                                     "--rom-destination", str(self.dst))[0], 0)
         code, out = self.config("snes", "set", "--src", "Nintendo/Old/Games", "--prefer", "europe,usa")
         self.assertEqual(code, 0, out)
         self.assertNotIn("does not exist", out)
@@ -997,7 +997,7 @@ class Config(Base):
         self.assertRegex(out, r"src +Nintendo/Old/Games +config.ini \[snes\]")
         self.assertRegex(out, r"romm .*config.ini \[DEFAULT\]")
         self.assertRegex(out, r"owner .*built in")
-        self.assertRegex(out, r"romm_folders .*folders.ini")
+        self.assertRegex(out, r"destination_folders .*folders.ini")
         self.assertIn(str(games), out)
         self.assertIn("snes has its own: src, prefer", self.config(None, "view")[1])
         self.assertIn("keep their own prefer: snes", self.config(None, "set", "--prefer", "japan")[1])
@@ -1008,15 +1008,15 @@ class Config(Base):
         self.file.write_text("# mine\n[DEFAULT]\n# where\ncollection = /a\nprefer = usa,\n  japan\n\n"
                              "# Example\n# [psp]\n# src = x\n[nes]\nsrc = /b\n")
         self.config(None, "set", "--prefer", "europe", "--keep-free", "10")
-        self.config("snes", "set", "--romm-folders", "best, snes")
+        self.config("snes", "set", "--destination-folders", "best, snes")
         self.assertEqual(self.file.read_text(),
                          "# mine\n[DEFAULT]\n# where\ncollection = /a\nprefer = europe\nkeep_free = 10\n\n"
-                         "# Example\n# [psp]\n# src = x\n[nes]\nsrc = /b\n\n[romm folders]\nsnes = best, snes\n")
-        self.assertEqual(cli.folder_names(SYSTEMS["snes"], cli.settings(SYSTEMS["snes"]), cli.IN_ROMM), ["best", "snes"])
+                         "# Example\n# [psp]\n# src = x\n[nes]\nsrc = /b\n\n[destination folders]\nsnes = best, snes\n")
+        self.assertEqual(cli.folder_names(SYSTEMS["snes"], cli.settings(SYSTEMS["snes"]), cli.IN_DESTINATION), ["best", "snes"])
 
     def test_wrong_values_change_nothing(self):
         for args in (["--owner", "me"], ["--keep-free", "120"], ["--prefer", "usa,moon"], ["--layout", "{region}/x"],
-                     ["--collection", "here"], ["--romm-folders", "a/b"], ["--src", " "], [], ["--nope", "x"]):
+                     ["--collection", "here"], ["--destination-folders", "a/b"], ["--src", " "], [], ["--nope", "x"]):
             self.assertTrue(self.config("snes", "set", *args)[0], args)
         self.assertTrue(self.config(None, "set", "--src", "/x")[0])
         self.assertFalse(self.file.exists())
@@ -1426,10 +1426,10 @@ class WhenItGoesWrong(Base):
         self.says("folder not found", "snes", "copy", *s, "--dst", no / "deeper")
         self.says("must not contain each other", "snes", "copy", *s, "--dst", self.src / "RomM")
         self.says("RomM folder not found", "snes", "prune", *s, "--dst", no)
-        self.ini(f"[DEFAULT]\ncollection = {no}\nromm = {no}\n")
+        self.ini(f"[DEFAULT]\ncollection = {no}\nrom_destination = {no}\n")
         self.says("Is the NAS mounted?", "snes", "missing")
         self.says("RomM library not found", "snes", "undo")
-        self.ini(f"[DEFAULT]\nromm = {self.dst}\n")
+        self.ini(f"[DEFAULT]\nrom_destination = {self.dst}\n")
         self.says("is in the RomM library", "snes", "copy", *s, "--target", "retroarch", "--dst", self.dst / "x")
 
     def test_empty_folders(self):
@@ -1551,7 +1551,7 @@ class WhenItGoesWrong(Base):
         self.assertIn("RomM has no games here", self.tool("snes", "prune", "--not-in-src")[1])
 
     def test_search_without_romm(self):
-        self.ini(f"[DEFAULT]\nromm = {self.root / 'no'}\n")
+        self.ini(f"[DEFAULT]\nrom_destination = {self.root / 'no'}\n")
         out = run(cli.main, "snes", ["search", "--src", str(self.src), "metroid"])[1]
         self.assertIn("only the collection is searched", out)
         self.assertIn(f"in src  {self.GAME}", out)
@@ -1601,6 +1601,42 @@ class WhenItGoesWrong(Base):
             self.assertIn("disk error", run(cli.config_all, [])[1])
         with mock.patch.object(cli, "FOLDERS", self.root / "no.ini"):
             self.assertIn("file not found", config())
+
+    def test_old_names_in_config(self):
+        old = "# mine\n[DEFAULT]\n# where\nromm = /old\nkeep_free = 5\n\n[snes]\nromm = /only/snes\n\n" \
+              "[romm folders]\nsnes = best\nnes = famicom\n"
+        self.ini(old)
+        snes, nes = SYSTEMS["snes"], SYSTEMS["nes"]
+        self.assertEqual([cli.settings(s)["rom_destination"] for s in (nes, snes)], ["/old", "/only/snes"])
+        self.assertEqual(cli.folder_names(snes, cli.settings(snes), cli.IN_DESTINATION), ["best"])
+        out = run(cli.config_all, [])[1]
+        self.assertIn("romm in this file is the old name of rom_destination", out)
+        self.assertIn("[romm folders] in this file is the old name of [destination folders]", out)
+        self.assertRegex(out, r"rom_destination +/old +config.ini .DEFAULT.")
+        self.assertIn("/old -> /new", run(cli.config_all, ["set", "--rom-destination", "/new"])[1])
+        run(cli.main, "snes", ["config", "set", "--destination-folders", "top"])
+        text = (cli.ROOT / "config.ini").read_text()
+        self.assertEqual(text, "# mine\n[DEFAULT]\n# where\nkeep_free = 5\nrom_destination = /new\n\n[snes]\nromm = /only/snes\n\n"
+                               "[romm folders]\nnes = famicom\n\n[destination folders]\nsnes = top\n")
+        self.assertEqual(cli.folder_names(nes, cli.settings(nes), cli.IN_DESTINATION), ["famicom"])
+        run(cli.main, "snes", ["config", "unset", "--rom-destination"])
+        self.assertEqual(cli.settings(snes)["rom_destination"], "/new")
+        self.ini("[DEFAULT]\nromm = /old\nrom_destination = /new\n")
+        self.assertEqual(cli.settings(snes)["rom_destination"], "/new")  # the new name wins
+
+    def test_target_that_is_not_set(self):
+        for text in ("", "target =\n", "target = romm\n"):
+            self.ini("[DEFAULT]\n" + text)
+            self.assertEqual(cli.target_of(cli.settings(SYSTEMS["snes"])), "romm")
+
+    def test_example_config(self):
+        """The example has to work as it is, and has to name every setting that all systems share."""
+        shutil.copy(ROOT / "config.example.ini", cli.ROOT / "config.ini")
+        conf = cli.settings(SYSTEMS["snes"])
+        given = cfg.read(cli.ROOT / "config.ini")["DEFAULT"]
+        self.assertEqual(set(given), {name for name, _, _, shared in cfg.SETTINGS if shared})
+        self.assertEqual(dict(given), {k: conf[k] for k in given})
+        self.assertEqual(cfg.old_names(cli.ROOT / "config.ini"), [])
 
     def test_config_file_is_only_written_if_it_reads_back(self):
         self.assertEqual(cfg.edit("[nes]\na = 1\n", "snes", "a", None), "[nes]\na = 1\n")
