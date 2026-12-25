@@ -1,0 +1,68 @@
+# Nintendo GameCube: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Legend of Zelda, The - The Wind Waker
+Super Smash Bros. Melee
+Metroid Prime
+Super Mario Sunshine
+Mario Kart - Double Dash!!
+Legend of Zelda, The - Twilight Princess
+Paper Mario - The Thousand-Year Door
+Pikmin
+Pikmin 2
+Luigi's Mansion
+F-Zero GX
+Animal Crossing
+Eternal Darkness - Sanity's Requiem
+Metroid Prime 2 - Echoes
+Tales of Symphonia
+Fire Emblem - Path of Radiance
+Mario Power Tennis
+Mario Golf - Toadstool Tour
+Mario Party 4
+Mario Party 5
+Mario Party 6
+Mario Party 7
+Super Mario Strikers
+Wave Race - Blue Storm
+1080 Avalanche
+Kirby Air Ride
+Star Fox Adventures
+Star Fox - Assault
+Donkey Konga
+Donkey Kong - Jungle Beat
+WarioWare, Inc. - Mega Party Game$!
+Wario World
+Pokemon Colosseum
+Pokemon XD - Gale of Darkness
+Pokemon Channel
+Pokemon Box - Ruby & Sapphire
+Legend of Zelda, The - Four Swords Adventures
+Legend of Zelda, The - Collector's Edition
+Legend of Zelda, The - Ocarina of Time & Master Quest
+Baten Kaitos - Eternal Wings and the Lost Ocean
+Baten Kaitos Origins
+Final Fantasy Crystal Chronicles
+Geist
+Battalion Wars
+Chibi-Robo!
+Dance Dance Revolution - Mario Mix
+Mario Superstar Baseball
+Donkey Konga 2
+Lost Kingdoms
+Custom Robo
+Lost Kingdoms II
+Gotcha Force
+Cubivore - Survival of the Fittest
+
+# Puzzle games
+Tetris Worlds
+ZooCube
+Puyo Pop Fever
+Egg Mania - Eggstreme Madness
+Eggo Mania
+Super Bubble Pop
+Bust-A-Move 3000
+Super Bust-A-Move All Stars
+Super Puzzle Bobble All Stars
+Nintendo Puzzle Collection

@@ -1,0 +1,227 @@
+# Arcade: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Ms. Pac-Man
+Galaga
+Donkey Kong
+Space Invaders
+Street Fighter II' - Champion Edition
+Teenage Mutant Ninja Turtles
+Simpsons, The
+Out Run
+Mortal Kombat II
+Final Fight
+Dig Dug
+Centipede
+Asteroids
+Defender
+Robotron
+Joust
+Donkey Kong Junior
+Mortal Kombat
+Street Fighter II - The World Warrior
+Super Street Fighter II Turbo
+X-Men Vs. Street Fighter
+Marvel Vs. Capcom - Clash of Super Heroes
+Street Fighter Alpha 3
+Street Fighter III 3rd Strike - Fight for the Future
+X-Men
+Alien vs. Predator
+Cadillacs and Dinosaurs
+Punisher, The
+Captain Commando
+Dungeons & Dragons - Shadow over Mystara
+Dungeons & Dragons - Tower of Doom
+Strider
+Ghosts'n Goblins
+Ghouls'n Ghosts
+1942
+1943 - The Battle of Midway
+19XX - The War Against Destiny
+Raiden
+Gradius III
+R-Type
+Bubble Bobble
+Double Dragon
+Golden Axe
+Altered Beast
+Shinobi
+Hang-On
+Gauntlet
+Gauntlet II
+Marble Madness
+Tempest
+Missile Command
+Galaxian
+Smash T.V.
+NBA Jam
+NBA Jam TE
+Snow Bros. - Nick & Tom
+Tumble Pop
+DoDonPachi
+DonPachi
+Guwange
+Batsugun
+Truxton - Tatsujin
+Mortal Kombat 3
+Super Street Fighter II - The New Challengers
+Street Fighter Alpha 2
+Street Fighter Alpha - Warriors' Dreams
+X-Men - Children of the Atom
+Marvel Super Heroes
+Marvel Super Heroes Vs. Street Fighter
+Vampire Savior - The Lord of Vampire
+Vampire Hunter 2 - Darkstalkers Revenge
+Night Warriors - Darkstalkers' Revenge
+Darkstalkers - The Night Warriors
+1944 - The Loop Master
+1941 - Counter Attack
+Knights of the Round
+King of Dragons, The
+1943 Kai - Midway Kaisen
+Bubble Bobble 2
+Darius
+Darius II
+Space Invaders DX
+Vendetta
+Sunset Riders
+Parodius DA!
+TwinBee
+Xexex
+Salamander
+Galaga '88
+Rolling Thunder
+Pac-Mania
+Pac-Land
+Xevious
+Marvel Land
+Space Harrier
+After Burner II
+Golden Axe - The Revenge of Death Adder
+Blasteroids
+Millipede
+Jr. Pac-Man
+Sinistar
+Joust 2 - Survival of the Fittest
+Double Dragon II - The Revenge
+Double Dragon 3 - The Rosetta Stone
+R-Type II
+R-Type Leo
+Bad Dudes vs. Dragonninja
+Robocop
+Robocop 2
+Out Zone
+Truxton II - Tatsujin II - Tatsujin Oh
+Dogyuun
+Snow Bros. 2 - With New Elves - Otenki Paradise
+Gunbird
+Gunbird 2
+Strikers 1945
+Strikers 1945 II
+Strikers 1945 III
+Super Hang-On
+Raiden DX
+Raiden Fighters
+Raiden Fighters 2 - Operation Hell Dive
+Raiden Fighters Jet
+Raiden II
+Street Fighter III - New Generation
+Street Fighter - The Movie
+Punch-Out!!
+Gaplus
+Donkey Kong 3
+Street Fighter III 2nd Impact - Giant Attack
+Dig Dug II
+Rolling Thunder 2
+Super Punch-Out!!
+Darius Gaiden - Silver Hawk
+Hyper Street Fighter II - The Anniversary Edition
+Street Fighter
+Space Invaders '95 - Attack Of The Lunar Loonies
+Space Invaders Part II
+Asteroids Deluxe
+Bubble Memories - The Story Of Bubble Bobble 3
+DoDonPachi Dai-Fukkatsu Ver 1.5
+Raiden II New
+Super Pac-Man
+Super Space Invaders '91
+Turbo Out Run
+Vampire Savior 2 - The Lord of Vampire
+DoDonPachi Dai-Fukkatsu Black Label
+DoDonPachi SaiDaiOuJou
+1943 - The Battle of Midway Mark II
+DoDonPachi Dai-Ou-Jou Tamashii
+Ghostmuncher Galaxian
+Hang-On Jr.
+Marble Madness II
+Metal Hawk
+Pac-Man Plus
+Space Invaders II
+Super Bubble Bobble
+Vs. Gradius
+Vs. Super Xevious
+
+# Puzzle games
+Q*bert
+Puzzle Bobble
+Super Puzzle Fighter II Turbo
+Block Out
+Plotting
+Puzznic
+Qix
+Columns
+Klax
+Lode Runner
+Solomon's Key
+Tetris Plus
+Mr. Driller
+Lemmings
+Puyo Puyo
+Puzzle Bobble 2
+Hatris
+Shanghai
+Pipe Dream
+Zoo Keeper
+Mr. Driller 2
+Pop 'N Pop
+Puzzle Bobble 3
+Puzzle Bobble 4
+Tetris atetris
+Boxy Boy
+Puyo Puyo 2
+Off the Wall
+Palamedes
+Puchi Carat
+Cameltry
+Tetris Plus 2
+Break Thru
+Columns II - The Voyage Through Time
+Cosmo Gang the Puzzle
+Oishii Puzzle Ha Irimasenka
+Peggle
+Pitapat Puzzle
+Puzzle! Mushihime-Tama
+Stack Columns
+Tetris the Absolute The Grand Master 2
+Chameleon
+Cleopatra Fortune
+Dharma Doujou
+Final Tetris
+Gyakuten!! Puzzle Bancho
+Janpai Puzzle Choukou
+Kotoba no Puzzle Mojipittan
+Magic Bubble
+Minesweeper
+Puzzle Break
+Puzzle Club
+Puzzle King
+Shanghai II
+Shanghai III
+Soldam
+Tang Tang
+Tetris tetrisse
+Vs. Dr. Mario
+Vs. Tetris
+Welltris
+Wit's
+Puzzle De Bowling

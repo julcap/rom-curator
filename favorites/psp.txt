@@ -1,0 +1,196 @@
+# PlayStation Portable: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+God of War - Chains of Olympus
+God of War - Ghost of Sparta
+Metal Gear Solid - Peace Walker
+Crisis Core - Final Fantasy VII
+Monster Hunter Freedom Unite
+Persona 3 Portable
+Patapon
+Daxter
+WipEout Pulse
+WipEout Pure
+Final Fantasy Tactics - The War of the Lions
+LocoRoco
+Tactics Ogre - Let Us Cling Together
+Kingdom Hearts - Birth by Sleep
+Tekken 6
+Tekken - Dark Resurrection
+Ridge Racer
+Gran Turismo
+Jeanne d'Arc
+Patapon 2
+Patapon 3
+LocoRoco 2
+Valkyria Chronicles II
+Dissidia - Final Fantasy
+Dissidia 012 - Duodecim Final Fantasy
+Final Fantasy IV - The Complete Collection
+Final Fantasy
+Final Fantasy II
+Final Fantasy Type-0
+Star Ocean - Second Evolution
+Star Ocean - First Departure
+Valkyrie Profile - Lenneth
+Persona
+Persona 2 - Innocent Sin
+Disgaea - Afternoon of Darkness
+Disgaea 2 - Dark Hero Days
+Half-Minute Hero
+Wild Arms XF
+God Eater Burst
+Metal Gear Solid - Portable Ops
+Syphon Filter - Dark Mirror
+Syphon Filter - Logan's Shadow
+Killzone - Liberation
+Resistance - Retribution
+MotorStorm - Arctic Edge
+Ratchet & Clank - Size Matters
+Secret Agent Clank
+Jak and Daxter - The Lost Frontier
+MediEvil - Resurrection
+Ape Escape - On the Loose
+Silent Hill - Origins
+Silent Hill - Shattered Memories
+Mega Man - Powered Up
+Mega Man - Maverick Hunter X
+Ultimate Ghosts 'n Goblins
+Ridge Racer 2
+Pursuit Force
+Echochrome
+Gitaroo Man Lives!
+LittleBigPlanet
+Ace Combat X - Skies of Deception
+Monster Hunter Freedom 2
+SOCOM - U.S. Navy SEALs - Fireteam Bravo
+SOCOM - U.S. Navy SEALs - Fireteam Bravo 2
+Untold Legends - Brotherhood of the Blade
+Coded Arms
+Twisted Metal - Head-On
+Invizimals
+SOCOM - U.S. Navy SEALs - Fireteam Bravo 3
+3rd Birthday, The
+PaRappa the Rapper
+Monster Hunter Freedom
+Pursuit Force - Extreme Justice
+Me & My Katamari
+Fat Princess - Fistful of Cake
+Ace Combat - Joint Assault
+Metal Gear Solid - Digital Graphic Novel
+Coded Arms - Contagion
+Lord of Arcana
+Ape Escape Academy
+Invizimals - Shadow Zone
+Untold Legends - The Warrior's Code
+Syphon Filter - Combat Ops
+Final Fantasy III
+LocoRoco - Midnight Carnival
+Disgaea Infinite
+Gurumin - A Monstrous Adventure
+Armored Core - Formula Front Extreme Battle
+Invizimals - The Lost Tribes
+Echoshift
+SOCOM - U.S. Navy SEALs - Tactical Strike
+Phantom Brave - The Hermuda Triangle
+Ape Escape
+Echochrome Micro
+Armored Core 3 Portable
+Armored Core - Last Raven Portable
+Brandish - The Dark Revenant
+Armored Core - Silent Line Portable
+
+# Puzzle games
+Lumines - Puzzle Fusion
+Lumines II
+Puzzle Quest - Challenge of the Warlords
+Crush
+Lemmings
+Exit
+Mercury Meltdown
+Go! Sudoku
+Carol Vorderman's Sudoku
+Archer Maclean's Mercury
+PQ - Practical Intelligence Quotient
+Bust-A-Move - Deluxe
+Pipe Mania
+Scrabble
+Puzzle Challenge - Crosswords and More!
+Frantix
+Diner Dash - Sizzle & Serve
+Downstream Panic!
+Ultimate Block Party
+Cube
+Brain Challenge
+Tetris
+Cake Mania - Baker's Challenge
+Fading Shadows
+7 Wonders of the Ancient World
+Puzzle Guzzle
+Blokus Portable - Steambot Championship
+Puzzle Chronicles
+Piyotama
+Gunpey
+Luxor - The Wrath of Set
+Echoes
+Super Collapse! 3
+Go! Puzzle
+Capcom Puzzle World
+Vempire
+Chameleon
+Puzzle Scape
+Bubble Trubble
+Puyo Pop Fever
+Puzzler Collection
+Alien Havoc
+Qix++
+Zuma
+Luxor - Pharaoh's Challenge
+Bejeweled 2
+Peggle
+Shanghai
+Magic Sudoku
+Zendoku
+Aqua Panic
+Super Fruit Fall
+Bust-A-Move Ghost
+Exit 2
+Hello Kitty - Puzzle Party
+Mawaskes Puzzle
+PlayStation Network Collection - Puzzle Pack
+Professor Sudoku
+Sudoku Coach
+Sudoku
+Kotoba no Puzzle - Mojipittan Daijiten
+Puyo Puyo 7
+Puzzle Bobble Pocket
+Puyo Puyo!! 20th Anniversary
+XI Coliseum
+Airou de Puzzle
+Gunpey-R
+I.Q Mania
+Nikoli no Sudoku +2 Daiisshuu - Sudoku Nurikabe Heyawake
+Nikoli no Sudoku +3 Dainishuu - Sudoku Kakuro Bijutsukan Hitori ni Shitekure
+Nikoli no Sudoku +3 Daisanshuu - Sudoku Slither Link Masyu Yajilin
+Nikoli no Sudoku +3 Daiyonshuu - Sudoku Number Link Shikaku ni Kire Hashi o Kakero
+Numpla & Oekaki Puzzle
+Phi Brain - Kizuna no Puzzle
+Puyo Puyo Fever 2
+Puyo Puyo! Puyopuyo 15th Anniversary
+Puyo Puyo!! Puyopuyo 20th Anniversary
+Puzzle - Bokura no 48 Jikan Sensou
+Simple 2500 Series Portable!! Vol. 10 - The IQ Cube - Moyatto Atama o Puzzle de Sukkiri!
+Simple 2500 Series Portable!! Vol. 11 - The Puzzle Quest - Agaria no Kishi
+Ultra Puzzle Bobble Pocket
+Dragon Dance
+Angry Birds
+Busy Sweets Factory
+Denki Blocks!
+Digi-Tiles
+Fish Tank
+Forest Puzzle
+Go! Sudoku 2
+Sneezies
+Spaceball Revolution
+Telegraph Sudoku & Kakuro
+Treasures of Montezuma, The

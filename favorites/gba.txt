@@ -1,0 +1,132 @@
+# Game Boy Advance: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Metroid Fusion
+Metroid - Zero Mission
+Legend of Zelda, The - The Minish Cap
+Legend of Zelda, The - A Link to the Past & Four Swords
+Castlevania - Aria of Sorrow
+Advance Wars
+Advance Wars 2 - Black Hole Rising
+Fire Emblem
+Fire Emblem - The Sacred Stones
+Pokemon - Emerald Version
+Pokemon - Ruby Version
+Pokemon - Sapphire Version
+Pokemon - FireRed Version
+Pokemon - LeafGreen Version
+Golden Sun
+Golden Sun - The Lost Age
+Mario & Luigi - Superstar Saga
+Mario Kart - Super Circuit
+Super Mario Advance 4 - Super Mario Bros. 3
+Super Mario Advance 3 - Yoshi's Island
+Super Mario Advance 2 - Super Mario World
+Super Mario Advance
+Wario Land 4
+WarioWare, Inc. - Mega Microgame$!
+WarioWare - Twisted!
+Final Fantasy Tactics Advance
+Final Fantasy VI Advance
+Final Fantasy V Advance
+Final Fantasy IV Advance
+Final Fantasy I & II - Dawn of Souls
+Castlevania - Circle of the Moon
+Castlevania - Harmony of Dissonance
+Kirby & The Amazing Mirror
+Kirby - Nightmare in Dream Land
+Mega Man Zero
+Mega Man Zero 2
+Mega Man Zero 3
+Mega Man Zero 4
+Drill Dozer
+Donkey Kong Country
+Donkey Kong Country 2
+Donkey Kong Country 3
+Mario Golf - Advance Tour
+Mario Tennis - Power Tour
+Mario vs. Donkey Kong
+Mario Pinball Land
+F-Zero - Maximum Velocity
+F-Zero - GP Legend
+Pokemon Mystery Dungeon - Red Rescue Team
+Pokemon Pinball - Ruby & Sapphire
+Sword of Mana
+Banjo-Kazooie - Grunty's Revenge
+Mother 3
+Rhythm Tengoku
+Yoshi Topsy-Turvy
+Mario Party Advance
+DK - King of Swing
+Banjo-Pilot
+
+# Puzzle games
+Mr. Driller 2
+ChuChu Rocket!
+Polarium Advance
+It's Mr. Pants
+Tetris Worlds
+Lost Vikings, The
+Super Puzzle Fighter II
+Puyo Pop
+Ultimate Brain Games
+Super Bust-A-Move
+Denki Blocks!
+Ed, Edd n Eddy - Jawbreakers!
+Hot Potato!
+Snood
+Boulder Dash EX
+ZooCube
+M&M's - Blast!
+Turbo Turtle Adventure
+Columns Crown
+Rampage - Puzzle Attack
+Bookworm
+Gem Smashers
+Dr. Sudoku
+Super Collapse! II
+Tiny Toon Adventures - Wacky Stackers
+Egg Mania
+Tweety and the Magic Gems
+Super Bubble Pop
+Tang Tang
+Sheep
+Scrabble
+Snood 2 - On Vacation
+March of the Penguins
+Tringo
+Kurukuru Kururin
+Lode Runner
+Puyo Pop Fever
+Eggo Mania
+Global Star - Sudoku Fever
+Uno - Free Fall
+Mighty Beanz - Pocket Puzzles
+Ultimate Puzzle Games
+I Spy Challenger!
+M&M's - Break' Em
+Zooo - Action Puzzle Game
+Battle Picross
+Kotoba no Puzzle - Mojipittan Advance
+Kururin Paradise
+Animal Yokochou - Doki Doki Shinkyuu Shiken! no Maki
+bit Generations - Coloris
+bit Generations - Dialhex
+Cinnamoroll - Koko ni Iru yo
+Don-chan Puzzle - Hanabi de Doon! Advance
+Guru Logichamp
+Hamepane - Tokyo Mew Mew
+Hatena Satena
+Hitsuji no Kimochi.
+Kidou Gekidan Haro Ichiza - Haro no Puyo Puyo
+Korokoro Puzzle - Happy Panecchu!
+No No No Puzzle Chailien
+Ochaken Kururin - Honwaka Puzzle de Hotto Shiyo
+Pazuninn - Umininn no Puzzle de Nimu
+Shanghai Advance
+Simple 2960 Tomodachi Series Vol. 3 - The Itsudemo Puzzle - Massugu Soroete Straws
+Space Hexcite - Maetel Legend EX
+Super Puzzle Bobble Advance
+Wagamama Fairy Mirumo de Pon! - Taisen Mahoudama
+Wanko de Kururin! Wancle
+Youkaidou

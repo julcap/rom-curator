@@ -1,0 +1,177 @@
+# Nintendo Switch: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Legend of Zelda, The - Breath of the Wild
+Legend of Zelda, The - Tears of the Kingdom
+Super Mario Odyssey
+Mario Kart 8 Deluxe
+Super Smash Bros. Ultimate
+Animal Crossing - New Horizons
+Metroid Dread
+Super Mario Bros. Wonder
+Xenoblade Chronicles 3
+Splatoon 3
+Fire Emblem - Three Houses
+Pikmin 4
+Luigi's Mansion 3
+Xenoblade Chronicles 2
+Xenoblade Chronicles - Definitive Edition
+Xenoblade Chronicles X - Definitive Edition
+Legend of Zelda, The - Link's Awakening
+Legend of Zelda, The - Echoes of Wisdom
+Legend of Zelda, The - Skyward Sword HD
+Metroid Prime Remastered
+Metroid Prime 4 - Beyond
+Kirby and the Forgotten Land
+Pokemon Legends - Arceus
+Pokemon Scarlet
+Pokemon Violet
+Pokemon Sword
+Pokemon Shield
+Pokemon - Let's Go, Pikachu!
+Pokemon - Let's Go, Eevee!
+Pokemon Legends - Z-A
+Bayonetta 3
+Bayonetta 2
+Astral Chain
+Octopath Traveler
+Octopath Traveler II
+Triangle Strategy
+Super Mario RPG
+Paper Mario - The Thousand-Year Door
+Paper Mario - The Origami King
+Donkey Kong Country - Tropical Freeze
+Captain Toad - Treasure Tracker
+New Super Mario Bros. U Deluxe
+Super Mario Maker 2
+Super Mario 3D All-Stars
+Super Mario Party
+Super Mario Party Jamboree
+Mario Party Superstars
+Mario & Luigi - Brothership
+Splatoon 2
+ARMS
+Fire Emblem Engage
+Fire Emblem Warriors - Three Hopes
+Hyrule Warriors - Age of Calamity
+Hyrule Warriors - Definitive Edition
+Ring Fit Adventure
+Kirby Star Allies
+Kirby's Return to Dream Land Deluxe
+Yoshi's Crafted World
+Bravely Default II
+Pokemon Brilliant Diamond
+Pokemon Shining Pearl
+Pokken Tournament DX
+New Pokemon Snap
+Pokemon Mystery Dungeon - Rescue Team DX
+Detective Pikachu Returns
+Fire Emblem Warriors
+Famicom Detective Club - The Missing Heir
+Famicom Detective Club - The Girl Who Stands Behind
+Emio - The Smiling Man - Famicom Detective Club
+Another Code - Recollection
+Princess Peach - Showtime!
+Mario vs. Donkey Kong
+Mario Tennis Aces
+Mario Golf - Super Rush
+Mario Strikers - Battle League
+Mario & Sonic at the Olympic Games Tokyo 2020
+Luigi's Mansion 2 HD
+Donkey Kong Country Returns HD
+Pikmin 3 Deluxe
+Pikmin 1
+Pikmin 2
+WarioWare - Get It Together!
+WarioWare - Move It!
+Snipperclips - Cut It Out, Together!
+1-2-Switch
+Wonderful 101, The - Remastered
+Cadence of Hyrule - Crypt of the NecroDancer Featuring The Legend of Zelda
+F-ZERO 99
+
+# Puzzle games
+Tetris 99
+Tetris Effect - Connected
+Catherine - Full Body
+Puyo Puyo Tetris
+Puyo Puyo Tetris 2
+Little Nightmares II
+Unpacking
+Cocoon
+Baba Is You
+Braid, Anniversary Edition
+Katamari Damacy Reroll
+We Love Katamari Reroll+ Royal Reverie
+Maquette
+Carto
+Gorogoa
+ZooKeeper
+Lorelei and the Laser Eyes
+Storyteller
+Talos Principle, The - Deluxe Edition
+Chants of Sennaar
+Puyo Puyo Champions
+Puzzle Quest - Immortal Edition
+Bridge, The
+Mr. DRILLER DrillLand
+Superliminal
+Viewfinder
+Manifold Garden
+Tetris Forever
+Puzzle Quest - The Legend Returns
+Q.U.B.E. 10th Anniversary
+Q.U.B.E. 2
+Tetris 99 Retail Bundle
+Little to the Left, A
+Semblance
+Puzzle Bobble Everybubble!
+Toki Tori
+ACA NEOGEO Money Puzzle Exchanger
+Death Squared
+ACA NEOGEO PUZZLE BOBBLE 2
+Monster's Expedition, A
+World of Goo 2
+Botany Manor
+ACA NEOGEO PUZZLE BOBBLE
+Monument Valley 3
+Toki Tori 2+ - Nintendo Switch Edition
+Dorfromantik
+Escape Academy - The Complete Edition
+PICROSS S KONAMI ANTIQUES edition
+PICROSS S CAPCOM CLASSICS edition
+PICROSS S SNK CLASSICS ＆ NEOGEO edition
+PICROSS S6
+PICROSS S4
+PICROSS S5
+PICROSS S GENESIS & Master System edition
+Monument Valley 2
+Monument Valley
+Room, The
+PICROSS S3
+Filament
+PICROSS S7
+PICROSS S2
+PICROSS Records of The Shield Hero
+TETRIS THE GRAND MASTER 4 -ABSOLUTE EYE-
+PICROSS S NAMCO LEGENDARY edition
+PICROSS S9
+LAYTON'S MYSTERY JOURNEY - Katrielle and the Millionaires' Conspiracy - Deluxe Edition
+PICROSS S
+LUMINES REMASTERED
+Patrick's Parabox
+PICROSS S Doraemon & F Characters edition
+7 Billion Humans
+PICROSS S8
+Tricky Towers
+Chip's Challenge
+Puzzle Bobble2X/BUST-A-MOVE2 Arcade Edition & Puzzle Bobble3/BUST-A-MOVE3 S-Tribute
+Snakebird Complete
+Pedestrian, The
+PICROSS LORD OF THE NAZARICK
+Little Inferno
+World of Goo
+Human Resource Machine
+Puzzle Bobble / Bust-a-Move
+Magical Drop VI
+Golf Peaks

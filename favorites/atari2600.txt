@@ -1,0 +1,58 @@
+# Atari 2600: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Pitfall! - Pitfall Harry's Jungle Adventure
+David Crane's Pitfall II - Lost Caverns
+River Raid
+Adventure
+Space Invaders
+Asteroids
+Missile Command
+Yars' Revenge
+Combat
+Kaboom!
+H.E.R.O.
+Enduro
+Keystone Kapers
+Solaris
+Centipede
+Millipede
+Breakout
+Super Breakout
+Warlords
+Haunted House
+Atlantis
+Cosmic Ark
+Dragonfire
+Battlezone
+Chopper Command
+MegaMania - A Space Nightmare
+Seaquest
+River Raid II
+Frostbite
+Barnstorming
+Laser Blast
+Stampede
+StarMaster
+Gravitar
+Crystal Castles
+Circus Atari
+Canyon Bomber
+Night Driver
+Star Raiders
+Swordquest - EarthWorld
+Swordquest - FireWorld
+Swordquest - WaterWorld
+Secret Quest
+Atlantis II
+
+# Puzzle games
+Q-bert
+Klax
+Dice Puzzle
+IQ 180
+Rubik's Cube
+Atari Video Cube
+Acid Drop
+I.Q. Memory Teaser
+Pick 'n' Pile

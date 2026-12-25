@@ -1,0 +1,150 @@
+# Game Boy: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Legend of Zelda, The - Link's Awakening
+Super Mario Land 2 - 6 Golden Coins
+Super Mario Land
+Pokemon - Red Version
+Pokemon - Blue Version
+Pokemon - Yellow Version - Special Pikachu Edition
+Metroid II - Return of Samus
+Donkey Kong
+Wario Land - Super Mario Land 3
+Wario Land II
+Kirby's Dream Land
+Kirby's Dream Land 2
+Donkey Kong Land
+Donkey Kong Land 2
+Donkey Kong Land III
+Final Fantasy Adventure
+Final Fantasy Legend, The
+Final Fantasy Legend II
+Final Fantasy Legend III
+Dr. Mario
+Kid Icarus - Of Myths and Monsters
+Kirby's Pinball Land
+Kirby's Block Ball
+Kirby's Star Stacker
+Yoshi
+Yoshi's Cookie
+Mole Mania
+Wario Blast featuring Bomberman!
+Mario's Picross
+Solar Striker
+Balloon Kid
+Killer Instinct
+Nintendo World Cup
+Wave Race
+Mario & Yoshi
+
+# Puzzle games
+Tetris
+Tetris Attack
+Tetris 2
+Tetris Plus
+Alleyway
+Qix
+Lolo
+Boxxle
+Catrap
+Kwirk - He's A-maze-ing!
+Lemmings
+Daedalian Opus
+Brain Bender
+Brain Drain
+Zoop
+Megalit
+Pri Pri - Primitive Princess!
+Q-bert for Game Boy
+Quarth
+Boggle Plus
+Loopz
+Tesserae
+Shanghai
+Bust-A-Move 2 - Arcade Edition
+Boxxle II
+Dexterity
+Gear Works
+Mickey Mouse - Magic Wands!
+Mickey's Ultimate Challenge
+Snoopy's Magic Show
+Tetris Blast
+Klax
+Ishido - The Way of Stones
+Pipe Dream
+Boulder Dash
+Pac-Panic
+Palamedes
+Hatris
+Lucle
+Pac-Attack
+Lemmings 2 - The Tribes
+Bust-A-Move 3 DX
+Spot - The Video Game
+Puzznic
+Atomic Punk
+BreakThru!
+Cyraid
+Lazlos' Leap
+Pyramids of Ra
+Super Scrabble
+Wild Snake
+Wordtris
+WordZap
+Franky, Joe & Dirk - On the Tiles
+Lingo
+Maus, Die
+Reservoir Rat
+Splitz
+Puyo Puyo
+Picross 2
+Blodia
+Puzzle Boy
+Shanghai Pocket
+Star Sweep
+Mickey Mouse V
+Pocket Puyo Puyo Tsuu
+Bakuretsu Senshi Warrior
+Bomber Boy
+Bouken! Puzzle Road
+Burning Paper
+Chalvo 55 - Super Puzzle Action
+Chiki Chiki Tengoku
+Funny Field
+Gem Gem
+Ginga - Card & Puzzle Collection
+Hiden Inyou Kikouhou - Ca Da
+Koi wa Kakehiki
+Koro Dice
+Krusty World
+Kuusou Kagaku Sekai Gulliver Boy - Kuusou Kagaku Puzzle Purittopon!!
+Migrain
+Minesweeper - Soukaitei
+Money Idol Exchanger
+Nangoku Shounen Papuwa-kun - Ganmadan no Yabou
+Nintama Rantarou GB
+Nintama Rantarou GB - Eawase Challenge Puzzle
+Nontan to Issho - Kurukuru Puzzle
+Panel no Ninja Kesamaru
+Peetan
+Puzzle Bobble GB
+Puzzle Boy II
+Puzzle Nintama Rantarou GB
+Ranma 1-2
+Rock'n! Monster!!
+Same Game
+Sanrio Carnival
+Sanrio Carnival 2
+SD Lupin Sansei - Kinko Yaburi Daisakusen
+Shisenshou - Match-Mania
+Snoopy no Hajimete no Otsukai
+Soldam
+Soreyuke!! Kid
+Soukoban
+Soukoban 2
+Super Bombliss
+Super Snakey
+Taiyou no Tenshi Marlowe - Ohanabatake wa Dai-panic
+Totsugeki Valations
+Uchiiwai - Kyoudaijingi no Puzzle Game
+Wedding Peach - Jamapii Panic

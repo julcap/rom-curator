@@ -1,0 +1,47 @@
+# ColecoVision: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Donkey Kong
+Donkey Kong Junior
+Smurf - Rescue in Gargamel's Castle
+Zaxxon
+Lady Bug
+Mouse Trap
+Venture
+Cosmic Avenger
+Carnival
+Turbo
+Pepper II
+Space Panic
+Gorf
+Frenzy
+Jumpman Junior
+Mr. Do!
+Mr. Do!'s Castle
+Subroc
+Buck Rogers - Planet of Zoom
+Spy Hunter
+Looping
+Slither
+Victory
+Space Fury
+Omega Race
+Antarctic Adventure
+Tarzan - From Out of the Jungle
+WarGames
+Rocky - Super Action Boxing
+Super Action Baseball
+Super Action Football
+Destructor
+Cabbage Patch Kids - Adventures in the Park
+Front Line
+Fortune Builder
+Cabbage Patch Kids Picture Show
+Smurf - Paint 'n' Play WORKSHOP
+
+# Puzzle games
+Q-bert
+Boulder Dash
+Illusions
+Linking Logic
+Dr. Seuss - Fix-Up the Mix-Up Puzzler

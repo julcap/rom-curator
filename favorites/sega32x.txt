@@ -1,0 +1,16 @@
+# Sega 32X: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Knuckles' Chaotix
+Virtua Fighter
+Virtua Racing Deluxe
+Star Wars Arcade
+Shadow Squadron - Stellar Assault
+Kolibri
+Tempo
+After Burner Complete
+Space Harrier
+Metal Head
+Zaxxon's Motherbase 2000
+Cosmic Carnage
+Motocross Championship

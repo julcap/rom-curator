@@ -1,0 +1,168 @@
+# Super Nintendo: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Super Mario World
+Legend of Zelda, The - A Link to the Past
+Super Metroid
+Chrono Trigger
+Super Mario Kart
+Donkey Kong Country 2 - Diddy's Kong Quest
+Final Fantasy III
+Super Mario World 2 - Yoshi's Island
+Donkey Kong Country
+Super Mario All-Stars
+Super Mario RPG - Legend of the Seven Stars
+EarthBound
+Secret of Mana
+Star Fox
+F-Zero
+Donkey Kong Country 3 - Dixie Kong's Double Trouble!
+Kirby Super Star
+Super Punch-Out!!
+Final Fantasy II
+Pilotwings
+Killer Instinct
+Illusion of Gaia
+Terranigma
+ActRaiser
+Soul Blazer
+Lufia II - Rise of the Sinistrals
+Lufia & The Fortress of Doom
+Breath of Fire
+Breath of Fire II
+Ogre Battle - The March of the Black Queen
+Secret of Evermore
+Kirby's Dream Land 3
+Kirby's Dream Course
+Harvest Moon
+Seiken Densetsu 3
+Final Fantasy V
+Fire Emblem - Monshou no Nazo
+Live A Live
+Bahamut Lagoon
+Front Mission
+Super Star Wars
+Super Star Wars - The Empire Strikes Back
+Super Star Wars - Return of the Jedi
+Stunt Race FX
+Tetris & Dr. Mario
+Mario Paint
+ActRaiser 2
+Final Fantasy Mystic Quest
+Kirby's Avalanche
+Wario's Woods
+Yoshi's Cookie
+Yoshi's Safari
+Uniracers
+Romancing SaGa 3
+Romancing SaGa 2
+Dragon Quest V - Tenkuu no Hanayome
+Dragon Quest VI - Maboroshi no Daichi
+Dragon Quest III - Soshite Densetsu e...
+Fire Emblem - Thracia 776
+Fire Emblem - Seisen no Keifu
+Rudra no Hihou
+Treasure Hunter G
+Tactics Ogre - Let Us Cling Together
+Star Fox 2
+Battle Clash
+Metal Combat - Falcon's Revenge
+Mario's Super Picross
+Unirally
+
+# Puzzle games
+Tetris Attack
+Lemmings
+Lost Vikings, The
+Bust-A-Move
+Pac-Attack
+Super Puyo Puyo 2
+Troddlers
+Tetris 2
+Lemmings 2 - The Tribes
+Magical Drop II
+Zoop
+Super Puyo Puyo
+Dr. Mario
+Hebereke's Popoitto
+On the Ball
+Shanghai II - Dragon's Eye
+Columns
+Mario no Super Picross
+Puzzle Bobble - Bust-A-Move
+BreakThru!
+Ka-blooey
+Pieces
+WildSnake
+Wordtris
+Hebereke's Popoon
+Hungry Dinosaurs
+Pipe Dream
+Magical Drop
+Picross NP Vol. 1
+Picross NP Vol. 2
+Picross NP Vol. 3
+Picross NP Vol. 4
+Picross NP Vol. 5
+Picross NP Vol. 6
+Picross NP Vol. 7
+Picross NP Vol. 8
+Shanghai - Banri no Choujou
+Super Shanghai - Dragon's Eye
+Super Tetris 2 + Bombliss
+Araiguma Rascal
+Bombuzal
+Cameltry
+ClockWerx
+Cosmo Gang - The Puzzle
+Cu-On-Pa SFC
+Dharma Doujou
+Dolucky no Puzzle Tour '94
+Dossun! Ganseki Battle
+Game no Tetsujin - The Shanghai
+Harapeko Bakka
+Hebereke no Oishii Puzzle wa Irimasenka
+Jammes
+Keeper
+Kunio no Oden
+Little Magic
+Mahou Poi Poi Poitto!
+Mystery Circle
+Nontan to Issho - Kurukuru Puzzle
+Oekaki Logic
+Oekaki Logic 2
+Olivia no Mystery
+Ou-chan no Oekaki Logic
+Pikiinya!
+Power Lode Runner
+Power Soukoban
+Pro Yakyuu Nettou - Puzzle Stadium
+Puzzle Nintama Rantarou - Ninjutsu Gakuen Puzzle Taikai no Dan
+Puzzle'n Desu!
+Ranma 1-2 - Ougi Jaanken
+Same Game
+Sanrio Shanghai
+Shanghai III
+Soreyuke Ebisumaru Karakuri Meiro - Kieta Goemon no Nazo!!
+Supapoon
+Supapoon DX
+Super Bombliss
+Super Gussun Oyoyo
+Super Gussun Oyoyo 2
+Super Loopz
+Super Nazo Puyo - Rulue no Roux
+Super Nazo Puyo Tsuu - Rulue no Tetsuwan Hanjouki
+Super Puyo Puyo Tsuu
+Super Puyo Puyo Tsuu Remix
+Super Snakey
+Super Soukoban
+Super Tetris 2 + Bombliss Gentei Ban
+Super Tetris 3
+Tetris Battle Gaiden
+Toride
+Tsuyoshi Shikkari Shinasai - Taisen Puzzle Dama
+Ugoku E Ver. 2.0 - Aryol
+Undake 30 - Same Game Daisakusen - Mario Version
+VS. Collection
+Naxat Super Pinball - Jaki Crush
+Gamars Puzzle

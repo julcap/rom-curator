@@ -1,0 +1,65 @@
+# Sega Master System: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Alex Kidd in Miracle World
+Sonic The Hedgehog
+Wonder Boy III - The Dragon's Trap
+Phantasy Star
+Castle of Illusion Starring Mickey Mouse
+Sonic The Hedgehog 2
+Sonic Chaos
+Wonder Boy in Monster Land
+Wonder Boy
+Golden Axe Warrior
+Shinobi
+Land of Illusion Starring Mickey Mouse
+Fantasy Zone
+Fantasy Zone II
+Out Run
+Hang-On
+Hang-On & Safari Hunt
+Space Harrier
+After Burner
+Zillion
+Zillion II - The Tri Formation
+Alex Kidd in Shinobi World
+Alex Kidd - The Lost Stars
+Alex Kidd - High-Tech World
+Streets of Rage
+Streets of Rage II
+Golden Axe
+Altered Beast
+Penguin Land
+Shadow Dancer
+Ecco the Dolphin
+Dynamite Headdy
+Sonic Spinball
+Dr. Robotnik's Mean Bean Machine
+Space Harrier 3-D
+Zaxxon 3-D
+E-SWAT
+Wonder Boy in Monster World
+Fantasy Zone - The Maze
+OutRun 3-D
+Alien Storm
+Battle Out Run
+Bonanza Bros.
+Cyber Shinobi, The
+OutRun Europa
+Ecco - The Tides of Time
+Legend of Illusion Starring Mickey Mouse
+Sonic Blast
+Virtua Fighter Animation
+
+# Puzzle games
+Lemmings
+Columns
+Shanghai
+KLAX
+Baku Baku
+Sudoku
+Dr. HELLO
+FA Tetris
+Puzzle Game
+Super Columns & Tetris
+Super Tetris

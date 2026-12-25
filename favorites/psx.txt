@@ -1,0 +1,210 @@
+# PlayStation: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Final Fantasy VII
+Metal Gear Solid
+Resident Evil 2
+Gran Turismo 2
+Tekken 3
+Crash Bandicoot - Warped
+Final Fantasy IX
+Silent Hill
+Spyro - Year of the Dragon
+Chrono Cross
+Final Fantasy VIII
+Final Fantasy Tactics
+Vagrant Story
+Gran Turismo
+Crash Bandicoot 2 - Cortex Strikes Back
+Crash Bandicoot
+Spyro the Dragon
+Spyro 2 - Ripto's Rage!
+Crash Team Racing
+Resident Evil 3 - Nemesis
+WipEout XL
+WipEout 3 - Special Edition
+WipEout
+Oddworld - Abe's Oddysee
+Oddworld - Abe's Exoddus
+PaRappa the Rapper
+Xenogears
+Suikoden II
+Suikoden
+Tekken 2
+Soul Blade
+Twisted Metal 2
+Twisted Metal
+Dino Crisis
+Dino Crisis 2
+Parasite Eve
+Parasite Eve II
+Legend of Dragoon
+Syphon Filter
+Syphon Filter 2
+Ape Escape
+MediEvil
+MediEvil II
+Ridge Racer
+Ridge Racer Type 4
+Ridge Racer Revolution
+Einhaender
+Tenchu - Stealth Assassins
+Tenchu 2 - Birth of the Stealth Assassins
+Destruction Derby
+Destruction Derby 2
+Klonoa - Door to Phantomile
+Alundra
+Wild Arms
+Vib-Ribbon
+Intelligent Qube
+Metal Gear Solid - VR Missions
+Syphon Filter 3
+Crash Bash
+Resident Evil Survivor
+Colony Wars
+Colony Wars - Vengeance
+Colony Wars III - Red Sun
+Warhawk
+Jet Moto
+Jet Moto 2
+Twisted Metal III
+Twisted Metal 4
+Cool Boarders
+Cool Boarders 2
+Cool Boarders 3
+Motor Toon Grand Prix 2
+Tekken
+Bushido Blade
+Bushido Blade 2
+Tobal No. 1
+Tobal 2
+Ehrgeiz - God Bless the Ring
+Jumping Flash!
+Jumping Flash! 2
+Jumping Flash! 3
+Devil Dice
+Kula World
+Um Jammer Lammy
+Front Mission 3
+Final Fantasy Origins
+Final Fantasy Chronicles
+Final Fantasy Anthology
+Threads of Fate
+Brave Fencer Musashi
+SaGa Frontier
+SaGa Frontier 2
+Arc the Lad Collection
+Wild Arms 2
+Alundra 2 - A New Legend Begins
+Persona
+Persona 2 - Eternal Punishment
+Persona 2 - Tsumi
+Legend of Legaia
+Jet Moto 3
+Grind Session
+Cool Boarders 4
+Destruction Derby Raw
+Ghost in the Shell
+Blasto
+Poy Poy
+Cool Boarders 2001
+Team Buddies
+C-12 - Final Resistance
+Twisted Metal - Small Brawl
+Klonoa Beach Volleyball
+Kurushi Final
+Poy Poy 2
+
+# Puzzle games
+Bust-A-Move 4
+Super Puzzle Fighter II Turbo
+Lemmings & Oh No! More Lemmings
+3D Lemmings
+Puzzle Star Sweep
+Bust-A-Move 2 - Arcade Edition
+Bust-A-Move 99
+Tetris Plus
+Next Tetris
+Magical Drop III
+Mr. Driller
+No One Can Stop Mr. Domino
+Q-bert
+Spin Jam
+Scrabble
+Ballistic
+Puzznic
+Lode Runner
+Sheep
+Zoop
+Pipe Dreams 3D
+Magical Tetris Challenge
+Ultimate Brain Games
+Tecmo Stackers
+Shanghai - True Valor
+Pop n' Pop
+Puchi Carat
+Hebereke's Popoitto
+Rox
+Cleopatra Fortune
+Crossroad Crisis
+Swing
+Puyo Puyo Sun - Ketteiban
+Bust A Move
+Pipe Mania 3D
+YoYo's Puzzle Park
+Super Bubble Pop
+Magical Drop
+Doki Doki Shutter Chance - Koi no Puzzle o Kumitatete
+I.Q Final
+Money Idol Exchanger
+Psychic Force - Puzzle Taisen
+Puyo Puyo Tsuu - Ketteiban
+Puzzle Mania
+Puzzle Mania 2
+Shanghai - Banri no Choujou
+Gunpey
+Break Thru!
+ClockWerx
+Game no Tetsujin - The Shanghai
+Glocal Hexcite
+Kyuukyoku no Soukoban
+Logic Puzzle Rainbow Town
+Magical Drop III - Yokubari Tokudaigou!
+Magical Drop Plus 1!
+Next Tetris DLX, The
+NuPa - Numeric Paint Puzzle
+Pikupiku Sentaro - Puzzle de Gohan!
+Pro Yakyuu Nettou Puzzle Stadium
+Puyo Puyo Box
+Puyo Puyoon - Car-kun to Issho
+Puzzle Arena Toushinden
+Shanghai - Great Moments
+Simple 1500 Series - Hello Kitty Vol. 02 - Illust Puzzle
+Simple 1500 Series Vol. 20 - The Puzzle
+Simple 1500 Series Vol. 37 - The Illust Puzzle & Slide Puzzle
+Simple 1500 Series Vol. 48 - The Puzzle 2
+Simple 1500 Series Vol. 93 - The Puzzle Bobble - Puzzle Bobble 4
+Simple Character 2000 Series Vol. 02 - Afro-ken - The Puzzle
+Simple Character 2000 Series Vol. 16 - Gamba no Bouken - The Puzzle Action
+Soukoban - Nanmon Shinan
+Soukoban Basic
+Soukoban Basic 2
+Super Puzzle Fighter II X
+SuperLite 1500 Series - Oekaki Puzzle
+SuperLite 1500 Series - Oekaki Puzzle 2
+SuperLite 1500 Series - Oekaki Puzzle 3
+SuperLite 1500 Series - Oekaki Puzzle 4
+SuperLite 1500 Series - Oekaki Puzzle 5
+SuperLite 1500 Series - Shanghai - Dynasty
+SuperLite 1500 Series - The Tetris
+SuperLite 3in1 Series - Oekaki Puzzle-shuu
+Susume! Taisen Puzzle-dama
+Tamago de Puzzle
+Tetris with Cardcaptor Sakura - Eternal Heart
+Tetris X
+Tokimeki Memorial 2 - Taisen Puzzledama
+Tokimeki Memorial Taisen Puzzledama
+TwinBee Taisen Puzzle-dama
+Waku Puyo Dungeon - Ketteiban
+XI [sai] Jumbo
+Zera-chan Puzzle - Pitatto Pair

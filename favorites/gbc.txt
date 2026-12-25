@@ -1,0 +1,86 @@
+# Game Boy Color: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Legend of Zelda, The - Link's Awakening DX
+Legend of Zelda, The - Oracle of Ages
+Legend of Zelda, The - Oracle of Seasons
+Pokemon - Crystal Version
+Pokemon - Gold Version
+Pokemon - Silver Version
+Super Mario Bros. Deluxe
+Wario Land 3
+Wario Land II
+Mario Golf
+Mario Tennis
+Pokemon Trading Card Game
+Pokemon Pinball
+Pokemon Puzzle Challenge
+Donkey Kong Country
+Kirby - Tilt 'n' Tumble
+Dragon Warrior Monsters
+Dragon Warrior Monsters 2 - Cobi's Journey
+Dragon Warrior Monsters 2 - Tara's Adventure
+Crystalis
+Warlocked
+Conker's Pocket Tales
+Perfect Dark
+Pokemon - Sapphire Version
+
+# Puzzle games
+Tetris DX
+Lemmings & Oh No! More Lemmings
+Toki Tori
+Mr. Driller
+Klax
+Puzzle Master
+Bust-A-Move 4
+Bust-A-Move Millennium
+Magical Tetris Challenge
+Shanghai Pocket
+Q-bert
+Rats!
+Klustar
+LEGO Alpha Team
+Ballistic
+Logical
+Magical Drop
+Rox
+Maya the Bee & Her Friends
+Puzzled
+Hexcite - The Shapes of Victory
+Hello Kitty's Cube Frenzy
+Pop'n Pop
+Puchi Carat
+Qix Adventure
+Dragon Dance
+Wetrix
+Scrabble
+Games Frenzy
+Keep the Balance
+Maus, Die
+Maya the Bee - Garden Adventures
+Puzzle Bobble 4
+Solomon
+Pocket Puyo Puyo-n
+Tetris Adventure - Susume Mickey to Nakama-tachi
+Columns GB - Tezuka Osamu Characters
+Glocal Hexcite
+Goraku Ou Tango!
+Hello Kitty no Beads Factory
+Hello Kitty no Magical Museum
+Karamuchou wa Oosawagi! - Okawari!
+Lemmings VS
+Little Magic
+Nisemon Puzzle da Mon! - Feromon Kyuushutsu Daisakusen!
+Ohasuta Yama-chan & Raymond
+Pocket Puyo Puyo Sun
+Pokemon de Panepon
+Puyo Puyo Gaiden - Puyo Wars
+Puzzle Bobble Millennium
+Soukoban Densetsu - Hikari to Yami no Kuni
+Super Bombliss DX
+Super Gals! Kotobuki Ran 2 - Miracle Getting
+Wetrix GB
+Kaept'n Blaubaer - Die verrueckte Schatzsuche
+Pumuckls Abenteuer im Geisterschloss
+Swing

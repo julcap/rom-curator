@@ -1,0 +1,23 @@
+# Sega CD / Mega CD: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Sonic CD
+Snatcher
+Lunar - The Silver Star
+Lunar - Eternal Blue
+Popful Mail
+Shining Force CD
+Silpheed
+Night Trap
+Android Assault - The Revenge of Bari-Arm
+Robo Aleste
+Keio Flying Squadron
+Eternal Champions - Challenge from the Dark Side
+Vay
+Dark Wizard
+Ecco the Dolphin
+Ecco - The Tides of Time
+Sewer Shark
+After Burner III
+Lords of Thunder
+Ecco the Dolphin CD

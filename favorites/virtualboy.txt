@@ -1,0 +1,18 @@
+# Virtual Boy: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Virtual Boy Wario Land
+Mario Clash
+Teleroboxer
+Red Alarm
+Jack Bros.
+Mario's Tennis
+Galactic Pinball
+Vertical Force
+V-Tetris
+
+# Puzzle games
+Panic Bomber
+3-D Tetris
+Virtual Lab
+Tobidase! Panibon

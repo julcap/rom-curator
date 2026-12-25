@@ -1,0 +1,23 @@
+# Atari 7800: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Galaga
+Donkey Kong
+Donkey Kong Junior
+Food Fight
+Centipede
+Joust
+Robotron - 2084
+Asteroids
+Xevious
+Pole Position II
+Ninja Golf
+Midnight Mutants
+Commando
+Ikari Warriors
+Alien Brigade
+Dark Chambers
+Desert Falcon
+Scrapyard Dog
+Planet Smashers
+Ballblazer

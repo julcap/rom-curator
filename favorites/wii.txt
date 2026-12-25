@@ -1,0 +1,131 @@
+# Nintendo Wii: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Super Mario Galaxy
+Super Mario Galaxy 2
+Legend of Zelda, The - Skyward Sword
+Legend of Zelda, The - Twilight Princess
+Mario Kart Wii
+Super Smash Bros. Brawl
+New Super Mario Bros. Wii
+Donkey Kong Country Returns
+Xenoblade Chronicles
+Metroid Prime Trilogy
+Metroid Prime 3 - Corruption
+Wii Sports
+Wii Sports Resort
+Punch-Out!!
+Kirby's Return to Dream Land
+Kirby's Epic Yarn
+Super Paper Mario
+Zack & Wiki - Quest for Barbaros' Treasure
+Last Story, The
+Pandora's Tower
+No More Heroes
+No More Heroes 2 - Desperate Struggle
+MadWorld
+Fire Emblem - Radiant Dawn
+Little King's Story
+Fragile Dreams - Farewell Ruins of the Moon
+GoldenEye 007
+Monster Hunter Tri
+Wario Land - Shake It!
+WarioWare - Smooth Moves
+Rhythm Heaven Fever
+Mario Party 8
+Mario Party 9
+Mario Strikers Charged
+Mario Super Sluggers
+Super Mario All-Stars
+Pikmin
+Pikmin 2
+Metroid - Other M
+Endless Ocean
+Endless Ocean - Blue World
+ExciteBots - Trick Racing
+Animal Crossing - City Folk
+Wii Party
+Wii Play
+Wii Play - Motion
+Wii Fit
+Wii Fit Plus
+Wii Music
+Big Brain Academy - Wii Degree
+Link's Crossbow Training
+PokePark Wii - Pikachu's Adventure
+Pokemon Battle Revolution
+Battalion Wars 2
+Disaster - Day of Crisis
+Final Fantasy Crystal Chronicles - The Crystal Bearers
+Mario & Sonic at the Olympic Games
+Mario & Sonic at the Olympic Winter Games
+Mario & Sonic at the London 2012 Olympic Games
+Donkey Kong - Barrel Blast
+Donkey Kong - Jungle Beat
+Mario Power Tennis
+Kirby's Dream Collection - Special Edition
+Another Code - R - A Journey into Lost Memories
+Mario Sports Mix
+
+# Puzzle games
+Boom Blox
+Boom Blox - Bash Party
+Mercury Meltdown Revolution
+Marble Saga - Kororinpa
+Kororinpa - Marble Mania
+Bust-A-Move Bash!
+Tetris Party Deluxe
+Ivy the Kiwi
+Puzzle Quest - Challenge of the Warlords
+Angry Birds Star Wars
+Luxor 3
+Squeeballs Party
+Puzzle Kingdoms
+WordJong Party
+Professor Heinz Wolff's Gravity
+Puzzler Collection
+Rubik's World
+Margot's Word Brain
+I Spy Spooky Mansion
+Cake Mania - In the Mix!
+Octomania
+Rooms - The Main Building
+Candace Kane's Candy Factory
+Line Rider 2 - Unbound
+Jewel Master - Cradle of Rome
+Angry Birds Trilogy
+Hamster Heroes
+Mortimer Beckett and the Secrets of Spooky Manor
+Merv Griffin's Crosswords
+Bust-A-Move
+Puzzle Challenge - Crosswords and More!
+Cube, The
+Luxor - Pharaoh's Challenge
+Titanic Mystery
+Crazy Machines
+Balloon Pop
+Jelly Belly - Ballistic Beans
+Super Fruit Fall
+Pop!
+Challenge Me - Brain Puzzles 2
+Gem Smashers
+Roogoo - Twisted Towers
+Countdown - The Game
+Aqua Panic!
+Smiley World - Island Challenge
+Sudoku Ball - Detective
+Shanghai
+Bigfoot - King of Crush
+Geon Cube
+Rock Blast
+Jenga World Tour
+Challenge Me - Word Puzzles
+Margot's Bepuzzled!
+Rubik's Puzzle World
+Puyo Puyo 7
+Puyo Puyo! Puyopuyo 15th Anniversary
+Kotoba no Puzzle - Mojipittan Wii Deluxe
+Puyo Puyo!! Puyopuyo 20th Anniversary
+Puzzle Series Vol. 1 - Sudoku
+Puzzle Series Vol. 2 - Illust Logic + Colorful Logic
+Tetris Party Premium

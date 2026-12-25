@@ -1,0 +1,123 @@
+# Nintendo Entertainment System: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Super Mario Bros. 3
+Super Mario Bros.
+Legend of Zelda, The
+Mega Man 2
+Castlevania
+Metroid
+Super Mario Bros. 2
+Punch-Out!!
+Castlevania III - Dracula's Curse
+Kirby's Adventure
+Final Fantasy
+Mega Man 3
+Zelda II - The Adventure of Link
+Dr. Mario
+Donkey Kong
+Excitebike
+Duck Hunt
+River City Ransom
+Mega Man
+Mega Man 4
+Mega Man 5
+Mega Man 6
+Castlevania II - Simon's Quest
+Dragon Warrior
+Dragon Warrior III
+Dragon Warrior IV
+Crystalis
+StarTropics
+Little Nemo - The Dream Master
+Kid Icarus
+Ice Climber
+Balloon Fight
+Mario Bros.
+Donkey Kong Jr.
+Donkey Kong 3
+Nintendo World Cup
+Yoshi
+Yoshi's Cookie
+Wario's Woods
+Dragon Warrior II
+Final Fantasy III
+Mother
+Zoda's Revenge - StarTropics II
+Gyromite
+Hogan's Alley
+Wild Gunman
+Clu Clu Land
+Urban Champion
+Battle of Olympus, The
+Mr. Gimmick
+Stack-Up
+Donkey Kong Jr. Math
+
+# Puzzle games
+Tetris
+Lode Runner
+Solomon's Key
+Adventures of Lolo
+Puzznic
+Lemmings
+Kickle Cubicle
+Adventures of Lolo 2
+Adventures of Lolo 3
+Tetris 2
+Hatris
+Pipe Dream
+Klax
+Qix
+Boulder Dash
+Q-bert
+Palamedes
+Loopz
+Shanghai
+Super Mario Bros. + Tetris + Nintendo World Cup
+BreakThru
+Fire 'n Ice
+Spot - The Video Game
+Solomon's Key 2
+Pipemania
+Puyo Puyo
+Puzzle
+Pyramid
+Quarth
+Arctic Adventure - Penguin & Seal
+Tetris 2 + Bombliss
+Crayon Shin-chan - Ora to Poi Poi
+Minna no Taabou no Nakayoshi Daisakusen
+Blodia Land - Puzzle Quest
+Chiisana Obake - Acchi Socchi Kocchi
+Eggerland - Meikyuu no Fukkatsu
+Gorby no Pipeline Daisakusen
+Great Deal
+Little Magic
+Meikyuu-jima
+Moai-kun
+Okkotoshi Puzzle - Tonjan!
+Palamedes II - Star Twinkle, Hoshi no Mabataki
+Peepar Time
+Sanrio Carnival
+Sanrio Carnival 2
+Shanghai II
+Wit's
+Soap Panic
+Pipeline Daisakusen
+Olympic I.Q.
+Auto-Upturn
+Bloque Magico, El
+Brush Roller
+BugTris
+Creatom
+Da Fuweng II - Shanghai Daheng
+Dou Zhi Pinpan - Wisdom Boy
+Locksmith
+Magic Block
+Magic Cube
+Magic Jewelry II
+Poke Block
+Pyramid II
+Rockball
+Shanghai Tycoon

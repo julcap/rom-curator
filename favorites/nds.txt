@@ -1,0 +1,408 @@
+# Nintendo DS: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+New Super Mario Bros.
+Mario Kart DS
+Pokemon - HeartGold Version
+Pokemon - SoulSilver Version
+Pokemon - Platinum Version
+Pokemon - Black Version
+Pokemon - White Version
+Pokemon - Black Version 2
+Pokemon - White Version 2
+Pokemon - Diamond Version
+Pokemon - Pearl Version
+Legend of Zelda, The - Phantom Hourglass
+Legend of Zelda, The - Spirit Tracks
+Castlevania - Dawn of Sorrow
+Castlevania - Portrait of Ruin
+Castlevania - Order of Ecclesia
+Advance Wars - Dual Strike
+Advance Wars - Days of Ruin
+Mario & Luigi - Bowser's Inside Story
+Mario & Luigi - Partners in Time
+Super Mario 64 DS
+Chrono Trigger
+World Ends with You, The
+Dragon Quest IX - Sentinels of the Starry Skies
+Dragon Quest V - Hand of the Heavenly Bride
+Dragon Quest IV - Chapters of the Chosen
+Dragon Quest VI - Realms of Revelation
+Phoenix Wright - Ace Attorney
+Phoenix Wright - Ace Attorney - Justice for All
+Phoenix Wright - Ace Attorney - Trials and Tribulations
+Apollo Justice - Ace Attorney
+Ace Attorney Investigations - Miles Edgeworth
+Professor Layton and the Curious Village
+Professor Layton and the Diabolical Box
+Professor Layton and the Unwound Future
+Professor Layton and the Last Specter
+Hotel Dusk - Room 215
+999 - Nine Hours, Nine Persons, Nine Doors
+Elite Beat Agents
+Rhythm Heaven
+Kirby - Canvas Curse
+Kirby Super Star Ultra
+Kirby - Squeak Squad
+Metroid Prime Hunters
+Metroid Prime Pinball
+Final Fantasy III
+Final Fantasy IV
+Final Fantasy Tactics A2 - Grimoire of the Rift
+Final Fantasy XII - Revenant Wings
+Final Fantasy - The 4 Heroes of Light
+Etrian Odyssey
+Etrian Odyssey II - Heroes of Lagaard
+Etrian Odyssey III - The Drowned City
+Fire Emblem - Shadow Dragon
+Animal Crossing - Wild World
+WarioWare - Touched!
+Wario - Master of Disguise
+Yoshi's Island DS
+Yoshi - Touch & Go
+Super Princess Peach
+Mario Party DS
+Mario vs. Donkey Kong 2 - March of the Minis
+Mario Hoops 3 on 3
+Diddy Kong Racing DS
+Star Fox Command
+Mega Man ZX
+Mega Man ZX Advent
+Trauma Center - Under the Knife
+Trauma Center - Under the Knife 2
+Trace Memory
+Henry Hatsworth in the Puzzling Adventure
+Golden Sun - Dark Dawn
+Nintendogs - Lab & Friends
+Brain Age - Train Your Brain in Minutes a Day!
+Pokemon Mystery Dungeon - Explorers of Sky
+Pokemon Conquest
+Pokemon Ranger
+GoldenEye 007
+Big Brain Academy
+Cooking Mama
+Mario & Sonic at the Olympic Games
+Mario & Sonic at the Olympic Winter Games
+Brain Age 2 - More Training in Minutes a Day!
+Mario vs. Donkey Kong - Mini-Land Mayhem!
+Cooking Mama 2 - Dinner with Friends
+Pokemon Ranger - Shadows of Almia
+Kirby Mass Attack
+Pokemon Mystery Dungeon - Blue Rescue Team
+Legendary Starfy, The
+Dragon Quest Monsters - Joker
+Pokemon Ranger - Guardian Signs
+Dragon Quest Monsters - Joker 2
+Final Fantasy Crystal Chronicles - Echoes of Time
+Final Fantasy Crystal Chronicles - Ring of Fates
+Cooking Mama 3 - Shop & Chop
+WarioWare - D.I.Y.
+Pokemon Dash
+Final Fantasy Fables - Chocobo Tales
+Magical Starsign
+Pokemon Trozei!
+Fossil Fighters Champions
+Fossil Fighters
+Dragon Quest Heroes - Rocket Slime
+Donkey Kong - Jungle Climber
+Glory of Heracles
+Nintendogs - Chihuahua & Friends
+Custom Robo Arena
+Nintendogs - Dachshund & Friends
+Nintendogs - Dalmatian & Friends
+Chibi-Robo! - Park Patrol
+DK - Jungle Climber
+Pokemon Mystery Dungeon - Explorers of Darkness
+Pokemon Mystery Dungeon - Explorers of Time
+Pokemon Battle Revolution
+Mega Man Star Force - Dragon
+Mega Man Star Force - Leo
+Mega Man Star Force - Pegasus
+Mega Man Star Force 2 - Zerker x Ninja
+Mega Man Star Force 2 - Zerker x Saurian
+Mega Man Star Force 3 - Black Ace
+Mega Man Star Force 3 - Red Joker
+Freshly-Picked - Tingle's Rosy Rupeeland
+Cooking Mama 3
+Nintendogs - Best Friends
+Cooking Mama World - Combo Pack - Volume 1
+Cooking Mama World - Combo Pack - Volume 2
+Cooking Mama World - Hobbies & Fun
+Cooking Mama World - Outdoor Adventures
+Learn with Pokemon - Typing Adventure
+Pokemon Link!
+WarioWare - Do It Yourself
+
+# Puzzle games
+Meteos
+Tetris DS
+Planet Puzzle League
+Picross DS
+Picross 3D
+Scribblenauts
+Super Scribblenauts
+Puzzle Quest - Challenge of the Warlords
+TouchMaster
+Puzzler Collection
+Crayola Treasure Adventures
+TouchMaster 3
+Bookworm
+New York Times Crosswords, The
+Mah Jong Quest - Expeditions
+Pac-Pix
+TouchMaster 2
+Brain Challenge
+Might & Magic - Clash of Heroes
+Puzzle Quest - Galactrix
+Puzzle Quest 2
+Polarium
+Zoo Keeper
+WordJong
+Diner Dash - Sizzle & Serve
+Space Bust-a-Move
+Rooms - The Main Building
+Tetris Party Deluxe
+Puzzler World
+Hello Kitty - Big City Dreams
+Puyo Pop Fever
+Master of Illusion
+Super Collapse! 3
+Pipe Mania
+CrossworDS
+Ivy the Kiwi
+Feel the Magic - XY-XX
+Mechanic Master
+Bejeweled Twist
+Bust-A-Move DS
+Peggle Dual Shot
+Soul Bubbles
+Mr. Driller - Drill Spirits
+Meteos - Disney Magic
+7 Wonders II
+WireWay
+Cake Mania 2 - Jill's Next Adventure!
+Bejeweled 3
+7 Wonders of the Ancient World
+Puzzle Kingdoms
+Magnetica
+Cake Mania
+Quest Trio, The
+Cradle of Rome
+Jewel Quest - Expeditions
+USA Today - Puzzle Craze
+Jewel Master - Egypt
+Exit DS
+100 All-Time Favorites
+Rub Rabbits!, The
+Rubik's World
+Boing! Docomodake DS
+Sudoku Gridmaster
+Jewels of the Tropical Lost Island
+Ultimate Puzzle Games - Sudoku Edition
+Platinum Sudoku
+Mystery Tales - Time Travel
+Jewel Master - Cradle of Athena
+Line Rider 2 - Unbound
+Jewel Match
+Prism - Light the Way
+Nervous Brickdown
+Wordmaster
+Break 'em All
+Margot's Word Brain
+Neves
+TouchMaster - Connect
+Jewel Quest - Mysteries - Curse of the Emerald Tear
+Zenses - Ocean
+Dropcast
+Zenses - Rainforest
+Imagine - Zookeeper
+Professor Heinz Wolff's Gravity
+Squeeballs Party
+Arkanoid DS
+Hidden Mysteries - Buckingham Palace
+Honeycomb Beat
+Snood 2 - On Vacation
+Luxor - Pharaoh's Challenge
+Nintendo Presents - Crossword Collection
+Harvest Moon - Frantic Farming
+I Spy - Castle
+Fabulous Finds
+Wordfish
+Sudoku Ball Detective
+Brain Boost - Gamma Wave
+Brain Boost - Beta Wave
+Nancy Drew - The Model Mysteries
+Jumble Madness
+Zendoku
+Jenga - World Tour
+Challenge Me - Brain Puzzles 2
+Titanic Mystery
+QuickSpot
+Hidden Mysteries - Salem Secrets - Witch Trials of 1692
+Take a Break's Puzzle Master
+Balloon Pop
+Diner Dash - Flo on the Go
+Countdown - The Game
+Safecracker - The Ultimate Puzzle Adventure
+I Spy - Universe
+Jewel Time Deluxe
+Brain Voyage
+Jewel Master - Cradle of Persia
+Jewels of the Ages
+Rock Blast
+Puchi Puchi Virus
+Steal Princess
+7 Wonders - Treasures of Seven
+Challenge Me - Brain Puzzles
+Yard Sale Hidden Treasures - Sunnyville
+Fishdom
+Monster Bomber
+USA Today - Crossword Challenge
+Candace Kane's Candy Factory
+Puzzler World 2
+Brain Buster - Puzzle Pak
+Gem Quest - 4 Elements
+Konductra
+Zoo Quest - Puzzle Fun!
+Puzzle de Harvest Moon
+Crazy Machines
+May's Mystery - Forbidden Memories
+PictoImage
+Jewel Quest - Mysteries
+March of the Penguins
+Nanda's Island
+Casual Mania
+Crosswords DS
+Logic Machines
+Treasures of Montezuma, The
+Junior Mystery Quest
+Challenge Me - Word Puzzles
+Jewel Master - Cradle of Rome 2
+Roogoo Attack!
+Super Fruit Fall
+Squishy Tank
+Puzzle Chronicles
+Aqua Panic!
+Mechanic Master 2
+Jewel Link Chronicles - Legend of Athena
+Jewel Legends - Tree of Life
+Dreamer Series - Zoo Keeper
+SmileyWorld - Island Challenge
+Double Sequence - The Q-Virus Invasion
+Humans, The - Meet the Ancestors!
+Puzzle City
+OMG 26 - Our Mini Games
+Jewel Quest IV - Heritage
+Trioncube
+Match 3 Madness
+M&M's - Break 'em
+Beastly - Frantic Foto
+Turn It Around
+Lost Treasures of Alexandria, The
+Rollin' Rascals
+Junior Island Adventure
+Jewel Quest Mysteries 2 - Trail of the Midnight Heart
+Mah-Jong 300
+Lode Runner
+Boulder Dash - Rocks!
+Mega Brain Boost
+Sudokuro
+Doodle Hex
+Heroes of Hellas 2 - Olympia
+Jewel Match 2
+Hands On! Tangrams
+Professor's Brain Trainer, The - Logic
+Mystery Tales 2 - The Spirit Mask
+Chameleon - To Dye For!
+Jelly Belly - Ballistic Beans!
+Gunpey DS - Music x Puzzle
+Margot's Bepuzzled!
+Toon-Doku - Sudoku with Pictures!
+Real Crimes - The Unicorn Killer
+Know How 2
+Puzzle Bobble Galaxy
+Shanghai
+Matchstick
+Make 10 - A Journey of Numbers
+Pet Alien
+Jewel Quest - Solitaire
+Puzzler Brain Games
+Jewel Master - Cradle of Rome
+Rubik's Puzzle World
+Sudokumaniacs
+th!nk - Logic Trainer
+Maboshi's Arcade
+Puzzle Expedition
+Puzzle Time
+Safecracker - The Ultimate Puzzle Challenge!
+Sudoku Mania - Enhance Your Critical Thinking Skills!
+Sudokuro - Sudoku & Kakuro Games
+Big Word Puzzle Book
+Essential Sudoku DS
+Jetix Puzzle Buzzle
+Matchstick Puzzle by DS
+Monster Puzzle
+OK! - First for Celebrity News - Puzzle Stars
+Picture Puzzle Collection
+Sokoban DS
+Sudoku Master
+Super Fun Sudoku
+Take a Break's Puzzle Bonanza
+Tetris & Touch
+Best of Tests DS
+Kotoba no Puzzle - Mojipittan DS
+Puyo Puyo 7
+Puyo Puyo! - Puyopuyo 15th Anniversary
+Mawashite Tsunageru Touch Panic
+Chibi Maruko-chan DS - Maru-chan no Machi
+Panel de Pon DS
+Puzzle Series Vol. 2 - Crossword
+Rittai Picross
+Simple DS Series Vol. 23 - The Puzzle Quest - Agaria no Kishi
+Simple DS Series Vol. 7 - The Illust Puzzle & Suuji Puzzle
+Space Puzzle Bobble
+Sansuu Puzzle de Migaku - Gakken Otona no Shikou Sense
+Atama no Kaiten no Training - Rubik's Cube & Chou Yuumei Puzzle-tachi
+Atama o Kitaete Asobu Taisen Yajirushi Puzzle - Puppynu Vector One
+Chokkan Hitofude
+Hamekomi Lucky Puzzle DS
+Hippatte!! Puzzle Bobble
+Hirameki Puzzle - Maxwell no Fushigi na Note
+Illumislight - Hikari no Puzzle
+Kimochi yosa Rensa Puzzle - Trion Cube
+Kurupoto - Atama ni Piritto Supplement Puzzle
+Milon no Hoshizora Shabon - Puzzle Kumikyoku
+Miyamoto Sansuu Kyoushitsu no Kyouzai - Kashikoku Naru Puzzle DS Ban
+Nintama Rantarou - Gakunen Taikousen Puzzle! no Dan
+Oekaki Puzzle Battle! - Yuusha Ou GaoGaiGar Hen
+Oto o Tsunagou! Gunpey-Rebirth
+Pic Pic - Toku to E ni Naru 3-tsu no Puzzle
+Puyo Puyo Fever 2
+Puyo Puyo!! - Puyopuyo 20th Anniversary
+Puzzle Bobble DS
+Puzzle Mate DS - Crossword Mate
+Puzzle Mate DS - Nanpure Mate
+Puzzle Mate DS - Oekaki Mate
+Puzzle Series Vol. 10 - Hitori ni Shitekure
+Puzzle Series Vol. 11 - Nurikabe
+Puzzle Series Vol. 12 - Bijutsukan
+Puzzle Series Vol. 3 - Sudoku
+Puzzle Series Vol. 4 - Kakuro
+Puzzle Series Vol. 5 - Slither Link
+Puzzle Series Vol. 6 - Illust Logic
+Puzzle Series Vol. 7 - Crossword 2
+Puzzle Series Vol. 8 - Nankuro
+Puzzle Series Vol. 9 - Sudoku 2 Deluxe
+Relaxation Puzzle Game - Nemurenai Yoru to Puzzle no Hi ni wa....
+Sansuu Puzzle Game - Equal Card DS
+Simple DS Series Vol. 28 - The Illust Puzzle & Suuji Puzzle 2
+Soroeru Puzzle Douwa Oukoku
+Sudoku DS - Nikoli no 'Sudoku' Ketteiban
+Tetris Party Premium
+Tsunagete! Pipe Mania
+Umiuru to Sudoku Shiyo! - Nikoli Gensen 7 Dai Puzzle 555 Mon
+Unou Kaiten - Match Bou Puzzle DS
+DS Chueogui Donghwa - Touch RO Puzzle
+Meoriga Joajineun Sudoku 10000 Mun
+Sudoku DS
+Dragon Dance

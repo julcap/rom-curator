@@ -1,0 +1,70 @@
+# Sega Dreamcast: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Shenmue
+Jet Grind Radio
+Sonic Adventure 2
+Sonic Adventure
+Skies of Arcadia
+Crazy Taxi
+Power Stone 2
+Power Stone
+Phantasy Star Online
+Shenmue II
+Ikaruga
+Rez
+Space Channel 5
+ChuChu Rocket!
+Samba de Amigo
+Virtua Tennis
+Virtua Tennis 2
+Virtua Fighter 3tb
+House of the Dead 2, The
+Grandia II
+Crazy Taxi 2
+Ecco the Dolphin - Defender of the Future
+Project Justice
+Cosmic Smash
+Seaman
+Daytona USA 2001
+Sega Rally 2 - Sega Rally Championship
+Toy Commander
+Blue Stinger
+D2
+Illbleed
+Headhunter
+Elemental Gimmick Gear
+Sega Bass Fishing
+Virtua Athlete 2000
+Virtua Striker 2
+Sega GT
+Sonic Shuffle
+Sega Marine Fishing
+Phantasy Star Online Ver. 2
+Ooga Booga
+Alien Front Online
+Fighting Vipers 2
+Sega Bass Fishing 2
+Cyber Troopers - Virtual-On - Oratorio Tangram
+Virtua Cop 2
+Sakura Taisen 2 - Kimi, Shinitamou Koto Nakare
+Sakura Taisen
+
+# Puzzle games
+Mr. Driller
+Bust-A-Move 4
+Wetrix+
+Next Tetris, The - On-Line Edition
+Q-bert
+Next Tetris, The
+Sega Tetris
+Wind and Water - Puzzle Battles
+Puzzle Bobble 4
+Orion's Puzzle Collection
+Cleopatra Fortune
+Puyo Puyo Da! Featuring Ellena System
+Puyo Puyoon
+Sakura Taisen - Hanagumi Taisen Columns 2
+Shanghai - Dynasty
+Super Puzzle Fighter II X for Matching Service
+Tetris 4D

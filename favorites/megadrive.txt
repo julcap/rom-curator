@@ -1,0 +1,103 @@
+# Sega Mega Drive / Genesis: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Sonic The Hedgehog 2
+Sonic The Hedgehog
+Streets of Rage 2
+Sonic The Hedgehog 3
+Sonic & Knuckles
+Gunstar Heroes
+Phantasy Star IV
+Shining Force II
+Shining Force
+Golden Axe
+Streets of Rage
+Comix Zone
+Shinobi III - Return of the Ninja Master
+Revenge of Shinobi, The
+Ristar
+Beyond Oasis
+Landstalker
+ToeJam & Earl
+Ecco the Dolphin
+Ecco - The Tides of Time
+Dynamite Headdy
+Vectorman
+Vectorman 2
+Alien Soldier
+Phantasy Star II
+Phantasy Star III - Generations of Doom
+Thunder Force IV
+Thunder Force III
+Castle of Illusion Starring Mickey Mouse
+World of Illusion Starring Mickey Mouse and Donald Duck
+Golden Axe II
+Golden Axe III
+Streets of Rage 3
+Altered Beast
+Shadow Dancer - The Secret of Shinobi
+Sonic Spinball
+Dr. Robotnik's Mean Bean Machine
+Sonic 3D Blast
+Wonder Boy in Monster World
+Monster World IV
+Light Crusader
+Pulseman
+Eternal Champions
+Outrun
+OutRunners
+Super Hang-On
+Virtua Racing
+Kid Chameleon
+Chakan
+Bonanza Bros.
+Alien Storm
+Virtua Fighter 2
+Sword of Vermilion
+Shining in the Darkness
+Crusader of Centy
+Wonder Boy III - Monster Lair
+Alex Kidd in the Enchanted Castle
+ToeJam & Earl in Panic on Funkotron
+Super Fantasy Zone
+Space Harrier II
+After Burner II
+Ranger-X
+Fantasy Zone
+OutRun 2019
+Ecco Jr.
+Sonic Compilation
+Thunder Force II
+Turbo OutRun
+
+# Puzzle games
+Lemmings
+Columns
+Lost Vikings, The
+Lemmings 2 - The Tribes
+Humans, The
+Pac-Attack
+Tetris
+Columns III
+Puyo Puyo
+Puyo Puyo Tsuu
+Klax
+Blockout
+Cascade
+Zoop
+Zoom!
+Man Overboard!
+Ishido - The Way of Stones
+VS Puyo Puyo Sun
+Shanghai II - Dragon's Eye
+Shove It! ...The Warehouse Game
+Smart Mouse
+Dragon's Eye Plus - Shanghai III
+Futari de Puyo Puyo Sun
+MegaPanel
+Shijou Saidai no Soukoban
+Sonic Eraser
+Dongguri Techi Jakjeon
+Huanle Taoqi Shu - Smart Mouse
+Magic Bubble
+Zhua Gui Dashi - Ghost Hunter

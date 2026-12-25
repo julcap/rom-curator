@@ -1,0 +1,44 @@
+# Neo Geo Pocket Color: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+SNK vs. Capcom - The Match of the Millennium
+Metal Slug - 1st Mission
+Metal Slug - 2nd Mission
+Sonic the Hedgehog - Pocket Adventure
+SNK vs. Capcom - Card Fighters Clash - SNK Version
+SNK vs. Capcom - Card Fighters Clash - Capcom Version
+King of Fighters R-2 - Pocket Fighting Series
+SNK Gals' Fighters
+Last Blade, The - Beyond the Destiny
+Samurai Shodown! 2 - Pocket Fighting Series
+Fatal Fury - First Contact - Pocket Fighting Series
+Biomotor Unitron
+Faselei!
+Dark Arms - Beast Buster 1999
+Neo Turf Masters - Pocket Sports Series
+Baseball Stars Color - Pocket Sports Series
+Dive Alert - Matt's Version
+Dive Alert - Becky's Version
+Crush Roller
+Fantastic Night Dreams - Cotton
+Evolution - Eternal Dungeons
+Ganbare Neo Poke-kun
+Big Bang Pro Wrestling
+Pocket Tennis Color - Pocket Sports Series
+SNK vs. Capcom - Card Fighters 2 - Expand Edition
+Dive Alert - Burn Hen
+
+# Puzzle games
+Puzzle Bobble Mini
+Magical Drop Pocket
+Puyo Pop
+Delta Warp
+Pocket Reversi
+Picture Puzzle
+Puzzle Link
+Puzzle Link 2
+Renketsu Puzzle Tsunagete Pon! Color
+Tsunagete Pon! 2
+Shanghai Mini
+Bust-A-Move Pocket
+Oekaki Puzzle

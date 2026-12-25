@@ -1,0 +1,258 @@
+# DOS: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+DOOM
+DOOM II - Hell on Earth
+Monkey Island 2 - LeChuck's Revenge
+Secret of Monkey Island, The
+Civilization
+X-COM - UFO Defense
+Day of the Tentacle
+Indiana Jones and the Fate of Atlantis
+Prince of Persia
+Duke Nukem 3D
+Warcraft II - Tides of Darkness
+Warcraft - Orcs & Humans
+Command & Conquer
+Command & Conquer - Red Alert
+Dune II - The Building of a Dynasty
+SimCity 2000
+SimCity
+Wolfenstein 3D
+Quake
+Master of Orion
+Master of Orion II - Battle at Antares
+Master of Magic
+Ultima VII - The Black Gate
+Ultima Underworld - The Stygian Abyss
+System Shock
+Star Wars - TIE Fighter
+Star Wars - X-Wing
+Star Wars - Dark Forces
+Wing Commander
+Wing Commander II - Vengeance of the Kilrathi
+Wing Commander III - Heart of the Tiger
+Alone in the Dark
+Another World
+Flashback
+Commander Keen 4 - Secret of the Oracle
+Jazz Jackrabbit
+Theme Park
+Theme Hospital
+Dungeon Keeper
+Syndicate
+Populous
+Sam & Max Hit the Road
+Full Throttle
+Dig, The
+Beneath a Steel Sky
+Gabriel Knight - Sins of the Fathers
+Space Quest IV - Roger Wilco and the Time Rippers
+King's Quest VI - Heir Today, Gone Tomorrow
+Quest for Glory - So You Want to Be a Hero
+Leisure Suit Larry in the Land of the Lounge Lizards
+Broken Sword - The Shadow of the Templars
+Simon the Sorcerer
+Legend of Kyrandia, The
+Loom
+Maniac Mansion
+Zak McKracken and the Alien Mindbenders
+Eye of the Beholder
+Lands of Lore - The Throne of Chaos
+Betrayal at Krondor
+Wasteland
+Elder Scrolls, The - Arena
+Elder Scrolls II, The - Daggerfall
+Might and Magic - World of Xeen
+Heroes of Might and Magic II - The Succession Wars
+Dungeon Master
+Heretic
+Hexen - Beyond Heretic
+Blood
+Shadow Warrior
+Rise of the Triad - Dark War
+Descent
+Descent II
+Raptor - Call of the Shadows
+Tyrian
+Stunts
+Railroad Tycoon
+Pirates!
+Pirates! Gold
+Colonization
+Frontier - Elite II
+Wing Commander - Privateer
+Star Control II
+One Must Fall 2097
+Prince of Persia 2 - The Shadow & The Flame
+Magic Carpet
+Little Big Adventure
+Populous II - Trials of the Olympian Gods
+Heroes of Might and Magic
+Elite
+Duke Nukem
+Duke Nukem II
+Commander Keen 1 - Marooned on Mars
+Commander Keen 5 - The Armageddon Machine
+Commander Keen 6 - Aliens Ate My Babysitter!
+Commander Keen - Keen Dreams
+Cosmo's Cosmic Adventure
+Bio Menace
+Crystal Caves
+Secret Agent
+Hocus Pocus
+Monster Bash
+Jill of the Jungle
+Xargon
+Epic Pinball
+Jazz Jackrabbit - Holiday Hare
+Spear of Destiny
+Ultimate DOOM, The
+Final DOOM
+Terminal Velocity
+Ultima VII Part Two - Serpent Isle
+Ultima VI - The False Prophet
+Ultima V - Warriors of Destiny
+Ultima IV - Quest of the Avatar
+Ultima VIII - Pagan
+Ultima Underworld II - Labyrinth of Worlds
+Worlds of Ultima - The Savage Empire
+Eye of the Beholder II - The Legend of Darkmoon
+Eye of the Beholder III - Assault on Myth Drannor
+Gateway to the Savage Frontier
+Might and Magic II - Gates to Another World
+Might and Magic III - Isles of Terra
+Wizardry VI - Bane of the Cosmic Forge
+Wizardry VII - Crusaders of the Dark Savant
+Bard's Tale, The
+Bard's Tale II, The - The Destiny Knight
+Bard's Tale III, The - Thief of Fate
+Realms of Arkania - Blade of Destiny
+Realms of Arkania - Star Trail
+Star Control
+Space Quest - The Sarien Encounter
+Space Quest II - Vohaul's Revenge
+Space Quest III - The Pirates of Pestulon
+Space Quest V - The Next Mutation
+Space Quest 6 - Roger Wilco in the Spinal Frontier
+King's Quest
+King's Quest II - Romancing the Throne
+King's Quest III - To Heir Is Human
+King's Quest IV - The Perils of Rosella
+King's Quest V - Absence Makes the Heart Go Yonder!
+King's Quest VII - The Princeless Bride
+Quest for Glory II - Trial by Fire
+Quest for Glory III - Wages of War
+Quest for Glory IV - Shadows of Darkness
+Leisure Suit Larry Goes Looking for Love (in Several Wrong Places)
+Leisure Suit Larry III - Passionate Patti in Pursuit of the Pulsating Pectorals
+Leisure Suit Larry 5 - Passionate Patti Does a Little Undercover Work
+Leisure Suit Larry 6 - Shape Up or Slip Out!
+Leisure Suit Larry - Love for Sail!
+Police Quest - In Pursuit of the Death Angel
+Police Quest II - The Vengeance
+Police Quest III - The Kindred
+Police Quest - Open Season
+Conquests of the Longbow - The Legend of Robin Hood
+Conquests of Camelot - The Search for the Grail
+Freddy Pharkas - Frontier Pharmacist
+Beast Within, The - A Gabriel Knight Mystery
+Indiana Jones and the Last Crusade - The Graphic Adventure
+Legend of Kyrandia, The - Hand of Fate
+Legend of Kyrandia, The - Malcolm's Revenge
+Simon the Sorcerer II - The Lion, the Wizard and the Wardrobe
+Discworld
+Discworld II - Missing Presumed...!?
+Lure of the Temptress
+Goblins
+Gobliins 2 - The Prince Buffoon
+Goblins Quest 3
+Return to Zork
+Zork Nemesis - The Forbidden Lands
+Zork I - The Great Underground Empire
+Tex Murphy - Under a Killing Moon
+Pandora Directive, The
+Dune
+Alone in the Dark 2
+Alone in the Dark 3
+Ecstatica
+Little Big Adventure 2
+Test Drive
+Duel, The - Test Drive II
+Lotus - The Ultimate Challenge
+Wing Commander - Armada
+Wing Commander IV - The Price of Freedom
+Wing Commander Academy
+Magic Carpet 2 - The Netherworlds
+Syndicate Wars
+X-COM - Terror from the Deep
+X-COM - Apocalypse
+SimAnt - The Electronic Ant Colony
+
+# Puzzle games
+Lemmings
+Incredible Machine, The
+Lost Vikings, The
+Lemmings 2 - The Tribes
+Oh No! More Lemmings
+Supaplex
+Blockout
+Tetris
+Boulder Dash
+Incredible Machine 2, The
+Humans, The
+Columns
+Klax
+Swapper
+Zoop
+Puzznic
+Pipe Mania
+Bust-A-Move 2 - Arcade Edition
+Pipe Dream
+Solomon's Key
+Krusty's Fun House
+Krusty's Super Fun House
+Troddlers
+3D Lemmings
+Bust-A-Move
+Brix
+Rockford - The Arcade Game
+Soko-Ban
+Super Tetris
+Faces ...tris III
+Shanghai II - Dragon's Eye
+Swap
+Welltris
+Wordtris
+Cascade
+Chip's Challenge
+All New World of Lemmings
+Heartlight
+Holiday Lemmings
+Holiday Lemmings 1994
+No Exit
+Tetris Classic
+Boulder Dash Construction Kit
+Heartlight PC
+Humans 2 - The Jurassic Levels
+Humans, The - Insult to Injury
+3D Lemmings Winterland
+Boulder Dash 12h
+Boulder Dash 2000
+Boulder Dash II - Rockford's Revenge
+Brix 1 and Brix 2 Deluxe
+Brix 2 Deluxe
+Brix 3 - Superlogic
+Brix 4 - Genius
+Brix II
+Columns PC
+Columns VGA
+Epic Puzzle Pack
+Even More Incredible Machine, The
+Humans 3 - Evolution - Lost in Time
+KLAX-2
+Lemmings Chronicles, The
+Logical Deduction
+Sid & Al's Incredible Toons
+Sokoban - der Lagerarbeiter
+Sokoban 1994

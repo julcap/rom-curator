@@ -1,0 +1,192 @@
+# PlayStation 2: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Shadow of the Colossus
+Metal Gear Solid 3 - Snake Eater
+God of War II
+God of War
+Final Fantasy X
+Metal Gear Solid 2 - Sons of Liberty
+Ico
+Kingdom Hearts II
+Kingdom Hearts
+Devil May Cry 3 - Dante's Awakening
+Silent Hill 2
+Gran Turismo 4
+Gran Turismo 3 - A-Spec
+Persona 4
+Persona 3 FES
+Final Fantasy XII
+Ratchet & Clank - Up Your Arsenal
+Ratchet & Clank - Going Commando
+Ratchet & Clank
+Jak and Daxter - The Precursor Legacy
+Jak II
+Jak 3
+Sly Cooper and the Thievius Raccoonus
+Sly 2 - Band of Thieves
+Sly 3 - Honor Among Thieves
+Devil May Cry
+Tekken 5
+Tekken Tag Tournament
+Tekken 4
+Dragon Quest VIII - Journey of the Cursed King
+Katamari Damacy
+We Love Katamari
+Silent Hill 3
+Fatal Frame II - Crimson Butterfly
+Fatal Frame
+Onimusha - Warlords
+Onimusha 2 - Samurai's Destiny
+Final Fantasy X-2
+Disgaea - Hour of Darkness
+Disgaea 2 - Cursed Memories
+Rogue Galaxy
+Dark Cloud 2
+Dark Cloud
+Suikoden III
+Suikoden V
+Xenosaga Episode I - Der Wille zur Macht
+Star Ocean - Till the End of Time
+Zone of the Enders - The 2nd Runner
+Ace Combat 04 - Shattered Skies
+Ace Combat 5 - The Unsung War
+Ace Combat Zero - The Belkan War
+SOCOM - U.S. Navy SEALs
+Twisted Metal - Black
+Amplitude
+Frequency
+Wipeout Fusion
+Ape Escape 2
+Ape Escape 3
+God Hand
+SOCOM II - U.S. Navy SEALs
+Getaway, The
+SOCOM 3 - U.S. Navy SEALs
+SOCOM - U.S. Navy SEALs - Combined Assault
+Devil May Cry 2
+Getaway, The - Black Monday
+Silent Hill - Shattered Memories
+Killzone
+Metal Gear Solid 3 - Subsistence
+Dirge of Cerberus - Final Fantasy VII
+Metal Gear Solid 2 - Substance
+Kingdom Hearts - Re-Chain of Memories
+Armored Core 2
+Mark of Kri, The
+Silent Hill 4 - The Room
+Ratchet - Deadlocked
+War of the Monsters
+Jak and Daxter - The Lost Frontier
+Syphon Filter - The Omega Strain
+MotorStorm - Arctic Edge
+Bouncer, The
+Secret Agent Clank
+Armored Core 3
+Zone of the Enders
+Syphon Filter - Dark Mirror
+Primal
+Downhill Domination
+Onimusha - Dawn of Dreams
+Ratchet & Clank - Size Matters
+Armored Core 2 - Another Age
+Jak X - Combat Racing
+Suikoden IV
+Wild Arms 3
+Phantom Brave
+Drakan - The Ancients' Gates
+Valkyrie Profile 2 - Silmeria
+Monster Hunter
+Fantavision
+Shadow Hearts - From the New World
+Wild Arms 5
+Arc the Lad - Twilight of the Spirits
+Armored Core - Nexus
+Ghosthunter
+Gran Turismo 4 - Prologue
+Shadow Hearts - Covenant
+Siren
+Kinetica
+Xenosaga Episode III - Also sprach Zarathustra
+Silent Hill Origins
+Gitaroo Man
+PaRappa the Rapper 2
+Shadow Hearts
+Wild Arms 4
+Makai Kingdom - Chronicles of the Sacred Tome
+Wipeout Pulse
+Armored Core - Last Raven
+Okage - Shadow King
+Dropship - United Peace Force
+Suikoden Tactics
+Rise of the Kasai
+Wild Arms - Alter Code - F
+Drakengard
+Genji - Dawn of the Samurai
+Onimusha - Blade Warriors
+SkyGunner
+Drakengard 2
+Armored Core - Nine Breaker
+Fatal Frame III - The Tormented
+Ape Escape - Pumped & Primed
+Arc the Lad - End of Darkness
+Silent Line - Armored Core
+Twisted Metal - Head-On - Extra Twisted Edition
+Ephemeral Fantasia
+Syphon Filter - Logan's Shadow
+Tekken's Nina Williams in - Death by Degrees
+
+# Puzzle games
+Tetris Worlds
+Puzzle Quest - Challenge of the Warlords
+Carol Vorderman's Sudoku
+Super Bust-A-Move
+Pipe Mania
+Bombastic
+Mojo!
+Aqua Aqua
+Puzzle Challenge - Crosswords and More!
+Lemmings
+Cake Mania - Baker's Challenge
+Super Bust-A-Move 2
+Lumines Plus
+Mercury Meltdown Remix
+Egg Mania - Eggstreme Madness
+7 Wonders of the Ancient World
+Puyo Pop Fever
+ZooCube
+PopCap Hits! Vol. 1
+Luxor - Pharaoh's Challenge
+Eggo Mania
+Bust-A-Bloc
+Margot's Word Brain
+Hamster Heroes
+Jelly Belly - Ballistic Beans
+Super Fruit Fall
+Jetix Puzzle Buzzle
+Puzzle Maniacs
+Puzzle Party
+Zoo Puzzle
+Puyo Puyo!
+I.Q Remix+ - Intelligent Qube
+Super Puzzle Bobble 2
+Shanghai - The Four Elements
+Super Puzzle Bobble
+SuperLite 2000 Vol. 13 - Tetris - Kiwame Michi
+XI [sai] - XI-Go
+Keshikyun Puzzle - Atori Mahiro vs. Saitou Hajime vs. Noel vs. Hakkai
+Kotoba no Puzzle - Mojipittan
+Pop'n Taisen Puzzle-dama Online
+Puyo Puyo Fever 2
+Sega Ages 2500 Series Vol. 12 - Puyo Puyo Tsuu - Perfect Set
+Sega Ages 2500 Series Vol. 28 - Tetris Collection
+Sega Ages 2500 Series Vol. 7 - Columns
+Shanghai - Sangoku-pai Tougi
+Simple 2000 Series - Hello Kitty Vol. 1 - Starlight Puzzle - Isogashi Cube Dossun Fuwawa
+Simple 2000 Series Vol. 23 - The Puzzle Collection 2,000-mon
+Simple 2000 Series Vol. 62 - The Super Puzzle Bobble DX
+Super Shanghai 2005
+SuperLite 2000 Vol. 12 - Sudoku
+SuperLite 2000 Vol. 7 - Oekaki Puzzle
+Toukon Inoki-michi - Puzzle de Daaa!
+Super Puzzle Bobble Collection

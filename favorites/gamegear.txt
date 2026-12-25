@@ -1,0 +1,66 @@
+# Sega Game Gear: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Sonic The Hedgehog - Triple Trouble
+Sonic The Hedgehog
+Sonic The Hedgehog 2
+Shinobi II - The Silent Fury
+Shining Force - The Sword of Hajya
+Shinobi
+Sonic Chaos
+Castle of Illusion Starring Mickey Mouse
+Land of Illusion Starring Mickey Mouse
+Legend of Illusion Starring Mickey Mouse
+Tails Adventures
+Dragon's Trap, The - Wonder Boy
+Streets of Rage II
+Streets of Rage
+Gunstar Heroes
+Ristar
+Dynamite Headdy
+Shining Force Gaiden - Final Conflict
+Phantasy Star Gaiden
+Phantasy Star Adventure
+Dr. Robotnik's Mean Bean Machine
+Tails' Skypatrol
+Sonic Drift 2
+Sonic Drift
+Sonic Labyrinth
+Sonic Blast
+Sonic Spinball
+OutRun
+Space Harrier
+Fantasy Zone
+Ax Battler - A Legend of Golden Axe
+Wonder Boy
+Virtua Fighter Animation
+Ecco the Dolphin
+Ecco - The Tides of Time
+Chakan - The Forever Man
+Panzer Dragoon Mini
+OutRun Europa
+
+# Puzzle games
+Columns
+Baku Baku Animal
+Puyo Puyo
+Puyo Puyo 2
+Super Columns
+Lemmings
+Pac-Attack
+Bust-A-Move
+Magical Puzzle Popils
+KLAX
+Slider
+Zoop
+Gear Works
+Tesserae
+Puzzle Bobble
+Skweek
+Nazo Puyo
+Shanghai II
+Kinetic Connection
+Nazo Puyo - Arle no Roux
+Nazo Puyo 2
+Pop Breaker
+Soukoban

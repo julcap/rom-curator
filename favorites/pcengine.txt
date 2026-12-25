@@ -1,0 +1,55 @@
+# PC Engine / TurboGrafx 16: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Bonk's Adventure
+Bonk's Revenge
+Bonk III - Bonk's Big Adventure
+R-Type
+Blazing Lazers
+Legendary Axe, The
+Legendary Axe II, The
+Ninja Spirit
+Splatterhouse
+Bomberman
+Bomberman '93
+Bomberman '94
+Soldier Blade
+Super Star Soldier
+Galaga '90
+Dungeon Explorer
+Neutopia
+Neutopia II
+Military Madness
+Devil's Crush
+Alien Crush
+Air Zonk
+Parasol Stars - The Story of Bubble Bobble III
+New Adventure Island
+Coryoon
+Cadash
+Keith Courage in Alpha Zones
+Magical Chase
+Victory Run
+Momotarou Katsugeki
+R-Type II
+Super Momotarou Dentetsu
+Momotarou Densetsu Gaiden - Dai-1-shuu
+Momotarou Densetsu II
+Momotarou Densetsu Turbo
+Super Momotarou Dentetsu II
+
+# Puzzle games
+Chew-Man-Fu
+Columns
+Klax
+Boxyboy
+Drop.Off
+Puzzle Boy
+Spin Pair
+Circus Lido
+Battle Lode Runner
+Timeball
+Blodia
+Hatris
+Puzznic
+Shanghai

@@ -1,0 +1,54 @@
+# Nintendo Wii U: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Legend of Zelda, The - Breath of the Wild
+Super Mario 3D World
+Mario Kart 8
+Super Smash Bros. for Wii U
+Splatoon
+Legend of Zelda, The - The Wind Waker HD
+Legend of Zelda, The - Twilight Princess HD
+Super Mario Maker
+Xenoblade Chronicles X
+Bayonetta 2
+Pikmin 3
+Donkey Kong Country - Tropical Freeze
+New Super Mario Bros. U
+New Super Luigi U
+Captain Toad - Treasure Tracker
+Wonderful 101, The
+Yoshi's Woolly World
+Hyrule Warriors
+Tokyo Mirage Sessions FE
+Pokken Tournament
+Nintendo Land
+Paper Mario - Color Splash
+Star Fox Zero
+Star Fox Guard
+Kirby and the Rainbow Curse
+Mario Party 10
+Mario Tennis - Ultra Smash
+Fatal Frame - Maiden of Black Water
+ZombiU
+Mario & Sonic at the Rio 2016 Olympic Games
+Mario & Sonic at the Sochi 2014 Olympic Winter Games
+Wii Sports Club
+Wii Party U
+Wii Fit U
+Game & Wario
+Animal Crossing - amiibo Festival
+Mario vs. Donkey Kong - Tipping Stars
+
+# Puzzle games
+LEGO Movie Videogame, The
+Scribblenauts Unlimited
+Scribblenauts Unmasked - A DC Comics Adventure
+Tank! Tank! Tank!
+Angry Birds Star Wars
+Funky Barn
+Angry Birds Trilogy
+Tumblestone
+Teslagrad
+Luv Me Buddies - Wonderland
+Puyo Puyo Tetris
+Susume! Kinopio Taichou

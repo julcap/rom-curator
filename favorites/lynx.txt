@@ -1,0 +1,34 @@
+# Atari Lynx: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Chip's Challenge
+California Games
+Blue Lightning
+Todd's Adventures in Slime World
+Electrocop
+Gates of Zendocon
+Zarlor Mercenary
+Roadblasters
+Warbirds
+Checkered Flag
+Gauntlet - The Third Encounter
+Dirty Larry - Renegade Cop
+Scrapyard Dog
+Power Factor
+Dracula - The Undead
+Turbo Sub
+Battlewheels
+Kung Food
+Awesome Golf
+Battlezone 2000
+Robo-Squash
+Super Asteroids, Missile Command
+
+# Puzzle games
+Klax
+Lemmings
+Crystal Mines II
+Qix
+Shanghai
+Ishido - The Way of Stones
+Block Out

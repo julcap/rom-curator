@@ -1,0 +1,102 @@
+# Neo Geo: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Metal Slug - Super Vehicle-001
+Metal Slug 3
+Metal Slug X - Super Vehicle-001
+Metal Slug 2 - Super Vehicle-001/II
+Garou - Mark of the Wolves
+King of Fighters '98, The - The Slugfest
+Last Blade, The
+Samurai Shodown II
+Shock Troopers
+Blazing Star
+Windjammers
+Pulstar
+Neo Turf Masters
+King of Fighters 2002, The
+King of Fighters '97, The
+King of Fighters '99, The - Millennium Battle
+King of Fighters '96, The
+King of Fighters '95, The
+King of Fighters '94, The
+King of Fighters 2000, The
+King of Fighters 2001, The
+King of Fighters 2003, The
+Last Blade 2, The
+Samurai Shodown
+Samurai Shodown III
+Samurai Shodown IV - Amakusa's Revenge
+Samurai Shodown V
+Samurai Shodown V Special
+Real Bout Fatal Fury 2 - The Newcomers
+Real Bout Fatal Fury Special
+Real Bout Fatal Fury
+Fatal Fury Special
+Fatal Fury - King of Fighters
+Fatal Fury 2
+Fatal Fury 3 - Road to the Final Victory
+Metal Slug 4
+Metal Slug 5
+Art of Fighting
+Art of Fighting 2
+Art of Fighting 3 - The Path of the Warrior
+SNK vs. Capcom - SVC Chaos
+Matrimelee
+Rage of the Dragons
+Baseball Stars Professional
+Baseball Stars 2
+Neo Bomberman
+NAM-1975
+Sengoku
+Sengoku 2
+Sengoku 3
+Mutation Nation
+King of the Monsters
+King of the Monsters 2 - The Next Thing
+Robo Army
+Burning Fight
+Cyber-Lip
+Crossed Swords
+Ninja Combat
+Ninja Commando
+Top Hunter - Roddy & Cathy
+Shock Troopers - 2nd Squad
+Viewpoint
+Last Resort
+Alpha Mission II
+Aggressors of Dark Kombat
+World Heroes
+World Heroes 2
+World Heroes 2 Jet
+World Heroes Perfect
+Breakers
+Breakers Revenge
+Far East of Eden - Kabuki Klash
+Kizuna Encounter - Super Tag Battle
+Ninja Master's - Haoh-ninpo-cho
+Waku Waku 7
+Galaxy Fight - Universal Warriors
+Savage Reign
+Super Sidekicks
+Super Sidekicks 2 - The World Championship
+Super Sidekicks 3 - The Next Glory
+Ultimate 11, The - The SNK Football Championship
+Neo Drift Out - New Technology
+Twinkle Star Sprites
+Eight Man
+Soccer Brawl
+Magician Lord
+League Bowling
+
+# Puzzle games
+Puzzle De Pon!
+Puzzle De Pon! R!
+Magical Drop III
+Magical Drop II
+Puzzle Bobble
+Puzzle Bobble 2
+Puzzled
+Money Puzzle Exchanger
+Panic Bomber
+Gururin

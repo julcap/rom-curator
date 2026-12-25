@@ -1,0 +1,84 @@
+# Sega Saturn: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+NiGHTS into Dreams...
+Panzer Dragoon Saga
+Panzer Dragoon II Zwei
+Guardian Heroes
+Sega Rally Championship
+Virtua Fighter 2
+Radiant Silvergun
+Dragon Force
+Shining Force III
+Virtua Cop
+Virtua Cop 2
+Panzer Dragoon
+Burning Rangers
+Shining the Holy Ark
+Daytona USA
+Fighters Megamix
+Albert Odyssey - Legend of Eldean
+Magic Knight Rayearth
+Shining Wisdom
+Legend of Oasis, The
+Clockwork Knight - Pepperouchau's Adventure
+Clockwork Knight 2 - Pepperouchau's Adventure
+Bug!
+Astal
+Sonic R
+Sonic Jam
+Sonic 3D Blast
+House of the Dead, The
+Virtua Fighter
+Virtua Fighter Kids
+Fighting Vipers
+Last Bronx
+Manx TT Super Bike
+Deep Fear
+Sakura Taisen
+Sakura Taisen 2 - Kimi, Shinitamou Koto Nakare
+Battle Garegga
+Thunder Force V
+Shinobi Legions
+Daytona USA - Championship Circuit Edition
+Golden Axe - The Duel
+Virtua Fighter Remix
+Virtua Racing
+Christmas Nights into Dreams...
+Hang-On GP
+Virtual On - Cyber Troopers
+Shinobi-X - Shin Shinobi Den
+Dragon Force II - Kami Sarishi Daichi ni
+
+# Puzzle games
+Super Puzzle Fighter II Turbo
+Baku Baku Animal - World Zookeeper Contest
+Bust-A-Move 2 - Arcade Edition
+Bust-A-Move 3
+Tetris Plus
+3D Lemmings
+Shanghai - Triple-Threat
+Hebereke's Popoitto
+Puyo Puyo Sun
+Zoop
+Magical Drop 2
+Puyo Puyo Tsuu
+Virus
+Magical Drop
+Shanghai - Banri no Choujou - The Great Wall
+Tetris S
+BreakThru!
+Chibi Maruko-chan no Taisen Puzzle-dama
+Cleopatra Fortune
+ClockWerx
+Game no Tetsujin - The Shanghai
+Logic Puzzle Rainbow Town
+Magical Drop III - Toretate Zoukangou!
+Puyo Puyo Sun for SegaNet
+Puzzle Bobble 3 for SegaNet
+Sakura Taisen - Hanagumi Taisen Columns
+Sega Ages - Columns Arcade Collection
+Shanghai - Great Moments
+Super Puzzle Fighter II X
+Tokimeki Memorial Taisen Puzzledama
+Waku Waku Puyo Puyo Dungeon
