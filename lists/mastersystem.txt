@@ -288,3 +288,191 @@ PGA Tour Golf
 Sega World Tournament Golf
 Ultimate Soccer
 WWF Wrestlemania - Steel Cage Challenge
+
+# == 285 to 470: all other known games
+Mortal Kombat 3
+Earthworm Jim
+Ecco - The Tides of Time
+Street Fighter II'
+Bloki
+Galaxian
+Baku Baku
+Ariel - The Little Mermaid
+Mickey's Ultimate Challenge
+Teddy Boy Blues
+4 PAK All Action
+FIFA International Soccer
+Bonkers Wax Up!
+Legend of Illusion Starring Mickey Mouse
+Quest for the Shaven Yak Starring Ren Hoek & Stimpy
+Sonic Blast
+Taz in Escape from Mars
+Virtua Fighter Animation
+X-Men - Mojo World
+Comical Machine Gun Joe
+Gun.Smoke
+Nemesis
+Pooyan
+Hokuto no Ken
+Alex Kidd no Miracle World
+Ashura
+Maze Walker
+Anmitsu Hime
+Argos no Juujiken
+Astro Flash
+BMX Trial - Alex Kidd
+Chouon Senshi Borgman
+Circuit, The
+Doki Doki Penguin Land - Uchuu Daibouken
+Double Target - Cynthia no Nemuri
+Family Games
+Fantasy Zone II - Opa-Opa no Namida
+Fushigi no Oshiro Pit Pot
+Galactic Protector
+Gokuaku Doumei Dump Matsumoto
+Haja no Fuuin
+High School! Kimengumi
+Hoshi wo Sagashite...
+Kujaku Ou
+Loretta no Shouzou - Sherlock Holmes
+Mahjong Sengoku Jidai
+Makai Retsuden
+Maou Golvellius
+Megumi Rescue
+Nekkyuu Koushien
+Opa Opa
+Pro Yakyuu, The - Pennant Race
+Satellite 7
+SDI
+Seishun Scandal
+Solomon no Kagi - Oujo Rihita no Namida
+Sukeban Deka II - Shoujo Tekkamen Densetsu
+Super Racing
+Super Wonder Boy - Monster World
+Tensai Bakabon
+Woody Pop - Shinjinrui no Block Kuzushi
+20 em 1
+Acerte o Alvo
+Aventuras da TV Colosso, As
+Battlemaniacs
+Bolas e Cores
+Bolhas
+Bombeiros
+Castelo Ra-Tim-Bum
+Cava-Cava
+Chapolim x Dracula - Um Duelo Assustador
+Color & Switch Test
+Creature Capture
+Domino
+Doze Trabalhos de Jongo, Os
+Fabrica de Chocolate
+Ferias Frustradas do Pica Pau
+Fire & Ice
+Game Box Serie Esportes Radicais
+Geraldinho
+Jogos de Verao II
+Memoria Master
+Mina Terrestre
+Minerador
+Monica no Castelo do Dragao
+Palhacos
+Sapo Xule - O Mestre do Kung Fu
+Sapo Xule - S.O.S. Lagoa Poluida
+Sapo Xule vs. Os Invasores do Brejo
+Senha
+Sitio do Picapau Amarelo
+Sudoku
+Super Futebol II
+Tangram
+Turma da Monica em - O Resgate
+Nemesis 2
+Road Fighter
+3 in 1 - The Best Game Collection
+8 in 1 - The Best Game Collection
+Game Mo-eumjip 188 Hap
+Sky Jaguar
+Super Game World 30 Hap
+Great Tennis
+Sports Pad Soccer
+11 Hap Gam-Boy
+128 Hap
+2 Hap in 1 - Moai-ui Bomul + David II
+Action Boy
+Agigongnyong Dooly
+Alex Kido
+Alibaba and 40 Thieves
+Alocos
+Astro Adventure
+Aztel Adventure
+Bobble Bobble
+C_So!
+Con-Dori
+Cyborg Z
+Dallyeora Pigu-Wang
+Dinosaur Dooley, The
+Dr. HELLO
+E.I. - Exa Innova
+Eagles 5
+FA Tetris
+Feiche Zhengba Zhan
+Flashpoint
+Gaegujangi Kkachi
+Game Chongjiphap 200
+Gangcheol RoboCop
+Hong Kil Dong
+Hwarang-ui Geom
+Jang Pung 3
+Jang Pung II
+Janggun-ui Adeul
+King & Balloon
+Knightmare II
+Mega Mode Super Game 138
+Mega Mode Super Game 30
+Micro Xevious, The
+Mopiranger
+New Boggle Boggle 2
+Northen Ken
+Penguin Adventure
+Pigu-Wang 7 Hap - Jaemiiss-neun Game Mo-eumjip
+Pili Zhan Jing
+Power Boggle Boggle
+Ppang Gongjang
+Puzzle Game
+Sagak-ui Bimil
+Samgukji III - Cheonha Jaengpae
+Sky Fighter
+Street Master
+Suho Jeonsa
+Super Arkanoid
+Super Bioman I
+Super Boy 4
+Super Boy I
+Super Boy II
+Super Boy III
+Super Bubble Bobble
+Super Columns & Tetris
+Super Game 150
+Super Game 180
+Super Game 45
+Super Game 52 Hap
+Super Game World 75 Hap
+Super Multi Game - Super 125 in 1
+Super Multi Game - Super 75 in 1
+Super Penguin
+Super Tetris
+Tank Battalion
+Three Dragon Story, The
+Toto World 3
+Ttoriui Moheom
+Wonder Kid
+Wonsiin
+Xyzolog
+Yuyryeong-ui Jip
+Zemina Best 25
+Zemina Best 39
+Zemina Best 88
+Zemina Rompack - Q-Bert + Sports 3 + Gulkave + Pooyan
+94 Super World Cup Soccer
+94-Nen Super Basketball
+F-1 Spirit - The Way to Formula-1
+MSX Soccer

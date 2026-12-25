@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one command for every system, or for the systems you choose. See --help."""
+"""Fill RomM with the best games of each system, and manage the collection. See --help."""
 import difflib
 import sys
 from pathlib import Path
@@ -10,24 +10,30 @@ from romtop.systems import SYSTEMS
 
 HELP = """usage: romtop.py [--system NAMES] [--skip NAMES] command [options]
 
-Run one command for every system, or for the systems you choose.
+Fill RomM with the best games of each system, and manage the collection.
+Commands that move or copy games are a preview until you add --apply.
 
-choosing systems:
-  --system NAMES   only these systems, in this order, separated by commas
-  --skip NAMES     all systems except these
-  systems          show the names of all systems, and which ones have their folders
+choosing systems (without these, a command runs for all systems):
+  -s, --system NAMES   only these systems, in this order, separated by commas
+  --skip NAMES         all systems except these
+  systems              show the names of all systems, and which ones have their folders
 
 examples:
   python3 romtop.py systems
-  python3 romtop.py --system nes,snes,n64,wii copy --top 100
+  python3 romtop.py --system snes copy --top 100
   python3 romtop.py --system nes,snes,n64,wii copy --top 100 --apply
   python3 romtop.py --skip wii,wiiu,switch,ps2 copy --top 100
+  python3 romtop.py --system snes favorites add "Name of the game"
   python3 romtop.py missing --top 100 -o json    one file per system
   python3 romtop.py config view                  the settings that all systems share
   python3 romtop.py --system nes,snes config set --prefer europe,usa   for these two only
 
-These options name the folder or file of one system: --src, --dst, --extra, --keep and -o with a
-file name. They only work if you choose one system. The same goes for revert.
+more help:
+  python3 romtop.py copy --help                  one command
+  python3 romtop.py --system snes --help         one system, with its own examples and paths
+
+These only work if you choose one system: --src, --dst, --extra, --keep, -o with a file name,
+revert, and favorites add and remove.
 """
 ONE_SYSTEM = ("--src", "--dst", "--extra", "--keep")
 
@@ -36,7 +42,6 @@ def names(text):
     """Turn nes,snes into a list, and stop at a name that does not exist."""
     out = []
     for n in filter(None, (n.strip().lower() for n in text.split(","))):
-        n = n[:-3] if n.endswith(".py") else n
         if n not in SYSTEMS:
             near = difflib.get_close_matches(n, SYSTEMS, 1)
             cli.fail(f"unknown system: {n}." + (f" Did you mean {near[0]}?" if near else "") +
@@ -54,14 +59,14 @@ def choose(argv):
     while args:
         a = args.pop(0)
         flag, _, value = a.partition("=")
-        if flag not in ("--system", "--skip"):
+        if flag not in ("-s", "--system", "--skip"):
             rest.append(a)
             continue
         if not value:
             if not args or args[0].startswith("-"):
                 cli.fail(f"{flag} needs one or more names, such as nes,snes")
             value = args.pop(0)
-        (only if flag == "--system" else skip).extend(names(value))
+        (skip if flag == "--skip" else only).extend(names(value))
     chosen = [n for n in dict.fromkeys(only or SYSTEMS) if n not in skip]
     if not chosen:
         cli.fail("no systems left, everything you chose is skipped too")
@@ -88,10 +93,25 @@ def show_systems(chosen):
     return 0
 
 
+def all_favorites(chosen):
+    found = [n for n in chosen if cli.favorites(SYSTEMS[n])]
+    for n in found:
+        print(f"\n=== {SYSTEMS[n].title} ===")
+        try:
+            cli.main(n, ["favorites", "list"])
+        except SystemExit:
+            pass
+    if not found:
+        print(f'No favorites yet. Add one: python3 {cli.SCRIPT} --system {chosen[0]} favorites add "Name of the game"')
+    return 0
+
+
 def one_system_only(argv):
     """What in this command line belongs to one system, if anything."""
     if argv[0] == "revert":
         return "revert"
+    if argv[0] == "favorites" and argv[1:2] != ["list"]:
+        return "favorites " + " ".join(argv[1:2])
     for i, a in enumerate(argv):
         flag, _, value = a.partition("=")
         # argparse also accepts the beginning of an option, such as --sr for --src
@@ -106,6 +126,8 @@ def one_system_only(argv):
 
 def run(argv):
     chosen, picked, argv = choose(argv)
+    if len(chosen) == 1 and argv and argv[0] != "systems":
+        cli.main(chosen[0], argv)
     if not argv or argv[0] in ("-h", "--help"):
         print(HELP)
         print(cli.overview(ONE_SYSTEM))
@@ -115,6 +137,8 @@ def run(argv):
     if argv[0] == "config" and not picked:
         cli.config_all(argv[1:])
     asks_help = "-h" in argv or "--help" in argv
+    if argv[0] == "favorites" and argv[1:] == ["list"]:
+        return all_favorites(chosen)
     single = one_system_only(argv)
     if single and len(chosen) > 1 and not asks_help and argv[0] != "config":
         cli.fail(f"{single} is for one system. Choose it, for example: romtop.py --system {chosen[0]} {argv[0]} ...")
@@ -130,7 +154,7 @@ def run(argv):
         if not asks_help:
             print(f"\n=== {system.title} ===", flush=True)
         try:
-            cli.main(name, argv)
+            cli.main(name, argv, cli.SCRIPT if asks_help else None)
         except SystemExit as e:
             if e.code == 2 or asks_help or (isinstance(e.code, str) and "Stopped" in e.code):
                 if isinstance(e.code, str):

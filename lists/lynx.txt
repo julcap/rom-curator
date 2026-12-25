@@ -1,7 +1,7 @@
 # One game per line, most important first. Other names of the same game follow after |
 # You can edit this file: change the order, add games, or remove them.
 
-# == All games
+# == The best known games
 Chip's Challenge
 California Games
 Blue Lightning
@@ -76,3 +76,8 @@ Xybots
 Robo-Squash
 Fat Bobby
 Super Asteroids, Missile Command
+
+# == 75 to 77: all other known games
+Eye of the Beholder
+Crystal Mines II - Buried Treasure
+Zaku

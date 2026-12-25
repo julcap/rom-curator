@@ -22,6 +22,8 @@ from .systems import ARCHIVES, SYSTEMS, System
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = ROOT / "folders.ini"
+SCRIPT = "romtop.py"
+PRUNE_TOP = 400
 DEFAULTS = {
     "collection": "/mnt/emulators/Collection",
     "layout": "Games/{region}",
@@ -36,6 +38,20 @@ DEFAULTS = {
 
 def fail(message):
     sys.exit(f"Error: {message}")
+
+
+def script_for(system):
+    return f"{SCRIPT} --system {system.name}"
+
+
+def how_many(text):
+    """For --top: a number, or all."""
+    if text.strip().lower() == "all":
+        return sys.maxsize
+    try:
+        return int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text} is not a number. Use for example 100, or all") from None
 
 
 def gb(n):
@@ -124,8 +140,8 @@ def config_parser(c, script, system):
                 f"  python3 {script} config view\n"
                 f"  python3 {script} config set {sample}\n"
                 f"  python3 {script} config unset --prefer\n\n"
-                + ("To change a setting for all systems: python3 romtop.py config set --help" if system else
-                   "To change a setting for one system, use its script: python3 snes.py config set --help"))
+                + (f"To change a setting for all systems: python3 {SCRIPT} config set --help" if system else
+                   f"To change a setting for one system, choose it: python3 {SCRIPT} --system snes config set --help"))
     sub = c.add_subparsers(dest="action", metavar="action", required=True)
     sub.add_parser("view", help="show the settings and where they come from",
                    description="Show the settings and where they come from.")
@@ -266,9 +282,9 @@ def config_all(argv):
 def commands_of(system):
     """The commands that a system has."""
     if system.packed:
-        return {"copy", "prune", "undo", "list", "missing", "search", "pack", "zip", "revert", "config"}
+        return {"copy", "prune", "undo", "list", "missing", "search", "favorites", "pack", "zip", "revert", "config"}
     if system.codes:  # these sets belong to one emulator version, so their files stay where they are
-        return {"copy", "prune", "undo", "list", "missing", "search", "config"}
+        return {"copy", "prune", "undo", "list", "missing", "search", "favorites", "config"}
     return set(COMMANDS) - {"pack"}
 
 
@@ -278,8 +294,21 @@ def overview(leave_out=()):
     conf = settings(system)
     conf["src"] = conf["dst"] = ""
     commands = parser(system, conf)._subparsers._group_actions[0]
+    dos_system = SYSTEMS["dos"]
+    extra = parser(dos_system, settings(dos_system))._subparsers._group_actions[0]
+    for name, c in extra.choices.items():  # what only DOS has
+        if name not in commands.choices:
+            commands.choices[name] = c
+            commands._choices_actions += [x for x in extra._choices_actions if x.dest == name]
+        for act in c._actions:
+            if act.help == argparse.SUPPRESS or not act.option_strings:
+                continue
+            if name == "pack" or act.option_strings[0] not in commands.choices[name]._option_string_actions:
+                act.help += " (DOS only)"
+                if name != "pack":
+                    commands.choices[name]._actions.append(act)
     names = "\n".join(f"  {c.dest:<11} {c.help}" for c in commands._choices_actions if c.dest != "revert")
-    choices = {n: c for n, c in commands.choices.items() if n not in ("revert", "config")}
+    choices = {n: c for n, c in commands.choices.items() if n not in ("revert", "config", "favorites")}
     output = "write one file per system: txt, json or csv makes <system>_<command>.txt and so on"
     for c in choices.values():
         for act in c._actions:
@@ -288,8 +317,9 @@ def overview(leave_out=()):
     return f"commands:\n{names}\n\noptions, and the commands that take them:\n{all_options(choices, leave_out)}"
 
 
-def parser(system: System, conf):
-    script = f"{system.name}.py"
+def parser(system: System, conf, script=None):
+    script = script or script_for(system)
+    shown = system.name if system.name in script else "<system>"
     p = argparse.ArgumentParser(
         prog=script, formatter_class=argparse.RawDescriptionHelpFormatter,
         description=f"Manage the {system.title} games in RomM.\n\n"
@@ -311,11 +341,11 @@ def parser(system: System, conf):
                f"  python3 {script} list --top 100           show the top 100 and what you have\n"
                f"  python3 {script} list --in-src            top 100 games you could still copy\n"
                f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
-               f"  python3 {script} missing -o json          write them to {system.name}_missing.json\n"
-               + ("  python3 dos.py missing --top 400 -o txt  write a list of the games to look for\n"
-                  "  python3 dos.py copy --for dosbox --dst ~/dosgames   unzipped games for DOSBox\n"
-                  "  python3 dos.py zip                       preview storing the collection as one zip per game\n"
-                  "  python3 dos.py pack ~/in ~/out           preview packing a whole folder\n\n" if system.packed else
+               f"  python3 {script} missing -o json          write them to {shown}_missing.json\n"
+               f"  python3 {script} favorites add \"Name\"    always copy this game, and never prune it\n"
+               + (f"  python3 {script} copy --for dosbox --dst ~/dosgames   unzipped games for DOSBox\n"
+                  f"  python3 {script} zip                      preview storing the collection as one zip per game\n"
+                  f"  python3 {script} pack ~/in ~/out          preview packing a whole folder\n\n" if system.packed else
                f"  python3 {script} duplicates               find games you have twice\n"
                f"  python3 {script} organize                 sort the collection into region folders\n"
                f"  python3 {script} organize --src /mixed --layout \"Games/{{region}}\"   split one mixed folder\n"
@@ -329,18 +359,19 @@ def parser(system: System, conf):
         if apply:
             c.add_argument("--apply", action="store_true", help=apply)
         if top:
-            c.add_argument("--top", type=int, default=top, metavar="N", help="how many games of the list to use")
+            c.add_argument("--top", type=how_many, default=top, metavar="N",
+                           help="how many games of the list to use, or all. Your favorites always come on top of that")
         if src:
-            c.add_argument("--src", metavar="DIR", default=conf.get("src"),
+            c.add_argument("--src", metavar="DIR", default=conf.get("src") or None,
                            help="games folder: a full path, or a path inside the collection folder set in config.ini "
                                 "(found by itself if not given)")
         if dst:
-            c.add_argument("--dst", metavar="DIR", default=conf.get("dst"),
+            c.add_argument("--dst", metavar="DIR", default=conf.get("dst") or None,
                            help="RomM folder: a full path, or a path inside the romm folder set in config.ini "
                                 "(found by itself if not given)")
         if out:
             c.add_argument("-o", "--output", metavar="OUT",
-                           help=f"write the result to a file: txt, json or csv makes {system.name}_{name}.txt "
+                           help=f"write the result to a file: txt, json or csv makes {shown}_{name}.txt "
                                 "and so on in the current folder, or give a file name with one of those endings")
         return c
 
@@ -364,10 +395,10 @@ def parser(system: System, conf):
                    help="part of the disk to leave free")
     c.add_argument("--owner", metavar="UID:GID", default=conf["owner"], help="owner of the copies when run as root")
 
-    c = command("prune", "move games that are not on the list out of RomM", src=True, top=400,
+    c = command("prune", "move games that are not on the list out of RomM", src=True, top=PRUNE_TOP,
                 apply="really move (without this it is a preview)")
-    c.add_argument("--keep", metavar="FILE", default=str(ROOT / "keep" / f"{system.name}.txt"),
-                   help="text file with titles to keep anyway, one per line")
+    c.add_argument("--keep", metavar="FILE",
+                   help="text file with more titles to keep, one per line. Favorites are always kept")
     c.add_argument("--not-in-src", action="store_true",
                    help="also move games that the collection does not have")
     c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games are moved to")
@@ -436,8 +467,22 @@ def parser(system: System, conf):
             for act in [x for x in sub.choices[name]._actions if set(flags) & set(x.option_strings)]:
                 act.help = argparse.SUPPRESS
     p.epilog = "\n".join(x for x in p.epilog.split("\n") if not (
-        (m := re.match(rf"  python3 {script} (\w+)", x)) and m.group(1) not in commands_of(system)))
+        (m := re.match(rf"  python3 {re.escape(script)} (\w+)", x)) and m.group(1) not in commands_of(system)))
     options = all_options(sub.choices)
+    c = sub.add_parser("favorites", help="games to always copy and never prune, whatever their place on the list",
+                       description="Games that copy always takes and prune always keeps, whatever their place on the "
+                                   f"list.\nadd and remove change favorites/{shown}.txt right away.",
+                       formatter_class=argparse.RawDescriptionHelpFormatter,
+                       epilog=f"examples:\n  python3 {script} favorites add \"Name of the game\" \"Another one\"\n"
+                              f"  python3 {script} favorites remove \"Name of the game\"\n"
+                              f"  python3 {script} favorites list")
+    actions = c.add_subparsers(dest="action", metavar="action", required=True)
+    actions.add_parser("list", help="show the favorites", description="Show the favorites.")
+    for action, text in (("add", "add one or more games"), ("remove", "take one or more games off the favorites")):
+        x = actions.add_parser(action, help=text, description=text[0].upper() + text[1:] + ".")
+        x.add_argument("title", nargs="+", help="the whole title, in quotes")
+        if action == "add":
+            x.add_argument("--anyway", action="store_true", help="also add a title that is not on the list")
     c = sub.add_parser("config", help="show or change the settings in config.ini")
     config_parser(c, script, system)
     p.epilog = (f"all options, and the commands that take them:\n{options}\n\n"
@@ -478,7 +523,7 @@ def folder_names(system, conf, section):
     for n in names:
         if "/" in n:
             fail(f"{system.name} in [{section}] has a path: {n}. Only names work there, such as {n.split('/')[-1]}. "
-                 f"For a path, use: python3 {system.name}.py config set --{'src' if section == IN_COLLECTION else 'dst'} {n}")
+                 f"For a path, use: python3 {script_for(system)} config set --{'src' if section == IN_COLLECTION else 'dst'} {n}")
     return names
 
 
@@ -535,13 +580,97 @@ def find_dst(system: System, given, conf):
     return (find_folder(base, names, system.maker) or base / names[0]).resolve()
 
 
+def ranked_list(system):
+    return core.read_list(ROOT / "lists" / f"{system.name}.txt")
+
+
 def load_list(system: System, top):
     if top < 1:
         fail("--top must be 1 or more")
-    games = core.read_list(ROOT / "lists" / f"{system.name}.txt")
-    if top > len(games):
+    games = ranked_list(system)
+    if len(games) < top < sys.maxsize:
         print(f"The {system.title} list has {len(games)} games, so all of them are used.")
     return games[:top]
+
+
+def favorites_file(system):
+    return ROOT / "favorites" / f"{system.name}.txt"
+
+
+def favorites(system):
+    """The favorites, with their place on the list (None if they are not on it) and their other names."""
+    file = favorites_file(system)
+    if not file.is_file():
+        return []
+    place = {core.key(n): (rank, names) for rank, names in enumerate(ranked_list(system), 1) for n in names}
+    out, seen = [], set()
+    for names in core.read_list(file):
+        rank, known = next((place[k] for k in map(core.key, names) if k in place), (None, []))
+        names = list(dict.fromkeys(names + known))
+        keys = {core.key(n) for n in names}
+        if not keys & seen:
+            out.append((rank, names))
+        seen |= keys
+    return out
+
+
+def selection(system, top):
+    """The top of the list, with the favorites that are not in it in front: (place, names, is a favorite)."""
+    mine = favorites(system)
+    starred = {core.key(n) for _, names in mine for n in names}
+    games = [(rank, names, bool(starred & {core.key(n) for n in names}))
+             for rank, names in enumerate(load_list(system, top), 1)]
+    first = [(rank, names, True) for rank, names in mine if rank is None or rank > top]
+    return first + games, f"top {len(games)}" + (
+        f" and {len(first)} favorite{'s' if len(first) > 1 else ''}" if first else "")
+
+
+def edit_favorites(system, a, conf):
+    file, mine = favorites_file(system), favorites(system)
+    if a.action == "list":
+        for rank, names in mine:
+            print(f"{names[0]}  [{f'number {rank} on the list' if rank else 'not on the list'}]")
+        if not mine:
+            print(f"No favorites yet. Add one: python3 {script_for(system)} favorites add \"Name of the game\"")
+        return 0
+    lines = file.read_text(encoding="utf-8").splitlines() if file.is_file() else [
+        f"# {system.title}: copy always takes these games and prune always keeps them. One per line."]
+    ranked, problems, changed = ranked_list(system), 0, False
+    for title in a.title:
+        k = core.key(title)
+        if not k or "\n" in title or title.lstrip().startswith("#"):
+            fail("give the title of a game")
+        names = next((g for g in ranked if k in map(core.key, g)), None)
+        keys = {k, *map(core.key, names or [])}
+        there = [x for x in lines if x.strip() and not x.lstrip().startswith("#")
+                 and keys & {core.key(n) for n in x.split("|")}]
+        if a.action == "remove":
+            lines = [x for x in lines if x not in there]
+            print(f"removed: {there[0]}" if there else f"not a favorite: {title}")
+            problems += not there
+        elif there:
+            print(f"already a favorite: {there[0]}")
+        elif names or a.anyway:
+            there = [(names or [title.strip()])[0]]
+            lines += there
+            print(f"added: {there[0]}")
+        else:
+            near = [g[0] for g in ranked if any(core.matches(title, n) for n in g)][:8] or \
+                difflib.get_close_matches(title, [g[0] for g in ranked], 5, 0.7)
+            print(f"not on the list, so not added: {title}" + (f"\n  similar: {'; '.join(near)}" if near else "") +
+                  "\n  To add it as it is, use --anyway")
+            problems, there = problems + 1, []
+            continue
+        changed = changed or bool(there)
+    if changed:
+        new = not file.exists()
+        file.parent.mkdir(exist_ok=True)
+        file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        if new and hasattr(os, "geteuid") and os.geteuid() == 0:
+            home = ROOT.stat()  # made with sudo: give it to the owner of the scripts
+            for p in (file.parent, file):
+                os.chown(p, home.st_uid, home.st_gid)
+    return 1 if problems else 0
 
 
 def output_path(system, command, given):
@@ -603,8 +732,8 @@ def similar(names, titles, known):
     return out[:2]
 
 
-def list_keys(system):
-    return {core.key(n) for names in core.read_list(ROOT / "lists" / f"{system.name}.txt") for n in names}
+def list_keys(system, top=None):
+    return {core.key(n) for names in ranked_list(system)[:top] for n in names}
 
 
 def titles_of(games):
@@ -614,7 +743,7 @@ def titles_of(games):
 
 def wanted_titles(system, titles):
     """Games asked for by name. The list knows other names of a game, so they count too."""
-    known = core.read_list(ROOT / "lists" / f"{system.name}.txt")
+    known = ranked_list(system)
     out = []
     for t in titles:
         if not core.key(t):
@@ -636,8 +765,11 @@ def copy(system, a, conf):
     print(f"RomM:       {dst}" if engine == "romm" else f"For {engine}: {dst}")
     have = core.index(dst, system)
     print(f"{len(games)} games in the collection, {len(have)} in {there}.\n")
-    wanted = wanted_titles(system, a.title) if a.title else load_list(system, a.top)
-    wanted += (core.read_list(Path(a.extra)) if a.extra else [])
+    if a.title:
+        wanted = [(n, names, False) for n, names in enumerate(wanted_titles(system, a.title), 1)]
+    else:
+        wanted = selection(system, a.top)[0]
+    wanted += [(None, names, False) for names in (core.read_list(Path(a.extra)) if a.extra else [])]
     prefer = [p.strip().lower() for p in a.prefer.split(",") if p.strip()]
 
     if not dst.parent.is_dir():
@@ -649,9 +781,10 @@ def copy(system, a, conf):
 
     rows, todo, total, used, titles, known = [], [], 0, set(), titles_of(games), list_keys(system)
     repack = []
-    for rank, names in enumerate(wanted, 1):
+    for rank, names, favorite in wanted:
         keys = list(dict.fromkeys(core.key(n) for n in names))
-        row = {"rank": rank, "game": names[0], "status": "", "region": "", "size": "", "note": ""}
+        row = {"rank": rank, "game": names[0], "status": "", "region": "", "size": "", "note": "",
+               "favorite": favorite}
         if any(k in have for k in keys):
             row["status"] = "in dst"
             if system.packed and engine == "romm":
@@ -701,8 +834,8 @@ def copy(system, a, conf):
 
     for r in rows:
         if r["status"] != "in dst" or a.title:
-            extra = ", ".join(x for x in (r["region"], r["size"], r["note"]) if x)
-            print(f"{r['rank']:>4}  {r['status']:<10}  {r['game']}" + (f"  [{extra}]" if extra else ""))
+            extra = ", ".join(x for x in ("favorite" if r["favorite"] else "", r["region"], r["size"], r["note"]) if x)
+            print(f"{r['rank'] or '':>5}  {r['status']:<10}  {r['game']}" + (f"  [{extra}]" if extra else ""))
     print("\n" + ", ".join(f"{n} {s}" for s, n in Counter(r["status"] for r in rows).items()))
     print(f"To copy: {len(todo)} games, {gb(total)}. "
           f"Disk: {gb(disk.free)} free of {gb(disk.total)}, keeping {a.keep_free:g}% free.")
@@ -710,19 +843,18 @@ def copy(system, a, conf):
     count = Counter(r["status"] for r in rows)
     if count["in dst"] and not a.title:
         print(f"The {count['in dst']} games that are in {there} already are not shown above. To see them: "
-              f"python3 {system.name}.py list --in-dst" + ("" if a.top == 100 else f" --top {a.top}") +
+              f"python3 {script_for(system)} list --in-dst" + ("" if a.top == 100 else f" --top {'all' if a.top == sys.maxsize else a.top}") +
               ("" if engine == "romm" else f" --dst {dst}"))
     if rows and count["not found"] == len(rows):
         print(f"None of these games were found. The collection folder has for example: "
               f"{'; '.join(sorted(titles.values())[:5])}.\nIf that is not what you expect, choose the folder with --src.")
     if any(r["status"] == "incomplete" for r in rows):
         print("Incomplete games are not copied. Add --incomplete to copy the ones with a missing disc anyway.")
-    kept = Path(ROOT / "keep" / f"{system.name}.txt")
-    keep = {core.key(n) for names in (core.read_list(kept) if kept.is_file() else []) for n in names}
-    loose = [r["game"] for r, _ in todo if a.title and core.key(r["game"]) not in known | keep]
+    stays = list_keys(system, PRUNE_TOP) | {core.key(n) for _, names in favorites(system) for n in names}
+    loose = [r["game"] for r, _ in todo if a.title and core.key(r["game"]) not in stays]
     if loose and engine == "romm":
-        print(f"Not on the list, so prune would move it out again: {'; '.join(loose)}.\n"
-              f"To prevent that, add the title to {kept}")
+        print(f"Not in the top {PRUNE_TOP}, so prune would move it out again: {'; '.join(loose)}.\n"
+              f"To prevent that: python3 {script_for(system)} favorites add " + " ".join(f'"{t}"' for t in loose))
 
     if repack:
         print(f"To repack: {len(repack)} games that are in RomM already, but in a form that may not start.\n"
@@ -735,7 +867,7 @@ def copy(system, a, conf):
             failed += repack_files(repack, dst, a)
     else:
         print("\nPreview only, nothing was copied. Add --apply to copy.")
-    write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": a.top})
+    write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": min(a.top, len(ranked_list(system)))})
     return 1 if failed else 0
 
 
@@ -854,11 +986,9 @@ def prune(system, a, conf):
     away = Path(a.removed).resolve() / dst.name
     apart(dst, away)
     wanted = load_list(system, a.top)
-    keep_file = Path(a.keep)
-    if keep_file.is_file():
-        wanted += core.read_list(keep_file)
-    elif a.keep != str(ROOT / "keep" / f"{system.name}.txt"):
-        fail(f"file not found: {keep_file}")
+    if a.keep:
+        wanted += core.read_list(Path(a.keep))
+    wanted += [names for _, names in favorites(system)]
     keep = {core.key(n) for names in wanted for n in names}
     in_src = set()
     if not a.not_in_src:
@@ -891,8 +1021,8 @@ def prune(system, a, conf):
         print(f"{moved} moved to {away}\nThe space is only free after you delete that folder yourself.")
     elif go:
         print(f"\nPreview only, nothing was moved. Add --apply to move them to {away}")
-        print(f"To keep a game, put its title in {keep_file}")
-    write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name, "top": a.top})
+        print(f"To keep a game: python3 {script_for(system)} favorites add \"Name of the game\"")
+    write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name, "top": min(a.top, len(ranked_list(system)))})
     return 0
 
 
@@ -927,7 +1057,7 @@ def undo(system, a, conf):
 
 
 def show(system, a, conf):
-    wanted = load_list(system, a.top)
+    wanted, about = selection(system, a.top)
     dst = find_dst(system, a.dst, conf)
     have = core.index(dst, system)
     games = read_source(system, find_src(system, a.src, conf))
@@ -936,7 +1066,7 @@ def show(system, a, conf):
                                      (a.in_dst, ("in dst",))) if on for s in group}
     rows, counts, titles, known = [], Counter(), titles_of(games), list_keys(system)
     print()
-    for rank, names in enumerate(wanted, 1):
+    for rank, names, favorite in wanted:
         keys = {core.key(n) for n in names}
         where = "missing"
         if keys & set(have):
@@ -948,10 +1078,11 @@ def show(system, a, conf):
         if show_only and where not in show_only:
             continue
         near = similar(names, titles, known) if where == "missing" and not system.codes else []
-        rows.append({"rank": rank, "game": names[0], "status": where, "similar": near})
-        print(f"{rank:>4}  {where:<10}  {names[0]}" + (f"  [similar: {'; '.join(near)}]" if near else ""))
-    print(f"\nTop {len(wanted)}: " + ", ".join(f"{n} {s}" for s, n in counts.items()))
-    write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": a.top})
+        rows.append({"rank": rank, "game": names[0], "status": where, "similar": near, "favorite": favorite})
+        note = ", ".join(filter(None, ["favorite" if favorite else "", f"similar: {'; '.join(near)}" if near else ""]))
+        print(f"{rank or '':>5}  {where:<10}  {names[0]}" + (f"  [{note}]" if note else ""))
+    print(f"\n{about[0].upper()}{about[1:]}: " + ", ".join(f"{n} {s}" for s, n in counts.items()))
+    write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": min(a.top, len(ranked_list(system)))})
     return 0
 
 
@@ -964,7 +1095,7 @@ def scan(system, src):
 
 
 def missing(system, a, conf):
-    wanted = load_list(system, a.top)
+    wanted, about = selection(system, a.top)
     asked = [r.strip().lower() for r in (a.region or "").split(",") if r.strip()]
     for r in asked:
         if r not in core.REGIONS:
@@ -972,7 +1103,7 @@ def missing(system, a, conf):
     src = find_src(system, a.src, conf)
     units, _ = scan(system, src)
     if system.packed:  # a file that cannot be played still has to be found somewhere else
-        listed = {core.key(n) for names in wanted for n in names}
+        listed = {core.key(n) for _, names, _ in wanted for n in names}
         for u in units:
             if u.key in listed:
                 u.broken = dos.inspect(u.path)[0] == "bad"
@@ -987,7 +1118,7 @@ def missing(system, a, conf):
     rows, lines = [], []
     for region in asked or [None]:
         part = []
-        for rank, names in enumerate(wanted, 1):
+        for rank, names, favorite in wanted:
             found, whole = set(), set()
             for k in {core.key(n) for n in names}:
                 f, w = have.get(k, (set(), set()))
@@ -1002,12 +1133,12 @@ def missing(system, a, conf):
             near = [] if found or system.codes else similar(names, titles, known)
             row = {"rank": rank, "game": names[0], "other_names": names[1:], "similar": near,
                    "status": "incomplete" if some else "missing",
-                   "have_regions": sorted(core.REGION_FOLDERS.get(r, r) for r in found)}
+                   "have_regions": sorted(core.REGION_FOLDERS.get(r, r) for r in found), "favorite": favorite}
             if region:
                 row = {"region": core.REGION_FOLDERS[region], **row}
             part.append(row)
         if region:
-            title = f"{core.REGION_FOLDERS[region]}: {len(part)} of the top {len(wanted)} missing"
+            title = f"{core.REGION_FOLDERS[region]}: {len(part)} of the {about} missing"
             print(title)
             lines.append(f"# {title}")
         for r in part:
@@ -1018,14 +1149,15 @@ def missing(system, a, conf):
                 note = "you have: " + ", ".join(r["have_regions"])
             if r["similar"]:
                 note = "similar: " + "; ".join(r["similar"])
-            print(f"{r['rank']:>4}  {r['game']}" + (f"  [{note}]" if note else ""))
+            note = ", ".join(filter(None, ["favorite" if r["favorite"] else "", note]))
+            print(f"{r['rank'] or '':>5}  {r['game']}" + (f"  [{note}]" if note else ""))
             lines.append(" | ".join([r["game"]] + r["other_names"]))
         if region:
             print()
         rows += part
     if not asked:
-        print(f"\n{len(rows)} of the top {len(wanted)} missing.")
-    write_output(a.output, rows, lines, {"system": system.name, "top": len(wanted)})
+        print(f"\n{len(rows)} of the {about} missing.")
+    write_output(a.output, rows, lines, {"system": system.name, "top": min(a.top, len(ranked_list(system)))})
     return 0
 
 
@@ -1033,7 +1165,7 @@ def search(system, a, conf):
     text = " ".join(a.text)
     if not core.key(text):
         fail("give at least one letter or number to search for")
-    ranked = core.read_list(ROOT / "lists" / f"{system.name}.txt")
+    ranked = ranked_list(system)
     listed = {core.key(n): (rank, names) for rank, names in enumerate(ranked, 1) for n in names}
     # Other names of a game count too, so a search for Probotector also finds Contra.
     hits = {k for rank, names in listed.values() if any(core.matches(text, n) for n in names) for k in map(core.key, names)}
@@ -1096,7 +1228,7 @@ def carry_out(system, command, moves):
     for p in problems:
         print(f"skipped: {p}")
     print(f"\n{done} files moved, {len(problems)} skipped.")
-    print(f"To put them back: python3 {system.name}.py revert {log.relative_to(ROOT)} --apply")
+    print(f"To put them back: python3 {script_for(system)} revert {log.relative_to(ROOT)} --apply")
     return 1 if problems else 0
 
 
@@ -1260,7 +1392,7 @@ def zip_games(system, a, conf):
     print(f"\n{len(todo) - failed} zipped, {failed} failed. {gb(before)} became {gb(after)}.")
     if len(todo) > failed:
         print(f"The originals are in {away}. The space is only free after you delete them yourself.\n"
-              f"To go back: python3 {system.name}.py revert {log.relative_to(ROOT)} --apply")
+              f"To go back: python3 {script_for(system)} revert {log.relative_to(ROOT)} --apply")
     write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name})
     return 1 if failed else 0
 
@@ -1313,13 +1445,17 @@ def revert(system, a, conf):
 
 COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "search": search, "missing": missing,
             "duplicates": duplicates, "organize": organize, "zip": zip_games, "check": check, "revert": revert,
+            "favorites": edit_favorites,
             "config": config, "pack": lambda system, a, conf: dos.pack(a)}
 
 
-def main(name, argv=None):
+def main(name, argv=None, script=None):
+    """Run one command for one system. script is how the help calls it, if that is not about this system."""
     system = SYSTEMS[name]
     conf = settings(system)
-    a = parser(system, conf).parse_args(argv)
+    if script:
+        conf["src"] = conf["dst"] = ""
+    a = parser(system, conf, script).parse_args(argv)
     try:
         if hasattr(a, "output"):
             a.output = output_path(system, a.command, a.output)

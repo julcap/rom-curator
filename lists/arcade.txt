@@ -404,3 +404,1995 @@ Athena
 Psycho Soldier | psychos
 P.O.W. - Prisoners of War | pow
 Street Smart | streetsm
+
+# == 401 to 2390: all other known games
+Tekken 3
+Popeye
+JoJo's Bizarre Adventure | jojoba
+Alien Storm | astorm
+Hard Drivin' | harddriv
+Race Drivin' | racedriv
+G-LOC Air Battle | gloc
+Tekken Tag Tournament | tektagt
+Wheel Of Fortune | wfortune
+Michael Jackson's Moonwalker | mwalk
+Sonic The Hedgehog 2 | sonic2mb
+Rampage - World Tour | rmpgwt
+Soul Calibur | soulclbr
+Tetris Plus | tetrisp
+Hook
+Side Pocket | sidepckt
+Terminator 2 - Judgment Day | term2
+Crush Roller | crush
+Road Blasters | roadblst
+Super Hang-On | shangon
+Toki
+Mr. Driller | mrdrillr
+Lemmings
+Super Breakout | sbrkout
+Jurassic Park | jpark
+Puyo Puyo | puyo
+Puzzle Bobble 2 | pbobble2
+Judge Dredd | jdreddp
+Aladdin | aladmdb
+Battle Toads | btoads
+Hatris
+Power Drift | pdrift
+Shanghai
+Rambo III
+Rod-Land
+Armored Warriors | armwar
+Championship Sprint | csprint
+D. D. Crew
+JoJo's Venture | jojo
+Oriental Legend 2 | orleg2
+PuckMan
+Raiden DX
+Raiden Fighters | rdft
+Raiden Fighters 2 - Operation Hell Dive | rdft2
+Raiden Fighters Jet | rfjet
+Raiden II
+Senkyu
+Viper Phase 1 | viprp1
+Trivial Pursuit | triviag1
+Amidar
+Laser Ghost | lghost
+Space Panic | panic
+Wonder Boy in Monster Land | wbml
+Cruis'n USA | crusnusa
+Time Crisis | timecris
+Super Dodge Ball | spdodgeb
+Buck Rogers - Planet of Zoom | buckrog
+Dynamite Duke | dynduke
+Omega Race | omegrace
+Pipe Dream | pipedrm
+Tower of Druaga | todruaga
+Street Fighter III - New Generation | sfiii
+Super Glob | suprglob
+Super Sprint | ssprint
+Street Fighter - The Movie | sftm
+Bermuda Triangle | bermudat
+Clutch Hitter | cltchitr
+Guerrilla War | gwar
+Heavy Unit | hvyunit
+Karate Champ | kchamp
+Punch-Out!!
+Front Line | frontlin
+Battle Zone | bzone
+Cruis'n World | crusnwld
+Air Combat | aircombj
+Puzzle & Action - Tant-R | tantr
+Bonanza Bros | bnzabros
+Capcom Sports Club | csclub
+Crossbow
+Eco Fighters | ecofghtr
+Gaplus
+Knights of Valour 2 New Legend | kov2nl
+Lock'n'Chase | lnc
+Pirates
+Q*bert's Qubes | qbertqub
+Red Earth
+Top Ranking Stars | trstar
+UniWar S
+Bomber Man World | bbmanw
+Combat
+Zoo Keeper | zookeep
+Moon Patrol | mpatrol
+Mr. Driller 2 | mrdrilr2
+10 Yard Fight | yard
+Airwolf
+Burnin' Rubber | brubber
+Champion Wrestler | champwr
+City Connection | citycon
+Donkey Kong 3 | dkong3
+Food Fight | foodf
+My Hero
+Pole Position II | polepos2
+Pop 'N Pop
+Puzzle Bobble 3 | pbobble3
+Puzzle Bobble 4 | pbobble4
+Ring Rage
+Space Attack | sspaceat
+Special Criminal Investigation | sci
+Star Force | starforc
+Super Volleyball | svolley
+Time Soldiers | timesold
+Sonic The Hedgehog 3 | sonic3mb
+Aurail
+Cabal
+Combat School | combasc
+Final Lap
+Pink Sweets - Ibara Sorekara | pinkswts
+Pocket Gal | pcktgal
+Puzzle & Action - Ichidant-R | ichir
+SDI - Strategic Defense Initiative | sdi
+Skull and Crossbones | skullxbo
+Space Firebird | spacefb
+Star Castle | starcas
+Street Fighter III 2nd Impact - Giant Attack | sfiii2
+Street Fighter Zero 2 Alpha | sfz2al
+Tetris atetris | atetris
+Triple Punch | triplep
+Wally wo Sagase! | wwallyj
+Point Blank | ptblank
+Polaris
+Point Blank 3 | ptblank3
+Action Fighter | afighter
+Air Buster | airbustr
+Alex Kidd - The Lost Stars | alexkidd
+Arabian
+Astyanax, The
+Atomic Robo-kid | robokid
+Avenging Spirit | avspirit
+Blue Print | blueprnt
+Boxy Boy
+Canyon Bomber | canyon
+Dead Angle | deadang
+Dig Dug II
+DJ Boy
+Espial
+F-1 Dream
+Hyper Duel | hyprduel
+Kid Niki - Radical Ninja | kidniki
+Looping
+Ninja Spirit | nspirit
+Operation Thunderbolt | othunder
+Puyo Puyo 2 | puyopuy2
+River Patrol | rpatrolb
+Rollergames | rollerg
+Rolling Thunder 2 | rthun2
+S.P.Y. - Special Project Y | spy
+Section Z
+Slither
+Space Fury | spacfury
+Stinger
+Strategy X | stratgyx
+Super Punch-Out!! | spnchout
+Takeda Shingen | tshingen
+Tecmo Bowl | tbowl
+Vanguard
+Victory
+Aero Fighters | aerofgt
+Asura Buster - Eternal Warriors | asurabus
+Bay Route
+Block Block | block
+Boogie Wings | boogwing
+China Gate | chinagat
+Chopper I | chopper
+Circus Charlie | circusc
+Cloak and Dagger | cloak
+Crude Buster | cbuster
+Darius Gaiden - Silver Hawk | dariusg
+Desert Breaker | desertbr
+Diet Go Go | dietgo
+Dirt Dash
+Express Raider | exprraid
+Flying Shark | fshark
+Galaxy Wars | galxwars
+Haunted Castle | hcastle
+Hyper Street Fighter II - The Anniversary Edition | hsf2
+Jack the Giantkiller | jack
+Kaiser Knuckle | kaiserkn
+King of Boxer | kingofb
+Knights of Valour 3 | kov3
+Kuri Kinton | kurikint
+Legend of Kage, The | lkage
+Main Event, The | mainevt
+Mega Man 2 - The Power Fighters | megaman2
+Mission 660 | m660
+Ninja-Kid II | ninjakd2
+Ozma Wars
+Psycho-Nics Oscar | oscar
+Rohga Armour Force | rohga
+Rough Ranger | rranger
+Route 16
+Sichuan II
+Son of Phoenix | sonofphx
+Spectar
+Street Fighter | sf1
+Super Cup Finals | scfinals
+Thunder Force AC | tfrceac
+Video Hustler | hustler
+Off Road Challenge | offroadc
+Extra Bases | ebases
+Star Hawk
+Reactor
+Starblade | starblad
+Revolution X | revx
+Air Rescue | arescue
+Arcade Classics | arcadecl
+Bank Panic | bankp
+Bio-Hazard Battle | biohzdmb
+Bonk's Adventure | bonkadv
+Burning Force | burnforc
+Captain Silver | csilver
+Cosmic Avenger | cavenger
+Double Dribble | ddribble
+Dragon Buster | drgnbstr
+Dynamite Dux | dduxbl
+Fantasia
+Fantasy Zone II - The Tears of Opa-Opa | fantzn2
+Genpei ToumaDen | genpeitd
+Hat Trick
+Heavyweight Champ | hwchamp
+Kick Off
+Legend
+Legend of Hero Tonma | loht
+Libble Rabble | liblrabl
+Line of Fire | loffire
+Monster Bash | monsterb
+Night Driver | nitedrvr
+Off the Wall | otwalls
+Ordyne
+Outrunners | orunners
+Palamedes | palamed
+Pepper II
+Power Drive | powerdrv
+Puchi Carat | puchicar
+Red Alert
+Red Baron
+Sengoku Mahjong | sengokmj
+Shooting Gallery | shootgal
+Sky Diver
+Sky Skipper | skyskipr
+Slap Shot
+Solar Fox
+Sonic Blast Man | sbm
+Space Gun
+Speed Ball | spdball
+Springer
+Strike Gunner S.T.G | stg
+Tac-Scan
+Ultraman
+Valkyrie No Densetsu | valkyrie
+Wanted
+Water Ski
+Whizz
+Wonder Momo | wndrmomo
+World Beach Volley | wbeachvl
+Ehrgeiz
+Final Round, The | fround
+Mushihime-Sama Futari Ver 1.5 | futari15
+Mobile Suit Gundam | msgundam
+Mushihime-Sama | mushisam
+'88 Games
+Act-Fancer Cybernetick Hyper Weapon | actfancr
+Alpine Racer | alpinerd
+Arabian Magic | arabianm
+Armed Police Batrider | batrider
+Armor Attack | armora
+Astro Fighter | astrof
+Ataxx
+Avengers
+B-Wings bwing | bwing
+Battle Circuit | batcir
+Battle Garegga - Type 2 | battleg
+Battle Lane! Vol. 5 | battlane
+Battle Shark | bshark
+Borench
+Bottom of the Ninth | bottom9
+Cameltry
+Chain Reaction | chainrec
+Chelnov - Atomic Runner | chelnov
+Chuka Taisen | chukatai
+Dangar - Ufo Robo | dangar
+Deer Hunting USA V4.3 | deerhunt
+Depthcharge | depthch
+Devil World | devilw
+Dino Rex
+Dottori Kun | dotrikun
+Dr. Toppel's Adventure | drtoppel
+Dungeon Magic | dungeonm
+Dunk Shot
+Dynablaster | dynablst
+Eight Ball Action | 8ballact
+Eliminator | elim2
+Empire City - 1931 | empcity
+End, The | theend
+Espgaluda II | espgal2
+Exerion
+Fighting Roller | fightrol
+Fly-Boy
+Grobda
+Guardian getstar | getstar
+Gun Dealer | gundealr
+Gunlock
+Halley's Comet | halleys
+Head Panic | hedpanic
+Heavy Smash | hvysmsh
+Hustler, The thehustl | thehustl
+Invasion
+Jack Rabbit | jackrabt
+Knuckle Joe | kncljoe
+Kram
+Last Duel
+Last Mission | lastmisn
+Loco-Motion | locomotn
+Lunar Rescue | lrescue
+M.I.A. - Missing in Action | mia
+Mad Gear
+Mahjong Focus | mjfocus
+Mahjong Nanpa Story | mjnanpas
+Major Title 2 | majtitl2
+Mariner
+Mayday
+Mighty Monkey | mimonkey
+Mr. Jong
+Mr. Kougar
+Mutant Fighter | mutantf
+Namco Classics Collection Vol.1 | ncv1
+Nastar
+Naughty Boy | naughtyb
+New York New York | nyny
+Nostradamus | nost
+Pac & Pal | pacnpal
+Police Trainer | policetr
+Pop Flamer | popflame
+Power Spikes | pspikes
+Prehistoric Isle in 1930 | prehisle
+Puckman Pockimon Genie 2000 | puckpkmn
+Puzz Loop 2 | pzloop2
+Quantum
+Radar Scope | radarscp
+Rail Chase | rchase
+Real Ghostbusters, The | ghostb
+Regulus
+Return of the Invaders | retofinv
+Riding Fight | ridingf
+Run and Gun
+Shadow Land | shadowld
+Shoot Out
+Sky Adventure | skyadvnt
+Space Force | spcforce
+Space Invaders '95 - Attack Of The Lunar Loonies | spcinv95
+Space Invaders Part II | invadpt2
+Space Laser | spclaser
+Speak and Rescue | speakres
+Spinal Breakers | spinlbrk
+Sprint 1
+Stadium Cross | scross
+Super Ten V8.3 | usg83
+Swimmer
+T.N.K. III
+Taito Power Goal | pwrgoal
+Terra Cresta | terracre
+Tetris Plus 2 | tetrisp2
+Thunder Zone | thndzone
+Top Speed
+TouchDown Fever | tdfever
+Tough Turf | tturf
+Trick Trap | tricktrp
+Turtles
+Twin Cobra 2 | tcobra2
+Twin Hawk
+Under Fire | undrfire
+US AAF Mustang | mustang
+Vapor Trail - Hyper Offence Formation | vaportra
+Victory Road | victroad
+Vindicators Part II | vindctr2
+VS Gong Fight | vsgongf
+Wardner
+Warp and Warp
+Wild West C.O.W.-Boys of Moo Mesa | moo
+World Stadium | ws
+Xain'd Sleena | xsleena
+Zzyzzyxx
+Mahjong | ttmahjng
+Thief
+Dragonball Z | dbz
+NBA Hangtime | nbahangt
+Brute Force | brutforc
+64th. Street - A Detective Story | 64street
+Acrobatic Dog-Fight | dogfgt
+Air Attack | airattck
+Ali Baba and 40 Thieves | alibaba
+Alpine Racer 2 | alpinr2b
+Alpine Ski | alpine
+Ambush
+American Speedway | amspdwy
+Aqua Jack
+Arch Rivals | archrivl
+Armadillo Racing | adillor
+Armored Car | armorcar
+Ashura Blaster | ashura
+Asteroids Deluxe | astdelux
+Astro Invader | astinvad
+Avengers In Galactic Storm | avengrgs
+B.C. Story | bcstry
+B.Rap Boys
+Bang!
+Bare Knuckle III | barek3mb
+Barricade | barricad
+Battlantis | battlnts
+Battle Bakraid | bbakraid
+Battle Chopper | bchopper
+Battle of Atlantis | atlantis
+Battle Rangers | battlera
+Beezer
+Bells and Whistles | blswhstl
+Beraboh Man | berabohm
+Berlin Wall, The | berlwall
+Bestri
+Big Pro Wrestling!, The | bigprowr
+Big Striker | bigstrik
+Black Heart | blkheart
+Blandia
+Block Hole | blockhl
+Blomby Car | blmbycar
+Blood Bros. | bloodbro
+Blue Hawk
+Boardwalk Casino | bwcasino
+Botanic
+Break Thru | brkthru
+Bubble Memories - The Story Of Bubble Bobble 3 | bubblem
+Buccaneers | buccanrs
+Buggy Challenge | buggychl
+Bullfight | bullfgt
+Cachat
+Calorie Kun vs Moguranian | calorie
+Changes
+Check Man
+Chinese Hero | chinhero
+City Bomber | citybomb
+Clowns
+Colony 7
+Columns II - The Voyage Through Time | columns2
+Combatribes, The | ctribe
+Continental Circus | contcirc
+Cookie & Bibi | cookbib
+Cop 01
+Cosmic Alien | cosmica
+Cosmic Chasm | cchasm
+Cosmic Cop | cosmccop
+Cosmo Gang the Puzzle | cgangpzl
+Cosmo Gang the Video | cosmogng
+Crazy Balloon | crbaloon
+Cue Brick
+Cyber Cycles | cybrcycc
+D-Day
+Dangerous Dungeons | ddungeon
+Dangun Feveron | dfeveron
+Dead Connection | deadconx
+Defend the Terra Attack on the Red UFO | redufo
+Demolition Derby | demoderb
+Demon's World - Horror Story | demonwld
+Deroon DeroDero | deroon
+Devil Fish | devilfsh
+Devil Zone | devzone
+Disco No.1 | disco
+Dock Man
+DoDonPachi Dai-Fukkatsu Ver 1.5 | ddpdfk
+Dorodon
+Double Axle | dblaxle
+DownTown
+Dragon Punch | drgpunch
+Dribbling | dribling
+Drift Out
+Driving Force | drivfrcp
+Dyger
+Dynasty Wars | dw
+E.D.F. - Earth Defense Force | edf
+Electric Yo-Yo, The | elecyoyo
+Emeraldia | emeralda
+Escape from the Planet of the Robot Monsters | eprom
+Escape Kids | esckids
+Extra Inning | einnings
+Eyes
+Fantasy
+Field Day
+Fighter and Attacker | fghtatck
+Fighting Hawk | fhawk
+Fighting Layer | fgtlayer
+Final Blow | finalb
+Final Lap 2 | finalap2
+Final Lap 3 | finalap3
+Finalizer - Super Transformation | finalizr
+Fire Trap
+Flower
+Formation Z | formatz
+Free Kick
+Frisky Tom | friskyt
+Funny Mouse | funnymou
+Galactica - Batalha Espacial | galactic
+Galivan - Cosmo Police | galivan
+Gals Panic | galpanic
+Gamshara
+Gang Busters | gbusters
+Gang Wars
+Gardia
+Gee Bee
+Ghoul Panic | ghlpanic
+Gigas | gigasb
+Gladiator | gladiatr
+Go Go! Mile Smile | gogomile
+Gold Medalist | goldmedl
+Gondomania | gondo
+Gratia - Second Earth | gratia
+Gulf Storm | gulfstrm
+Gun Dealer '94 | gundl94
+GunNail
+HAL21
+Hana no Mai | hanamai
+Hana Yayoi | hnayayoi
+Hand, The | thehand
+Hard Drivin's Airborne | hdrivair
+Hard Dunk
+Hard Head
+Hard Yardage | hardyard
+Head On
+HeliFire
+Hit 'n Miss
+Hit Me
+Hoccer
+Hoops '96
+Hyper Crash | hcrash
+Hyper Pacman | hyperpac
+I'm Sorry
+Ibara
+Ibara Kuro Black Label | ibarablk
+Idol Janshi Suchie-Pai II | suchie2
+Imago
+Intrepid
+Invader's Revenge | invrvnge
+John Elway's Team Quarterback | teamqb
+Joyful Road | joyfulr
+Jump Bug
+Jungler
+Kabuki-Z
+Kageki
+Karate Blazers | karatblz
+Kart Duel
+Kick
+Kick and Run | kicknrun
+Kicker
+Kid no Hore Hore Daisakusen | horekid
+King and Balloon | kingball
+Kitten Kaboodle | kittenk
+Konami GT
+Koutetsu Yousai Strahl | strahl
+Kyros
+Kyuukai Douchuuki | kyukaidk
+Lady Killer | ladykill
+Land Maker | landmakr
+Land Sea Air Squad - Riku Kai Kuu Saizensen | lsasquad
+Last Day, The
+Last Fortress - Toride | lastfort
+Legend of Makai | lomakai
+Leprechaun | leprechn
+Lethal Crash Race | crshrace
+Lethal Thunder | lethalth
+Liberation | liberate
+Liberator | liberatr
+Lightning Fighters | lgtnfght
+Lode Runner - The Dig Fight | loderndf
+Lode Runner III - The Golden Labyrinth | ldrun3
+Logic Pro
+Lost Tomb
+Lunar Lander | llander
+Mad Ball V2.0 | madball
+Mad Donna
+Mad Planets | mplanets
+Magical Cat Adventure | mcatadv
+Magical Crystals | mgcrystl
+Mahjong Angel Kiss | akiss
+Mahjong Camera Kozou | mjcamera
+Mahjong CLUB 90's | club90s
+Mahjong Gakuen | mgakuen
+Mahjong Gal no Kokuhaku | galkoku
+Mahjong Gottsu ee-kanji | mjgottsu
+Mahjong Natsu Monogatari | mjnatsu
+Mahjong Pon Chin Kan | ponchin
+Mahjong Quest | mjnquest
+Mahjong Sailor Wars | sailorws
+Mahjong Shikaku | mjsikaku
+Mahjong Vanilla Syndrome | vanilla
+Mahjong Yuugi | mjyuugi
+Mahou Daisakusen | mahoudai
+Mania Challenge | maniach
+Maniac Square | maniacsq
+Martial Champion | mtlchamp
+Mat Mania
+Match It II
+Maya
+Mega Blast | megab
+Mega Zone
+Metamoqester | metmqstr
+Metro-Cross | metrocrs
+Mister Viking | mrviking
+Monster Maulers | mmaulers
+Moon Shuttle | mshuttle
+Moonwar
+Mosaic
+Mouser
+Mr. TNT
+Multi Champ | multchmp
+Multi Champ Deluxe | mchampdx
+Mushihime-Sama Futari Black Label - Another Ver | futaribl
+MX5000
+Mysterious Stones - Dr. John's Adventure | mystston
+NATO Defense | natodef
+Naughty Mouse | nmouse
+Nebulas Ray | nebulray
+Nibbler
+Ninja Emaki | ninjemak
+Ninja Kazan | kazan
+No Man's Land | nomnlnd
+Nova 2001
+Numan Athletics | numanath
+Off the Wall offtwall | offtwall
+Oishii Puzzle Ha Irimasenka | oisipuzl
+Omega Fighter | omegaf
+Onna Sansirou - Typhoon Gal | onna34ro
+Opa Opa
+Operation Wolf 3 | opwolf3
+Orange Club - Maruhi Kagai Jugyou | orangec
+Osman
+Outfoxies | outfxies
+P-47 - The Phantom Fighter | p47
+P-47 Aces
+Pairs
+Pang Poms
+Pang! 3
+Party Time - Gonta the Diver II | prtytime
+Peggle
+Penguin-Kun Wars | pkunwar
+Perfect Billiard | pbillrd
+Performan | perfrman
+Pigout
+Pinbo
+Pisces
+Pitapat Puzzle | pitapat
+Pitfall II
+Pocket Gal Deluxe | pktgaldx
+Pollux
+Ponpoko
+Pound for Pound | poundfor
+Power Instinct | powerins
+Pretty Soldier Sailor Moon | sailormn
+Prop Cycle | propcycl
+Puzzle! Mushihime-Tama | mushitam
+Quarterback | quarterb
+Rabio Lepus | rabiolep
+Raiden II New | r2dx_v33
+Raiders5
+Raiga - Strato Fighter | stratof
+Real Mahjong Haihai | rmhaihai
+Red Clash
+Rescue
+Rescue Raider | rescraid
+Revenger '84 | revngr84
+Ribbit!
+Risky Challenge | riskchal
+Rock 'n Rage | rockrage
+Rock'n Tread | rockn
+Round-Up
+Ryuusei Janshi Kirara Star | kirarast
+Saboten Bombers | sabotenb
+Samurai Nihon-ichi | tsamurai
+SAR - Search And Rescue | searchar
+Satan of Saturn | satansat
+Satan's Hollow | shollow
+Scandal Mahjong | scandal
+Scion
+Scrambled Egg | scregg
+SegaSonic Cosmo Fighter | sonicfgt
+Segasonic the Hedgehog | sonic
+Seicross
+Seiha
+Shackled
+Shanghai Kid | shangkid
+Sheriff
+Shippu Mahou Daisakusen | shippumd
+Shogun Warriors | shogwarr
+Shuffleshot | shufshot
+Shuuz
+Silent Dragon | silentd
+Skull Fang | skullfng
+Sky Fox
+Sky Kid Deluxe | skykiddx
+Sky Robo
+Slick Shot | slikshot
+Slipstream | slipstrm
+Snow Board Championship | snowboar
+Soldier Girl Amazon | amazon
+Soreike! Anpanman Popcorn Koujou | anpanman
+Space Chaser | schaser
+Space Fever | spacefev
+Space Fever High Splitter | highsplt
+Space Trek | spacetrk
+Spatter
+Sprint 4
+Sprint 8
+Stack Columns | stkclmns
+Stagger I | stagger1
+Star Fire
+Star Jacker | starjack
+Starship 1 | starshp1
+Steel Gunner 2 | sgunner2
+Stone Ball | stonebal
+Strength and Skill | strnskil
+Strike Fighter | strkfgtr
+Strike Force | strkforc
+Success Joe | scessjoe
+Super Bagman | sbagman
+Super Bishi Bashi Championship | sbishi
+Super High Impact | shimpact
+Super Invader Attack | sia2650
+Super Pac-Man | superpac
+Super Real Darwin | srdarwin
+Super Real Mahjong PIV | srmp4
+Super Slam | sslam
+Super Space Invaders '91 | ssi
+Super Toffy | stoffy
+Super World Stadium '92 | sws92
+Super-X
+Suzuka 8 Hours | suzuka8h
+Tactician | tactcian
+Tail to Nose - Great Championship | tail2nos
+Tank Force | tankfrce
+Tao Taido
+Targ
+Target Ball | tgtball
+Task Force Harrier | tharrier
+Tattoo Assassins | tattass
+Tazz-Mania | tazmania
+Tenkomori Shooting | tenkomor
+Tetris the Absolute The Grand Master 2 | tgm2
+Thunder Cross II | thndrx2
+Thunder Dragon | tdragon
+Thunder Dragon 2 | tdragon2
+Thunder Strike | tstrike
+Thundercade - Twin Formation | tndrcade
+Time Killers | timekill
+Time Pilot '84 | tp84
+Toffy
+Tokio
+Tokyo Gal Zukan | tokyogal
+Tokyo Wars | tokyowar
+Tomahawk 777 | tomahawk
+Toukidenshou - Angel Eyes | tkdensho
+Tournament Table | tourtabl
+Transformer | transfrm
+Traverse USA - Zippy Race | travrusa
+Tunnel Hunt | tunhunt
+Turbo Out Run | toutrun
+Two Tigers | twotiger
+U.S. Championship V'ball | vball
+Ufo Senshi Yohko Chan | ufosensi
+Vampire Savior 2 - The Lord of Vampire | vsav2
+Van-Van Car | vanvan
+Vandyke
+Vasara 2
+Vastar
+Vs. Excitebike | excitebk
+Vs. Ice Climber | iceclimb
+Vs. Mach Rider | machridr
+Waku Waku Anpanman | wwanpanm
+Wild Fang - Tecmo Knight | wildfang
+Wild Western | wwestern
+Wily Tower | wilytowr
+Wing Shooting Championship V2.0 | wschamp
+Wiping
+Wiz
+Wizard Fire | wizdfire
+Woodpecker | woodpeck
+World Cup Volley 95 | wcvol95
+Wyvern F-0
+Yam! Yam!
+Yamato
+Yie Ar Kung-Fu | yiear
+Yosaku To Donbei | yosakdon
+Zaviga
+Zero Point | zeropnt
+Zig Zag
+Extermination | extrmatn
+Blasto
+Deathsmiles | deathsml
+F-1 Grand Prix | f1gp
+Journey
+Cyber Sled | cybsled
+Chameleon | chameleo
+DoDonPachi Dai-Fukkatsu Black Label | dfkbl
+DoDonPachi SaiDaiOuJou | ddpsdoj
+005
+119
+1943 - The Battle of Midway Mark II | 1943mii
+2 On 2 Open Ice Challenge | openice
+3 On 3 Dunk Madness | 3on3dunk
+4 En Raya
+4 Fun in 1 | 4in1
+4-D Warriors | 4dwarrio
+7jigen no Youseitachi - Mahjong 7 Dimensions | 7jigen
+A.B. Cop | abcop
+Ace
+Acrobat Mission | acrobatm
+Action Hollywood | actionhw
+Adventure Canoe | adcanoe
+Agent Super Bond | superbon
+Ah Eikou no Koshien | koshien
+Air Combat 22 | airco22b
+Air Gallet | agallet
+Akai Katana | akatana
+Akka Arrh
+Alien Arena | alienar
+Alien Arena alienaru | alienaru
+Alien3 - The Gun | alien3
+Alley Master | alleymas
+Alpha Fighter - Head On | alphaho
+Alpine Surfer | alpines
+Amazing Adventures of Mr. F. Lea, The | mrflea
+Amazing Maze | maze
+American Horseshoes | horshoes
+Angel Kids | angelkds
+Anteater
+Apparel Night | apparel
+Appoooh
+Aqua Jet
+Aqua Rush
+Aquarium
+Arbalester | arbalest
+Argus
+Argus argusg | argusg
+Ark Area
+Arkanoid Returns | arkretrn
+Arlington Horse Racing | arlingtn
+Arm Wrestling | armwrest
+Armed Formation | armedf
+ASO - Armored Scrum Object | aso
+Astropal
+Asuka and Asuka | asuka
+Asura Blade - Sword of Dynasty | asurabld
+Asylum
+Athena no Hatena | atehate
+Atomic Point | atomicp
+Avalanche | avalnche
+Aztarac
+Azurian Attack | azurian
+Back Fire backfirt | backfirt
+Backfire!
+Bakuretsu Breaker | bakubrkr
+Bakutotsu Kijuutei | bakutotu
+Bal Cube
+Balloon Bomber | ballbomb
+Balloon Brothers | ballbros
+Baluba-louk no Densetsu | baluba
+Bang Bang Ball | bangball
+Bare Knuckle | barekch
+Bare Knuckle II | barek2mb
+Bare Knuckle II barek2ch | barek2ch
+Barrier
+Battle Cross | battlex
+Battle Cruiser M-12 | bcruzm12
+Battle K-Road | btlkroad
+Battle-Road, The | battroad
+Battlecry | battlcry
+Beam Invader | beaminv
+Beast Busters | bbusters
+BeatHead
+Ben Bero Beh | benberob
+Big Bucks
+Big Run
+Big Twin
+Bijokko Gakuen | bijokkog
+Bijokko Yume Monogatari | bijokkoy
+Billiard Academy Real Break | realbrk
+Bio Attack | bioatack
+Bio-ship Paladin | bioship
+Biomechanical Toy | biomtoy
+Birdie King | bking
+Birdie King 2 | bking2
+Birdie King 3 | bking3
+Bishi Bashi Championship Mini Game Senshuken | bishi
+Bishoujo Janshi Pretty Sailor 18-kin | psailor1
+Bishoujo Janshi Pretty Sailor 2 | psailor2
+Black Hole | blkhole
+Black Panther | blkpnthr
+Blast Off
+Blasted
+Blaze On
+Blazing Tornado | blzntrnd
+Block Carnival - Thunder and Lightning 2 | blockcar
+Blockade
+Blocken
+Blood Warrior | bloodwar
+Blue Shark | blueshrk
+Bogey Manor | bogeyman
+Boggy '84
+Bomb Bee
+Bomb Jack Twin | bjtwin
+Bomb Kick
+Boomer Rang'r - Genesis | boomrang
+Boot Hill
+Borderline | brdrlinb
+Born To Fight | borntofi
+Bouncing Balls | bballs
+Bounty, The
+Bowl-O-Rama | bowlrama
+Boxer
+Bradley Trainer | bradley
+Brain
+Bubble 2000 | bubl2000
+Bullet | bulletd
+Burglar X
+Burning Rival | brival
+Butasan
+Caliber 50 | calibr50
+Calipso
+Cannon Ball | cannonb
+Cannon Ball cannball | cannball
+Capcom World | cworld
+Capcom World 2 | cworld2j
+Car Jamboree | carjmbre
+Car Polo
+Carket Ball | carket
+Cavelon
+Cerberus
+Chack'n Pop | chaknpop
+Challenger | challeng
+Champion Pro Wrestling | chwrestl
+Change Air Blade | cairblad
+Charlie Ninja | charlien
+Chase Bombers | cbombers
+Chase Bombers cbombersj | cbombersj
+Chase Bombers cbombersp | cbombersp
+Checkmate | checkmat
+Cheeky Mouse | cheekyms
+Cheese Chase | cheesech
+Cheyenne
+Chicken Shift | cshift
+Chiller
+Chimera Beast | chimerab
+China Town | chinatwn
+Chinese Casino | ccasino
+Choky! Choky! | chokchok
+Circus
+Cisco Heat | cischeat
+City Love
+Clash-Road | clshroad
+Clay Pigeon | claypign
+Clay Shoot | clayshoo
+Cleopatra Fortune | cleopatr
+Clockwork Aquario | aquario
+Cloud 9
+Combat Hawk | combh
+Come Back Toto | toto
+Command War - Super Special Battle & War Game | commandw
+Commando commsega | commsega
+Comotion
+Complex X
+Cookie & Bibi 2 | cookbib2
+Cookie & Bibi 3 | cookbib3
+Cops'n Robbers | copsnrob
+Cosmic Guerilla | cosmicg
+Cosmic Monsters | cosmicmo
+Cosmic Monsters II | cosmicm2
+Cosmo
+Crackshot | cracksht
+Crash
+Crater Raider | crater
+Crayon Shinchan Orato Asobo | qcrayon2
+Crazy Climber 2 | cclimbr2
+Cross Pang | crospang
+Cuby Bop
+Curve Ball | curvebal
+Cutie Q
+Cybattler | cybattlr
+D-Con
+Daikaiju no Gyakushu | daikaiju
+Daioh
+Daitoride | daitorid
+Danger Express | dangerex
+Danger Zone | dangerz
+Dangerous Seed | dangseed
+Danny Sullivan's Indy Heat | indyheat
+Daraku Tenshi - The Fallen Angels | daraku
+Dark Planet | darkplnt
+Dark Tower | darktowr
+Darwin 4078 | darwin
+Datsun 280 Zzzap | 280zzzap
+Dead Eye
+Dealer, The
+Deathsmiles MegaBlack Label | dsmbl
+Deep, The | thedeep
+Deluxe 5
+Demon
+Demoneye-X | demoneye
+Desert Gun | desertgu
+Desert War | desertwr
+Destroyer | destroyr
+Destroyer From Jail, The | dfjail
+Dharma Doujou | dharma
+Diamond Run | diamond
+Dice - The Dice Game! | dicegame
+Digger
+Dingo
+Dirt Fox | dirtfoxj
+Disco Mahjong Otachidai no Okite | otatidai
+Diver Boy
+Dodge Man
+Dodgem
+DoDonPachi Dai-Ou-Jou Tamashii | ddpdojt
+Dog Fight
+Dog Patch
+Dokaben
+Doki Doki Penguin Land | dokidoki
+Dolmen
+Domino Man | domino
+Dominos
+Dommy
+Don Den Lover Vol. 1 | ddenlovr
+Don Den Mahjong | dondenmj
+Dr. Micro
+Drag Race
+Dragon Ball Z V.R.V.S. | dbzvrvs
+Dragon Bowl | drgnbowl
+Dragon Gun | dragngun
+Dragon Master | drgnmst
+Dragon Unit - Castle of Dragon | drgnunit
+Dragon World | drgnwrld
+Dragonball Z 2 Super Battle | dbz2
+Dream Shopper | dremshpr
+Drift Out '94 - The Hard Order | drifto94
+Dyna Gears | dynagear
+Dynamic Country Club | dcclub
+Dynamic Ski | dynamski
+Dynamite League | dleague
+Eeekk!
+Eggor
+Eight Forces | eightfrc
+Embargo
+Empire Strikes Back, The | esb
+Enforce
+Evil Stone | evilston
+Exterminator | exterm
+Extreme Downhill | extdwnhl
+Exvania
+Exzisus
+F-1 Grand Prix Part II | f1gp2
+F-1 Grand Prix Star II | f1gpstr2
+F-1 Super Battle | f1superb
+Face Off
+Fancy World - Earth of Crisis | fncywld
+Fantasia II | fantsia2
+Fantasy '95 | fantsy95
+Fantasy Land | fantland
+Fantasy Zone II - The Tears of Opa-Opa fantzn2x | fantzn2x
+Fast Lane
+Faster, Harder, More Challenging Q*bert | sqbert
+Fax
+Final Star Force | fstarfrc
+Final Tetris | finalttr
+Find Out
+Finest Hour | finehour
+Fire Barrel | firebarr
+Fire Battle | firebatl
+Fire Hawk
+Fire One
+Fire Truck | firetrk
+Fit of Fighting | fitfight
+Fix-It Felix Jr. | fixfelc2
+Flashgal
+Flyball
+Flying Tiger | flytiger
+Forty-Love | 40love
+Four Trax
+Freeze
+Frog & Spiders | fspiderb
+Frogs
+Funky Bee
+Funky Fish | fnkyfish
+Funky Jet
+Future Spy | futspy
+Gaia Crusaders | gaia
+Galactic Storm | galastrm
+Galactic Warriors | gwarrior
+Galaxy Gunners | galaxygn
+Galmedes
+Gals Hustler | galhustl
+Game Paradise, The - Master of Shooting! | gametngk
+Games V18.7C | usg185
+Games V25.4X | usg252
+Ganbare Ginkun | ginkun
+Garyo Retsuden | garyoret
+Gekirindan | gekirido
+GekiToride-Jong Space | gjspace
+Gemini Wing | gemini
+Genix Family | genix
+Ghostmuncher Galaxian | gmgalax
+Gigandes
+Gigas Mark II | gigasm2b
+Gimme A Break | gimeabrk
+Ginga NinkyouDen | ginganin
+Gionbana
+Gladiator 1984 | sgladiat
+Go Go Mr. Yamaguchi - Yuke Yuke Yamaguchi-kun | yamagchi
+Goalie Ghost | gghost
+Golden Fire II | gfire2
+Golden Tee '97 | gt97
+Golden Tee '98 | gt98
+Golden Tee '99 | gt99
+Golden Tee 2K | gt2k
+Golden Tee Classic | gtclassc
+Golgo 13
+Golgo 13 Kiseki no Dandou | g13knd
+Golly! Ghost! | gollygho
+Gomoku Narabe Renju | gomoku
+Got-cha
+Grand Champion | grchamp
+Grand Cross | gcpinbal
+Grand Prix Star | f1gpstar
+Grand Striker | gstriker
+Grand Striker 2 | gstrik2
+Grand Tour | grndtour
+Great Guns | greatgun
+Great Sluggers '94 | gslgr94u
+Great Swordsman | gsword
+Gridiron Fight | gridiron
+Gridlee
+Ground Effects - Super Ground Effects | groundfx
+Grudge Match | grudge
+Guardians - Denjin Makai II | grdians
+Guided Missile | gmissile
+Gulf War II
+Gulun.Pa!
+Gumbo
+Gun Fight
+Gun Master | gunmast
+Gunbarich | gnbarich
+Gunbuster | gunbustr
+Gundhara
+Guts n' Glory | guts
+Guzzler
+Gyakuten!! Puzzle Bancho | pbancho
+Gypsy Juggler | gypsyjug
+Gyrodine
+Hachoo!
+Hammer Away | hamaway
+Hana Awase | hanaawas
+Hana Oriduru | hnoridur
+Hana to Ojisan | hanaoji
+Hanaroku
+Hang-On Jr.
+Hangzo
+Hard Hat
+Hard Head 2 | hardhea2
+Hard Times | hrdtimes
+Hasamu
+Hatch Catch | htchctch
+Head On 2
+Heavy Metal | hvymetal
+Hebereke no Popoon | heberpop
+Heiankyo Alien | heiankyo
+Heuk Sun Baek Sa | heuksun
+Hexa
+Hexion
+High Way Race | hwrace
+History of Martial Arts, The | histryma
+Hit the Ice
+Hole Land
+Holosseum | holo
+Hopper Robo | hopprobo
+Hopping Mappy | hopmappy
+Horizon
+Hot Chase
+Hot Rod
+Hot Shocker | hotshock
+Hotdog Storm | hotdogst
+House Mannequin | housemnq
+House Mannequin Roppongi Live hen | housemn2
+Hustle
+I, Robot
+Idol no Himitsu | idhimitu
+Idol-Mahjong Final Romance | fromance
+Idol-Mahjong Housoukyoku | idolmj
+Iemoto
+IGMO
+Ikki
+Imekura Mahjong | imekura
+In Your Face | inyourfa
+Indian Battle | indianbt
+Inferno
+Inferno minferno | minferno
+Insector
+Insector X | insectx
+Invinco
+Invinco - Deep Scan | invds
+Invinco - Head On 2 | invho2
+IPM Invader | ipminvad
+IQ-Block
+Ironman Stewart's Super Off-Road | offroad
+Ironman Stewart's Super Off-Road Track Pack | offroadt
+Ixion
+J. J. Squawkers | jjsquawk
+Jammin'
+Janpai Puzzle Choukou | choko
+Jitsuryoku!! Pro Yakyuu | jitsupro
+Jolly Jogger | jollyjgr
+Juezhan Tianhuang | jzth
+Jump Coaster | jumpcoas
+Jump Kids
+Jump Kun
+Jump Shot
+Jumping Cross | jcross
+Jumping Jack | jjack
+Jurassic Park jparkmb | jparkmb
+Jyangokushi - Haoh no Saihai | jyangoku
+Kaitei Takara Sagashi | kaitei
+Kaitei Takara Sagashi kaitein | kaitein
+Kamikaze Cabbie | kamikcab
+Kanatsuen no Onna | kanatuen
+Kaos
+Karate Tournament, The | karatour
+Karian Cross | karianx
+Ken-Go
+Kick Goal
+Kick Start Wheelie King | kikstart
+Kikiippatsu Mayumi-chan | mayumi
+Killer Comet | killcom
+King of Fighters '98 - Ultimate Match HERO, The | kof98umh
+Kirameki Star Road | kirameki
+Knightmare | kngtmare
+Knuckle Bash 2 | kbash2
+Koi Koi Shimasyo 2 - Super Real Hanafuda | koikois2
+Kokontouzai Eto Monogatari | eto
+Kono e Tako | konotako
+Kotoba no Puzzle Mojipittan | knpuzzle
+Kozmik Kroozr | kroozr
+Krazy Bowl | krzybowl
+Kung-Fu Taikun | kungfut
+Laguna Racer | lagunar
+Las Vegas Girl | lvgirl94
+Lasso
+Last Striker - Kyuukyoku no Striker | kyustrkr
+Lazer Command | lazercmd
+Legend of Silkroad, The | silkroad
+Levers
+Libero Grande | lbgrande
+Lizard Wizard | lizwiz
+Lode Runner II - The Bungeling Strikes Back | ldrun2
+Lode Runner IV - Teikoku Karano Dasshutsu | ldrun4
+Logic Pro 2 | logicpr2
+Lot Lot
+Lotto Fun
+Lovely Pop Mahjong Jan Jan Shimasyo | janjans1
+Lucky and Wild | luckywld
+Lupin III
+M-4
+M.A.C.H. 3 | mach3
+M79 Ambush | m79amb
+Mach Breakers | machbrkr
+Macho Mouse | machomou
+Macross Plus | macrossp
+Mad Alien
+Mad Crasher | madcrash
+Mad Motor
+Mad Shark
+Mag Max
+Magic Bubble | magicbub
+Magic Purple | magipur
+Magical Spot | magspot
+Magical Spot II | magspot2
+Magicball Fighting | magicbal
+Magix - Rock | magix
+Mah-jong, The themj | themj
+Mahjong Angels - Comic Theater Vol.2 | mjangels
+Mahjong Banana Dream | bananadr
+Mahjong Campus Hunting | mcnpshnt
+Mahjong Chinmoku no Hentai | chinmoku
+Mahjong Circuit no Mehyou | cmehyou
+Mahjong Clinic | mjclinic
+Mahjong Daiyogen | daiyogen
+Mahjong Derringer | mjderngr
+Mahjong Dial Q2 | mjdialq2
+Mahjong Diplomat | mjdiplob
+Mahjong Doukyuusei | dokyusei
+Mahjong Doukyuusei Special | dokyusp
+Mahjong Friday | mjfriday
+Mahjong Fun Club - Idol Saizensen | mfunclub
+Mahjong G-MEN'89 | mgmen89
+Mahjong Gakuen 2 Gakuen-chou no Fukushuu | mgakuen2
+Mahjong Gakuensai | gakusai
+Mahjong Gakuensai 2 | gakusai2
+Mahjong Gal 10-renpatsu | gal10ren
+Mahjong Gal no Kaika | galkaika
+Mahjong Hana no Momoko gumi | hanamomo
+Mahjong Hourouki Gaiden | mhgaiden
+Mahjong Hourouki Okite | mjhokite
+Mahjong Hourouki Part 1 - Seisyun Hen | hourouki
+Mahjong Hyper Reaction 2 | hypreac2
+Mahjong Ikaga Desu ka | mjikaga
+Mahjong Jikken Love Story | mjlstory
+Mahjong Jogakuen | jogakuen
+Mahjong Kaguyahime | kaguya
+Mahjong Keibaou | mkeibaou
+Mahjong Kinjirareta Asobi | mjkinjas
+Mahjong Koi no Magic Potion | koinomp
+Mahjong Koi Uranai | mjkoiura
+Mahjong Kojinkyouju | mjkojink
+Mahjong Kyou Jidai | mjkjidai
+Mahjong La Man | mjlaman
+Mahjong Lemon Angel | lemnangl
+Mahjong Nerae! Top Star | ntopstar
+Mahjong Pachinko Monogatari | patimono
+Mahjong Panic Stadium | pstadium
+Mahjong Ren-ai Club | renaiclb
+Mahjong Rokumeikan | mrokumei
+Mahjong Satsujin Jiken | msjiken
+Mahjong Scout Man | mscoutm
+Mahjong Sisters | mjsister
+Mahjong Studio 101 | majs101b
+Mahjong THE LADY HUNTER | mladyhtr
+Mahjong Triple Wars | triplew1
+Mahjong Triple Wars 2 | triplew2
+Mahjong Uchuu yori Ai wo komete | uchuuai
+Mahjong Uranai Densetsu | mjuraden
+Mahjong Vitamin C | vitaminc
+Mahjong Yarunara | yarunara
+Mahjong-yougo no Kisotairyoku | mjyougo
+Mahjong-zukino Korinai Menmen | korinai
+Maikobana | maiko
+Main Event mainsnk | mainsnk
+Major Title | majtitle
+Many Block | manybloc
+Marble Madness II | marblmd2
+Marchen Maze | mmaze
+Marine Boy | marineb
+Markham
+Mars
+Marvin's Maze | marvins
+Masked Riders Club Battle Race | kamenrid
+Master of Weapon | masterw
+Master's Fury | mastfury
+Masters of Kin, The | mastkin
+Max RPM
+Mayhem 2002 | mayhem
+Maze Invaders | mazeinv
+Maze of Flott | mofflott
+Mazinger Z | mazinger
+Meadows Lanes | medlanes
+Mechanized Attack | mechatt
+Medal Mahjong Circuit no Mehyou | mmehyou
+Medal Mahjong Janjan Baribari | mjanbari
+Medal Mahjong Pachi-Slot Tengoku | pachiten
+Megadon
+MegaTack
+Megumi Rescue | megrescu
+Meikyu Jima | kikcubic
+Meosis Magic | meosism
+Mermaid
+Meta Fox
+Metal Clash | metlclsh
+Metal Freezer | metlfrzr
+Metal Hawk | metlhawk
+Metal Saver | metlsavr
+Minefield | minefld
+Minesweeper | mineswpr
+Minivader | minivadr
+Minky Monkey | mmonkey
+Mirai Ninja | mirninja
+Miss Mahjong Contest | mcontest
+Miss World '96 Nude | missw96
+Mobile Suit Gundam EX Revue | gundamex
+Mobile Suit Gundam Final Shooting | gdfs
+Moero Pro Yakyuu Homerun | homerun
+Moguchan
+Mogura Desse | mogura
+Mole Attack | mole
+Momoko 120% | momoko
+Money Money | monymony
+Monita to Rimoko no Head On Channel | headonch
+Monkey Mole Panic | mmpanic
+Monster Slider | mslider
+Monsters World | mstworld
+Monte Carlo | montecar
+Moon Quasar | moonqsr
+More More
+More More Plus | moremorp
+Mortal Kombat 3 mk3mdb | mk3mdb
+Mortal Race | mortalr
+Mouja
+Mouse Shooter GoGo | msgogo
+Mr. Do's Wild Ride | dowild
+Mr. Driller G | mrdrilrg
+Mr. Goemon
+Mrs. Dynamite | mrsdyna
+Ms. Pac-Man Twin | mspactwin
+Muchi Muchi Pork! | mmpork
+Mug Smashers | mugsmash
+MuHanSeungBu | semibase
+Mustache Boy | mustache
+Mutant Night | mnight
+Mystic Marathon | mysticm
+N.Y. Captor
+Name That Tune | nametune
+Naname de Magic! | naname
+Navarone | navalone
+Neck-n-Neck | neckneck
+Nekketsu Grand-Prix Gal | ngpgal
+Nekketsu Mahjong Sengen! AFTER 5 | nmsengen
+Net Wars
+Nettou! Gekitou! Quiztou!! | quiztou
+New Fantasia | newfant
+New HyperMan | 3in1semi
+New Sinbad 7 | newsin7
+News
+Next Space, The | tnexspce
+Night Stocker | nstocker
+Night Striker | nightstr
+Ninja Clowns | ninclown
+Ninjakun Majou no Bouken | ninjakun
+Nitro Ball | nitrobal
+Niyanpai
+Noboranka | noboranb
+Nouryoku Koujou Iinkai | nouryoku
+Nunchackun | nunchaku
+Oh My God!
+Ojanko Club | ojankoc
+Ojanko High School | ojankohs
+Ojanko Yakata | ojankoy
+Ojanko Yakata 2bankan | ojanko2
+Ojousan
+Oli-Boo-Chu | olibochu
+One Shot One Kill | oneshot
+OOPArts
+Orbit
+Orbitron
+Othello Derby | othldrby
+Otona no Mahjong | otonano
+Over Drive | overdriv
+Ozon I | ozon1
+Pac-Man Plus | pacplus
+Paca Paca Passion | pacapp
+Paca Paca Passion 2 | pacapp2
+Paca Paca Passion Special | pacappsp
+Pachinko Sexy Reaction | sxyreact
+Pack'n Bang Bang | packbang
+Paddle Mania | paddlema
+Pairs pairsten | pairsten
+Pandora's Palace | pandoras
+Pang Pang
+Panikuru Panekuru | panikuru
+Paradise
+Parallel Turn | pturn
+Pass
+Pastel Gal | pastelgl
+Peek-a-Boo! | peekaboo
+Penguin Brothers | penbros
+Penky
+Percussor, The | percuss
+Perestroika Girls | perestro
+Peter Pack-Rat | peterpak
+Phantom II
+Phozon
+Pickin'
+Pigskin 621AD | pigskin
+Ping Pong
+Pioneer Balloon | pballoon
+Pirate Treasure | piratetr
+Pistol Daimyo no Bouken | pistoldm
+Pit and Run | pitnrun
+Pit, The | thepit
+Planet Probe | pprobe
+Play Girls | plgirls
+Play Girls 2 | plgirls2
+PlayBall!
+Plump Pop
+Plus Alpha | plusalph
+Poitto!
+Poly-Play
+Poolshark | poolshrk
+Popper
+Porky
+Poto Poto
+Power Balls | powerbal
+Power Instinct 2 | pwrinst2
+Power Instinct Legends | plegends
+Power Play | powrplay
+Power Surge | psurge
+Prebillian | pbillian
+Pro Mahjong Kiwame | kiwame
+Progress
+Psychic 5
+Pulsar
+Pururun
+Pushman
+Puzzle Break | pzlbreak
+Puzzle Club | puzlclub
+Puzzle King | 4in1boot
+Puzzli
+Quester
+Qwak
+R-Shark
+R2D Tank
+Racing Beat | racingb
+Racing Hero | rachero
+Radical Radial | radrad
+Rafflesia | raflesia
+Raimais
+Rapid Hero | raphero
+Razzmatazz | razmataz
+Real Mahjong Haihai Jinji Idou Hen | rmhaijin
+Real Mahjong Haihai Seichouhen | rmhaisei
+Recalhorn | recalh
+Recordbreaker | recordbr
+Red Robin
+Redline Racer | redlin2p
+Reikai Doushi | reikaids
+Rettou Juudan Nekkyoku Janshi - Higashi Nippon Hen | nekkyoku
+Return of Ishtar, The | roishtar
+Return of the Jedi | jedi
+Rezon
+Riddle of Pythagoras | ridleofp
+Riot
+Riot City
+Rip Cord
+Rip Off
+Robby Roto | robby
+Robot Bowl | robotbwl
+Rock Climber | rockclim
+Rock'n 3
+Rock'n 4
+Rock'n Tread 2 | rockn2
+Roller Jammer | rjammer
+Rolling Crash | rollingc
+Rong Rong
+Rougien
+Royal Mahjong | royalmah
+Rumba Lumber | rumba
+Runaway
+Ryu Jin
+S.R.D. Mission | srdmissn
+S.S. Mission | ssmissin
+Sadari
+Safari
+Saint Dragon | stdragon
+Samurai
+Sand Scorpion | sandscrp
+Sankokushi | 3kokushi
+Sarge
+Sasuke vs. Commander | sasuke
+Saturn
+Sauro
+Scorpion | scorpnmc
+Screw Loose | screwloo
+Scud Hammer | scudhamm
+SD Fighter | sdfight
+SD Gundam Neo Battling | neobattl
+SD Gundam Psycho Salamander no Kyoui | sdgndmps
+Sea Fighter Poseidon | sfposeid
+Sea Wolf
+Sea Wolf II
+Second Love | secolove
+SegaSonic Bros. | ssonicbr
+SegaSonic Popcorn Shop | sonicpop
+Sel Feena
+Sen Jin - Guardian Storm | grdnstrm
+Senjyo
+SF-X
+Shadow Force | shadfrce
+Shanghai II | shangha2
+Shanghai III | shangha3
+Shark Attack | sharkatt
+Sharpshooter | sshooter
+Shin Nihon Pro Wrestling Toukon Retsuden 3 Arcade Edition | toukon3
+Shocking
+Shoot the Bull | shootbul
+Shooting Master | shtngmst
+Shot Rider | shtrider
+Showdown
+Shrike Avenger | shrike
+Shuffleboard | shuffle
+Shuihu Feng Yun Zhuan | shuifeng
+Side Track | sidetrac
+Sindbad Mystery | sindbadm
+Sky Alert
+Sky Base
+Sky Bumper | skybump
+Sky Chuter | skychut
+Sky Lancer | skylancr
+Sky Raider | skyraid
+Sky Smasher | skysmash
+Sky Soldiers | skysoldr
+Slap Shooter | slapshtr
+Snacks'n Jaxson | snakjack
+Snake Pit
+Snap Jack
+Snapper
+Snow Brothers 3 - Magical Adventure | snowbro3
+Sokonuke Taisen Game | sokonuke
+Sol Divide - The Sword Of Darkness | soldivid
+Solar Quest | solarq
+Soldam | soldamj
+Solitary Fighter | solfigtr
+Solvalou
+Songjiangyanyi Final | songjang
+Sonic Boom | sonicbom
+SOS
+Sotsugyo Shousho | sotsugyo
+Space Attack - Head On | sspacaho
+Space Beam | spacbeam
+Space Bomber | sbomberb
+Space Cruiser | spacecr
+Space Dungeon | sdungeon
+Space Encounters | spcenctr
+Space Intruder | spaceint
+Space Invaders II | invad2ct
+Space King 2 | spcking2
+Space Launcher | spacelnc
+Space Odyssey | spaceod
+Space Position | spcpostn
+Space Raider | sraider
+Space Seeker | spaceskr
+Space Stranger | sstrangr
+Space Stranger 2 | sstrngr2
+Space Tactics | stactics
+Space Wars | spacewar
+Space Zap
+Sparkz
+Special Forces | spclforc
+Special Forces II | spcfrcii
+Spectrum 2000 | spec2k
+Speed Attack! | speedatk
+Speed Ball speedbal | speedbal
+Speed Coin | spdcoin
+Speed Freak | speedfrk
+Speed Spin | speedspn
+Spelunker II | spelunk2
+Spiker
+Splash!
+Squash
+Stadium Hero | stadhero
+Star Cruiser | starcrus
+Star Fire 2 | starfir2
+Star Guards | stargrds
+Star Trek
+Star Trigon | startrgn
+Steel Force | stlforce
+Steel Gunner | sgunner
+Steel Worker | steelwkr
+Stocker
+Stompin'
+Storm Blade | stmblade
+Straight Flush | sflush
+Streaking | streakng
+Street Heat - Cardinal Amusements | strtheat
+Subroc-3D
+Subs
+Sundance
+Sunset Riders srmdb | srmdb
+Super Bubble Bobble | sbubsm
+Super Bug
+Super Casino | sucasino
+Super Chase - Criminal Termination | superchs
+Super Cross 2 | sprcros2
+Super Duper Casino | usg32
+Super Locomotive | suprloco
+Super Marukin-Ban | marukin
+Super Real Mahjong P7 | srmp7
+Super Real Mahjong Part 2 | srmp2
+Super Real Mahjong Part 3 | srmp3
+Super Rider | suprridr
+Super Slams | suprslam
+Super Spacefortress Macross - Chou-Jikuu Yousai Macross | macross
+Super Spacefortress Macross II - Chou-Jikuu Yousai Macross II | macross2
+Super Speed Race | sspeedr
+Super Speed Race Junior | ssrj
+Super Stingray | sstingry
+Super Street Fighter II - The New Challengers ssf2mdb | ssf2mdb
+Super Trio | suprtrio
+Super Triv II | supertr2
+Super World Court | swcourt
+Super World Stadium '93 | sws93
+Super World Stadium '95 | sws95
+Super World Stadium '96 | sws96
+Super World Stadium '97 | sws97
+Super World Stadium '98 | sws98
+Super Zaxxon | szaxxon
+Survival Arts | survarts
+Suzuka 8 Hours 2 | suzuk8h2
+SWAT
+SWAT Police | swatpolc
+Syusse Oozumou | ssozumo
+Syvalion
+Tailgunner | tailg
+Taisen Hot Gimmick | hotgmck
+Taisen Hot Gimmick 3 Digital Surfing | hotgmck3
+Taisen Hot Gimmick Kairakuten | hgkairak
+Taisen Idol-Mahjong Final Romance 2 | fromanc2
+Taisen Mahjong FinalRomance 4 | fromanc4
+Taisen Mahjong FinalRomance R | fromancr
+Tang Tang
+Tank Battalion | tankbatt
+Tank Busters | tankbust
+Taxi Driver | taxidrvr
+Tee'd Off
+Teeter Torture | teetert
+Tehkan World Cup | tehkanwc
+Teki Paki
+Telephone Mahjong | telmahjn
+Tenchi wo Kurau II - Sekiheki no Tatakai | wofch
+Tetris tetrisse | tetrisse
+Three Stooges In Brides Is Brides, The | 3stooges
+Thunder and Lightning | thunderl
+Thunder Heroes | theroes
+Thunder Hoop | thoop
+Tickee Tickats | tickee
+Time Limit | timelimt
+Time Scanner | timscanr
+Time Tunnel | timetunl
+Tin Star, The
+Title Fight | titlef
+Toggle
+Toki no Senshi - Chrono Soldier | tokisens
+Tokoro San no MahMahjan | mahmajn
+Tokoro San no MahMahjan 2 | mahmajn2
+Tonton | tontonb
+Top Driving | topdrive
+Top Roller | toprollr
+Top Secret | topsecex
+Top Shooter | topshoot
+Toppy & Rappy | toppyrap
+Tora Tora
+Toride II Adauchi Gaiden | toride2g
+Torus
+Toryumon
+Tranquilizer Gun | tranqgun
+Tri-Sports | trisport
+Tricky Doc | trckydoc
+Trio The Punch - Never Forget Me... | triothep
+Triple Hunt | triplhnt
+Triv Two | statriv2
+Trivial Pursuit triviabb | triviabb
+Trivial Pursuit triviag2 | triviag2
+Trivial Pursuit triviasp | triviasp
+Trivial Pursuit triviayp | triviayp
+Trophy Hunting - Bear & Moose V1.0 | trophyh
+Tropical Angel | troangel
+Truco-Tron | truco
+Tube Panic | tubep
+Tugboat
+Turbo Force | turbofrc
+Turbo Tag
+Turkey Hunting USA V1.0 | turkhunt
+Turkey Shoot | tshoot
+Turtle Ship | turtship
+Twin Action | twinactn
+Twin Eagle - Revenge Joe's Brother | twineagl
+Twin Eagle II - The Rescue Mission | twineag2
+Twin Qix
+Twin Squash | twinsqua
+Twinkle
+Twinkle Tale | twinktmb
+Tylz
+U.N. Defense Force - Earth Joker | earthjkr
+U.S. Classic | usclssic
+Uchuu Daisakusen - Chocovader Contactee | chocovdr
+Ultra Balloon | uballoon
+Ultra Maru-hi Mahjong | ultramhm
+Ultra Tank | ultratnk
+Ultra Toukon Densetsu | utoukond
+Ultra X Weapons - Ultra Keibitai | ultrax
+Ultraman Club - Tatakae! Ultraman Kyoudai!! | umanclub
+Untitled Fighter 'BB' | bbprot
+Untouchable | untoucha
+Uo Poko
+Us vs. Them
+Valtric
+Vanguard II | vangrd2
+Vasara
+Victorious Nine | victnine
+Violence Fight | viofight
+Viper
+Vs. Balloon Fight | balonfgt
+Vs. Battle City | btlecity
+Vs. Castlevania | cstlevna
+Vs. Clu Clu Land | cluclu
+Vs. Dr. Mario | drmario
+Vs. Duck Hunt | duckhunt
+Vs. Freedom Force | vsfdf
+Vs. Gradius | vsgradus
+Vs. Gumshoe | vsgshoe
+Vs. Hogan's Alley | hogalley
+Vs. Hot Smash | hotsmash
+Vs. Ice Climber Dual | iceclmrj
+Vs. Mahjang | vsmahjng
+Vs. Mighty Bomb Jack | mightybj
+Vs. Ninja Jajamaru Kun | jajamaru
+Vs. Platoon | platoon
+Vs. Raid on Bungeling Bay | bnglngby
+Vs. Slalom
+Vs. Star Luster | starlstr
+Vs. Super Mario Bros. | suprmrio
+Vs. Super SkyKid | vsskykid
+Vs. Super Xevious | supxevs
+Vs. Tetris
+Vs. The Goonies | goonies
+Vs. Top Gun | topgun
+Vs. Wrecking Crew | wrecking
+Wacko
+Wai Wai Jockey Gate-In! | wwjgtin
+Wakakusamonogatari Mahjong Yonshimai | mj4simai
+Waku Waku Jumbo | wwjumbo
+Waku Waku Marine | wwmarine
+Waku Waku Pajero | wwpajero
+Waku Waku Sonic Patrol Car | soniccar
+War of Aero - Project MEIOU | wrofaero
+War of the Bugs or Monsterous Manouvers in a Mushroom Maze | warofbug
+War of the Worlds | wotw
+Warrior
+Warrior Blade - Rastan Saga Episode III | warriorb
+Water Match | wmatch
+WEC Le Mans 24 | wecleman
+Welltris
+Wheels Runner | wheelrun
+Who Dunit
+Wing Force | wingforc
+Wit's
+Wiz Warz
+Wolf Pack
+Wonder League '96 | wondl96
+Wonder League Star - Sok-Magicball Fighting | wlstar
+Wonder Planet | wndrplnt
+World Court | wldcourt
+Wrestle War | wrestwar
+X Multiply | xmultipl
+Xor World
+XX Mission | xxmissio
+Xyonix
+Yes-No Sinri Tokimeki Chart | yesnoj
+Youjyuden | youjyudn
+Zero Hour
+Zero Point 2 | zeropnt2
+Zero Zone
+Zing Zing Zip | zingzip
+Zoar
+Zodiack
+Zombie Raid | zombraid
+Zunzunkyou no Yabou | zunkyou
+Zwackery
+All American Football | aafb
+Crowns Golf | crgolf
+Exciting Soccer | exctsccr
+Rim Rockin' Basketball | rimrockn
+Vs. BaseBall | vsbball
+World Class Bowling | wcbowl
+Video Pinball | videopin
+WWF - Wrestlemania | wwfmania
+Hot Shots Tennis | hstennis
+Atari Football | atarifb
+Capcom Bowling | capbowl
+Champion Baseball | champbas
+Fighting Golf | fitegolf
+Football Champ | footchmp
+Golden Tee Golf II | gtg2
+Great 1000 Miles Rally | gtmr
+Super Basketball | sbasketb
+Vs. Stroke and Match Golf smgolf | smgolf
+WWF WrestleFest | wwfwfest
+Atari Baseball | abaseb
+Competition Golf Final Round | compgolf
+Dream Soccer '94 | dsoccr94
+Eagle Shot Golf | eaglshot
+F1 Super Lap | f1lap
+Hayaoshi Quiz Nettou Namahousou | hayaosi3
+Mini Golf
+Ninja Baseball Batman | nbbatman
+Pinball Action | pbaction
+Poker Ladies | pkladies
+Premier Soccer | prmrsocr
+Quiz Channel Question | quizchq
+Safari Rally | safarir
+Strata Bowling | stratab
+Super Pinball Action | spbactn
+Tri-Pool
+Virtua Bowling | vbowl
+Vs. Atari R.B.I. Baseball | rbibb
+Vs. Pinball | vspinbal
+4 Player Bowling Alley | bowler
+Adventure Quiz 2 Hatena Hatena no Dai-Bouken | hatena
+Atari Soccer | soccer
+Back Street Soccer | bssoccer
+Bakuretsu Quiz Ma-Q Dai Bouken | bkrtmaq
+Baseball The Season II | basebal2
+Basketball | bsktball
+Best Bout Boxing | bbbxing
+Big Event Golf | bigevglf
+Boxing Bugs | boxingb
+Capcom Baseball | cbasebal
+Champion Boxing | chboxing
+Crazy Rally | crzrally
+Date Quiz Go Go | dquizgo
+Derby Quiz My Dream Horse | mdhorse
+Dramatic Adventure Quiz Keith and Lucy | keithlcy
+F1 Exhaust Note | f1en
+Fighting Soccer | ftsoccer
+Gals Pinball | galspnbl
+Golden Par Golf | gpgolf
+Golden Tee 3D Golf | gt3d
+Golden Tee Golf | gtg
+Gourmet Battle Quiz Ryohrioh CooKing | ryorioh
+Hayaoshi Quiz Grand Champion Taikai | hayaosi2
+Hot Pinball | hotpinbl
+Indoor Soccer | idsoccer
+J-League Soccer V-Shoot | vshoot
+Kaiun Quiz | kaiunqz
+Kosodate Quiz My Angel | myangel
+Kosodate Quiz My Angel 2 | myangel2
+Led Storm Rally 2011 | leds2011
+Mille Miglia 2 - Great 1000 Miles Rally | gtmr2
+Miyasu Nonki no Quiz 18-Kin | quiz18k
+Moriguchi Hiroko no Quiz de Hyuu!Hyuu! | quizhuhu
+Nettoh Quiz Champion | nettoqc
+Power Up Baseball | pubball
+Pro Baseball Skill Tryout | tryout
+Puzzle De Bowling | pzlbowl
+Quiz and Variety Sukusuku Inufuku | inufuku
+Quiz Bisyoujo Senshi Sailor Moon - Chiryoku Tairyoku Toki no Un | quizmoon
+Quiz Chikyu Bouei Gun | qzchikyu
+Quiz Crayon Shinchan | qcrayon
+Quiz de Idol! Hot Debut | hotdebut
+Quiz DNA no Hanran | quizdna
+Quiz Gakuen Paradise | gakupara
+Quiz Gakumon no Susume | qgakumon
+Quiz Gekiretsu Scramble | gekiretu
+Quiz Ghost Hunter | qgh
+Quiz H.Q.
+Quiz Jinsei Gekijoh | qjinsei
+Quiz Kokology | qzkklogy
+Quiz Kokology 2 | qzkklgy2
+Quiz Mekurumeku Story | quizmeku
+Quiz Nanairo Dreams - Nijiirochou no Kiseki | qndream
+Quiz Panicuru Fantasy | quizpani
+Quiz Quest - Hime to Yuusha no Monogatari | qzquest
+Quiz Rouka Ni Tattenasai | qrouka
+Quiz Sangokushi | qsangoku
+Quiz Sekai wa SHOW by shobai | qzshowby
+Quiz Theater - 3tsu no Monogatari | qtheater
+Quiz Tonosama no Yabou | qtono1
+Quiz Tonosama no Yabou 2 Zenkoku-ban | qtono2
+Quiz Torimonochou | qtorimon
+Quiz TV Gassyuukoku QandQ | quiztvqq
+Quiz-Mahjong Hayaku Yatteyo! | qmhayaku
+Rad Rally | radr
+Rally Bike - Dash Yarou | rallybik
+Street Football | sfootbal
+Strike Bowling | sbowling
+Strike Zone Baseball | strkzone
+Super Baseball Double Play Home Run Derby | dblplay
+Super Champion Baseball | sbasebal
+Super Doubles Tennis | sdtennis
+Taisen Quiz HYHOO | hyhoo
+Taisen Quiz HYHOO 2 | hyhoo2
+Tornado Baseball | tornbase
+Triv Quiz
+Ultimate Tennis | ultennis
+Vs. Soccer
+Vs. Stroke and Match Golf | ladygolf
+Vs. Tennis
+Vs. TKO Boxing | tkoboxng
+World PK Soccer V2 | wpksocv2
+World Series - The Season | wseries
+World Soccer Finals | wsf
+World Tennis | wtennis
+WWF Superstars | wwfsstar
+Yuuyu no Quiz de GO!GO! | yuyugogo

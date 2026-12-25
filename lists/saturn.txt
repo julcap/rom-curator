@@ -347,3 +347,1002 @@ Formula Karts - Special Edition
 Victory Boxing
 Virtual Golf
 World League Soccer '98
+
+# == 344 to 1340: all other known games
+Pandemonium!
+Puyo Puyo Sun
+Super Robot Taisen F - Kanketsu-hen
+Super Robot Taisen F
+Mobile Suit Gundam
+Lunar - Silver Star Story Complete
+Dead or Alive
+Space Invaders
+Tokimeki Memorial - Forever with You
+Shin Megami Tensei - Devil Summoner
+King of Fighters '96, The
+J.League Victory Goal '96
+Eve - Burst Error
+Kakyuusei
+Mobile Suit Gundam Side Story I - Senritsu no Blue
+Sentimental Graffiti
+Eve - The Lost One
+Doukyuusei - if
+Pro Yakyuu Greatest Nine '97
+Zoop
+Super Real Mahjong P.V
+Desire
+Tactics Ogre - Let Us Cling Together
+Dragon Ball Z - Idainaru Dragon Ball Densetsu
+Mobile Suit Gundam Side Story III - Sabakareshi Mono
+Sangokushi V
+Doukyuusei 2
+Fire Prowrestling S - 6Men Scramble
+Derby Stallion
+Lunar 2 - Eternal Blue
+Virtua Fighter CG Portrait Series Vol. 4 - Pai Chan
+Virtua Fighter CG Portrait Series Vol. 1 - Sarah Bryant
+Discworld
+Magical Drop 2
+MechWarrior 2
+Puyo Puyo Tsuu
+Race Drivin'
+Sword & Sorcery
+Sakura Taisen - Hanagumi Tsuushin
+Langrisser IV
+Gunbird
+Pro Yakyuu Greatest Nine '98
+Strikers 1945
+Sound Novel Machi
+Chou Jikuu Yousai Macross - Ai Oboete Imasu ka
+Idol Janshi Suchie-Pai Remix
+Real Bout Garou Densetsu
+Langrisser V - The End of Legend
+World Cup '98 France - Road to Win
+Virtua Fighter CG Portrait Series Vol. 2 - Jacky Bryant
+Virtua Fighter CG Portrait Series Vol. 3 - Akira Yuki
+Black-Matrix
+Dragon Ball Z - Shinbutouden
+Pocket Fighter
+Princess Maker 2
+Dragon Force II - Kami Sarishi Daichi ni
+Rebellion
+Sentimental Graffiti - First Window
+Return to Zork
+Twinkle Star Sprites
+Gotha - Ismailia SenEki
+Super Real Mahjong Graffiti
+Virus
+Baroque
+Slayers Royal 2
+Time Commando
+Hexen - Beyond Heretic
+QuoVadis
+Gale Racer
+Alone in the Dark 2
+Bio Hazard
+Cyberbots - Fullmetal Madness
+Darkseed
+DonPachi
+Galaxy Fight - Universal Warriors
+Lode Runner - The Legend Returns
+Magical Drop
+Metal Black
+Mizubaku Daibouken
+Rockman X4
+Snatcher
+Strikers 1945 II
+Transport Tycoon
+Waku Waku 7
+World Heroes Perfect
+Zork I - The Great Underground Empire
+Gungriffon II
+Kekkon - Marriage
+Virtua Fighter CG Portrait Series Vol. 5 - Wolf Hawkfield
+Can Can Bunny Premiere 2
+Pro-Pinball - The Web
+Zoku Hatsukoi Monogatari - Shuugaku Ryokou
+Garou Densetsu 3 - Road to the Final Victory
+Virtua Fighter CG Portrait Series Vol. 6 - Lau Chan
+Haunted Casino
+Tokimeki Mahjong Paradise - Koi no Tenpai Beat
+Dennou Senki - Virtual On - Cyber Troopers
+Game of Life, The - DX Jinsei Game
+Idol Mahjong - Final Romance R
+Mahjong Doukyuusei Special
+Mahjong Gakuensai
+Phantasm
+Real Sound - Kaze no Regret
+Senkutsu Katsuryu Taisen - Chaos Seed
+Shanghai - Banri no Choujou - The Great Wall
+Super Adventure Rockman
+Winning Post 2
+Madou Monogatari
+Culdcept
+Rampo
+Highschool Terra Story
+3x3 Eyes - Kyuusei Koushu S
+Advanced World War - Sennen Teikoku no Koubou - Last of the Millennium
+Azel - Panzer Dragoon RPG
+Baku Baku Animal - Sekai Shiiku Gakari Senshuken
+Bakuretsu Hunter
+Big Ichigeki! Pachi-Slot Daikouryaku - Universal Museum
+Daisuki
+Denpa Shounen-teki Game
+Eberouge
+EGWord
+Elf o Karu Monotachi
+Elf o Karu Monotachi II
+Eternal Melody
+Falcom Classics
+Falcom Classics II
+Friends - Seishun no Kagayaki
+Game no Tatsujin
+Game-Ware
+Gekka Mugentan Torico
+Gokujou Parodius Da! Deluxe Pack
+Gran Chaser
+Grandia - Digital Museum
+Greatest Nine '96
+Hissatsu Pachinko Collection
+Horror Tour
+Idol Janshi Suchie-Pai II
+Ishin no Arashi
+Jantei Battle Cos-Player
+Kanzen Chuukei Pro Yakyuu Greatest Nine
+Kiss yori...
+Kochira Katsushikaku Kameari Kouenmae - Hashutsujo - Nakagawa Land Dai-Race! no Maki
+Koden Koureijutsu - Hyaku Monogatari - Honto ni Atta Kowai Hanashi
+LifeScape - Seimei 40 Okunen Haruka na Tabi
+Mahjong Taikai II Special
+Mahjong-kyou Jidai Cebu Island '96
+Minakata Hakudou Toujou
+Momotarou Douchuuki
+Nanatsu Kaze no Shima Monogatari
+Nanatsu no Hikan
+Nissan Presents - Over Drivin' GT-R
+Ousama Game
+Pia Carrot e Youkoso!! 2
+Princess Quest
+Pro Mahjong Kiwame-S
+Pro Yakyuu Team mo Tsukurou!
+Real Mahjong Adventure Umi e - Summer Waltz
+Roommate - Inoue Ryouko
+Roommate 3 - Ryouko Kaze no Kagayaku Asa ni
+Sakura Taisen - Jouki Radio Show
+Sega Ages - OutRun
+Sega Ages - Space Harrier
+SegaSaturn - SGL Tool Kit - Sega 3D Game Library
+Sengoku Blade - Sengoku Ace Episode II
+Shining Force III - Scenario 1 - Outo no Kyoshin
+Shining Force III - Scenario 2 - Nerawareta Miko
+Shinsetsu Yumemi Yakata - Tobira no Oku ni Dareka ga...
+Street Fighter Zero
+Super Real Mahjong P7
+Super Real Mahjong PVI
+Taikou Risshiden II
+Tetris S
+Thunder Storm & Road Blaster
+Time Gal & Ninja Hayate
+Toushinden S
+Virtuacall S
+Voice Fantasia S - Ushinawareta Voice Power
+WanChai Connection
+Wangan Dead Heat + Real Arrange
+Wing Arms - Kareinaru Gekitsuiou
+Winning Post 2 - Program '96
+World Advanced Daisenryaku - Koutetsu no Senpuu
+Yuukyuu Gensoukyoku
+Yuukyuu Gensoukyoku 2nd Album
+Yuukyuu no Kobako Official Collection
+Zen Nihon Pro Wres featuring Virtua
+Shippuu Mahou Daisakusen - Kingdom-Grandprix
+Winning Post 3
+Sotsugyou Crossworld
+Slam 'n Jam '96 featuring Magic & Kareem
+Slayers Royal
+Wizardry - Llylgamyn Saga
+Policenauts
+Code R
+Hokuto no Ken
+Angelique Duet
+Assault Rigs
+Sotsugyou II - Neo Generation
+Blue Breaker - Ken yori mo Hohoemi o
+2do Aru Koto wa Sando R
+2Tax Gold
+3D Mission Shooting - Finalist
+6 Inch My Darling
+Advanced V.G.
+AI Igo
+Ai Iijima Interactive Video Clip - Good Island Cafe
+AI Shougi
+AI Shougi 2
+Air Management '96
+Airs Adventure
+Albert Odyssey Gaiden - Legend of Eldean
+Amagi Shien
+AnEarth Fantasy Stories - The First Volume
+Angel Graffiti S - Anata e no Profile
+Angel Paradise Vol. 1 - Sakaki Yuko - Koi no Yokan in Hollywood
+Angel Paradise Vol. 2 - Yoshino Kimika - Isshoni I-ta-i in Hawaii
+Angelique Special
+Angelique Special 2
+Another Memories
+Aqua-world - Umi Monogatari
+Aquazone - Desktop Life
+Aquazone - Desktop Life Option Disc Series 1 - Angel Fish
+Aquazone - Desktop Life Option Disc Series 2 - Black Molly
+Aquazone - Desktop Life Option Disc Series 3 - Blue Emperor
+Aquazone - Desktop Life Option Disc Series 4 - Clown Loach
+Aquazone - Desktop Life Option Disc Series 5 - False Rummy-Nose
+Arcade Gears Vol. 1 - Pu-Li-Ru-La
+Arcade Gears Vol. 2 - Gun Frontier
+Arcade Gears Vol. 3 - Wonder 3
+Arcade Gears Vol. 4 - ImageFight & XMultiply
+Arcana Strikes
+Arthur to Astaroth no Nazo Makaimura - Incredible Toons
+Assault Suit Leynos 2
+Astra Superstars
+Asuka 120% Limited - Burning Fest. Limited
+Ayakashi Ninden Kunoichiban Plus
+Ayrton Senna Personal Talk - Message for the Future
+BackGuiner - Yomigaeru Yuushatachi - Hishou-hen - Uragiri no Senjou
+BackGuiner - Yomigaeru Yuushatachi - Kakusei-hen - Guiner Tensei
+Bakuretsu Hunter R
+Baldy Land
+Baroque Report - CD Data File
+Battle Athletess Daiundoukai
+Beach de Riichi!
+Big Thanks - Super Keirin - Dream with Keirin 50 Years
+Bishoujo Hanafuda Kikou - Michinoku Hitou Koi Monogatari Special
+Bishoujo Senshi Sailor Moon SuperS - Various Emotion
+Blast Wind
+Blood Factory
+Blue Seed - Kushinada Hirokuden
+Bomberman Wars
+Bouken Katsugeki Monomono
+Brain Battle Q
+BreakThru!
+Bubble Symphony
+Bug Too! Motto Motto Jump Shite, Funzukechatte, Petchanko
+Bug! Jump Shite, Funzukechatte, Petchanko
+Bulk Slash
+Can Can Bunny Extra
+Can Can Bunny Premiere
+Capcom Generation - Dai-1-shuu Gekitsuiou no Jidai
+Capcom Generation - Dai-2-shuu Makai to Kishi
+Capcom Generation - Dai-3-shuu Koko ni Rekishi Hajimaru
+Capcom Generation - Dai-4-shuu Kokou no Eiyuu
+Capcom Generation - Dai-5-shuu Kakutoukatachi
+Cat the Ripper - 13Ninme no Tanteishi
+Chaos Control Remix
+Chibi Maruko-chan no Taisen Puzzle-dama
+Chisato Moritaka - Watarase Bashi & Lala Sunshine
+Choro Q Park
+Chou Aniki - Kyuukyoku... Otoko no Gyakushuu
+Cleopatra Fortune
+ClockWerx
+Clockwork Knight - Pepperouchau no Daibouken Gekan
+Clockwork Knight - Pepperouchau no Daibouken Joukan
+Clockwork Knight - Pepperouchau no Fukubukuro
+Conveni 2, The - Zenkoku Chain Tenkai da!
+Conveni, The - Ano Machi o Dokusen seyo
+Creature Shock
+Criticom - The Critical Combat
+Croc! Pau-Pau Island
+Cross Romance - Koi to Mahjong to Hanafuda to
+Cross Tantei Monogatari - Motsureta Nanatsu no Labyrinth
+Crows - The Battle Action for SegaSaturn
+Cube Battler - Story of Anna
+Cube Battler - Story of Shou
+Cubic Gallery - Edy & Disy
+Cyber Doll
+D no Shokutaku
+D-Xhird
+Daibouken - Great Adventure - St. Elmos no Kiseki
+Daikoukai Jidai Gaiden
+Daikoukai Jidai II
+Daisenryaku - Strong Style
+Daitoride
+Dark Hunter Ge - Youma no Mori
+Dark Hunter Jou - Ijigen Gakuen
+Dark Seed II
+Daytona USA - Circuit Edition
+Deadalus
+Death Crimson
+Death Throttle - Kakuzetsu Toshi kara no Dasshutsu
+DeathMask
+DecAthlete for SegaNet
+DeJig - Aqua World
+DeJig - Lassen - Art Collection
+DeJig - McKnight - Art Collection
+DeJig - Tin Toy
+Deka 4-ku - Tough the Truck
+Delisoba Deluxe
+Dennou Senki - Virtual On - Cyber Troopers for SegaNet
+Densetsu no Ogre Battle
+Densha de Go! EX
+Derby Analyst
+Deroon Dero Dero
+Detana Twinbee Yahoo! Deluxe Pack
+Device Reign
+Devil Summoner - Soul Hackers
+Devil Summoner - Soul Hackers - Akuma Zensho Dainishuu
+Devil Summoner - Soul Hackers Extra Dungeon
+Dezaemon 2
+Digital Ange - Dennou Tenshi SS
+Digital Monster Ver. S - Digimon Tamers
+Dino Island
+Dino Island - Yokoku-hen
+Disc Station Bessatsu - I Miss You. Tanaka Katsumi
+DJ Wars
+Doraemon - Nobita to Fukkatsu no Hoshi
+Doukoku Soshite...
+Dragon Master Silk
+Dragon's Dream
+Dream Generation - Koi ka Shigoto ka!...
+Dream Square - Hinagata Akiko
+Drift King Shutokou Battle '97 - Tsuchiya Keiichi & Bandou Masaaki
+Druid - Yami e no Tsuisekisha
+Dungeon Master Nexus
+DX Nippon Tokkyuu Ryokou Game - Let's Travel in Japan
+Eberouge Special - Koi to Mahou no Gakuen Seikatsu
+EGWord Ver 2.00
+Eisei Meijin
+Eisei Meijin II
+Eiyuu Shigan - Gal Act Heroism
+Elevator Action^2 - Returns
+Elf o Karu Monotachi - Hanafuda-hen
+Emit Vol. 1 - Toki no Maigo
+Emit Vol. 2 - Inochigake no Tabi
+Emit Vol. 3 - Watashi ni Sayonara o
+Etude Prologue - Yureugoku Kokoro no Katachi
+Eyeful Home
+F-1 Live Information
+Fantastep
+Farland Saga
+Farland Saga - Toki no Michishirube
+Farland Story - Habou no Mai
+Father Christmas
+FEDA Remake! The Emblem of Justice
+Fighter's History Dynamite
+Final Fight Revenge
+Find Love 2 - Rhapsody
+Find Love 2 - The Prologue
+Fire Pro Gaiden Blazing Tornado
+Fist
+Flash SegaSaturn - Ochikazuki-hen
+Flash SegaSaturn Vol. 1
+Flash SegaSaturn Vol. 10
+Flash SegaSaturn Vol. 11
+Flash SegaSaturn Vol. 12
+Flash SegaSaturn Vol. 13
+Flash SegaSaturn Vol. 14
+Flash SegaSaturn Vol. 15
+Flash SegaSaturn Vol. 16
+Flash SegaSaturn Vol. 17
+Flash SegaSaturn Vol. 18
+Flash SegaSaturn Vol. 19
+Flash SegaSaturn Vol. 2
+Flash SegaSaturn Vol. 20
+Flash SegaSaturn Vol. 21
+Flash SegaSaturn Vol. 22
+Flash SegaSaturn Vol. 23
+Flash SegaSaturn Vol. 24
+Flash SegaSaturn Vol. 25
+Flash SegaSaturn Vol. 26
+Flash SegaSaturn Vol. 27
+Flash SegaSaturn Vol. 28
+Flash SegaSaturn Vol. 29
+Flash SegaSaturn Vol. 3
+Flash SegaSaturn Vol. 30
+Flash SegaSaturn Vol. 31
+Flash SegaSaturn Vol. 32
+Flash SegaSaturn Vol. 4
+Flash SegaSaturn Vol. 5
+Flash SegaSaturn Vol. 6
+Flash SegaSaturn Vol. 7
+Flash SegaSaturn Vol. 8
+Flash SegaSaturn Vol. 9
+Free Talk Studio - Mari no Kimamana Oshaberi
+Fully Cowled Mini Yonku - Super Factory
+Funky Fantasy
+Funky Head Boxers
+Funky Head Boxers Plus
+Fushigi no Kuni no Angelique
+Fuusui Sensei - Feng-Shui Master
+G Vector
+Gaia Breeder
+Gakkou no Kaidan
+Gakkou no Kowai Uwasa - Hanako-san ga Kita!!
+Gal Jan
+Gals Panic SS
+Game Basic for SegaSaturn
+Game de Seishun
+Game Nihonshi - Kakumeiji Oda Nobunaga
+Game no Tatsujin 2
+Game no Tetsujin - The Shanghai
+Game of Life, The - DX Jinsei Game II
+Game Tengoku - The Game Paradise!
+Game-Ware Vol. 2
+Game-Ware Vol. 3
+Game-Ware Vol. 4
+Game-Ware Vol. 5
+Gebockers
+GeGeGe no Kitarou - Gentou Kaikitan
+Gekiretsu Pachinkers
+Gekirindan
+Gekitotsu Koushien
+Gekka no Kishi - Ouryuusen
+Gensou Suikoden
+Ginga Eiyuu Densetsu
+Ginga Eiyuu Densetsu Plus
+Ginga Ojousama Densetsu Yuna - Mika Akitaka Illust Works
+Ginga Ojousama Densetsu Yuna - Mika Akitaka Illust Works 2
+Ginga Ojousama Densetsu Yuna 3 - Lightning Angel
+Ginga Ojousama Densetsu Yuna Remix
+Girl Doll Toy - Tamashii o Kudasai
+Girls in Motion Puzzle Vol. 1 - Hiyake no Omoide + Himekuri
+Girls in Motion Puzzle Vol. 2 - Body Special 264
+Go III Professional - Taikyoku Igo
+Godzilla - Rettou Shinkan
+Goiken Muyou - Anarchy in the Nippon
+Gotha II - Tenkuu no Kishi
+Grandia - Prelude
+GranDread
+GT24
+Guardian Force
+GunBlaze-S
+Gungriffon - The Eurasian Conflict
+Gussun Oyoyo S
+Gyuwambler Jiko Chuushinha - Tokyo Mahjongland
+Habitat II
+Hang On GP '95
+Hansha de Spark!
+Harukaze Sentai V-Force
+Hatsukoi Monogatari
+HatTrick Hero S
+Heartbeat Scramble
+Heim Waltz
+Heisei Tensai Bakabon - Susume! Bakabons
+Heiwa Pachinko Soushingeki
+Henry Explorers
+Himitsu Sentai Metamor V
+Hissatsu!
+Honkaku 4-nin Uchi Geinoujin Taikyoku Mahjong - The Wareme de Pon
+Honkaku Hanafuda
+Honkaku Pro Mahjong - Tetsuman Special
+Honkaku Shougi Shinan - Wakamatsu Shougi Juku
+Hop Step Idol
+Houkago Ren'ai Club - Koi no Etude
+Houma Hunter Lime Perfect Collection
+Hudson Soft - New Soft Line Up for Sega Saturn
+Hyper Reverthion
+Hyper Securities S
+Ide Yousuke Meijin no Shin Jissen Mahjong
+Idol Janshi Suchie-Pai Mecha Genteiban - Hatsubai 5-shuunen Toku Package
+Idol Janshi Suchie-Pai Secret Album
+Idol Janshi Suchie-Pai Special
+Idol Mahjong - Final Romance 2
+Idol Mahjong - Final Romance 4
+Ippatsu Gyakuten - Gambling King e no Michi
+Irem Arcade Classics
+J. B. Harold - Blue Chicago Blues
+J.League Go Go Goal!
+J.League Jikkyou Honoo no Striker
+J.League Victory Goal '97
+Jantei Battle Cos-Player - Original Gengashuu
+Jikkyou Oshaberi Parodius - Forever with Me
+Jikkyou Powerful Pro Yakyuu '95 - Kaimakuban
+Jikkyou Powerful Pro Yakyuu S
+Jissen Mahjong
+Jissen Pachinko Hisshou-hou! Twin
+Jissen! Pachi-Slot Hisshou-hou! 3
+Jissen! Pachi-Slot Hisshou-hou! 4
+Jissen! Pachi-Slot Hisshou-hou! Iron Hook - The Great Marine Adventures
+Johnny Bazooka
+Joshikousei no Houkago... Pukunpa
+Junclassic C.C. & Rope Club
+Jung Rhythm
+Jungle Park - Saturn Shima
+K-1 Grand Prix - Fighting Illusion Shou
+Kaitei Daisensou
+Kaitou Saint Tail
+Kakinoki Shougi
+Kamen Rider - Sakusen File 1
+Kanazawa Shougi
+Keiou Yuugekitai - Katsugeki-hen
+Keiou Yuugekitai - Okiraku Tamatebako
+Kekkon - Marriage - Zen'ya
+Keriotosse!
+Kidou Senkan Nadesico - The Blank of 3 Years
+Kidou Senkan Nadesico - Yappari Saigo wa Ai ga Katsu
+Kidou Senshi Gundam - Gihren no Yabou
+Kidou Senshi Gundam - Gihren no Yabou - Kouryaku Shireisho
+Kidou Senshi Z Gundam - Kouhen Uchuu o Kakeru
+Kidou Senshi Z Gundam - Zenpen Zeta no Kodou
+Kindaichi Shounen no Jikenbo - Hoshimitou Kanashimi no Fukushuuki
+Kisuishou Densetsu Astal
+Koi no Summer Fantasy - in Miyazaki Seagaia
+Konami Antiques - MSX Collection Ultra Pack
+Koudou Saisoku Densetsu - Initial D
+Kouryuu Sangoku Engi
+Koutetsu Reiiki - Steeldom
+Kumitate Battle Kuttu Ketto
+Kunoichi Torimonochou
+Kuro no Danshou - The Literary Fragment
+Kurubushi Kyoudai Gekijou Daiikkan - Mahjong-hen
+Kururin Pa!
+Kuusou Kagaku Sekai Gulliver Boy
+Kyuukyoku Tiger II Plus
+Kyuutenkai
+Langrisser - Dramatic Edition
+Layer Section II
+Legend of Heroes I & II, The - Eiyuu Densetsu
+Legend of K-1 - Grand Prix '96
+Legend of K-1 - The Best Collection
+LifeScape 2 - Body Bionics - Kyoui no Shouuchuu Jintai
+Linda^3 Kanzenban
+Linkle Liver Story
+Lode Runner Extra
+Logic Puzzle Rainbow Town
+Lovely Pop 2 in 1 - Jan Jan Koi Shimasho
+LuLu - Un Conte Interactif de Romain Victor-Pujebet
+Lupin Sansei - Pyramid no Kenja
+Lupin the 3rd - The Master File
+Lupin the 3rd Chronicles
+m [emu] - Kimi o Tsutaete
+Magical Drop III - Toretate Zoukangou!
+Magical Hoppers
+Mahjong Gakuensai DX - Zenjitsu ni Matsuwaru Funsenki
+Mahjong Ganryuujima
+Mahjong Gokuu Tenjiku
+Mahjong Hyper Reaction R
+Mahjong Tenshi - Angel Lips
+Mahjong Yon Shimai - Wakakusa Monogatari
+Mahjong-kyou Jidai Cogal Houkago-hen
+Mahou Gakuen Lunar!
+Mahou no Janshi - Poe Poe Poemy
+Mahou Shoujo Pretty Samy - Heart no Kimochi
+Mahou Shoujo Pretty Samy - Osorubeshi Shintai Sokutei! Kakubakuhatsu 5-Byou-mae!!
+Mahoutsukai ni Naru Houhou
+Maria - Kimitachi ga Umareta Wake
+Marica - Shinjitsu no Sekai
+Marie no Atelier Ver. 1.3 - Salburg no Renkinjutsushi
+Mario Mushano no Chou Shougi Juku - Mario Mushano's Hyper Shogi School
+Mass Destruction - Otousan ni mo Dekiru Soft
+Master of Monsters - Neo Generations
+Masters - Harukanaru Augusta 3
+Mechanical Violator Hakaider - Last Judgement
+MediaROMancer - DA - Daisuke Asakura
+MeltyLancer - Ginga Shoujo Keisatsu 2086
+MeltyLancer - Re-inforce
+Message Navi
+Message Navi Vol. 2
+Metal Fighter Miku
+Mezase Idol Star!! Natsuiro Memories - Mahjong-hen
+Minami no Shima ni Buta ga Ita - Lucas no Daibouken
+Minton Keibu no Sousa File - Doukeshi Satsujin Jiken
+Mizuki Shigeru no Youkai Zukan Soushuuhen
+Mobile Suit Gundam Side Story - Optional Guide
+Mobile Suit Gundam Side Story II - Ao o Uketsugu Mono
+Moero!! Pro Yakyuu '95 - Double Header
+Mogitate SegaSaturn - Special Movie
+Mogitate SegaSaturn Vol. 2
+Mogitate SegaSaturn Vol. 3
+Mogitate SegaSaturn Vol. 4
+Mogitate SegaSaturn Vol. 5
+Mogitate SegaSaturn Vol. 6
+Monster Slider
+Moon Cradle
+Mortal Kombat II Kanzenban
+Motteke Tamago with Ganbare! Kamonohashi
+Mouja
+Mouri Motonari - Chikai no Sanshi
+Mujintou Monogatari R - Futari no Love Love Island
+Murakoshi Seikai no Bakuchou Nihon Rettou
+My Best Friends - St. Andrew Jogakuin-hen
+My Dream - On Air ga Matenakute
+Nekketsu Oyako
+Neon Genesis - Evangelion - Koutetsu no Girlfriend
+Neon Genesis Evangelion - Digital Card Library
+Next King - Koi no Sennen Oukoku
+Night Striker S
+Nightruth - Explanation of the Paranormal #01 - Yami no Tobira
+Nightruth - Explanation of the Paranormal - Futatsu dake no Shinjitsu
+Nightruth - Explanation of the Paranormal - Making of Nightruth II - Voice Selection
+Nightruth - Explanation of the Paranormal - Maria
+Nightruth - Explanation of the Paranormal - Nightruth Voice Selection - Radio Drama-hen
+Nightruth - Explanation of the Paranormal - The Making of Nightruth
+Nihon Pro Mahjong Renmei Kounin - Doujou Yaburi
+Nile-gawa no Yoake
+Ninja Jajamaru-kun - Onigiri Ninpouchou Gold
+Ninku - Tsuyokina Yatsura no Daigekitotsu!
+Ninpen Manmaru
+No-appointment Gals Olympos
+Nobunaga no Yabou - Returns
+Nobunaga no Yabou - Sengoku Gunyuuden
+Nobunaga no Yabou - Shouseiroku
+Nobunaga no Yabou Tenshouki
+Nobunaga no Yabou Tenshouki with Power-Up Kit
+Noel 3 - Not Digital
+Nonomura Byouin no Hitobito
+Noon
+Ochigee Designer Tsukutte Pon!
+Oh-chan no Oekaki Logic
+Ojousama Express
+Ojousama o Nerae!!
+Omakase! Savers
+Ooedo Renaissance
+Oracle no Houseki - Jewels of the Oracle
+Pachi-Slot Kanzen Kouryaku Uni-Colle '97 - Universal Collection
+Pachinko Hall - Shinsou Daikaiten
+Pad Nifty
+Pad Nifty 1.1 & Habitat II
+Paneltia Story - Koln no Daibouken
+Panic-chan
+Pappara Paoon
+Pastel Muses
+PD Ultraman Link
+Photo Genic
+Photograph of a Crime, The - Hankou Shashin - Shibarareta Shoujotachi no Mita Mono wa
+Pia Carrot e Youkoso!! We've Been Waiting for You
+PictFlash Don Don
+Planet Joker
+Playboy - Karaoke Collection Volume 1
+Playboy - Karaoke Collection Volume 2
+Popoitto Hebereke
+Prime Selection Vol. 1
+Princess Maker - Yumemiru Yousei
+Prisoner of Ice - Jashin Kourin
+Private Idol Disc - Data-hen - Race Queen F
+Private Idol Disc - Data-hen - Race Queen G
+Private Idol Disc - Tokubetsu-hen - Can Gal '97
+Private Idol Disc - Tokubetsu-hen - Cosplayers
+Private Idol Disc - Tokubetsu-hen - Kogal Daihyakka 100
+Private Idol Disc Vol. 1 - Yuu Kinoshita
+Private Idol Disc Vol. 10 - Mai Masaki
+Private Idol Disc Vol. 11 - Mayumi Hirose
+Private Idol Disc Vol. 2 - Miki Uchiyama
+Private Idol Disc Vol. 3 - Akemi Ooshima
+Private Idol Disc Vol. 4 - Mirei Kuroda
+Private Idol Disc Vol. 5 - Nanako Fujisaki
+Private Idol Disc Vol. 6 - Satomi Yoshida
+Private Idol Disc Vol. 7 - Kaori Asou
+Private Idol Disc Vol. 8 - Emiko Furukawa
+Private Idol Disc Vol. 9 - Keiko Nagamatsu
+Pro Shinan Mahjong - Tsuwamono
+Pro Yakyuu Greatest Nine '97 - Make Miracle
+Pro Yakyuu Greatest Nine '98 - Summer Action
+Psychotron, The
+Pup-Breeder
+Puyo Puyo Sun for SegaNet
+Puzzle Bobble 3 for SegaNet
+Pyon Pyon Kyaruru no Mahjong Biyori
+Quantum Gate I - Akumu no Joshou
+QuoVadis 2 - Wakusei Kyoushuu Ovan Rei
+Rabbit
+Rapyulus Panic
+Refrain Love - Anata ni Aitai
+Riglordsaga
+Riglordsaga 2
+RMJ - The Mystery Hospital
+Rockman 8 - Metal Heroes
+Ronde
+Roommate - Ryouko in Summer Vacation
+Roommate W - Futari
+RoX - 6 = Six
+Ruriiro no Yuki
+Ryouko no Oshaberi Room
+Ryouri no Tetsujin - Kitchen Stadium Tour
+Ryuuteki Gosennen - Dragons of China
+Sakamoto Ryouma - Ishin Kaikoku
+Sakura Taisen - Hanagumi Taisen Columns
+Sakura Taisen - Teigeki Graph - Teigeki Graph in Sakura Wars
+Sakura Taisen Teikokukagekidan Taiin Meibo
+Sakura Tsuushin
+Samurai Spirits - Zankurou Musouken
+Sangokushi Eiketsuden
+Sangokushi IV
+Sangokushi IV with Power-Up Kit
+Sangokushi Koumeiden
+Sangokushi Returns
+Sankyo Fever - Jikki Simulation S
+Sankyo Fever - Jikki Simulation S Vol. 2
+Sankyo Fever - Jikki Simulation S Vol. 3
+SatMag Sono CD
+Saturn Bomberman Fight!!
+Saturn CG Selection Vol. 1
+Saturn Music School
+Saturn Music School 2
+Saturn Super Vol. 1
+Saturn Super Vol. 10 Furoku CD-ROM
+Saturn Super Vol. 11 Furoku CD-ROM
+Saturn Super Vol. 2
+Saturn Super Vol. 3
+Saturn Super Vol. 4
+Saturn Super Vol. 5
+Saturn Super Vol. 6
+Saturn Super Vol. 7
+Saturn Super Vol. 8
+Saturn Super Vol. 9 Furoku CD-ROM
+Savaki
+SD Gundam - GCentury S
+Sega Ages - After Burner II
+Sega Ages - Columns Arcade Collection
+Sega Ages - Fantasy Zone
+Sega Ages - Galaxy Force II
+Sega Ages - I Love Mickey Mouse - Fushigi no Oshiro Daibouken & I Love Donald Duck - Georgia Ou no Hihou
+Sega Ages - Memorial Selection Vol. 1
+Sega Ages - Memorial Selection Vol. 2
+Sega Ages - Phantasy Star Collection
+Sega Ages - Power Drift
+Sega Ages - Rouka ni Ichidanto R
+Sega Ages - Shukudai ga Tanto R
+Sega International Victory Goal
+Sega Saturn de Hakken!! Tamagotchi Park
+Segakore Sega Bible Mogitate SegaSaturn Soukangou
+SegaSaturn Electronic Book Operator
+SegaSaturn FDD Operator
+SegaSaturn Internet 2
+SegaSaturn Internet Vol. 1
+SegaSaturn Photo CD Operator
+Segata Sanshirou - Shinken Yuugi
+Seifuku Densetsu - Pretty Fighter X
+Seikai Risshiden - Yoi Kuni, Yoi Seiji
+Seireki 1999 - Pharaoh no Fukkatsu
+Sekai no Shasou kara - I Swiss-hen - Alps Tozantetsudou no Tabi
+Senken Kigyouden
+Senryaku Shougi
+Sento Monogatari Sono I
+Sexy Parodius
+Shadows of the Tusk
+Shanghai - Great Moments
+She'sn
+Shellshock - Jus' Keepin' da Peace
+Shichisei Toushin Guyferd - Crown Kaimetsu Sakusen
+Shichuu Suimei Pitagraph
+Shienryuu
+Shin Kaitei Gunkan - Koutetsu no Kodoku
+Shin Megami Tensei - Devil Summoner - Akuma Zensho
+Shin Seiki Evangelion
+Shin Seiki Evangelion - 2nd Impression
+Shin Seiki Evangelion - Eva to Yukai na Nakamatachi
+Shin Shinobiden
+Shin Theme Park
+Shingata Kururin Pa!
+Shining Force III - Scenario 3 - Hyouheki no Jashinguu
+Shining Force III Premium Disc
+Shinouken
+Shinpi no Sekai El-Hazard - El-Hazard - The Magnificent World for Sega Saturn
+Shinrei Jusatsushi Taroumaru
+Shinsetsu Samurai Spirits - Bushidou Retsuden
+Shiroki Majo - Mou Hitotsu no Eiyuu Densetsu
+Shougi Matsuri
+Shoujo Kakumei Utena - Itsuka Kakumei Sareru Monogatari
+Shouryuu Sangoku Engi
+Shunsai
+Shusse Mahjong Daisettai
+Shutsudou! Miniskirt Police
+Sid Meier's Civilization - Shin Sekai Shichidai Bunmei
+Side Pocket 2 - Densetsu no Hustler
+Side Pocket 3
+Simulation RPG Tkool
+Simulation Zoo
+Skull Fang - Kuuga Gaiden
+Sokkou Seitokai - Sonic Council
+Sol Divide
+Soldnerschild
+Solo Crisis
+Sonic Wings Special
+Sorvice
+Sotsugyou - Graduation S
+Sotsugyou Album
+Sotsugyou III - Wedding Bell
+Soukuu no Tsubasa - Gotha World
+Soukyuu Gurentai - Otokuyou
+Sound Novel Tkool 2
+Sound Qube
+Special Disc with SegaSaturn Internet 2
+Stakes Winner - GI Kanzen Seiha e no Michi
+Stakes Winner 2 - Saikyouba Densetsu
+Standby Say You!
+Steam-Heart's
+Steamgear Mash
+Stellar Assault SS
+Strahl - Himerareshi Nanatsu no Hikari
+Street Fighter - Real Battle on Film
+Street Fighter II Movie
+Street Racer Extra
+Suchie-Pai Adventure - Doki Doki Nightmare
+Sugoventure - Dragon Master Silk Gaiden
+Suiko Enbu
+Suiko Enbu - Fuuun Saiki
+Suikoden - Tendou Hyaku Hachi-sei
+Suikoden - Tenmei no Chikai
+Super Casino Special
+Super Puzzle Fighter II X
+Super Tempo
+Tactical Fighter
+Tadaima Wakusei Kaitaku-chuu!
+Taiheiyou no Arashi 2 - 3D Heiki Data-shuu
+Taiheiyou no Arashi 2 - Shippuu no Moudou
+Taikyoku Shougi - Kiwame II
+Taito Chase H.Q. + S.C.I.
+Taklamakan - Tonkou Denki
+Tama - Adventurous Ball in Giddy Labyrinth
+Tanjou - Debut S
+Tantei Jinguuji Saburou - Mikan no Report
+Tantei Jinguuji Saburou - Yume no Owari ni
+Tech Saturn Apr.1997
+Tech Saturn Aug.1997
+Tech Saturn Feb.1997 - E, Chocolate Kurereba Morau yo
+Tech Saturn Jan.1997 - Kizuitara Gekkan-ka
+Tech Saturn Jul.1997
+Tech Saturn Jun.1997
+Tech Saturn Mar.1997 - Okaeshi wa Marshmallow, Cookie, Howaito Choco
+Tech Saturn May.1997
+Tech Saturn Oct.1997
+Tech Saturn Sep.1997
+Tech Saturn Tsuushin - Autumn 1995 - Special CD-ROM
+Tech Saturn Tsuushin - Spring 1995
+Tech Saturn Tsuushin Vol. 4 - Spring 1996 - Youriyou Meippai Kikaku Tenkomori
+Tech Saturn Tsuushin Vol. 5 - Summer 1996
+Tech Saturn Vol. 1-1996 - Yatchimatta!
+Tech Saturn Vol. 2-1996 - Maitsuki 8-nichi wa Tessa no Hi - Ataru to Sugo Iyo
+Techno Motor
+Teitoku no Ketsudan II
+Teitoku no Ketsudan III
+Teitoku no Ketsudan III with Power-Up Kit
+Tenant Wars
+Tenchi Muyou! Mimiri Onsen - Yukemuri no Tabi
+Tenchi Muyou! Rensa Hitsuyou
+Tenchi Muyou! Ryououki Gokuraku CD-ROM for Sega Saturn
+Tenchi Muyou! Toukou Muyou - Aniraji Collection
+Tenchi o Kurau II - Sekiheki no Tatakai
+Tenga Seiha
+Tengai Makyou - Daiyon no Mokushiroku - The Apocalypse IV
+Terra Cresta 3D
+Terra Phantastica
+Texthoth Ludo - Arcana Senki
+Thor - Seireioukiden
+Thunder Force Gold Pack 1
+Thunder Force Gold Pack 2
+Thunderhawk II
+Tilk - Aoi Umi kara Kita Shoujo
+Time Bokan Series - Bokan to Ippatsu! Doronbow Kanpekiban
+Tokimeki Mahjong Graffiti - Toshishita no Tenshitachi
+Tokimeki Memorial Drama Series Vol. 1 - Nijiiro no Seishun
+Tokimeki Memorial Drama Series Vol. 2 - Irodori no Love Song
+Tokimeki Memorial Drama Series Vol. 3 - Tabidachi no Uta
+Tokimeki Memorial Selection - Fujisaki Shiori
+Tokimeki Memorial Taisen Puzzledama
+Tokimeki Memorial Taisen Tokkaedama
+Tokuso Kidoutai J-SWAT
+Tokyo Shadow
+Tomb Raiders
+Touge King the Spirits
+Touge King the Spirits 2
+Tour Party - Sotsugyou Ryokou ni Ikou
+Tournament Leader
+Touryuu Densetsu Elan Doree
+Toushinden URA
+Tower, The
+Tryrush Deppy
+Tsuukai!! Slot Shooting
+TurfWind '96 - Take Yutaka Kyousouba Ikusei Game
+Tutankhamen no Nazo - A.N.K.H
+Ultraman - Hikari no Kyojin Densetsu
+Ultraman Zukan
+Ultraman Zukan 2
+Ultraman Zukan 3
+Umanari 1 Furlong Theater
+Universal Nuts
+Uno DX
+Unsolved, The
+Vandal Hearts - Ushinawareta Kodai Bunmei
+Vatlva
+Victory Goal
+Victory Goal Worldwide Edition
+Virtua Fighter CG Portrait Series - The Final - Dural
+Virtua Fighter CG Portrait Series Vol. 10 - Jeffry McWild
+Virtua Fighter CG Portrait Series Vol. 7 - Shun Di
+Virtua Fighter CG Portrait Series Vol. 8 - Lion Rafale
+Virtua Fighter CG Portrait Series Vol. 9 - Kage Maru
+Virtua Photo Studio - Cameraman Simulation
+Virtual Kyoutei
+Virtual Kyoutei 2
+Virtual Mahjong
+Virtual Mahjong 2 - My Fair Lady
+Virtual Volleyball
+VirtuaNavi V2.00 Version Up CD
+Wachenroder
+Waialae no Kiseki - Extra 36 Holes
+Waku Waku Puyo Puyo Dungeon
+Waku^2 Monster
+Wangan Dead Heat
+Wangan Trial Love
+Wara Wara Wars - Gekitou! Daigundan Battle
+Welcome House
+Wheel's
+Willy Wombat
+Winning Post 2 - Final '97
+Winning Post 3 - Program '98
+Winning Post EX
+With You - Mitsumeteitai
+Wizard's Harmony
+Wizard's Harmony 2
+Wizardry Nemesis - The Wizardry Adventure
+Wolf Fang SS - Kuuga 2001
+World Advanced Daisenryaku - Sakusen File
+X Japan - Virtual Shock 001
+Yakyuuken Special, The - Kon'ya wa 12-kaisen!!
+Yellow Brick Road
+Yoshimoto Mahjong Club
+Yoshimura Shougi
+Yoshiyuki Sadamoto Illustrations
+Yu-No - Konoyo no Hate de Koi o Utau Shoujo
+Yumimi Mix Remix
+Yuukyuu Gensoukyoku Ensemble
+Yuukyuu Gensoukyoku Ensemble 2
+Yuushun - Classic Road
+Zanma Chou Ougi - Valhollian
+Zap! Snowboarding Trix
+Zap! Snowboarding Trix '98
+Zenkoku Seifuku Bishoujo Grand Prix - Find Love
+Zero Divide - The Final Conflict
+Zero4 Champ DooZy-J Type-R
+Zoku Gussun Oyoyo
+Command & Conquer - Teil 1 - Der Tiberiumkonflikt
+System-Disc
+Album Club
+Dragon Ball Z - La Grande Legende des Boules de Cristal
+Jikuu Tantei DD
+Manoir des ames perdues, Le
+Mansion de las Almas Ocultas, La
+Mystery Mansion - Das Haus der verlorenen Seelen
+PriKura
+Riven - A Sequencia de Myst
+Sanguozhi IV
+Sanguozhi V
+Sanguozhi Yingjiezhuan
+Sega Internet-Selain
+Xianjian Qixiazhuan
+J.League Pro Soccer Club o Tsukurou! 2
+J.League Pro Soccer Club o Tsukurou!
+Quiz Nanairo Dreams - Nijiiro-chou no Kiseki
+Voice Idol Maniacs - Pool Bar Story
+America Oudan Ultra Quiz
+3D Baseball - The Majors
+Actua Soccer
+Bakushou!! All Yoshimoto Quiz-ou Ketteisen DX
+Digital Dance Mix Vol. 1 - Namie Amuro
+Digital Pinball - Last Gladiators
+Digital Pinball - Last Gladiators Ver.9.7
+Digital Pinball - Necronomicon
+Fishing Koushien
+Fishing Koushien II
+Formula Grand Prix - Team Un'ei Simulation
+From TV Animation Slam Dunk - I Love Basketball
+Hideo Nomo World Series Baseball
+Hyper Golf, The - Devil's Course
+Isto E Zico - Zico no Kangaeru Soccer
+Japan Super Bass Classic '96
+King of Boxing, The
+Maboroshi no Black Bass
+Mainichi Kawaru Quiz Bangumi - Quiz 365
+Matsukata Hiroki no World Fishing
+Nihon Daihyou Team no Kantoku ni Naruu! Sekaihatsu Soccer RPG - Become the Coach for the National Team!
+Okudera Yasuhiko no Sekai o Mezase! Soccer Kids - Nyuumon-hen
+Pebble Beach Golf Links - Stadler ni Chousen
+SeaBass Fishing 2
+Sega Rally Championship Plus
+Sega Worldwide Soccer '98
+Star Bowling Vol. 2, The
+Star Bowling, The
+Tactics Formula
+Tekkyuu - True Pinball
+Tennis Arena
+Top Anglers - Super Fishing Big Fight 2
+World Cup Golf - In Hyatt Dorado Beach
+World Evolution Soccer

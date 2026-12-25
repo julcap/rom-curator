@@ -142,3 +142,7 @@ Meteoric Shower
 Strike It!
 Dance Fantasy
 Tournament Tennis
+
+# == 139 to 140: all other known games
+CAT S.O.S. Game, The
+Castelo

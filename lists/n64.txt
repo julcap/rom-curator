@@ -323,3 +323,188 @@ NHL Pro 99
 PGA European Tour Golf
 Premier Manager 64
 TG Rally 2
+
+# == 320 to 502: all other known games
+Custom Robo
+NBA in the Zone '98
+NFL QB Club 2001
+SimCity 2000
+Doubutsu no Mori
+NBA in the Zone 2000
+Tetris 64
+Puyo Puyo Sun 64
+Bakuretsu Muteki Bangaioh
+NBA in the Zone '99
+77a
+77a Special Edition
+Ataxx 64
+Dexanoid
+Manic Miner 64
+Puzzle Master 64
+Spacer
+Densha de Go! 64
+Jikkyou Powerful Pro Yakyuu 2000
+Biohazard 2
+Jikkyou Powerful Pro Yakyuu 4
+Jikkyou Powerful Pro Yakyuu 6
+Custom Robo V2
+NFL Blitz - Special Edition
+Jikkyou Powerful Pro Yakyuu 5
+Hoshi no Kirby 64
+NBA Pro 98
+NBA Pro 99
+Zelda no Densetsu - Toki no Ocarina
+Famista 64
+Super Robot Spirits
+Bokujou Monogatari 2
+Zelda no Densetsu - Mujura no Kamen
+Neon Genesis Evangelion
+64 de Hakken!! Tamagotchi - Minna de Tamagotchi World
+Super Robot Taisen 64
+Jikkyou J.League Perfect Striker
+Ganbare Goemon - Neo Momoyama Bakufu no Odori
+Jikkyou G1 Stable
+Jikkyou J.League 1999 - Perfect Striker 2
+Jikkyou Powerful Pro Yakyuu - Basic Ban 2001
+Nushi Zuri 64
+Pro Mahjong Kiwame 64
+WinBack
+Derby Stallion 64
+Mahjong Master
+Choro Q 64 2 - Hacha Mecha Grand Prix Race
+64 Hanafuda - Tenshi no Yakusoku
+64 Oozumou
+64 Oozumou 2
+64 Trump Collection - Alice no Wakuwaku Trump World
+AI Shougi 3
+Akumajou Dracula Mokushiroku - Real Action Adventure
+Akumajou Dracula Mokushiroku Gaiden - Legend of Cornell
+Baku Bomberman
+Baku Bomberman 2
+Bakushou Jinsei 64 - Mezase! Resort Ou
+Banjo to Kazooie no Daibouken
+Banjo to Kazooie no Daibouken 2
+Blastdozer
+Bomberman Hero - Mirian Oujo o Sukue!
+Choro Q 64
+Chou Kuukan Nighter Pro Yakyuu King
+Chou Kuukan Nighter Pro Yakyuu King 2
+Chou Snobo Kids
+City-Tour GP - Zen-Nihon GT Senshuken
+Dezaemon 3D
+Doraemon - Nobita to 3tsu no Seireiseki
+Doraemon 2 - Nobita to Hikari no Shinden
+Doraemon 3 - Nobita no Machi SOS!
+Eikou no Saint Andrews
+Eltale Monsters
+Fighting Cup
+Fushigi no Dungeon - Fuurai no Shiren 2 - Oni Shuurai! Shiren Jou!
+Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori
+Ganbare! Nippon! Olympics 2000
+Getter Love!! - Cho Renai Party Game Tanjou
+Goemon - Mononoke Sugoroku
+Hamster Monogatari 64
+Harukanaru Augusta - Masters '98
+Heiwa Pachinko World 64
+Hiryuu no Ken Twin
+Human Grand Prix - The New Generation
+Hyper Olympics in Nagano 64
+Ide Yosuke no Mahjong Juku
+Iggy-kun no Bura Bura Poyon
+J.League Eleven Beat 1997
+J.League Live 64
+Jangou Simulation Mahjong Dou 64
+Jikuu Senshi Turok
+Jinsei Game 64
+Kakutou Denshou - F-Cup Maniax
+King Hill 64 - Extreme Snowboarding
+Kiratto Kaiketsu! 64 Tanteidan
+Last Legion UX
+Let's Smash
+Magical Tetris Challenge featuring Mickey
+Mahjong 64
+Mahjong Hourouki Classic
+Mario no Photopie
+Mario Story
+Mickey no Racing Challenge USA
+Morita Shougi 64
+Nintama Rantarou 64 Game Gallery
+Nintendo 64 Modem
+Nintendo All-Star! Dairantou Smash Brothers
+Nushi Zuri 64 - Shiokaze ni Notte
+Onegai Monsters
+Pachinko 365 Nichi
+Parlor! Pro 64 - Pachinko Jikki Simulation Game
+Pikachuu Genki de Chuu
+Pokemon Stadium Kin Gin
+Power League 64
+Pro Mahjong Tsuwamono 64 - Jansou Battle ni Chousen
+Puyo Puyoon Party
+Puzzle Bobble 64
+Robot Poncots 64 - 7tsu no Umi no Caramel
+Rockman Dash - Hagane no Boukenshin
+Saikyou Habu Shougi
+SD Hiryuu no Ken Densetsu
+Shin Nihon Pro Wrestling Toukon Road - Brave Spirits
+Shin Nihon Pro Wrestling Toukon Road 2 - The Next Generation
+Snobo Kids
+Snow Speeder
+Sonic Wings Assault
+Space Dynamites
+Star Twins
+Star Wars - Shutsugeki! Rogue Chuutai
+Star Wars - Teikoku no Kage
+Super B-Daman - Battle Phoenix 64
+Super Speed Race 64
+Susume! Taisen Puzzle Dama - Toukon! Marutama Chou
+Transformers - Beast Wars Metals 64
+Utchan Nanchan no Hono no Challenger - Denryuu Ira Ira Bou
+Violence Killer - Turok New Generation
+Virtual Pro Wrestling 2 - Oudou Keishou
+Virtual Pro Wrestling 64
+Wild Choppers
+Wonder Project J2 - Koruro no Mori no Jozet
+Yakouchuu II - Satsujin Kouro
+Yoshi Story
+Yuke Yuke!! Trouble Makers
+Zelda no Densetsu - Toki no Ocarina GC
+Zelda no Densetsu - Toki no Ocarina GC Ura
+Zool - Majuu Tsukai Densetsu
+iQue Club
+Maliou Kadingche
+Xingji Huohu
+Defi au Tetris Magique
+Dongwu Senlin
+F-Zero X Weilai Saiche
+Maliou Yisheng
+Racing Simulation 2
+Razmoket, Les - La Chasse aux Tresors
+Rentiantang Mingxing Daluan Dou
+Rugrats - Die grosse Schatzsuche
+Saierda Chuanshuo - Shiguang zhi Di
+Shenyou Maliou
+Shuishang Motuo
+Turok - Legenden des Verlorenen Landes
+Yaoxi Gushi
+Yueye Motuo
+Zhipian Maliou
+Zuhe Jiqiren
+Zui yu Fa - Diqiu de Jicheng Zhe
+PD Ultraman Battle Collection 64
+Jikkyou World Soccer - World Cup France '98
+J.League Tactics Soccer
+Mario Golf 64
+Mario Tennis 64
+Bass Rush - ECOGEAR PowerWorm Championship
+Dance Dance Revolution - Disney Dancing Museum
+FIFA - Road to World Cup 98 - World Cup e no Michi
+Itoi Shigesato no Bass Tsuri No. 1 Kettei Ban!
+J.League Dynamite Soccer 64
+Jikkyou World Soccer 3
+NBA in the Zone 2
+Rally '99
+Xplorer 64
+Toy Story 2 - Captain Buzz Lightyear auf Rettungsmission!
+RTL World League Soccer 2000
+Telefoot Soccer 2000
+Toy Story 2 - Buzz l'Eclair a la Rescousse!

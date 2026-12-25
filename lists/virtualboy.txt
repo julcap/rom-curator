@@ -1,7 +1,7 @@
 # One game per line, most important first. Other names of the same game follow after |
 # You can edit this file: change the order, add games, or remove them.
 
-# == All games
+# == The best known games
 Virtual Boy Wario Land
 Mario Clash
 Teleroboxer

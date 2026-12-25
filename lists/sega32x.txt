@@ -1,7 +1,7 @@
 # One game per line, most important first. Other names of the same game follow after |
 # You can edit this file: change the order, add games, or remove them.
 
-# == All games
+# == The best known games
 Knuckles' Chaotix
 Virtua Fighter
 Virtua Racing Deluxe
@@ -32,3 +32,9 @@ Motocross Championship
 RBI Baseball '95
 World Series Baseball Starring Deion Sanders
 FIFA Soccer 96
+
+# == 31 to 34: all other known games
+Toughman Contest
+Amazing Spider-Man, The - Web of Fire
+Golf Magazine Presents - 36 Great Holes Starring Fred Couples
+Sangokushi IV

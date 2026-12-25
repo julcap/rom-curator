@@ -1,7 +1,7 @@
 # One game per line, most important first. Other names of the same game follow after |
 # You can edit this file: change the order, add games, or remove them.
 
-# == All games
+# == The best known games
 SNK vs. Capcom - The Match of the Millennium
 Metal Slug - 1st Mission
 Metal Slug - 2nd Mission
@@ -83,3 +83,7 @@ SNK vs. Capcom - Gekitotsu Card Fighters - SNK Supporter Version
 Shinki Sekai Evolution - Hateshinai Dungeon
 Shougi no Tatsujin Color
 Soreike!! Hanafuda Doujou
+
+# == 82 to 83: all other known games
+Dokodemo Mahjong
+Super Real Mahjong - Premium Collection

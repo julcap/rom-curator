@@ -7,7 +7,7 @@ It works with two places:
 * **The collection:** everything you have, usually on a NAS.
 * **The library:** the games you actually play, in [RomM](https://github.com/rommapp/romm), a self hosted game library.
 
-The scripts fill the library with the best games of each system, clear out the rest, and keep the collection in order. This repo contains no games, only lists of titles.
+It fills the library with the best games of each system, clears out the rest, and keeps the collection in order. This repo contains no games, only lists of titles.
 
 * **Previews first.** No game is copied or moved until you add `--apply`.
 * **Never deletes.** Games are only moved to a holding folder, and you can put them back.
@@ -17,15 +17,15 @@ The scripts fill the library with the best games of each system, clear out the r
 ## Quick start
 
 1. Set your folders, see [Configuration](#configuration).
-2. Run the scripts on a machine that can reach them. Commands for the library need both the collection and RomM, commands for the collection need only the collection.
+2. Run `romtop.py` on a machine that can reach them. Commands for the library need both the collection and RomM, commands for the collection need only the collection.
 
 Fill the library:
 
 ```bash
-python3 snes.py --help                     # all commands and options
-python3 snes.py copy --top 100             # preview copying the top 100
-sudo python3 snes.py copy --top 100 --apply
-sudo python3 snes.py copy --top 400 --apply
+python3 romtop.py --system snes --help           # all commands and options
+python3 romtop.py --system snes copy --top 100   # preview copying the top 100
+sudo python3 romtop.py --system snes copy --top 100 --apply
+sudo python3 romtop.py --system snes copy --top 400 --apply
 ```
 
 Scan the platform in RomM when a copy has finished, not while it runs. You only need `sudo` if the library belongs to another user.
@@ -33,16 +33,16 @@ Scan the platform in RomM when a copy has finished, not while it runs. You only 
 Look after the collection:
 
 ```bash
-python3 snes.py missing --top 200          # what you do not have yet
-python3 snes.py duplicates                 # what you have more than once
-python3 snes.py organize                   # split mixed games into region folders
-python3 snes.py zip                        # zip unzipped games
-python3 romtop.py check                    # problems in all systems
+python3 romtop.py --system snes missing --top 200   # what you do not have yet
+python3 romtop.py --system snes duplicates          # what you have more than once
+python3 romtop.py --system snes organize            # split mixed games into region folders
+python3 romtop.py --system snes zip                 # zip unzipped games
+python3 romtop.py check                             # problems in all systems
 ```
 
 ## How the collection is organized
 
-The scripts expect one folder per maker, system and region:
+`romtop.py` expects one folder per maker, system and region:
 
 ```
 Collection/
@@ -58,9 +58,9 @@ Collection/
         USA/
 ```
 
-**Each script finds its own system.** You only set the base folder. The script looks in the folder of the maker for the system, by the names in `folders.ini`, and in that folder for the games, as set in `layout`. If it finds nothing, it stops and shows the names it looked for. See [Folder names](#folder-names) to change them.
+**Each system is found by itself.** You only set the base folder. The script looks in the folder of the maker for the system, by the names in `folders.ini`, and in that folder for the games, as set in `layout`. If it finds nothing, it stops and shows the names it looked for. See [Folder names](#folder-names) to change them.
 
-**All regions are searched.** A script looks in the games folder and in every folder below it, so you never have to name the regions. Region folders are optional, and `organize` creates them for you. If your folders look different, change [`layout`](#layout).
+**All regions are searched.** It looks in the games folder and in every folder below it, so you never have to name the regions. Region folders are optional, and `organize` creates them for you. If your folders look different, change [`layout`](#layout).
 
 **The region of a game** comes from its file name, such as `(USA)` or `(Europe)`. If the name has none, it comes from the region folder.
 
@@ -70,41 +70,43 @@ Collection/
 
 ## Systems
 
-| Script | System | Games on the list | RomM folder |
+| Name | System | Games on the list | RomM folder |
 |---|---|---|---|
-| `nes.py` | Nintendo Entertainment System | 400 | `nes` |
-| `snes.py` | Super Nintendo | 400 | `snes` |
-| `n64.py` | Nintendo 64 | 319 | `n64` |
-| `gamecube.py` | Nintendo GameCube | 400 | `ngc` |
-| `wii.py` | Nintendo Wii | 400 | `wii` |
-| `wiiu.py` | Nintendo Wii U | 181 | `wiiu` |
-| `switch.py` | Nintendo Switch | 400 | `switch` |
-| `psx.py` | PlayStation | 400 | `psx` |
-| `ps2.py` | PlayStation 2 | 400 | `ps2` |
-| `psp.py` | PlayStation Portable | 400 | `psp` |
-| `megadrive.py` | Sega Mega Drive / Genesis | 400 | `genesis` |
-| `mastersystem.py` | Sega Master System | 284 | `sms` |
-| `gamegear.py` | Sega Game Gear | 283 | `gamegear` |
-| `saturn.py` | Sega Saturn | 343 | `saturn` |
-| `dreamcast.py` | Sega Dreamcast | 326 | `dc` |
-| `gb.py` | Game Boy | 400 | `gb` |
-| `gbc.py` | Game Boy Color | 400 | `gbc` |
-| `gba.py` | Game Boy Advance | 400 | `gba` |
-| `nds.py` | Nintendo DS | 400 | `nds` |
-| `virtualboy.py` | Virtual Boy | 24 | `virtualboy` |
-| `segacd.py` | Sega CD / Mega CD | 156 | `segacd` |
-| `sega32x.py` | Sega 32X | 30 | `sega32` |
-| `pcengine.py` | PC Engine / TurboGrafx 16 | 300 | `tg16` |
-| `atari2600.py` | Atari 2600 | 400 | `atari2600` |
-| `atari7800.py` | Atari 7800 | 59 | `atari7800` |
-| `lynx.py` | Atari Lynx | 74 | `lynx` |
-| `colecovision.py` | ColecoVision | 138 | `colecovision` |
-| `ngpc.py` | Neo Geo Pocket Color | 81 | `neo-geo-pocket-color` |
-| `neogeo.py` | Neo Geo | 153 | `neogeomvs` |
-| `arcade.py` | Arcade | 400 | `arcade` |
-| `dos.py` | DOS | 400 | `dos` |
+| `nes` | Nintendo Entertainment System | 2,108 | `nes` |
+| `snes` | Super Nintendo | 2,159 | `snes` |
+| `n64` | Nintendo 64 | 502 | `n64` |
+| `gamecube` | Nintendo GameCube | 936 | `ngc` |
+| `wii` | Nintendo Wii | 2,130 | `wii` |
+| `wiiu` | Nintendo Wii U | 247 | `wiiu` |
+| `switch` | Nintendo Switch | 19,165 | `switch` |
+| `psx` | PlayStation | 5,821 | `psx` |
+| `ps2` | PlayStation 2 | 5,999 | `ps2` |
+| `psp` | PlayStation Portable | 2,792 | `psp` |
+| `megadrive` | Sega Mega Drive / Genesis | 1,274 | `genesis` |
+| `mastersystem` | Sega Master System | 470 | `sms` |
+| `gamegear` | Sega Game Gear | 400 | `gamegear` |
+| `saturn` | Sega Saturn | 1,340 | `saturn` |
+| `dreamcast` | Sega Dreamcast | 890 | `dc` |
+| `gb` | Game Boy | 1,358 | `gb` |
+| `gbc` | Game Boy Color | 1,361 | `gbc` |
+| `gba` | Game Boy Advance | 2,077 | `gba` |
+| `nds` | Nintendo DS | 5,140 | `nds` |
+| `virtualboy` | Virtual Boy | 24 | `virtualboy` |
+| `segacd` | Sega CD / Mega CD | 248 | `segacd` |
+| `sega32x` | Sega 32X | 34 | `sega32` |
+| `pcengine` | PC Engine / TurboGrafx 16 | 334 | `tg16` |
+| `atari2600` | Atari 2600 | 552 | `atari2600` |
+| `atari7800` | Atari 7800 | 59 | `atari7800` |
+| `lynx` | Atari Lynx | 77 | `lynx` |
+| `colecovision` | ColecoVision | 140 | `colecovision` |
+| `ngpc` | Neo Geo Pocket Color | 83 | `neo-geo-pocket-color` |
+| `neogeo` | Neo Geo | 153 | `neogeomvs` |
+| `arcade` | Arcade | 2,390 | `arcade` |
+| `dos` | DOS | 13,809 | `dos` |
 
-Some lists are shorter than 400 because the system does not have more English releases. For those, the list is close to the complete library.
+The name is what you give to `--system`. `python3 romtop.py systems` shows them too, and which ones have their folders.
+
+Each list has every known game of the system, the best ones first. See [The lists](#the-lists).
 
 ### File formats
 
@@ -145,8 +147,8 @@ If you have the same version of a game in more than one format, the first one in
 
 ### Arcade and Neo Geo
 
-* **File names are codes**, such as `mslug.zip` for Metal Slug. The lists have both, so you can search by title: `python3 neogeo.py search metal slug`.
-* **Never rename or mix these files.** Each set works only with the emulator version it was made for. `arcade.py` uses the MAME 2003 Plus set and `neogeo.py` the FinalBurn Neo set, which match the emulators in RomM's browser player.
+* **File names are codes**, such as `mslug.zip` for Metal Slug. The lists have both, so you can search by title: `python3 romtop.py --system neogeo search metal slug`.
+* **Never rename or mix these files.** Each set works only with the emulator version it was made for. `arcade` uses the MAME 2003 Plus set and `neogeo` the FinalBurn Neo set, which match the emulators in RomM's browser player.
 * **Neo Geo needs a BIOS:** upload `neogeo.zip` from the same set in RomM, as firmware of the Neo Geo platform.
 * **Fewer commands:** `duplicates`, `organize`, `zip` and `check` are not there for these two, because the sets have to stay as they are.
 
@@ -156,11 +158,11 @@ Sega CD, ColecoVision and Atari Lynx games do not start without their BIOS. Uplo
 
 ### Wii, Wii U and Switch
 
-These systems have their own habits, so the scripts treat them a little differently:
+These systems have their own habits, so `romtop.py` treats them a little differently:
 
 * **Names with an ID:** the region of a Wii game can also come from its ID, such as `Mario Kart Wii [RMCE01]`. If a file only has an ID or a meaningless name, the title comes from its folder, such as `Mario Kart Wii [RMCE01]/RMCE01.wbfs` or `Super Mario Odyssey [NSP]/abc.nsp`.
 * **Split Wii games:** `wbfs` and `wbf1` files stay together.
-* **Updates and DLC:** `copy` takes only the game itself, so add updates and DLC yourself. The scripts recognize them by the ID in the name, by `[Update]` or `[DLC]`, or by a folder with that name. `organize` keeps them with their game, and `duplicates` leaves them alone. Games with the same name but another ID are only shown.
+* **Updates and DLC:** `copy` takes only the game itself, so add updates and DLC yourself. They are recognized by the ID in the name, by `[Update]` or `[DLC]`, or by a folder with that name. `organize` keeps them with their game, and `duplicates` leaves them alone. Games with the same name but another ID are only shown.
 * **Folder games:** Wii U games that are unpacked into `code`, `content` and `meta` folders are not supported.
 * **Size:** these games are big, so look at the total in the preview first. `--max-gb` sets a limit.
 
@@ -181,45 +183,51 @@ RomM can store these games, but its normal browser player cannot run them. Downl
 | `zip` | Put each unzipped game in a zip | collection |
 | `check` | Find missing discs, empty files and other problems | reads the collection |
 | `revert` | Undo what `duplicates`, `organize` or `zip` did | collection |
+| `favorites` | Choose games to always copy and never prune | `favorites/` |
 | `config` | Show or change the settings | `config.ini` |
 
-`python3 snes.py --help` shows all commands with all their options. For one command only, use `python3 snes.py prune --help`.
+`python3 romtop.py --system snes --help` shows all commands with all their options for that system. For one command only, use `python3 romtop.py --system snes prune --help`.
 
 ### Results in a file
 
-All commands except `undo`, `revert` and `config` take `-o`:
+All commands except `undo`, `revert`, `favorites`, `pack` and `config` take `-o`:
 
 ```bash
-python3 snes.py missing -o txt            # snes_missing.txt
-python3 snes.py missing -o json           # snes_missing.json
-python3 snes.py missing -o ~/wanted.csv   # any file name with txt, json or csv
+python3 romtop.py --system snes missing -o txt            # snes_missing.txt
+python3 romtop.py --system snes missing -o json           # snes_missing.json
+python3 romtop.py --system snes missing -o ~/wanted.csv   # any file name with txt, json or csv
 ```
 
-### All systems at once
+### Choosing systems
 
 ```bash
-python3 romtop.py systems                                             # the names of all systems
-python3 romtop.py --system nes,snes,n64,wii copy --top 100 --apply    # only these, in this order
-python3 romtop.py --skip wii,wiiu,switch copy --top 100               # all except these
-python3 romtop.py missing --top 100                                   # every system
-python3 romtop.py check -o json                                       # one file per system
+python3 romtop.py systems                                            # the names of all systems
+python3 romtop.py --system snes copy --top 100                       # one system
+python3 romtop.py --system nes,snes,n64,wii copy --top 100 --apply   # only these, in this order
+python3 romtop.py --skip wii,wiiu,switch copy --top 100              # all except these
+python3 romtop.py missing --top 100                                  # every system
+python3 romtop.py check -o json                                      # one file per system
 ```
 
-* `romtop.py` takes the same commands and options as the script of one system. A system that does not have a command is skipped.
-* The names are those of the scripts, without `.py`. With an unknown name, nothing runs.
-* Options that name one folder or file only work if you choose one system: `--src`, `--dst`, `--extra`, `--keep` and `-o` with a file name. The same goes for `revert`.
+* Without `--system` or `--skip`, a command runs for all systems. `-s` is short for `--system`.
+* A system that does not have a command is skipped. With an unknown name, nothing runs.
+* Some things only work if you choose one system: `--src`, `--dst`, `--extra`, `--keep`, `-o` with a file name, `revert`, and `favorites add` and `remove`.
 * `--top` and `--max-gb` count for each system, not for all together.
 * If one system fails, the others still run. The last lines say which ones did not finish.
+
+### How many games
+
+`--top` says how many games of the list to use: `--top 10`, `--top 200`, or `--top all` for every known game. Your [favorites](#favorites) always come on top of that.
 
 ### copy
 
 Copies games from the list to RomM. It skips what RomM already has and keeps the discs of a game together. Betas, demos and hacks are never copied.
 
 ```bash
-python3 psx.py copy --top 100                               # preview
-python3 psx.py copy --top 100 --prefer europe,usa,japan     # European versions first
-python3 psx.py copy --src Sony/PlayStation/Games/Europe     # European versions only
-python3 psx.py copy --title "Tekken 3"                      # one game instead of the list
+python3 romtop.py --system psx copy --top 100                             # preview
+python3 romtop.py --system psx copy --top 100 --prefer europe,usa,japan   # European versions first
+python3 romtop.py --system psx copy --src Sony/PlayStation/Games/Europe   # European versions only
+python3 romtop.py --system psx copy --title "Tekken 3"                    # one game instead of the list
 ```
 
 You get one version of each game. If the collection has more, these rules decide, in this order:
@@ -233,13 +241,13 @@ You get one version of each game. If the collection has more, these rules decide
 `prefer` only sets the order, it leaves nothing out. A game that you only have from Japan is still copied, and the preview says `not an English version`. To leave other regions out, point `--src` at one region folder.
 
 * **One game:** `--title` needs the whole title, but not the region. If it finds nothing, it shows similar names. Use `search` if you are not sure of the title.
-* **Games that are not on the list:** `prune` moves them out again, unless you add them to the `keep` file. `copy` tells you when that applies.
+* **Games that are not on the list:** `prune` moves them out again, unless you add them to your [favorites](#favorites). The same goes for a game further down the list than the top you prune to. `copy` tells you when that applies.
 * **Incomplete games** are skipped, unless you add `--incomplete`. Games with missing tracks are never copied.
 
 | Option | What it does |
 |---|---|
 | `--apply` | Really copy |
-| `--top N` | Use the first N games of the list |
+| `--top N` | Use the first N games of the list, or `all` |
 | `--prefer usa,europe,japan` | Region order, best first |
 | `--src DIR` | Copy from this folder, see [Paths](#paths) |
 | `--dst DIR` | Copy to this folder, see [Paths](#paths) |
@@ -256,20 +264,35 @@ You get one version of each game. If the collection has more, these rules decide
 Moves out of RomM every game that is not on the list.
 
 ```bash
-python3 psx.py prune --top 400               # preview
-sudo python3 psx.py prune --top 400 --apply  # move them
+python3 romtop.py --system psx prune --top 400                # preview
+sudo python3 romtop.py --system psx prune --top 400 --apply   # move them
 ```
 
 * A game only moves if the collection has it too. `--not-in-src` turns that check off.
-* To keep a game anyway, add its title to `keep/psx.txt`.
+* Your [favorites](#favorites) always stay. `--keep FILE` keeps more titles, from a text file with one per line.
 * The games go to the folder set as `removed`. The space is only free after you delete that folder yourself.
+
+### favorites
+
+Games you want no matter what, on a separate list. `copy` always takes them, also with `--top 10`, and `prune` never moves them out. If the disk has little room, they go first.
+
+```bash
+python3 romtop.py --system snes favorites add "Hagane - The Final Conflict" "Demon's Crest"
+python3 romtop.py --system snes favorites remove "Demon's Crest"
+python3 romtop.py favorites list   # of all systems
+```
+
+* The title has to be on the list of the system. If it is not, similar titles are shown. `--anyway` adds it as it is, for example for a translated game.
+* `add` and `remove` change the file right away, without `--apply`. The games are in `favorites/snes.txt` and so on, which you can also edit yourself.
+* `list` and `missing` show the favorites too. `copy --title` leaves them out, because it is about one game.
+* The files are part of the repo, so your choice goes along to your other machines with git.
 
 ### undo
 
 Puts the games that `prune` moved out back.
 
 ```bash
-sudo python3 psx.py undo --apply
+sudo python3 romtop.py --system psx undo --apply
 ```
 
 ### list
@@ -277,8 +300,8 @@ sudo python3 psx.py undo --apply
 Shows the ranked list and whether each game is `in dst` (RomM), `in src` (the collection, but not RomM), `incomplete` (discs or tracks are missing in the collection) or `missing`.
 
 ```bash
-python3 n64.py list --top 100
-python3 n64.py list --top 100 --in-src       # what you could still copy
+python3 romtop.py --system n64 list --top 100
+python3 romtop.py --system n64 list --top 100 --in-src   # what you could still copy
 ```
 
 | Option | Shows only games that are |
@@ -294,8 +317,8 @@ You can combine them. The difference with the `missing` command: that one looks 
 Shows where a game is, in which versions, and its place on the list.
 
 ```bash
-python3 psx.py search final fantasy 7
-python3 romtop.py search tekken               # in all systems
+python3 romtop.py --system psx search final fantasy 7
+python3 romtop.py search tekken   # in all systems
 ```
 
 * The beginning of each word is enough, and `7` also finds `VII`.
@@ -308,8 +331,8 @@ python3 romtop.py search tekken               # in all systems
 Shows which games from the list are not in the collection.
 
 ```bash
-python3 snes.py missing --top 200
-python3 snes.py missing --top 200 --region usa,europe
+python3 romtop.py --system snes missing --top 200
+python3 romtop.py --system snes missing --top 200 --region usa,europe
 ```
 
 A game counts as missing if no region has it, or if discs or tracks are missing. With `--region` it looks at each region on its own and tells you which other regions you do have. Some games were never released in a region, so not every gap can be filled.
@@ -323,9 +346,9 @@ The txt file has one title per line, ready to use as a shopping list or with `co
 Finds games that are in the collection more than once. Betas, demos and hacks are left out.
 
 ```bash
-python3 psx.py duplicates                     # show them
-python3 psx.py duplicates --match loose
-python3 psx.py duplicates --apply             # move the extra copies
+python3 romtop.py --system psx duplicates           # show them
+python3 romtop.py --system psx duplicates --match loose
+python3 romtop.py --system psx duplicates --apply   # move the extra copies
 ```
 
 | `--match` | What counts as a duplicate |
@@ -354,8 +377,8 @@ The first region in the file name decides, so `(USA, Europe)` goes to `USA`. A g
 Point it at the games folder, not at one region folder. In a region folder it stops, because the games have nowhere to move to.
 
 ```bash
-python3 snes.py organize                      # preview
-python3 snes.py organize --apply
+python3 romtop.py --system snes organize   # preview
+python3 romtop.py --system snes organize --apply
 ```
 
 **All games mixed in one folder?** If they are loose in the system folder, or next to the `Games` folder, `organize` moves them to where [`layout`](#layout) says, such as `Games/USA`, and creates the folders it needs. In the system folder it takes only loose games, region folders and folders with one game in them. It leaves all others alone, such as `Emulators` or `BIOS`, and names them.
@@ -363,8 +386,8 @@ python3 snes.py organize --apply
 For a mixed folder anywhere else, give the folder and the structure you want:
 
 ```bash
-python3 snes.py organize --src /mnt/usb/mixed --layout "Games/{region}"   # makes /mnt/usb/mixed/Games/USA and so on
-python3 snes.py organize --src /mnt/usb/mixed                             # makes /mnt/usb/mixed/USA and so on
+python3 romtop.py --system snes organize --src /mnt/usb/mixed --layout "Games/{region}"   # makes /mnt/usb/mixed/Games/USA and so on
+python3 romtop.py --system snes organize --src /mnt/usb/mixed                             # makes /mnt/usb/mixed/USA and so on
 ```
 
 The other commands look only in `Games` if that folder exists, so run `organize` first if there are games next to it.
@@ -374,9 +397,9 @@ The other commands look only in `Games` if that folder exists, so run `organize`
 Puts each unzipped game in a zip of its own, next to where it was.
 
 ```bash
-python3 snes.py zip                           # preview
-python3 snes.py zip --apply
-python3 romtop.py zip                         # preview for all systems
+python3 romtop.py --system snes zip   # preview
+python3 romtop.py --system snes zip --apply
+python3 romtop.py zip                 # preview for all systems
 ```
 
 * Each zip is read back and compared with the original before anything is moved.
@@ -393,7 +416,7 @@ Shows missing discs and tracks, tracks without a cue file, empty files, games wi
 `duplicates`, `organize` and `zip` write a log to `logs/` for everything they move. `revert` uses it to put the files back. For `zip`, the zips then go to the `to_delete` folder:
 
 ```bash
-python3 snes.py revert logs/organize_snes_20260101_120000.jsonl --apply
+python3 romtop.py --system snes revert logs/organize_snes_20260101_120000.jsonl --apply
 ```
 
 ### Where to run them
@@ -402,7 +425,7 @@ python3 snes.py revert logs/organize_snes_20260101_120000.jsonl --apply
 
 ## Configuration
 
-Settings live in `config.ini`, next to the scripts. Create it from the example and edit it:
+Settings live in `config.ini`, next to `romtop.py`. Create it from the example and edit it:
 
 ```bash
 cp config.example.ini config.ini
@@ -415,10 +438,10 @@ cp config.example.ini config.ini
 You can edit the file yourself, or let the `config` command do it:
 
 ```bash
-python3 romtop.py config set --collection /mnt/nas/Collection --romm /srv/romm/roms   # for all systems
-python3 snes.py config set --src Nintendo/SNES/Games --prefer europe,usa              # for this system only
-python3 snes.py config view                                                           # what is used, and why
-python3 snes.py config unset --prefer                                                 # remove it again
+python3 romtop.py config set --collection /mnt/nas/Collection --romm /srv/romm/roms        # for all systems
+python3 romtop.py --system snes config set --src Nintendo/SNES/Games --prefer europe,usa   # for this system only
+python3 romtop.py --system snes config view                                                # what is used, and why
+python3 romtop.py --system snes config unset --prefer                                      # remove it again
 ```
 
 | Action | What it does |
@@ -427,7 +450,7 @@ python3 snes.py config unset --prefer                                           
 | `set` | Changes one or more settings |
 | `unset` | Removes settings from `config.ini`, so that the shared or built in value is used again |
 
-* `romtop.py` changes the settings that all systems share, a system script only its own. A value for one system wins. `romtop.py --system nes,snes config set` changes only those two.
+* Without `--system`, it changes the settings that all systems share. With `--system nes,snes` only those two. A value for one system wins.
 * `set` and `unset` change `config.ini` right away, without `--apply`. They create the file if needed, keep your comments, and show the old and the new value.
 * Every setting below has an option with the same name, with `-` instead of `_`, such as `--keep-free`. The [folder names](#folder-names) are `--collection-folders` and `--romm-folders`.
 * Values that cannot work are refused. A `src` or `dst` folder that does not exist gives a note.
@@ -469,7 +492,7 @@ Regions you can use in `prefer` are `usa`, `world`, `europe`, `uk`, `united king
 
 ### Folder names
 
-`collection` and `romm` are only the base folders. The names of the system folders inside them are in `folders.ini`, one line per script:
+`collection` and `romm` are only the base folders. The names of the system folders inside them are in `folders.ini`, one line per system:
 
 | Section | What it is for |
 |---|---|
@@ -495,7 +518,7 @@ These are names, not paths. For a folder somewhere else, use `src` and `dst`.
 
 ### One system only
 
-Add a section with the name of the script to change a setting for that system. Any setting from the table works, plus these two:
+Add a section with the name of the system to change a setting for that system. Any setting from the table works, plus these two:
 
 | Setting | What it is |
 |---|---|
@@ -524,9 +547,9 @@ Options on the command line win over `config.ini`: `--src`, `--dst`, `--prefer`,
 | Absolute, such as `/mnt/usb/wii` | Exactly there. The folders in `config.ini` are not used |
 
 ```bash
-python3 wii.py copy --src Nintendo/Wii/Games/Europe --dst wii   # inside the configured folders
-python3 wii.py copy --src /mnt/usb/wii --dst /srv/games/wii     # exactly these folders
-python3 wii.py copy --src /mnt/usb/wii --dst wii                # one of each
+python3 romtop.py --system wii copy --src Nintendo/Wii/Games/Europe --dst wii   # inside the configured folders
+python3 romtop.py --system wii copy --src /mnt/usb/wii --dst /srv/games/wii     # exactly these folders
+python3 romtop.py --system wii copy --src /mnt/usb/wii --dst wii                # one of each
 ```
 
 * A relative path never starts at the folder you are in, not even with `./` in front. Watch out for tab completion, which fills in paths from the folder you are in.
@@ -550,24 +573,30 @@ Contra III - The Alien Wars | Super Probotector - Alien Rebels
 How they were made:
 
 * **Top 100:** chosen by hand. This is an opinion, not an official ranking.
-* **After that:** a second hand picked part for NES, SNES, Wii, Mega Drive and PlayStation. The rest is ordered by a score from sales figures, review scores, and how many regions and other systems a game was released on.
-* For Master System and Game Gear there is hardly any sales data, so the order after the first 100 is rough.
-* Wii U has all English disc releases. Games that were only sold in the eShop are not on the list.
-* Switch, DOS, Arcade and Neo Geo are chosen by hand completely, because there is no open sales data for them.
-* Small systems have fewer games. Sega 32X, Virtual Boy, Atari 7800, Atari Lynx, ColecoVision, Sega CD and Neo Geo Pocket Color have nearly all their official releases, the best ones first.
-* Arcade titles were checked against the game list of MAME 2003 Plus, Neo Geo against FinalBurn Neo.
-* Titles were checked against the No Intro and Redump name lists, for Wii U against GameTDB, for Switch against titledb, and for DOS mostly against the DOS list of the libretro database.
+* **101 to 400:** a second hand picked part for some systems, the rest ordered by sales figures, review scores, and how many regions and other systems a game was released on. Switch, DOS, Arcade and Neo Geo are chosen by hand, because there is no open sales data for them.
+* **After that:** all other known games, also from Japan. The ones with good sales and reviews come first, but for most of them there is no data, so do not read much into the order far down the list.
+
+What to know about the full lists:
+
+* **Names from other regions:** the same game can be on the list twice, if it had another name in another region. `missing --top all` then shows the name you do not have.
+* **Left out:** demos, betas, cheat discs, test cartridges, homebrew, hacks and pornographic games.
+* **Switch** has every game from the eShop, so with `--top all` it is very long. New games keep coming, so it is never complete. Games for Switch 2 only are not on it.
+* **DOS** also has many small shareware and educational programs.
+* **Arcade** has the games that work in MAME 2003 Plus, one version of each.
+* **PSP** also has the games that were only sold online. For Wii these are left out, because they are not disc games.
+
+Titles come from No Intro and Redump, for Wii U from GameTDB, for Switch from titledb, for DOS from the libretro database, for Arcade from MAME 2003 Plus and for Neo Geo from FinalBurn Neo.
 
 ## DOS
 
-DOS games need to be packed in a special way to start in RomM's browser player. `dos.py` works like the other scripts, and gives each game the form it needs while copying:
+DOS games need to be packed in a special way to start in RomM's browser player. The system `dos` works like the others, and gives each game the form it needs while copying:
 
 ```bash
-python3 dos.py copy --top 100                    # preview
-python3 dos.py copy --top 100 --apply            # copy, and pack where needed
-python3 dos.py copy --for dosbox --dst ~/dosgames --apply      # unzipped games for DOSBox
-python3 dos.py zip                               # preview storing the collection as zips
-python3 dos.py missing --top 400 -o txt          # write dos_missing.txt, a list of the games to look for
+python3 romtop.py --system dos copy --top 100                               # preview
+python3 romtop.py --system dos copy --top 100 --apply                       # copy, and pack where needed
+python3 romtop.py --system dos copy --for dosbox --dst ~/dosgames --apply   # unzipped games for DOSBox
+python3 romtop.py --system dos zip                                          # preview storing the collection as zips
+python3 romtop.py --system dos missing --top 400 -o txt                     # write dos_missing.txt, a list of the games to look for
 ```
 
 * **What counts as a game:** a zip, a folder called `Game.pc`, or a folder with a program (`exe`, `com` or `bat`) directly in it. Names such as `Alone_In_The_Dark` are recognized.
@@ -589,8 +618,8 @@ python3 dos.py missing --top 400 -o txt          # write dos_missing.txt, a list
 To pack a whole folder without looking at the list:
 
 ```bash
-python3 dos.py pack /path/to/dos /path/to/packed            # preview
-python3 dos.py pack /path/to/dos /path/to/packed --apply
+python3 romtop.py --system dos pack /path/to/dos /path/to/packed   # preview
+python3 romtop.py --system dos pack /path/to/dos /path/to/packed --apply
 ```
 
 [docs/DOS.md](docs/DOS.md) explains why, and what to do about crashes and controllers.
@@ -599,15 +628,14 @@ python3 dos.py pack /path/to/dos /path/to/packed --apply
 
 | Path | What it is |
 |---|---|
-| `snes.py`, `psx.py` and so on | One script per system |
-| `romtop.py` | Runs a command for every system, or for the ones you choose |
+| `romtop.py` | The script |
 | `romtop/dos.py` | Packs DOS games |
-| `lists/` | The ranked games per system |
-| `keep/` | Games that `prune` leaves alone, one file per system |
+| `lists/` | All known games per system, ranked |
+| `favorites/` | Games to always copy and never prune, one file per system |
 | `logs/` | What `duplicates`, `organize` and `zip` moved, needed for `revert`. Not stored in git |
 | `config.example.ini` | Example for your own `config.ini` |
 | `folders.ini` | The folder names of each system |
-| `romtop/` | The code that all scripts share |
+| `romtop/` | The code |
 | `docs/` | More about DOS games |
 | `tests/` | Automatic tests |
 

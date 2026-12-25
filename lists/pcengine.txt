@@ -304,3 +304,39 @@ Winning Shot
 World Beach Volley
 World Circuit
 World Jockey
+
+# == 301 to 334: all other known games
+Power Golf
+Andre Panza Kick Boxing
+Hit the Ice - VHL - The Official Video Hockey League
+J.League Greatest Eleven
+Mahjong Gakuen - Touma Soushirou Toujou
+Mahjong Gakuen Mild - Touma Soushirou Toujou
+Mahjong Gokuu Special
+Mahjong Haouden - Kaiser's Quest
+Mahjong Shikaku Retsuden - Mahjong Wars
+Wai Wai Mahjong - Yukai na Janyuu-tachi
+You-You Jinsei
+Youkai Douchuuki
+Bodycon Quest II - Kyuseishu
+Idol Hanafuda Fan Club
+Kyuukyoku Mahjong - Idol Graphic
+Kyuukyoku Mahjong II - Super Idol Graphic
+Lady Sword - Ryakudatsu Sareta 10-nin no Otome
+PC Pachi-Slot - Idol Gambler
+Devil Crash - Naxat Pinball
+Chibi Maruko-chan - Quiz de Piihyara
+F1 Circus
+F1 Circus '91
+F1 Circus '92
+F1 Triple Battle
+Formation Soccer - On J.League
+Ganbare! Golf Boys
+Hit the Ice - VHL - The Video Hockey League
+Jack Nicklaus' Greatest 18 Holes of Major Championship Golf
+Nekketsu Koukou Dodgeball-bu - PC Soccer Hen
+Power Tennis
+Pro Tennis - World Court
+Digital Champ - Battle Boxing
+AV Poker - World Gambler
+Quiz Toukou Shashin

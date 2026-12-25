@@ -87,20 +87,19 @@ class Titles(unittest.TestCase):
         for s in SYSTEMS:
             games = core.read_list(ROOT / "lists" / f"{s}.txt")
             self.assertGreaterEqual(len(games), 20, s)
-            self.assertLessEqual(len(games), 400, s)
             seen = {}
             for g in games:
                 for k in {core.key(n) for n in g}:
-                    self.assertNotIn(k, seen, f"{s}: {g} and {seen.get(k)}")
+                    self.assertFalse(k in seen, f"{s}: {g} and {seen.get(k)}")
                     seen[k] = g
 
 
 class Help(unittest.TestCase):
-    def test_every_script(self):
+    def test_every_system(self):
         for s in SYSTEMS:
-            self.assertTrue((ROOT / f"{s}.py").is_file())
             for args in (["-h"], ["--help"], ["copy", "-h"], ["prune", "-h"], ["undo", "-h"], ["list", "-h"],
-                         ["missing", "-h"], ["zip", "-h"], ["search", "-h"], ["duplicates", "-h"], ["organize", "-h"], ["check", "-h"], ["revert", "-h"]):
+                         ["missing", "-h"], ["zip", "-h"], ["search", "-h"], ["duplicates", "-h"], ["organize", "-h"], ["favorites", "-h"], ["favorites", "add", "-h"],
+                         ["check", "-h"], ["revert", "-h"]):
                 if args[0] in cli.COMMANDS and args[0] not in cli.commands_of(SYSTEMS[s]):
                     continue
                 code, out = run(cli.main, s, args)
@@ -118,9 +117,11 @@ class Help(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             all_systems = romtop_script()
             self.assertEqual(all_systems.run(["-h"]), 0)
-        for c in set(cli.COMMANDS) - {"revert", "pack"}:
+        for c in set(cli.COMMANDS) - {"revert"}:
             self.assertIn(f"  {c} ", out.getvalue())
-        self.assertIn("--region", out.getvalue())
+        for flag in ("--region", "--for", "--limit"):
+            self.assertIn(flag, out.getvalue())
+        self.assertNotIn("snes_", out.getvalue())
         for args in (["-h"], ["pack", "--help"]):
             self.assertEqual(run(cli.main, "dos", args)[0], 0)
 
@@ -198,6 +199,7 @@ class Copy(Base):
                   "USA/Tekken 3 (USA) (Beta).chd", "USA/Hugo 2 (Europe).chd"):
             self.put(self.src, n)
         self.put(self.dst, "Hugo 2 (Europe).chd")
+        self.put(self.src, "USA/My Own Mix (USA).chd")
         out = self.tool("psx", "search", "final", "fantasy", "7")[1]
         self.assertIn("2 discs", out)
         self.assertIn("incomplete", out)
@@ -206,7 +208,7 @@ class Copy(Base):
         out = self.tool("psx", "search", "hugo")[1]
         self.assertIn("in src  USA/Hugo 2", out)
         self.assertIn("in dst  Hugo 2", out)
-        self.assertIn("not on the list", out)
+        self.assertIn("not on the list", self.tool("psx", "search", "own mix")[1])
         self.assertIn("  missing", self.tool("psx", "search", "silent hill")[1])
         self.assertEqual(self.tool("psx", "search", "zzzz")[0], 1)
         self.put(self.src, "Contra III - The Alien Wars (USA).sfc")
@@ -794,7 +796,7 @@ class All(Base):
         return code, out.getvalue() + (code if isinstance(code, str) else "")
 
     def test_only_these_systems(self):
-        for args in (("--system", "snes,nes", "copy", "--apply"), ("copy", "--system=snes,nes.py", "--apply")):
+        for args in (("--system", "snes,nes", "copy", "--apply"), ("copy", "--system=snes,nes", "--apply")):
             code, out = self.all(*args)
             self.assertEqual(code, 0, out)
             self.assertLess(out.index("Super Nintendo"), out.index("Nintendo Entertainment System ==="))
@@ -805,7 +807,9 @@ class All(Base):
         out = self.all("--skip", "nes,snes", "copy")[1]
         self.assertNotIn("Super Nintendo", out)
         self.assertIn("Punch-Out", out)
-        self.assertEqual(self.all("--system", "nes,wii", "--skip", "wii", "list")[1].count("==="), 4)
+        out = self.all("--system", "nes,wii", "--skip", "wii", "list")[1]
+        self.assertIn("in src      Metroid", out)
+        self.assertNotIn("===", out)  # one system needs no headings
 
     def test_wrong_names_run_nothing(self):
         code, out = self.all("--system", "snes,ness", "copy", "--apply")
@@ -817,7 +821,7 @@ class All(Base):
     def test_options_of_one_system(self):
         other = self.put(self.root / "other", "EarthBound (USA).sfc").parent
         for args in (("copy", "--src", str(other), "--apply"), ("copy", f"--sr={other}", "--apply"),
-                     ("missing", "-o", "x.txt"), ("revert", "x.log"), ("config", "set", "--dst", "x")):
+                     ("missing", "-o", "x.txt"), ("revert", "x.log"), ("favorites", "add", "Metroid"), ("config", "set", "--dst", "x")):
             code, out = self.all("--system", "nes,snes", *args)
             self.assertTrue(code, args)
             self.assertRegex(out, "for one system|for each system")
@@ -830,8 +834,8 @@ class All(Base):
         self.assertEqual([cli.settings(SYSTEMS[s])["prefer"] == "japan" for s in ("nes", "snes", "wii")],
                          [True, True, False])
         out = self.all("systems")[1]
-        self.assertRegex(out, r"(?m)^snes +Super Nintendo +400 +yes +no$")
-        self.assertRegex(out, r"(?m)^gba +Game Boy Advance +400 +no +no$")
+        self.assertRegex(out, r"(?m)^snes +Super Nintendo +\d{4} +yes +no$")
+        self.assertRegex(out, r"(?m)^gba +Game Boy Advance +\d{4} +no +no$")
         self.assertIn(f"{len(SYSTEMS)} systems", out)
 
     def test_command_that_a_system_does_not_have(self):
@@ -840,6 +844,68 @@ class All(Base):
     def test_search_without_results_is_not_a_failure(self):
         out = self.all("--system", "nes,snes", "search", "metroid")[1]
         self.assertIn("2 of 2 systems done", out)
+
+
+class Favorites(Base):
+    def setUp(self):
+        super().setUp()
+        shutil.copytree(ROOT / "lists", self.root / "lists")
+        shutil.copy(ROOT / "folders.ini", self.root)
+        patch = mock.patch.object(cli, "ROOT", self.root)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.last = core.read_list(ROOT / "lists/snes.txt")[-1][0]
+        for name in ("Super Mario World", "Super Metroid", self.last):
+            self.put(self.src, f"{name} (USA).sfc")
+
+    def fav(self, *args):
+        return run(cli.main, "snes", ["favorites", *args])
+
+    def test_copy_takes_them_and_prune_keeps_them(self):
+        self.assertIn("To copy: 1 games", self.tool("snes", "copy", "--top", "1")[1])
+        self.assertIn(f"added: {self.last}", self.fav("add", self.last.upper())[1])
+        out = self.tool("snes", "copy", "--top", "1", "--apply")[1]
+        self.assertLess(out.index(self.last), out.index("Super Mario World"))  # first, in case there is little room
+        self.assertEqual(self.names(self.dst), sorted([f"{self.last} (USA).sfc", "Super Mario World (USA).sfc"]))
+        self.assertIn("To move out: 0", self.tool("snes", "prune", "--top", "1")[1])
+        self.assertIn("Top 1 and 1 favorite: 2 in dst", self.tool("snes", "list", "--top", "1")[1])
+        self.assertIn("0 of the top 1 and 1 favorite missing", self.tool("snes", "missing", "--top", "1")[1])
+        self.assertEqual(self.fav("remove", self.last)[0], 0)
+        self.assertIn("To move out: 1", self.tool("snes", "prune", "--top", "1")[1])
+
+    def test_a_favorite_in_the_top_is_not_counted_twice(self):
+        self.fav("add", "Super Mario World")
+        self.assertIn("\nTop 1: 1 in src", self.tool("snes", "list", "--top", "1")[1])
+        self.assertIn("[favorite", self.tool("snes", "list", "--top", "1")[1])
+
+    def test_title_copies_only_that_game(self):
+        self.fav("add", self.last)
+        self.assertIn("To copy: 1 games", self.tool("snes", "copy", "--title", "Super Metroid")[1])
+
+    def test_edit(self):
+        code, out = self.fav("add", "Super Metroidd")
+        self.assertEqual(code, 1)
+        self.assertIn("similar: Super Metroid", out)
+        self.assertFalse((self.root / "favorites").exists())
+        self.fav("add", "--anyway", "My Translated Game")
+        self.fav("add", "Super Probotector - Alien Rebels", "Super Metroid")
+        self.assertIn("already a favorite", self.fav("add", "super metroid")[1])
+        file = self.root / "favorites/snes.txt"
+        file.write_text(file.read_text() + "# mine\n")
+        self.assertRegex(self.fav("list")[1], r"My Translated Game  \[not on the list\]\nContra III.*number \d+ on the list")
+        self.assertEqual(self.fav("remove", "Contra III - The Alien Wars", "Nothing")[0], 1)
+        self.assertEqual(file.read_text().splitlines()[1:], ["My Translated Game", "Super Metroid", "# mine"])
+
+    def test_title_far_down_the_list(self):
+        out = self.tool("snes", "copy", "--title", self.last)[1]
+        self.assertIn(f'favorites add "{self.last}"', out)
+        self.assertNotIn("prune would", self.tool("snes", "copy", "--title", "Super Metroid")[1])
+
+    def test_top_all(self):
+        out = self.tool("snes", "copy", "--top", "all")[1]
+        self.assertIn("To copy: 3 games", out)
+        self.assertNotIn("all of them are used", out)
+        self.assertIn("is not a number", self.tool("snes", "copy", "--top", "many")[1])
 
 
 class Config(Base):
