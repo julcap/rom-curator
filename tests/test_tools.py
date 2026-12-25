@@ -849,6 +849,13 @@ class All(Base):
         self.assertEqual(self.names(out), ["Chrono Trigger (USA).sfc"])
         self.assertEqual(self.all("copy", "--target", "psp")[0], 2)
 
+    def test_config_without_action_shows_the_settings(self):
+        for who in ((), ("--system", "snes"), ("--system", "nes,snes")):
+            code, out = self.all(*who, "config")
+            self.assertEqual((code, out), self.all(*who, "config", "view"))
+            self.assertIn("prefer", out)
+        self.assertEqual(self.all("config", "--prefer", "japan")[0], 2)  # changing needs set
+
     def test_wrong_target_in_config(self):
         with open(self.root / "config.ini", "a") as fh:
             fh.write("target = ps2\n")

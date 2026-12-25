@@ -151,13 +151,14 @@ def config_parser(c, script, system):
     sample = "--src Nintendo/SNES/Games --prefer europe,usa" if system else "--collection /mnt/nas/Collection"
     c.epilog = (f"settings for set (for unset, give the option without a value):\n{config_help(system)}\n\n"
                 f"examples:\n"
-                f"  python3 {script} config view\n"
+                f"  python3 {script} config\n"
                 f"  python3 {script} config set {sample}\n"
                 f"  python3 {script} config unset --prefer\n\n"
                 + (f"To change a setting for all systems: python3 {SCRIPT} config set --help" if system else
                    f"To change a setting for one system, choose it: python3 {SCRIPT} --system snes config set --help"))
-    sub = c.add_subparsers(dest="action", metavar="action", required=True)
-    sub.add_parser("view", help="show the settings and where they come from",
+    c.set_defaults(action="view")
+    sub = c.add_subparsers(dest="action", metavar="action")
+    sub.add_parser("view", help="show the settings and where they come from (also without an action)",
                    description="Show the settings and where they come from.")
     for action, text in (("set", "change one or more settings"),
                          ("unset", "remove settings, so that the shared or built in value is used again")):
@@ -205,7 +206,7 @@ def config(system, a, conf):
     file, name = ROOT / "config.ini", system.name if system else None
     own = cfg.read(file)
     usable = [s[0] for s in cfg.SETTINGS if system or s[3]]
-    if a.action == "view":
+    if a.action in (None, "view"):
         return config_view(system, conf, own, usable, file)
 
     chosen = {n: getattr(a, n) for n in usable if getattr(a, n) not in (None, False)}

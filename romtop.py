@@ -28,7 +28,7 @@ examples:
   python3 romtop.py --skip dos,arcade copy --top 100
   python3 romtop.py --system snes favorites add "Name of the game"
   python3 romtop.py missing --top 100 -o json    one file per system
-  python3 romtop.py config view                  the settings that all systems share
+  python3 romtop.py config                       the settings that all systems share
   python3 romtop.py --system nes,snes config set --prefer europe,usa   for these two only
 
 more help:

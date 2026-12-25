@@ -470,13 +470,13 @@ You can edit the file yourself, or let the `config` command do it:
 ```bash
 python3 romtop.py config set --collection /mnt/nas/Collection --romm /srv/romm/roms        # for all systems
 python3 romtop.py --system snes config set --src Nintendo/SNES/Games --prefer europe,usa   # for this system only
-python3 romtop.py --system snes config view                                                # what is used, and why
+python3 romtop.py --system snes config                                                     # what is used, and why
 python3 romtop.py --system snes config unset --prefer                                      # remove it again
 ```
 
 | Action | What it does |
 |---|---|
-| `view` | Shows every setting, where it comes from, and the folders the script will use |
+| `view`, or no action | Shows every setting, where it comes from, and the folders the script will use |
 | `set` | Changes one or more settings |
 | `unset` | Removes settings from `config.ini`, so that the shared or built in value is used again |
 
