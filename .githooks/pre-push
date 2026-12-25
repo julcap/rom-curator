@@ -1,0 +1,47 @@
+#!/bin/sh
+# Run the tests before a push, and stop the push if they fail.
+# Turn it on once per clone: git config core.hooksPath .githooks
+# Push without the tests:    git push --no-verify
+#
+# It tests the commits that are pushed, not the files in your folder, so a change
+# that you forgot to commit cannot hide a problem.
+
+none=0000000000000000000000000000000000000000
+tested=""
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' HUP INT TERM
+export PYTHONDONTWRITEBYTECODE=1
+
+# git gives one line for each branch or tag: local name, local commit, remote name, remote commit
+while read -r name commit _ _; do
+    [ "$commit" = "$none" ] && continue             # a branch that is deleted
+    commit=$(git rev-parse "$commit^{commit}") || exit 1
+    case " $tested " in *" $commit "*) continue ;; esac
+    tested="$tested $commit"
+    git cat-file -e "$commit:tests" 2>/dev/null || continue
+
+    if ! command -v python3 >/dev/null; then
+        echo "pre-push: python3 not found, so the tests cannot run. Nothing was pushed." >&2
+        exit 1
+    fi
+    rm -rf "$work/repo" && mkdir "$work/repo" || exit 1
+    git archive -o "$work/repo.tar" "$commit" && tar -xf "$work/repo.tar" -C "$work/repo" || exit 1
+
+    echo "pre-push: testing $name ($(git rev-parse --short "$commit"))" >&2
+    if (
+        cd "$work/repo" || exit 1
+        if [ -f .coveragerc ] && python3 -c "import coverage" 2>/dev/null; then
+            python3 -m coverage run -m unittest discover tests && python3 -m coverage report
+        else
+            python3 -m unittest discover tests
+        fi
+    ) >"$work/log" 2>&1 </dev/null; then
+        grep -E "^(Ran|TOTAL)" "$work/log" >&2
+    else
+        cat "$work/log" >&2
+        echo "pre-push: the tests failed or cover too little, so nothing was pushed." >&2
+        exit 1
+    fi
+done
+exit 0

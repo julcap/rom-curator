@@ -669,6 +669,7 @@ python3 romtop.py --system dos pack /path/to/dos /path/to/packed --apply
 | `romtop/` | The code |
 | `docs/` | More about DOS games |
 | `tests/` | Automatic tests |
+| `.githooks/` | Runs the tests before a push |
 
 ## Tests
 
@@ -684,3 +685,16 @@ To see which lines the tests cover, install [coverage](https://coverage.readthed
 python3 -m coverage run -m unittest discover tests
 python3 -m coverage report
 ```
+
+### Before a push
+
+`.githooks/pre-push` runs the tests before each push, and stops the push if they fail. Git does not turn on hooks from a repo by itself, so do that once in every clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+* It tests the commits you push, not the files in your folder. A change that is not committed yet does not count.
+* If `coverage` is installed, it checks the 92% too.
+* `git push --no-verify` pushes without the tests.
+* To turn it off: `git config --unset core.hooksPath`.
