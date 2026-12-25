@@ -38,10 +38,10 @@ After `pack`, replace the games in RomM's `dos` folder with the packed ones your
 
 ### Playing with DOSBox instead
 
-`copy --for dosbox` unzips the games to a folder, whatever form they are stored in:
+`copy --target dosbox` unzips the games to a folder, whatever form they are stored in:
 
 ```bash
-python3 romtop.py --system dos copy --title "Doom" --for dosbox --dst ~/dosgames --apply
+python3 romtop.py --system dos copy --title "Doom" --target dosbox --dst ~/dosgames --apply
 dosbox -c "mount c ~/dosgames/Doom.pc" -c "c:" -c "dosbox.bat"
 ```
 

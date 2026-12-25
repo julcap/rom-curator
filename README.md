@@ -70,39 +70,39 @@ Collection/
 
 ## Systems
 
-| Name | System | Games on the list | RomM folder |
-|---|---|---|---|
-| `nes` | Nintendo Entertainment System | 2,108 | `nes` |
-| `snes` | Super Nintendo | 2,159 | `snes` |
-| `n64` | Nintendo 64 | 502 | `n64` |
-| `gamecube` | Nintendo GameCube | 932 | `ngc` |
-| `wii` | Nintendo Wii | 2,130 | `wii` |
-| `wiiu` | Nintendo Wii U | 247 | `wiiu` |
-| `switch` | Nintendo Switch | 19,090 | `switch` |
-| `psx` | PlayStation | 5,814 | `psx` |
-| `ps2` | PlayStation 2 | 5,988 | `ps2` |
-| `psp` | PlayStation Portable | 2,790 | `psp` |
-| `megadrive` | Sega Mega Drive / Genesis | 1,274 | `genesis` |
-| `mastersystem` | Sega Master System | 470 | `sms` |
-| `gamegear` | Sega Game Gear | 400 | `gamegear` |
-| `saturn` | Sega Saturn | 1,333 | `saturn` |
-| `dreamcast` | Sega Dreamcast | 889 | `dc` |
-| `gb` | Game Boy | 1,358 | `gb` |
-| `gbc` | Game Boy Color | 1,360 | `gbc` |
-| `gba` | Game Boy Advance | 2,077 | `gba` |
-| `nds` | Nintendo DS | 5,072 | `nds` |
-| `virtualboy` | Virtual Boy | 24 | `virtualboy` |
-| `segacd` | Sega CD / Mega CD | 248 | `segacd` |
-| `sega32x` | Sega 32X | 34 | `sega32` |
-| `pcengine` | PC Engine / TurboGrafx 16 | 334 | `tg16` |
-| `atari2600` | Atari 2600 | 552 | `atari2600` |
-| `atari7800` | Atari 7800 | 59 | `atari7800` |
-| `lynx` | Atari Lynx | 77 | `lynx` |
-| `colecovision` | ColecoVision | 140 | `colecovision` |
-| `ngpc` | Neo Geo Pocket Color | 83 | `neo-geo-pocket-color` |
-| `neogeo` | Neo Geo | 153 | `neogeomvs` |
-| `arcade` | Arcade | 2,388 | `arcade` |
-| `dos` | DOS | 13,763 | `dos` |
+| Name | System | Games on the list | RomM folder | Plays in the browser |
+|---|---|---|---|---|
+| `nes` | Nintendo Entertainment System | 2,108 | `nes` | yes |
+| `snes` | Super Nintendo | 2,159 | `snes` | yes |
+| `n64` | Nintendo 64 | 502 | `n64` | yes |
+| `gamecube` | Nintendo GameCube | 932 | `ngc` | no |
+| `wii` | Nintendo Wii | 2,130 | `wii` | no |
+| `wiiu` | Nintendo Wii U | 247 | `wiiu` | no |
+| `switch` | Nintendo Switch | 19,090 | `switch` | no |
+| `psx` | PlayStation | 5,814 | `psx` | yes |
+| `ps2` | PlayStation 2 | 5,988 | `ps2` | no |
+| `psp` | PlayStation Portable | 2,790 | `psp` | yes |
+| `megadrive` | Sega Mega Drive / Genesis | 1,274 | `genesis` | yes |
+| `mastersystem` | Sega Master System | 470 | `sms` | yes |
+| `gamegear` | Sega Game Gear | 400 | `gamegear` | yes |
+| `saturn` | Sega Saturn | 1,333 | `saturn` | yes |
+| `dreamcast` | Sega Dreamcast | 889 | `dc` | no |
+| `gb` | Game Boy | 1,358 | `gb` | yes |
+| `gbc` | Game Boy Color | 1,360 | `gbc` | yes |
+| `gba` | Game Boy Advance | 2,077 | `gba` | yes |
+| `nds` | Nintendo DS | 5,072 | `nds` | yes |
+| `virtualboy` | Virtual Boy | 24 | `virtualboy` | yes |
+| `segacd` | Sega CD / Mega CD | 248 | `segacd` | yes |
+| `sega32x` | Sega 32X | 34 | `sega32` | yes |
+| `pcengine` | PC Engine / TurboGrafx 16 | 334 | `tg16` | yes |
+| `atari2600` | Atari 2600 | 552 | `atari2600` | yes |
+| `atari7800` | Atari 7800 | 59 | `atari7800` | yes |
+| `lynx` | Atari Lynx | 77 | `lynx` | yes |
+| `colecovision` | ColecoVision | 140 | `colecovision` | yes |
+| `ngpc` | Neo Geo Pocket Color | 83 | `neo-geo-pocket-color` | yes |
+| `neogeo` | Neo Geo | 153 | `neogeomvs` | yes |
+| `arcade` | Arcade | 2,388 | `arcade` | yes |
+| `dos` | DOS | 13,763 | `dos` | yes |
 
 The name is what you give to `--system`. `python3 romtop.py systems` shows them too, and which ones have their folders.
 
@@ -166,7 +166,7 @@ These systems have their own habits, so `romtop.py` treats them a little differe
 * **Folder games:** Wii U games that are unpacked into `code`, `content` and `meta` folders are not supported.
 * **Size:** these games are big, so look at the total in the preview first. `--max-gb` sets a limit.
 
-RomM can store these games, but its normal browser player cannot run them. Download them and play them on another device.
+RomM can store these games, but cannot play them in the browser. See [What to copy for](#what-to-copy-for).
 
 ## Commands
 
@@ -204,7 +204,7 @@ python3 romtop.py --system snes missing -o ~/wanted.csv   # any file name with t
 python3 romtop.py systems                                            # the names of all systems
 python3 romtop.py --system snes copy --top 100                       # one system
 python3 romtop.py --system nes,snes,n64,wii copy --top 100 --apply   # only these, in this order
-python3 romtop.py --skip wii,wiiu,switch copy --top 100              # all except these
+python3 romtop.py --skip dos,arcade copy --top 100                   # all except these
 python3 romtop.py missing --top 100                                  # every system
 python3 romtop.py check -o json                                      # one file per system
 ```
@@ -214,6 +214,32 @@ python3 romtop.py check -o json                                      # one file 
 * Some things only work if you choose one system: `--src`, `--dst`, `--extra`, `--keep`, `-o` with a file name, `revert`, and `favorites add` and `remove`.
 * `--top` and `--max-gb` count for each system, not for all together.
 * If one system fails, the others still run. The last lines say which ones did not finish.
+
+### What to copy for
+
+RomM can store games for every system, but it cannot play all of them in the browser. GameCube, Wii, Wii U, Switch, PlayStation 2 and Dreamcast games can only be downloaded, to play them somewhere else. The target says what you want:
+
+```bash
+python3 romtop.py copy --top 100                         # as set in config.ini
+python3 romtop.py copy --top 100 --target romm           # only systems that play in the browser
+python3 romtop.py copy --top 100 --target all            # every system
+python3 romtop.py --system ps2 copy --top 100            # PS2, whatever the target is
+python3 romtop.py config set --target all                # keep it for the next time
+python3 romtop.py --system ps2 config set --target all   # always take PS2 along, but not the others
+```
+
+| Target | What you get |
+|---|---|
+| `romm` | Games for the browser player of RomM. Systems that it cannot play are left out |
+| `all` | Also the systems that RomM can only store |
+| `retroarch` | Games for RetroArch, one system at a time. Needs `--dst` with a full path |
+| `dosbox` | DOS games for DOSBox. Needs `--dst` with a full path |
+
+* A system that you name with `--system` is always copied. If RomM cannot play it, you get a note.
+* The last lines of a copy name the systems that were left out. `python3 romtop.py systems` shows which ones play in the browser.
+* The target only matters for `copy`. Games that are in RomM already stay there, and `missing`, `list` and the other commands still show every system.
+* For [DOS](#dos), the target also decides how the games are packed.
+* This is about RomM 5.4 with EmulatorJS. If a later version plays more systems, change `browser` in `romtop/systems.py`.
 
 ### How many games
 
@@ -252,6 +278,7 @@ You get one version of each game. If the collection has more, these rules decide
 | `--src DIR` | Copy from this folder, see [Paths](#paths) |
 | `--dst DIR` | Copy to this folder, see [Paths](#paths) |
 | `--title NAME` | Copy this game instead of the list. Repeat it for more games |
+| `--target TARGET` | Where the games have to run, see [What to copy for](#what-to-copy-for) |
 | `--incomplete` | Also copy games with missing discs |
 | `--extra FILE` | Copy more titles, one per line in a text file |
 | `--max-gb GB` | Choose at most this much |
@@ -467,6 +494,7 @@ Settings under `[DEFAULT]` apply to every system:
 | `collection` | The collection on the NAS, with a folder per maker and system: `<collection>/<maker>/<system>` |
 | `layout` | Where the games are inside a system folder, see [Layout](#layout) |
 | `romm` | The RomM library, with one folder per platform |
+| `target` | What a copy for all systems takes: `romm` or `all`, see [What to copy for](#what-to-copy-for) |
 | `removed` | Where `prune` moves games to. It must be on the same disk as the RomM library, but outside it |
 | `to_delete` | Where `duplicates` moves extra copies to, and `zip` the originals. It must be on the same share as the collection, but outside the games folders |
 | `owner` | Owner of the copied files when a script runs with `sudo`, as `UID:GID` |
@@ -538,7 +566,7 @@ prefer = europe,usa,japan
 
 ### One run only
 
-Options on the command line win over `config.ini`: `--src`, `--dst`, `--prefer`, `--keep-free`, `--owner`, `--layout`, `--removed` and `--to-delete`. Add `--help` to a command to see which ones it takes.
+Options on the command line win over `config.ini`: `--src`, `--dst`, `--target`, `--prefer`, `--keep-free`, `--owner`, `--layout`, `--removed` and `--to-delete`. Add `--help` to a command to see which ones it takes.
 
 ### Paths
 
@@ -595,11 +623,11 @@ Titles come from No Intro and Redump, for Wii U from GameTDB, for Switch from ti
 DOS games need to be packed in a special way to start in RomM's browser player. The system `dos` works like the others, and gives each game the form it needs while copying:
 
 ```bash
-python3 romtop.py --system dos copy --top 100                               # preview
-python3 romtop.py --system dos copy --top 100 --apply                       # copy, and pack where needed
-python3 romtop.py --system dos copy --for dosbox --dst ~/dosgames --apply   # unzipped games for DOSBox
-python3 romtop.py --system dos zip                                          # preview storing the collection as zips
-python3 romtop.py --system dos missing --top 400 -o txt                     # write dos_missing.txt, a list of the games to look for
+python3 romtop.py --system dos copy --top 100                                  # preview
+python3 romtop.py --system dos copy --top 100 --apply                          # copy, and pack where needed
+python3 romtop.py --system dos copy --target dosbox --dst ~/dosgames --apply   # unzipped games for DOSBox
+python3 romtop.py --system dos zip                                             # preview storing the collection as zips
+python3 romtop.py --system dos missing --top 400 -o txt                        # write dos_missing.txt, a list of the games to look for
 ```
 
 * **What counts as a game:** a zip, a folder called `Game.pc`, or a folder with a program (`exe`, `com` or `bat`) directly in it. Names such as `Alone_In_The_Dark` are recognized.
@@ -607,11 +635,11 @@ python3 romtop.py --system dos missing --top 400 -o txt                     # wr
 
   | Option | What you get | For |
   |---|---|---|
-  | `--for romm` | a zip inside a zip | RomM's browser player |
-  | `--for retroarch` | a normal zip | RetroArch with DOSBox Pure |
-  | `--for dosbox` | a folder called `Game.pc` | DOSBox and RetroStation |
+  | `--target romm` | a zip inside a zip | RomM's browser player |
+  | `--target retroarch` | a normal zip | RetroArch with DOSBox Pure |
+  | `--target dosbox` | a folder called `Game.pc` | DOSBox and RetroStation |
 
-* **`--for retroarch` and `--for dosbox`** need `--dst` with a full path outside the RomM library.
+* **`--target retroarch` and `--target dosbox`** need `--dst` with a full path outside the RomM library.
 * **Storing the collection:** `zip` turns each game folder into one normal zip. It compares the zip with the folder first, then moves the folder to `to_delete`. `revert` undoes it.
 * **Games that are in RomM already** but not packed are packed again. The old ones move to `<removed>/dos-before-packing`.
 * **Broken files** and games without a DOS program are not copied. `missing` counts them as missing.

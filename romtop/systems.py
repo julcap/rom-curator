@@ -15,6 +15,8 @@ class System:
     zip: bool = False            # cartridge games, which every emulator can read from a zip
     packed: bool = False         # DOS: a game is a folder or a zip, and has to be packed for RomM
     codes: bool = False          # arcade: files have a short code as name, such as mslug.zip, and no region
+    browser: bool = True         # RomM can play it in the browser: _EJS_CORES_MAP in the source of RomM 5.4
+    retroarch: bool = True       # RetroArch has a core for it
     ids: str = ""                # "disc": names like [RMCE01], "title": names like [0100000000010000]
 
 
@@ -28,16 +30,16 @@ SYSTEMS = {s.name: s for s in (
     System("n64", "Nintendo 64", "Nintendo",
            (".z64", ".n64", ".v64") + ARCHIVES, zip=True),
     System("gamecube", "Nintendo GameCube", "Nintendo",
-           (".rvz", ".ciso", ".gcz", ".iso", ".gcm") + ARCHIVES, True, ids="disc"),
+           (".rvz", ".ciso", ".gcz", ".iso", ".gcm") + ARCHIVES, True, browser=False, ids="disc"),
     System("wii", "Nintendo Wii", "Nintendo",
-           (".rvz", ".wbfs", ".wia", ".ciso", ".gcz", ".iso") + ARCHIVES, True, ids="disc"),
+           (".rvz", ".wbfs", ".wia", ".ciso", ".gcz", ".iso") + ARCHIVES, True, browser=False, ids="disc"),
     System("wiiu", "Nintendo Wii U", "Nintendo",
-           (".wua", ".wux", ".wud") + ARCHIVES, ids="title"),
+           (".wua", ".wux", ".wud") + ARCHIVES, browser=False, retroarch=False, ids="title"),
     System("switch", "Nintendo Switch", "Nintendo",
-           (".nsp", ".xci", ".nsz", ".xcz") + ARCHIVES, ids="title"),
+           (".nsp", ".xci", ".nsz", ".xcz") + ARCHIVES, browser=False, retroarch=False, ids="title"),
     System("psx", "PlayStation", "Sony", CD, True),
     System("ps2", "PlayStation 2", "Sony",
-           (".chd", ".cso", ".iso") + ARCHIVES + (".cue", ".bin"), True),
+           (".chd", ".cso", ".iso") + ARCHIVES + (".cue", ".bin"), True, browser=False),
     System("psp", "PlayStation Portable", "Sony",
            (".cso", ".iso", ".chd") + ARCHIVES + (".pbp",)),
     System("megadrive", "Sega Mega Drive / Genesis", "Sega",
@@ -48,7 +50,7 @@ SYSTEMS = {s.name: s for s in (
            (".gg",) + ARCHIVES, zip=True),
     System("saturn", "Sega Saturn", "Sega", CD, True),
     System("dreamcast", "Sega Dreamcast", "Sega",
-           (".chd", ".gdi", ".cdi") + ARCHIVES + (".cue", ".iso", ".bin"), True),
+           (".chd", ".gdi", ".cdi") + ARCHIVES + (".cue", ".iso", ".bin"), True, browser=False),
     System("gb", "Game Boy", "Nintendo", (".gb",) + ARCHIVES, zip=True),
     System("gbc", "Game Boy Color", "Nintendo", (".gbc", ".gb") + ARCHIVES, zip=True),
     System("gba", "Game Boy Advance", "Nintendo", (".gba",) + ARCHIVES, zip=True),

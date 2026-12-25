@@ -24,10 +24,17 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = ROOT / "folders.ini"
 SCRIPT = "romtop.py"
 PRUNE_TOP = 400
+TARGETS = {
+    "romm": "RomM, to play in the browser",
+    "all": "RomM, also for systems that it can only store",
+    "retroarch": "RetroArch",
+    "dosbox": "DOSBox",
+}
 DEFAULTS = {
     "collection": "/mnt/emulators/Collection",
     "layout": "Games/{region}",
     "romm": "/srv/nfs/romm/library/roms",
+    "target": "romm",
     "removed": "/srv/nfs/romm/removed",
     "to_delete": "/mnt/emulators/_to_delete",
     "owner": "1000:1000",
@@ -42,6 +49,13 @@ def fail(message):
 
 def script_for(system):
     return f"{SCRIPT} --system {system.name}"
+
+
+def target_of(conf, given=None):
+    target = (given or conf["target"]).strip().lower()
+    if target not in ("romm", "all") and not given:
+        fail(f"cannot use target = {target} in config.ini. It can be romm or all.")
+    return target
 
 
 def how_many(text):
@@ -176,6 +190,10 @@ def valid(name, value, conf):
         for r in value.split(","):
             if r.strip().lower() not in {*core.REGIONS, "unknown"}:
                 fail(f"unknown region: {r.strip()}. Known: {', '.join(core.REGIONS)}, unknown")
+    elif name == "target":
+        value = value.lower()
+        if value not in ("romm", "all"):
+            fail("--target can be romm or all here. For another one, use: copy --target")
     elif name == "layout":
         layout({"layout": value})
     elif name.endswith("_folders") and ("/" in value or not value.replace(",", "").strip()):
@@ -343,7 +361,7 @@ def parser(system: System, conf, script=None):
                f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
                f"  python3 {script} missing -o json          write them to {shown}_missing.json\n"
                f"  python3 {script} favorites add \"Name\"    always copy this game, and never prune it\n"
-               + (f"  python3 {script} copy --for dosbox --dst ~/dosgames   unzipped games for DOSBox\n"
+               + (f"  python3 {script} copy --target dosbox --dst ~/dosgames   unzipped games for DOSBox\n"
                   f"  python3 {script} zip                      preview storing the collection as one zip per game\n"
                   f"  python3 {script} pack ~/in ~/out          preview packing a whole folder\n\n" if system.packed else
                f"  python3 {script} duplicates               find games you have twice\n"
@@ -381,10 +399,13 @@ def parser(system: System, conf, script=None):
     c.add_argument("--title", action="append", metavar="NAME",
                    help="copy this game instead of the list, repeat it for more games")
     c.add_argument("--incomplete", action="store_true", help="also copy games with missing discs")
+    c.add_argument("--target", choices=tuple(TARGETS), default=conf["target"],
+                   help="where the games have to run. romm: in the browser, so a copy for all systems leaves out the "
+                        "ones that RomM cannot play. all: also the systems that RomM can only store. retroarch and "
+                        "dosbox: these need --dst with a full path. DOS games get the form that the target needs")
     if system.packed:
-        c.add_argument("--for", dest="engine", choices=tuple(dos.ENGINES), default="romm",
-                       help="what the games have to run in. romm: a zip inside a zip. retroarch: a normal zip. "
-                            "dosbox: an unzipped folder. The last two need --dst with a full path")
+        c.add_argument("--for", dest="target", choices=tuple(dos.ENGINES), default=argparse.SUPPRESS,
+                       help=argparse.SUPPRESS)  # the name of --target in older versions
         c.add_argument("--no-autostart", action="store_true",
                        help="always show the menu, even if the game has a dosbox.bat")
         c.add_argument("--removed", metavar="DIR", default=conf["removed"],
@@ -753,16 +774,23 @@ def wanted_titles(system, titles):
 
 
 def copy(system, a, conf):
-    engine = a.engine if system.packed else "romm"
+    target = target_of(conf, a.target if a.target != conf["target"] else None)
+    a.engine = engine = "romm" if target == "all" else target
+    if engine == "dosbox" and not system.packed:
+        fail(f"DOSBox cannot run {system.title} games")
+    if engine == "retroarch" and not system.retroarch:
+        fail(f"RetroArch cannot run {system.title} games")
     there = "RomM" if engine == "romm" else "the destination"
     if engine != "romm" and (not a.dst or a.dst == conf.get("dst") or not Path(a.dst).expanduser().is_absolute()):
-        fail(f"--for {engine} needs --dst with a full path, so that these games do not end up in RomM")
+        fail(f"--target {engine} needs --dst with a full path, so that these games do not end up in RomM")
     src, dst = find_src(system, a.src, conf), find_dst(system, a.dst, conf)
     if engine != "romm" and Path(conf["romm"]).resolve() in dst.parents:
         fail(f"{dst} is in the RomM library, and RomM cannot start games made for {engine}")
     apart(src, dst)
     games = read_source(system, src)
     print(f"RomM:       {dst}" if engine == "romm" else f"For {engine}: {dst}")
+    if target == "romm" and not system.browser:
+        print(f"Note: RomM cannot play {system.title} games in the browser, only store them for other devices.")
     have = core.index(dst, system)
     print(f"{len(games)} games in the collection, {len(have)} in {there}.\n")
     if a.title:

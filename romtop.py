@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fill RomM with the best games of each system, and manage the collection. See --help."""
+import argparse
 import difflib
 import sys
 from pathlib import Path
@@ -22,7 +23,9 @@ examples:
   python3 romtop.py systems
   python3 romtop.py --system snes copy --top 100
   python3 romtop.py --system nes,snes,n64,wii copy --top 100 --apply
-  python3 romtop.py --skip wii,wiiu,switch,ps2 copy --top 100
+  python3 romtop.py copy --top 100               every system that RomM can play in the browser
+  python3 romtop.py copy --top 100 --target all  also PS2, Wii and others that RomM can only store
+  python3 romtop.py --skip dos,arcade copy --top 100
   python3 romtop.py --system snes favorites add "Name of the game"
   python3 romtop.py missing --top 100 -o json    one file per system
   python3 romtop.py config view                  the settings that all systems share
@@ -70,7 +73,19 @@ def choose(argv):
     chosen = [n for n in dict.fromkeys(only or SYSTEMS) if n not in skip]
     if not chosen:
         cli.fail("no systems left, everything you chose is skipped too")
-    return chosen, bool(only or skip), rest
+    return chosen, bool(only), bool(only or skip), rest
+
+
+def not_playable(chosen, argv):
+    """The systems that a copy for all systems leaves out, because the target cannot run them."""
+    p = argparse.ArgumentParser(prog=f"{cli.SCRIPT} copy", add_help=False)
+    p.add_argument("--target", "--for", choices=tuple(cli.TARGETS))
+    given = p.parse_known_args(argv)[0].target
+    if given in ("retroarch", "dosbox"):
+        cli.fail(f"--target {given} needs --dst, so it is for one system at a time. "
+                 f"For example: {cli.SCRIPT} --system {'dos' if given == 'dosbox' else 'snes'} copy --target {given} --dst ...")
+    return [n for n in chosen if not SYSTEMS[n].browser
+            and cli.target_of(cli.settings(SYSTEMS[n]), given) == "romm"]
 
 
 def show_systems(chosen):
@@ -83,13 +98,14 @@ def show_systems(chosen):
         except (SystemExit, OSError):
             return "no"
 
-    print(f"{'name':<14}{'system':<32}{'games on list':<15}{'in collection':<15}in RomM")
+    print(f"{'name':<14}{'system':<32}{'games on list':<15}{'in collection':<15}{'in RomM':<11}plays in browser")
     for n in chosen:
         system, conf = SYSTEMS[n], cli.settings(SYSTEMS[n])
         count = len(read_list(Path(cli.ROOT) / "lists" / f"{n}.txt"))
         print(f"{n:<14}{system.title:<32}{count:<15}{there(cli.find_src, system, conf, 'src'):<15}"
-              f"{there(cli.find_dst, system, conf, 'dst')}")
-    print(f"\n{len(chosen)} systems. in collection and in RomM say if the folder of the system was found.")
+              f"{there(cli.find_dst, system, conf, 'dst'):<11}{'yes' if system.browser else 'no'}")
+    print(f"\n{len(chosen)} systems. in collection and in RomM say if the folder of the system was found.\n"
+          "plays in browser says if RomM can play it. If not, copy without --system leaves it out, see --target.")
     return 0
 
 
@@ -125,8 +141,8 @@ def one_system_only(argv):
 
 
 def run(argv):
-    chosen, picked, argv = choose(argv)
-    if len(chosen) == 1 and argv and argv[0] != "systems":
+    chosen, named, picked, argv = choose(argv)
+    if len(chosen) == 1 and named and argv and argv[0] != "systems":
         cli.main(chosen[0], argv)
     if not argv or argv[0] in ("-h", "--help"):
         print(HELP)
@@ -145,6 +161,8 @@ def run(argv):
     if single and len(chosen) > 1 and argv[0] == "config" and not asks_help:
         cli.fail(f"{single} is different for each system, so set it for one system at a time")
 
+    left_out = [] if named or asks_help or argv[0] != "copy" else not_playable(chosen, argv[1:])
+    chosen = [n for n in chosen if n not in left_out]
     done, failed, without = [], [], []
     for name in chosen:
         system = SYSTEMS[name]
@@ -168,6 +186,9 @@ def run(argv):
             else:
                 done.append(name)
     print(f"\n=== {argv[0]}: {len(done)} of {len(chosen)} systems done ===")
+    if left_out:
+        print(f"Left out, because RomM cannot play them in the browser: {', '.join(left_out)}\n"
+              "To copy them too, add --target all, or choose them with --system.")
     if failed:
         print(f"Not finished: {', '.join(failed)}")
     if without and picked:

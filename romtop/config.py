@@ -15,6 +15,7 @@ SETTINGS = (
     ("collection", "DIR", "base folder of the collection", True),
     ("layout", "LAYOUT", "where the games are in a system folder: Games/{region}, Games, {region} or .", True),
     ("romm", "DIR", "base folder of the RomM library", True),
+    ("target", "TARGET", "what copy for all systems takes. romm: only what plays in the browser. all: everything", True),
     ("removed", "DIR", "where prune moves games to", True),
     ("to_delete", "DIR", "where duplicates moves extra copies to, and zip the originals", True),
     ("owner", "UID:GID", "owner of the copies when run as root", True),

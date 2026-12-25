@@ -131,7 +131,7 @@ class Help(unittest.TestCase):
             self.assertEqual(all_systems.run(["-h"]), 0)
         for c in set(cli.COMMANDS) - {"revert"}:
             self.assertIn(f"  {c} ", out.getvalue())
-        for flag in ("--region", "--for", "--limit"):
+        for flag in ("--region", "--target", "--limit"):
             self.assertIn(flag, out.getvalue())
         self.assertNotIn("snes_", out.getvalue())
         for args in (["-h"], ["pack", "--help"]):
@@ -818,10 +818,42 @@ class All(Base):
     def test_skip(self):
         out = self.all("--skip", "nes,snes", "copy")[1]
         self.assertNotIn("Super Nintendo", out)
-        self.assertIn("Punch-Out", out)
+        self.assertNotIn("Punch-Out", out)
+        self.assertRegex(out, "Left out, because RomM cannot play them in the browser: gamecube, wii, wiiu, switch, ps2, dreamcast")
         out = self.all("--system", "nes,wii", "--skip", "wii", "list")[1]
         self.assertIn("in src      Metroid", out)
         self.assertNotIn("===", out)  # one system needs no headings
+
+    def test_target(self):
+        self.assertIn("Punch-Out", self.all("copy", "--target", "all")[1])
+        self.assertNotIn("Left out", self.all("copy", "--target=all")[1])
+        out = self.all("--system", "wii,nes", "copy")[1]  # chosen by name, so it is copied
+        self.assertIn("Punch-Out", out)
+        self.assertIn("RomM cannot play Nintendo Wii games in the browser", out)
+        self.assertNotIn("Left out", out)
+        self.assertIn("Nintendo Wii ===", self.all("list")[1])  # only copy looks at the target
+        self.assertEqual(self.all("--system", "wii", "config", "set", "--target", "ALL")[0], 0)
+        out = self.all("copy")[1]
+        self.assertIn("Punch-Out", out)
+        self.assertIn("browser: gamecube, wiiu, switch, ps2, dreamcast", out)
+        self.assertIn("romm or all", self.all("config", "set", "--target", "retroarch")[1])
+        self.assertEqual(self.names(self.romm), [])
+
+    def test_other_targets(self):
+        self.assertIn("one system at a time", self.all("copy", "--target", "retroarch")[1])
+        self.assertIn("needs --dst", self.all("--system", "snes", "copy", "--target", "retroarch")[1])
+        self.assertIn("RetroArch cannot run", self.all("--system", "switch", "copy", "--target", "retroarch")[1])
+        self.assertIn("DOSBox cannot run", self.all("--system", "snes", "copy", "--target", "dosbox")[1])
+        out = self.root / "retro"
+        self.assertEqual(self.all("--system", "snes", "copy", "--target", "retroarch", "--dst", str(out), "--apply")[0], 0)
+        self.assertEqual(self.names(out), ["Chrono Trigger (USA).sfc"])
+        self.assertEqual(self.all("copy", "--target", "psp")[0], 2)
+
+    def test_wrong_target_in_config(self):
+        with open(self.root / "config.ini", "a") as fh:
+            fh.write("target = ps2\n")
+        for args in (("copy",), ("--system", "snes", "copy")):
+            self.assertIn("It can be romm or all", self.all(*args)[1])
 
     def test_wrong_names_run_nothing(self):
         code, out = self.all("--system", "snes,ness", "copy", "--apply")
@@ -846,8 +878,8 @@ class All(Base):
         self.assertEqual([cli.settings(SYSTEMS[s])["prefer"] == "japan" for s in ("nes", "snes", "wii")],
                          [True, True, False])
         out = self.all("systems")[1]
-        self.assertRegex(out, r"(?m)^snes +Super Nintendo +\d{4} +yes +no$")
-        self.assertRegex(out, r"(?m)^gba +Game Boy Advance +\d{4} +no +no$")
+        self.assertRegex(out, r"(?m)^snes +Super Nintendo +\d{4} +yes +no +yes$")
+        self.assertRegex(out, r"(?m)^gba +Game Boy Advance +\d{4} +no +no +yes$")
         self.assertIn(f"{len(SYSTEMS)} systems", out)
 
     def test_command_that_a_system_does_not_have(self):
@@ -1056,7 +1088,7 @@ class Dos(Base):
             for engine in ("romm", "retroarch", "dosbox"):
                 with self.subTest(form=form, engine=engine):
                     out = self.root / f"{form}-{engine}"
-                    code, text = run(cli.main, "dos", ["copy", "--for", engine, "--src", str(self.src / form), "--dst",
+                    code, text = run(cli.main, "dos", ["copy", "--target", engine, "--src", str(self.src / form), "--dst",
                                      str(out), "--keep-free", "0", "--removed", str(self.root / "r"), "--apply"])
                     self.assertEqual(code, 0, text)
                     if engine == "dosbox":
@@ -1079,8 +1111,8 @@ class Dos(Base):
 
     def test_other_engines_never_write_to_romm(self):
         self.put(self.src, "Doom.pc/DOOM.EXE")
-        self.assertIn("needs --dst", run(cli.main, "dos", ["copy", "--for", "dosbox", "--src", str(self.src)])[1])
-        self.assertIn("full path", run(cli.main, "dos", ["copy", "--for", "dosbox", "--src", str(self.src), "--dst", "dos"])[1])
+        self.assertIn("needs --dst", run(cli.main, "dos", ["copy", "--target", "dosbox", "--src", str(self.src)])[1])
+        self.assertIn("full path", run(cli.main, "dos", ["copy", "--target", "dosbox", "--src", str(self.src), "--dst", "dos"])[1])
 
     def test_zip_the_collection_and_back(self):
         self.sources()
@@ -1115,12 +1147,12 @@ class Dos(Base):
         self.sources()
         out = self.root / "out"
         out.mkdir()
-        run(cli.main, "dos", ["copy", "--no-autostart", "--for", "retroarch", "--src", str(self.src / "folder"),
+        run(cli.main, "dos", ["copy", "--no-autostart", "--target", "retroarch", "--src", str(self.src / "folder"),
                               "--dst", str(self.root / "plain"), "--keep-free", "0", "--apply"])
         with zipfile.ZipFile(self.root / "plain/Doom.zip") as z:
             self.assertNotIn("AUTOBOOT.DBP", z.namelist())
         bad = self.zip(self.src / "odd", "Doom.zip", "..\\..\\evil.txt", "GAME\\DOOM.EXE", "../up.txt")
-        run(cli.main, "dos", ["copy", "--for", "dosbox", "--src", str(bad.parent), "--dst", str(out / "odd"),
+        run(cli.main, "dos", ["copy", "--target", "dosbox", "--src", str(bad.parent), "--dst", str(out / "odd"),
                               "--keep-free", "0", "--apply"])
         self.assertEqual(self.names(out), ["odd/Doom.pc/GAME/DOOM.EXE", "odd/Doom.pc/evil.txt", "odd/Doom.pc/up.txt"])
 
