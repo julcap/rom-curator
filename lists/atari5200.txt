@@ -1,0 +1,79 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == The best known games
+Pac-Man
+Ms. Pac-Man
+Space Dungeon
+Rescue on Fractalus!
+Ballblazer
+Montezuma's Revenge | Montezuma's Revenge featuring Panama Joe
+Joust
+Robotron 2084 | Robotron - 2084
+Defender
+Galaxian
+Centipede
+Missile Command
+Moon Patrol
+Pole Position
+Star Raiders
+Berzerk
+Dig Dug
+Jungle Hunt
+Kangaroo
+Vanguard
+Gyruss
+Mario Bros.
+Popeye
+Q-bert
+Pengo
+Miner 2049er | Miner 2049er Starring Bounty Bob
+Bounty Bob Strikes Back!
+Pitfall!
+Pitfall II - Lost Caverns | David Crane's Pitfall II - Lost Caverns
+River Raid | Carol Shaw's River Raid
+H.E.R.O.
+Kaboom!
+Keystone Kapers
+Beamrider
+Megamania
+Decathlon, The Activision | Activision Decathlon, The
+Dreadnaught Factor, The
+Super Breakout
+Space Invaders
+Super Cobra
+Frogger
+Frogger II - ThreeeDeep!
+Qix
+Zaxxon
+Congo Bongo
+Buck Rogers - Planet of Zoom
+Star Trek - Strategic Operations Simulator
+Star Wars - The Arcade Game
+Star Wars - Return of the Jedi - Death Star Battle
+Gremlins
+James Bond 007
+Countermeasure
+Mountain King
+Gorf
+Wizard of Wor
+Blue Print
+K-Razy Shoot-Out
+Choplifter!
+Zone Ranger
+Space Shuttle - A Journey Into Space
+Quest for Quintana Roo
+Meteorites
+Astro Chase
+Realsports Baseball
+Realsports Football
+Realsports Soccer
+Realsports Tennis
+Tempest
+Mr. Do!'s Castle
+
+# == 70 to 73: all other known games
+Zenji
+Castle Blast
+Castle Crisis
+Koffi - Yellow Kopter

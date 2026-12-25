@@ -1,0 +1,56 @@
+# Commodore 64: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Impossible Mission
+Last Ninja, The
+Last Ninja 2
+Last Ninja III, The - Real Hatred Is Timeless
+Creatures
+Creatures II - Torture Trouble
+Mayhem in Monsterland
+Great Giana Sisters, The
+Paradroid
+Uridium
+Wizball
+Armalyte
+International Karate +
+Summer Games
+Summer Games II
+Winter Games
+California Games
+World Games
+Maniac Mansion
+Zak McKracken and the Alien Mindbenders
+Archon - The Light and the Dark
+Archon II - Adept
+M.U.L.E.
+Pirates!
+Raid on Bungeling Bay
+Turrican
+Turrican II - The Final Fight
+Spy vs. Spy
+Spy vs. Spy II - The Island Caper
+Beach-Head
+Beach-Head II - The Dictator Strikes Back
+Jumpman
+Jumpman Junior
+Project Firestart
+
+# Puzzle games
+Boulder Dash
+Boulder Dash Construction Kit
+Super Boulder Dash
+Tetris
+Klax
+Blockout
+Puzznic
+Pipe Mania
+Solomon's Key
+Lemmings
+E-Motion
+Split Personalities
+Xor
+Sentinel, The
+Spindizzy
+Lode Runner
+Parallax

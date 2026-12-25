@@ -1,0 +1,49 @@
+# Amstrad CPC: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Get Dexter
+Sorcery
+Gryzor
+Abadia del Crimen, La
+Rick Dangerous
+Rick Dangerous 2
+Prince of Persia
+Roland on the Ropes
+Roland in the Caves
+Oh Mummy
+Harrier Attack
+Fruity Frank
+Livingstone Supongo
+Game Over
+Game Over II
+Army Moves
+Navy Moves
+Freddy Hardest
+Billy la Banlieue
+Dizzy
+Treasure Island Dizzy
+Fantasy World Dizzy
+Magicland Dizzy
+Head over Heels
+Knight Lore
+Batman
+
+# Puzzle games
+Boulder Dash
+Tetris
+Tetris 2
+Klax
+Puzznic
+Plotting
+Columns
+Solomon's Key
+Deflektor
+E-Motion
+Pipe Mania
+Welltris
+XOR
+Split Personalities
+Lemmings
+Sentinel, The
+Spindizzy
+Super Tetris

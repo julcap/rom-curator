@@ -1,0 +1,65 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == The best known games
+Tempest 2000
+Alien vs Predator | Alien vs. Predator
+Rayman
+Doom
+Wolfenstein 3D
+Iron Soldier
+Iron Soldier 2
+Defender 2000
+Missile Command 3D
+BattleSphere
+Cannon Fodder
+Worms
+NBA Jam - Tournament Edition
+Super Burnout
+Raiden
+Zool 2
+Pitfall - The Mayan Adventure
+Flashback - The Quest for Identity | Flashback
+Protector - Special Edition
+Skyhammer
+Hover Strike
+Cybermorph
+Atari Karts
+Power Drive Rally
+Val d'Isere Skiing and Snowboarding
+Theme Park
+Syndicate
+Sensible Soccer - International Edition
+Dragon - The Bruce Lee Story
+Bubsy - Fractured Furry Tales | Bubsy in Fractured Furry Tales
+International Sensible Soccer
+I-War
+Air Cars
+Towers II | Towers II - Plight of the Stargazer
+Zero 5
+Total Carnage
+Troy Aikman NFL Football
+Brutal Sports Football
+Attack of the Mutant Penguins
+Ultra Vortek
+Kasumi Ninja
+Fight for Life
+Double Dragon V - The Shadow Falls
+Breakout 2000
+Ruiner Pinball
+Pinball Fantasies
+Checkered Flag
+Club Drive
+Trevor McFur in the Crescent Galaxy
+Evolution - Dino Dudes
+Supercross 3D
+White Men Can't Jump
+Fever Pitch Soccer
+Soccer Kid
+Hyper Force
+FlipOut! | Flip Out!
+
+# == 57 to 59: all other known games
+Zoop
+Painter
+Jaguar Hockey Legends 2013

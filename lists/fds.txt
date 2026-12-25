@@ -1,0 +1,273 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == The best known games
+Legend of Zelda, The | Zelda no Densetsu - The Hyrule Fantasy
+Super Mario Bros. 2
+Metroid
+Akumajou Dracula
+Kid Icarus | Hikari Shinwa - Palutena no Kagami | Hikari Shinwa - Palthena no Kagami
+Zelda II - The Adventure of Link | Link no Bouken - The Legend of Zelda 2
+Dracula II - Noroi no Fuuin
+Yume Koujou - Doki Doki Panic
+Nazo no Murasamejou
+Famicom Tantei Club - Kieta Koukeisha - Zenpen | Famicom Tantei Club - Kieta Koukeisha
+Famicom Tantei Club Part II - Ushiro ni Tatsu Shoujo - Zenpen | Famicom Tantei Club Part II - Ushiro ni Tatsu Shoujo
+Otocky
+Gyruss
+Bio Miracle Bokutte Upa
+Volleyball
+Pro Wrestling | Pro Wres
+Super Mario Bros.
+Bubble Bobble
+Arumana no Kiseki | Armana no Kiseki
+Meikyuu Jiin Dababa
+Exciting Billiard
+Exciting Baseball
+Exciting Basket
+Exciting Soccer - Konami Cup
+Falsion
+Ai Senshi Nicol
+Green Beret
+Tobidase Daisakusen
+Akuu Senki Raijin
+Halley Wars
+Nakayama Miho no Tokimeki High School | Idol Hotline - Nakayama Miho no Tokimeki High School
+Shin Onigashima - Zenpen | Famicom Mukashibanashi - Shin Onigashima - Zenpen
+Famicom Mukashibanashi - Yuuyuuki - Zenpen
+Famicom Grand Prix - F1 Race
+Famicom Grand Prix II - 3D Hot Rally
+Kaettekita Mario Bros.
+Wrecking Crew
+Vs. Excitebike
+Ice Hockey
+Golf - Japan Course
+Golf - US Course
+Smash Ping Pong
+Soccer
+Tennis
+Baseball
+Donkey Kong
+Donkey Kong Jr.
+Clu Clu Land
+Mahjong
+Karate Champ
+Relics - Ankoku Yousai
+Kick Challenger - Air Foot - Yasai no Kuni no Ashi Senshi
+Eggerland | Egger Land
+Eggerland - Souzou e no Tabidachi | Egger Land - Souzou e no Tabidachi
+Knight Move
+Cleopatra no Mahou
+Moonball Magic
+Kineko - Kinetic Connection | Monitor Puzzle Kineko, The - Kinetic Connection
+Replicart
+Suishou no Dragon
+Transformers - The Head Masters
+Ultraman - Kaijuu Teikoku no Gyakushuu
+SD Gundam World - Gachapon Senshi - Scramble Wars
+Zanac
+Gall Force - Eternal Story
+Dead Zone
+Big Challenge! Judo Senshuken | Big Challenge! Juudou Senshuken
+Big Challenge! Dogfight Spirit
+Big Challenge! Gun Fighter
+Big Challenge! Go! Go! Bowling
+Radical Bomber!! Jirai-kun
+Section Z
+Roger Rabbit
+Tarot Uranai
+Lutter
+Time Twist - Rekishi no Katasumi de... - Zenpen
+Backgammon
+Ishidou
+Patlabor - The Mobile Police - Dai-2-shou-tai Shutsudou Seyo! | Kidou Keisatsu Patlabor - Dai-2 Shoutai Shutsudou Seyo! | Patlabor - The Mobile Police - Daini Shoutai Shutsudou seyo!
+Magma Project - Hacker
+Dirty Pair - Project Eden
+Adian no Tsue
+Esper Dream
+Jikai Shounen Met Mag
+Nankin no Adventure
+Winter Games
+Kiki Kaikai - Dotou Hen
+Super Lode Runner
+Super Lode Runner II
+Doremikko
+
+# == 91 to 267: all other known games
+Golf
+Bomberman
+Dig Dug
+Galaxian
+Pac-Man
+BurgerTime
+Othello
+Tantei Jinguuji Saburou - Shinjuku Chuuou Kouen Satsujin Jiken
+Galaga
+Gun.Smoke
+Xevious
+Famicom Mukashibanashi - Shin Onigashima - Kouhen
+Famicom Tantei Club - Kieta Koukeisha - Kouhen
+Famicom Tantei Club Part II - Ushiro ni Tatsu Shoujo - Kouhen
+Kind Gal's
+Kinnikuman - Kinnikusei Oui Soudatsusen
+Madou Senki - Deep Dungeon
+Moero TwinBee - Cinnamon Hakase wo Sukue!
+Tantei Jinguuji Saburou - Kiken na Futari - Kouhen
+Tantei Jinguuji Saburou - Kiken na Futari - Zenpen
+TwinBee
+Ultraman Club - Chikyuu Dakkan Sakusen
+Yuushi no Monshou - Deep Dungeon
+Topple Zip
+Dig Dug II
+Goonies
+Ice Climber
+Pinball
+Apple Town Monogatari - Little Computer People
+Aspic - Majaou no Noroi
+Bakutoushi Patton-kun
+Bodyconquest I - Abakareshi Musumetachi
+Breeder
+Chitei Tairiku Ordola
+Cocona World
+Dandy - Zeuon no Fukkatsu
+Dr. Chaos - Jigoku no Tobira
+Druid - Kyoufu no Tobira
+Electrician
+Fairytale
+Famicom Mukashibanashi - Yuuyuuki - Kouhen
+Family Composer
+Famimaga Disk Vol. 1 - Hong Kong
+Famimaga Disk Vol. 2 - Panic Space
+Famimaga Disk Vol. 3 - All 1
+Famimaga Disk Vol. 4 - Clocks
+Famimaga Disk Vol. 5 - Puyo Puyo
+Famimaga Disk Vol. 6 - Janken Disk Jou
+Final Command - Akai Yousai
+Fire Bam
+Fire Rock
+Fuuun Shourin Ken
+Fuuun Shourin Ken - Ankoku no Maou
+German Tanteidan MarinGumi - Maruhi Jigomar Sousa File
+Ginga Denshou - Galaxy Odyssey
+Gokuraku Yuugi - Game Tengoku
+Golf - Special Course
+Hao-kun no Fushigi na Tabi
+Hikaru Genji - Roller Panic
+I Am a Teacher - Super Mario no Sweater
+I Am a Teacher - Teami no Kiso
+Igo - Kyuu Roban Taikyoku
+Kalin no Tsurugi
+Kamen Rider Black - Taiketsu Shadow Moon
+Kattobi! Douji
+Kick and Run
+Kieta Princess
+Knight Lore - Majou no Ookami Otoko
+Konamic Ice Hockey
+Konamic Tennis
+Koneko Monogatari - The Adventures of Chatran
+Maerchen Veil
+Mahjong Kazoku
+Matou no Houkai - The Hero of Babel
+Michael English Daibouken
+Monitor Puzzle Kineko, The - Kinetic Connection II
+Monty on the Run - Monty no Doki Doki Dai Dassou
+Namida no Soukoban Special
+Nazo no Kabe - Block Kuzushi
+Nazoler Land - Dainigou
+Nazoler Land - Daisangou
+Nazoler Land - Soukangou
+Nazoler Land Special!! - Quiz Ou wo Sagase
+Neunzehn - 19
+Omoikkiri Tanteidan HaadoGumi - Matenrou no Chousenjou
+Pachicom
+Pachinko Grand Prix
+Pro Golfer Saru - Kage no Tournament
+Professional Mahjong Gokuu
+Pulsar no Hikari - Space Wars Simulation
+Putt Putt Golf
+Puzzle Boys
+Reflect World
+Risa no Yousei Densetsu
+Samurai Sword
+Santa Claus no Takarabako
+SD Gundam World - Gachapon Senshi - Scramble Wars - Map Collection
+Seiken Psychocalibur - Majuu no Mori Densetsu
+Silviana - Ai Ippai no Little Angel
+Solomon no Kagi
+Super Boy Allan
+Tama & Friends - Sanchoume Daibouken
+Tanigawa Kouji no Shougi Shinan II - Meijin e no Michi
+Tanigawa Kouji no Shougi Shinan II - Meijin e no Michi - Shinban Tsumeshougi - Tsugi no Itte
+Tenshitachi no Houkago
+Time Twist - Rekishi no Katasumi de... - Kouhen
+Titanic Mystery - Ao no Senritsu
+Tooyama no Kinsan Space Chou - Mr. Gold
+Ultraman 2 - Shutsugeki Katokutai
+Wardner no Mori
+Youkai Yashiki
+Yuu Maze
+Aki to Tsukasa no Fushigi no Kabe
+Bishoujo Alien Battle
+Bishoujo Control
+Bishoujo Hanafuda Club Vol.1 - Oichokabu Hen
+Bishoujo Hanafuda Club Vol.2 - Koikoi Bakappana Hen
+Bishoujo Kachinuki Renju - Gomoku Narabe
+Bishoujo Mahjong Club
+Bishoujo Shashinkan - Moving School
+Bishoujo Shashinkan - Studio Cut
+Comic Sakka Series Touma Senki #1 - Mashoujo Gakuen Evil
+Comic Sakka Series Touma Senki #2 - Mermaid no Gyakushuu
+Comic Sakka Series Touma Senki #3 - Ryuujin Sensei Kikiippatsu
+Comic Sakka Series Touma Senki #4 - Tenkuu Ryuumaou Fukkatsu
+Comic Sakka Series Touma Senki #5 - Youjuu Rudo no Chousen
+Date de Blackjack
+Disk Keeper
+Dot E Creator Contest
+Emi-chan no Moero Yakyuuken!
+Fairy Pinball - Yousei Tachi no Pinball
+FMC Disk Card Checker Ver 1.3
+Fruits Mahjong 1 - Disk 1 - Mahjong Game Hontai
+Fruits Mahjong 1 - Disk 2 - Dai H Taikai
+Fruits Mahjong 2 - Disk 1 - Tokimeki Gals
+Fruits Mahjong 2 - Disk 2 - Yonin to Dai H Taikai
+Fruits Mahjong 3 - Disk 1 - Yonin no Tenshi Tachi
+Fruits Mahjong 3 - Disk 2 - Tottemo H na Gogo
+Fruits Mahjong 4 - Disk 1 - Bishoujo Connection
+Fruits Mahjong 4 - Disk 2 - Daitan H na Hirusagari
+Game no Tatsujin - Money Wars
+Golf, The - Bishoujo Classic
+Graphic Editor Hokusai - Ver 1.2
+Hayama Reiko no Date de Blackjack
+Jingorou
+Kobayashi Hitomi no Hold Up
+Kobayashi Hitomi Shocking Tennis
+Kosodate Gokko
+Lipstick #1 - Lolita Hen
+Lipstick #2 - Joshi Gakusei Hen
+Lipstick #3 - OL Hen
+Lipstick #4 - Hakui no Tenshi Hen
+Lipstick #5 - Stewardess Hen
+Mahjong Goraku - Bishoujo Meijinsen
+Quick Hunter
+Quick Hunter - Parameter Disk Vol.1
+Souseiki Fammy - ROM-QD for 256K+64K
+Sunsoft Dev Disk Lot - 'D167B23' no. 1
+Sunsoft Dev Disk Lot - 'D167B23' no. 2
+Sunsoft Dev Disk Lot - 'D167B23' no. 3
+Sunsoft Dev Disk Lot - 'D167B23' no. 4
+Sunsoft Dev Disk Lot - 'D167B23' no. 5
+Sunsoft Dev Disk Lot - 'D167B23' no. 6
+Sunsoft Dev Disk Lot - 'E180L05' no. 1
+Sunsoft Dev Disk Lot - 'E180L05' no. 2 and no. 3
+Sunsoft Dev Disk Lot - 'E180L05' no. 4
+Sunsoft Dev Disk Lot - 'F087D22'
+Sunsoft Dev Disk Lot - 'F266F13'
+Sunsoft Dev Disk Lot - 'G188D21N' no. 1
+Sunsoft Dev Disk Lot - 'G188D21N' no. 2
+Sunsoft Dev Disk Lot - 'G188D21N' no. 3
+Sunsoft Dev Disk Lot - 'J226I22' no. 1
+Sunsoft Dev Disk Lot - 'J226I22' no. 3
+Sunsoft Dev Disk Lot - 'K057G06'
+Yakyuuken Part II - Gal's Dungeon
+Zatsugaku Olympic Quiz - Watanabe Wataru Hen
+Zatsugaku Olympic Quiz Part II

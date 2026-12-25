@@ -1,0 +1,8 @@
+# PC Engine SuperGrafx: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Daimakaimura
+1941 - Counter Attack
+Aldynes - The Misson Code for Rage Crisis
+Madou King Granzort
+Battle Ace

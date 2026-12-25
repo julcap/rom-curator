@@ -11,8 +11,9 @@ It fills the library with the best games of each system, clears out the rest, an
 
 * **Previews first.** No game is copied or moved until you add `--apply`.
 * **Never deletes.** Games are only moved to a holding folder, and you can put them back.
-* **Careful with the collection.** Only `duplicates`, `organize`, `zip` and `revert` can change it, and only with `--apply`. All other commands just read it.
-* **No installation.** You only need Python 3.8 or newer.
+* **Careful with the collection.** Only `duplicates`, `organize`, `zip`, `convert`, `verify --rename` and `revert` can change it, and only with `--apply`. All other commands just read it.
+* **No installation.** You only need Python 3.8 or newer. `convert`, and `verify` for some disc formats, use [other programs](#other-programs).
+* **Offline.** Only `verify --download` goes online, to get lists of checksums.
 
 ## Quick start
 
@@ -26,6 +27,7 @@ python3 romtop.py --system snes --help           # all commands and options
 python3 romtop.py --system snes copy --top 100   # preview copying the top 100
 sudo python3 romtop.py --system snes copy --top 100 --apply
 sudo python3 romtop.py --system snes copy --top 400 --apply
+sudo python3 romtop.py --system snes sync --top 100 --apply   # copy the top 100, and move out the rest
 ```
 
 Scan the platform in RomM when a copy has finished, not while it runs. You only need `sudo` if the library belongs to another user.
@@ -38,6 +40,8 @@ python3 romtop.py --system snes duplicates          # what you have more than on
 python3 romtop.py --system snes organize            # split mixed games into region folders
 python3 romtop.py --system snes zip                 # zip unzipped games
 python3 romtop.py check                             # problems in all systems
+python3 romtop.py --system snes verify --download   # damaged and unknown files
+python3 romtop.py --system psx convert              # make disc games smaller
 ```
 
 ## How the collection is organized
@@ -100,6 +104,18 @@ Collection/
 | `lynx` | Atari Lynx | 77 | `lynx` | yes |
 | `colecovision` | ColecoVision | 140 | `colecovision` | yes |
 | `ngpc` | Neo Geo Pocket Color | 83 | `neo-geo-pocket-color` | yes |
+| `fds` | Famicom Disk System | 267 | `fds` | yes |
+| `ngp` | Neo Geo Pocket | 9 | `neo-geo-pocket` | yes |
+| `wonderswan` | WonderSwan | 113 | `wonderswan` | yes |
+| `wonderswancolor` | WonderSwan Color | 92 | `wonderswan-color` | yes |
+| `pcenginecd` | PC Engine CD / TurboGrafx CD | 449 | `turbografx-cd` | yes |
+| `supergrafx` | PC Engine SuperGrafx | 5 | `supergrafx` | yes |
+| `atari5200` | Atari 5200 | 73 | `atari5200` | yes |
+| `jaguar` | Atari Jaguar | 59 | `jaguar` | yes |
+| `c64` | Commodore 64 | 2,638 | `c64` | yes |
+| `vic20` | Commodore VIC 20 | 173 | `vic-20` | yes |
+| `zxspectrum` | ZX Spectrum | 17,440 | `zxs` | yes |
+| `cpc` | Amstrad CPC | 3,021 | `acpc` | yes |
 | `neogeo` | Neo Geo | 153 | `neogeomvs` | yes |
 | `arcade` | Arcade | 2,388 | `arcade` | yes |
 | `dos` | DOS | 13,763 | `dos` | yes |
@@ -142,6 +158,18 @@ If you have the same version of a game in more than one format, the first one in
 | Atari Lynx | `lnx`, `lyx`, `zip`, `7z` |
 | ColecoVision | `col`, `rom`, `zip`, `7z` |
 | Neo Geo Pocket Color | `ngc`, `ngp`, `zip`, `7z` |
+| Famicom Disk System | `fds`, `qd`, `zip`, `7z` |
+| Neo Geo Pocket | `ngp`, `zip`, `7z` |
+| WonderSwan | `ws`, `zip`, `7z` |
+| WonderSwan Color | `wsc`, `ws`, `zip`, `7z` |
+| PC Engine CD / TurboGrafx CD | `chd`, `zip`, `7z`, `cue`, `iso`, `bin` |
+| PC Engine SuperGrafx | `sgx`, `pce`, `zip`, `7z` |
+| Atari 5200 | `a52`, `bin`, `zip`, `7z` |
+| Atari Jaguar | `j64`, `jag`, `zip`, `7z` |
+| Commodore 64 | `d64`, `g64`, `nib`, `crt`, `t64`, `tap`, `prg`, `zip`, `7z` |
+| Commodore VIC 20 | `crt`, `prg`, `d64`, `a0`, `60`, `40`, `20`, `zip`, `7z` |
+| ZX Spectrum | `tzx`, `tap`, `z80`, `sna`, `dsk`, `zip`, `7z` |
+| Amstrad CPC | `dsk`, `cdt`, `sna`, `cpr`, `zip`, `7z` |
 | Neo Geo | `zip` |
 | Arcade | `zip` |
 
@@ -154,7 +182,20 @@ If you have the same version of a game in more than one format, the first one in
 
 ### Systems that need a BIOS in RomM
 
-Sega CD, ColecoVision and Atari Lynx games do not start without their BIOS. Upload it in RomM, as firmware of that platform. The names are `bios_CD_U.bin`, `bios_CD_E.bin` and `bios_CD_J.bin` for Sega CD (one per region), `colecovision.rom` and `lynxboot.img`.
+These games do not start without their BIOS. Upload it in RomM, as firmware of that platform:
+
+| System | File |
+|---|---|
+| Sega CD / Mega CD | `bios_CD_U.bin`, `bios_CD_E.bin` and `bios_CD_J.bin`, one per region |
+| ColecoVision | `colecovision.rom` |
+| Atari Lynx | `lynxboot.img` |
+| Atari 5200 | `5200.rom` |
+| Famicom Disk System | `disksys.rom` |
+| PC Engine CD / TurboGrafx CD | `syscard3.pce` |
+
+### Commodore 64
+
+There are several kinds of C64 collections. `folders.ini` takes a folder called `Commodore 64 (PP)` first, with exact copies of the original disks (`nib`), and `Commodore 64` if that is not there. For another one, such as `Commodore 64 (Tapes)`, change the [folder name](#folder-names).
 
 ### Wii, Wii U and Switch
 
@@ -173,24 +214,41 @@ RomM can store these games, but cannot play them in the browser. See [What to co
 | Command | What it does | Works on |
 |---|---|---|
 | `copy` | Copy games from the list to RomM | RomM |
+| `sync` | `copy` and `prune` in one go | RomM |
 | `prune` | Move games that are not on the list out of RomM | RomM |
-| `undo` | Put back what `prune` moved | RomM |
+| `remove` | Take a game out of RomM by name | RomM |
+| `undo` | Put back what `prune`, `sync` and `remove` moved | RomM |
 | `list` | Show the list and where each game is | reads both |
 | `search` | Find a game by part of its name | reads both |
 | `missing` | Show games from the list that the collection lacks | reads the collection |
 | `duplicates` | Find games you have more than once | collection |
 | `organize` | Sort games into region folders | collection |
 | `zip` | Put each unzipped game in a zip | collection |
+| `convert` | Make disc images smaller, as `chd` or `rvz` | collection |
 | `check` | Find missing discs, empty files and other problems | reads the collection |
-| `revert` | Undo what `duplicates`, `organize` or `zip` did | collection |
+| `verify` | Find damaged, changed and unknown files with checksums | reads the collection |
+| `logs` | Show what earlier commands moved | `logs/` |
+| `revert` | Undo one of those moves | both |
 | `favorites` | Choose games to always copy and never prune | `favorites/` |
 | `config` | Show or change the settings | `config.ini` |
 
 `python3 romtop.py --system snes --help` shows all commands with all their options for that system. For one command only, use `python3 romtop.py --system snes prune --help`.
 
+**You only get what makes sense for the system.** The help, the options and the commands depend on `--system`. If you use a command that is not for a system, it says why:
+
+| Command | Only for |
+|---|---|
+| `convert` | Disc systems with a smaller form: PlayStation, PlayStation 2, Saturn, Dreamcast, Sega CD and PC Engine CD (`chd`), GameCube and Wii (`rvz`) |
+| `zip` | Cartridge systems, home computers and DOS |
+| `verify` | All except Wii U and Switch, which have no public checksums |
+| `duplicates`, `organize`, `check` | All except Arcade, Neo Geo and DOS |
+| `pack` | DOS |
+
+With more systems, `romtop.py --system snes,psx --help` shows which command is for which system.
+
 ### Results in a file
 
-All commands except `undo`, `revert`, `favorites`, `pack` and `config` take `-o`:
+All commands except `undo`, `logs`, `revert`, `favorites`, `pack` and `config` take `-o`:
 
 ```bash
 python3 romtop.py --system snes missing -o txt            # snes_missing.txt
@@ -211,9 +269,9 @@ python3 romtop.py check -o json                                      # one file 
 
 * Without `--system` or `--skip`, a command runs for all systems. `-s` is short for `--system`.
 * A system that does not have a command is skipped. With an unknown name, nothing runs.
-* Some things only work if you choose one system: `--src`, `--dst`, `--extra`, `--keep`, `-o` with a file name, `revert`, and `favorites add` and `remove`.
+* Some things only work if you choose one system: `--src`, `--dst`, `--extra`, `--keep`, `-o` with a file name, and `favorites add` and `remove`.
 * `--top` and `--max-gb` count for each system, not for all together.
-* If one system fails, the others still run. The last lines say which ones did not finish.
+* If one system fails, the others still run. The last lines say which ones did not finish, and the total size.
 
 ### What to copy for
 
@@ -237,7 +295,7 @@ python3 romtop.py --system ps2 config set --target all   # always take PS2 along
 
 * A system that you name with `--system` is always copied. If RomM cannot play it, you get a note.
 * The last lines of a copy name the systems that were left out. `python3 romtop.py systems` shows which ones play in the browser.
-* The target only matters for `copy`. Games that are in RomM already stay there, and `missing`, `list` and the other commands still show every system.
+* The target only matters for `copy` and `sync`. Games that are in RomM already stay there, and `missing`, `list` and the other commands still show every system.
 * For [DOS](#dos), the target also decides how the games are packed.
 * This is about RomM 5.4 with EmulatorJS. If a later version plays more systems, change `browser` in `romtop/systems.py`.
 
@@ -286,6 +344,20 @@ You get one version of each game. If the collection has more, these rules decide
 | `--owner UID:GID` | Owner of the copies when you use `sudo` |
 | `-o OUT` | Write the result to a file |
 
+### sync
+
+Makes RomM match the list: it copies the top and your [favorites](#favorites), and then moves out the games that are not in it. It is `copy` and `prune` with the same `--top`.
+
+```bash
+python3 romtop.py sync --top 100                              # preview for all systems that play in the browser
+sudo python3 romtop.py --system snes sync --top 100 --apply
+```
+
+* If copying fails, nothing is moved out.
+* Games that are only in RomM and not in the collection stay, because they could not be copied again.
+* It copies first, so the disk needs room for the new games before the old ones go.
+* It takes the options of `copy`, except `--title`, `--extra` and `--incomplete`, and `--removed`.
+
 ### prune
 
 Moves out of RomM every game that is not on the list.
@@ -298,6 +370,20 @@ sudo python3 romtop.py --system psx prune --top 400 --apply   # move them
 * A game only moves if the collection has it too. `--not-in-src` turns that check off.
 * Your [favorites](#favorites) always stay. `--keep FILE` keeps more titles, from a text file with one per line.
 * The games go to the folder set as `removed`. The space is only free after you delete that folder yourself.
+
+### remove
+
+Takes one or more games out of RomM by name. They go to the same folder as with `prune`.
+
+```bash
+python3 romtop.py --system snes remove --title "Shaq Fu"                     # preview
+sudo python3 romtop.py --system snes remove --title "Shaq Fu" --apply
+sudo python3 romtop.py --system snes remove --title "Shaq Fu" --keep-out --apply
+```
+
+* If the game is on the list, `copy` or `sync` can bring it back. `--keep-out` prevents that. It adds the title to `excluded/snes.txt`, and takes it out of your favorites.
+* To allow it again, use `favorites add`, or take the line out of the file.
+* The whole title is needed. If RomM does not have it, similar names are shown.
 
 ### favorites
 
@@ -319,7 +405,7 @@ The repo comes with favorites for every system: the series that belong to it, su
 
 ### undo
 
-Puts the games that `prune` moved out back.
+Puts all games that `prune`, `sync` and `remove` moved out back. For only one of those moves, use [`revert`](#logs-and-revert).
 
 ```bash
 sudo python3 romtop.py --system psx undo --apply
@@ -437,21 +523,85 @@ python3 romtop.py zip                 # preview for all systems
 * If a zip with that name exists already, the game is skipped.
 * This is for all cartridge systems, such as SNES and Game Boy, and for [DOS](#dos). Disc games are left alone, because an emulator has to unpack the whole game before it starts. Formats such as `chd` and `rvz` are compressed and play directly.
 
-### check
+### convert
 
-Shows missing discs and tracks, tracks without a cue file, empty files, games without a region and games in the wrong region folder.
-
-### revert
-
-`duplicates`, `organize` and `zip` write a log to `logs/` for everything they move. `revert` uses it to put the files back. For `zip`, the zips then go to the `to_delete` folder:
+Turns disc images into a smaller form that emulators play directly: `chd` or `rvz`. Nothing of the game is lost.
 
 ```bash
-python3 romtop.py --system snes revert logs/organize_snes_20260101_120000.jsonl --apply
+python3 romtop.py --system psx convert                              # preview
+python3 romtop.py --system psx convert --title "Tekken 3" --apply   # try one game first
+python3 romtop.py --system psx convert --top 100 --apply            # the top 100 and your favorites
 ```
+
+| Systems | From | To | Program |
+|---|---|---|---|
+| PlayStation, PlayStation 2, Saturn, Dreamcast, Sega CD, PC Engine CD | `cue`, `gdi`, `iso`, and those in a `zip` or `7z` | `chd` | `chdman` |
+| GameCube, Wii | `iso`, `gcm`, `wbfs`, `gcz`, `wia`, `ciso`, and those in a `zip` or `7z` | `rvz` | `dolphin-tool` |
+
+* Each result is checked before the originals move to `to_delete`. If something fails, the originals stay where they are. You need space for both until you delete the originals yourself.
+* `revert` puts the originals back.
+* Skipped: `pbp`, `cso` and `nkit` files, incomplete games, and archives with more than one disc.
+* It takes a while, often minutes per game. Stop it with Ctrl+C whenever you like, and run it again to go on.
+* Not for PSP, because not every PSP emulator reads `chd`. Cartridge games are small already, so `zip` is enough for them.
+
+### check
+
+Shows missing discs and tracks, tracks without a cue file, empty files, games without a region and games in the wrong region folder. It looks at names and sizes only. To look inside the files, use `verify`.
+
+### verify
+
+Reads the games and compares them with the checksums of official dumps, from No Intro, Redump and TOSEC.
+
+```bash
+python3 romtop.py --system snes verify --download    # the first time: get the checksums
+python3 romtop.py --system snes verify --top 100     # only the top 100 and your favorites
+python3 romtop.py --system snes verify --rename      # preview giving files their official name
+```
+
+| Result | What it means |
+|---|---|
+| `good` | The same as the official dump |
+| `intact` | Not damaged, but this kind of file cannot be compared, such as `chd` |
+| `wrong name` | A good dump, but the file has the name of another game or region |
+| `unknown` | Not on the list. Normal for betas, translations, hacks and homebrew |
+| `broken` | Damaged or not complete. `copy` and `sync` leave these out |
+| `not checked` | This kind of file has no checksums, or a program is missing |
+
+* **It only reads.** Only `--rename --apply` changes names, and `revert` undoes that.
+* **It remembers** what it checked in `checksums/`, and next time reads only new and changed files. `--again` reads everything again. You can stop it with Ctrl+C and go on later.
+* **Reading everything over a network is slow.** `--quick` believes the checksums inside zip and 7z files. That finds wrong and unknown games, but not damaged ones.
+* **Your own lists:** put `dat` or `xml` files from No Intro or Redump in `checksums/snes/`, and it uses those too.
+* **Unknown is not bad.** The lists do not have everything, mostly for older computers and Arcade.
+* **Disks with two sides:** the public list for the C64 often has only one of them. If that side is right, the game counts as `good`, and the file from `-o` says which side could not be compared.
+
+### logs and revert
+
+Every command that moves or renames games writes down what it did. `logs` shows those moves, `revert` undoes one of them:
+
+```bash
+python3 romtop.py logs                                             # everything, newest last
+python3 romtop.py logs organize_snes_20260101_120000               # the files of one of them
+python3 romtop.py revert organize_snes_20260101_120000             # preview
+python3 romtop.py revert organize_snes_20260101_120000 --apply
+```
+
+* You do not need `--system`, because the name says it already. With `--system snes logs` you see only that system.
+* `logs` also shows if all files are still there, so that you can go back.
+* After `revert` of `zip` or `convert`, the new files are in the `to_delete` folder.
+
+### Other programs
+
+| Program | Needed for | How to get it |
+|---|---|---|
+| `chdman` | `convert` to `chd`, `verify` of `chd` files | Mac: `brew install rom-tools`. Debian and Ubuntu: `apt install mame-tools` |
+| `dolphin-tool` | `convert` to `rvz`, `verify` of `rvz`, `wbfs` and similar | Comes with the Dolphin emulator, or `npm install -g dolphin-tool` |
+| `7z` | `convert` and `verify` of `7z` files | Mac: `brew install sevenzip`. Debian and Ubuntu: `apt install 7zip` |
+
+If one is missing, the command says so and changes nothing.
 
 ### Where to run them
 
-`duplicates --apply`, `organize --apply`, `zip --apply` and `revert --apply` need write access to the collection. If one machine only has it mounted read only, run them on the NAS itself or on another computer with the share mounted. The commands for the collection do not need RomM.
+`duplicates`, `organize`, `zip`, `convert`, `verify --rename` and `revert` with `--apply` need write access to the collection. If one machine only has it mounted read only, run them on the NAS itself or on another computer with the share mounted. The commands for the collection do not need RomM.
 
 ## Configuration
 
@@ -496,8 +646,8 @@ Settings under `[DEFAULT]` apply to every system:
 | `layout` | Where the games are inside a system folder, see [Layout](#layout) |
 | `rom_destination` | Where the games go, such as the RomM library, with one folder per system |
 | `target` | What a copy for all systems takes: `romm` or `all`, see [What to copy for](#what-to-copy-for) |
-| `removed` | Where `prune` moves games to. It must be on the same disk as the RomM library, but outside it |
-| `to_delete` | Where `duplicates` moves extra copies to, and `zip` the originals. It must be on the same share as the collection, but outside the games folders |
+| `removed` | Where `prune`, `sync` and `remove` move games to. It must be on the same disk as the RomM library, but outside it |
+| `to_delete` | Where `duplicates` moves extra copies to, and `zip` and `convert` the originals. It must be on the same share as the collection, but outside the games folders |
 | `owner` | Owner of the copied files when a script runs with `sudo`, as `UID:GID` |
 | `keep_free` | Percent of the disk that `copy` leaves free |
 | `prefer` | Region order, best first, separated by commas |
@@ -617,7 +767,7 @@ What to know about the full lists:
 * **Arcade** has the games that work in MAME 2003 Plus, one version of each.
 * **PSP** also has the games that were only sold online. For Wii these are left out, because they are not disc games.
 
-Titles come from No Intro and Redump, for Wii U from GameTDB, for Switch from titledb, for DOS from the libretro database, for Arcade from MAME 2003 Plus and for Neo Geo from FinalBurn Neo.
+Titles come from No Intro and Redump, for Wii U from GameTDB, for Switch from titledb, for DOS from the libretro database, for Arcade from MAME 2003 Plus and for Neo Geo from FinalBurn Neo. ZX Spectrum, Amstrad CPC and part of the other home computers come from TOSEC.
 
 ## DOS
 
@@ -645,7 +795,7 @@ python3 romtop.py --system dos missing --top 400 -o txt                        #
 * **Games that are in RomM already** but not packed are packed again. The old ones move to `<removed>/dos-before-packing`.
 * **Broken files** and games without a DOS program are not copied. `missing` counts them as missing.
 * **Start menu:** a game with a `dosbox.bat` starts by itself. Use `--no-autostart` to always get the menu.
-* **Commands:** `copy`, `prune`, `undo`, `list`, `missing`, `search`, `zip`, `revert` and `config`.
+* **Commands:** `copy`, `prune`, `undo`, `list`, `missing`, `search`, `sync`, `remove`, `verify`, `zip`, `logs`, `revert` and `config`.
 
 To pack a whole folder without looking at the list:
 
@@ -664,7 +814,9 @@ python3 romtop.py --system dos pack /path/to/dos /path/to/packed --apply
 | `romtop/dos.py` | Packs DOS games |
 | `lists/` | All known games per system, ranked |
 | `favorites/` | Games to always copy and never prune, one file per system |
-| `logs/` | What `duplicates`, `organize` and `zip` moved, needed for `revert`. Not stored in git |
+| `excluded/` | Games that never come back, from `remove --keep-out` |
+| `checksums/` | Lists of checksums, and what `verify` found. Not stored in git |
+| `logs/` | What was moved, needed for `revert`. Not stored in git |
 | `config.example.ini` | Example for your own `config.ini` |
 | `folders.ini` | The folder names of each system |
 | `romtop/` | The code |

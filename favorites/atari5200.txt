@@ -1,0 +1,21 @@
+# Atari 5200: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Star Raiders
+Space Dungeon
+Rescue on Fractalus!
+Ballblazer
+Countermeasure
+Pac-Man
+Ms. Pac-Man
+Miner 2049er
+Bounty Bob Strikes Back!
+Pitfall!
+Pitfall II - Lost Caverns
+Dreadnaught Factor, The
+Montezuma's Revenge
+
+# Puzzle games
+Qix
+Zenji
+Q-bert

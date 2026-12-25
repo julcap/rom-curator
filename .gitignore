@@ -5,6 +5,7 @@ config.ini
 .idea/
 # results and move logs
 /logs/
+/checksums/
 /*.txt
 /*.json
 /*.csv

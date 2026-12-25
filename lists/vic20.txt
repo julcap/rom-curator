@@ -1,0 +1,179 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == The best known games
+Omega Race
+Gorf
+Wizard of Wor
+Jupiter Lander
+Avenger
+Demon Attack
+Spiders of Mars
+Shamus
+Centipede
+Donkey Kong
+Pac-Man
+Ms. Pac-Man
+Defender
+Galaxian
+Dig Dug
+Battlezone
+Pole Position
+Jungle Hunt
+Moon Patrol
+Choplifter | Choplifter!
+Miner 2049er
+Lode Runner
+Q-bert
+Frogger
+Star Battle
+Atlantis
+Dragonfire
+Trashman
+Cosmic Cruncher
+Clowns
+Sargon II Chess
+Pinball Spectacular
+Raid on Fort Knox
+Road Race
+Money Wars
+Menagerie
+Mole Attack
+Seafox
+Serpentine
+Astroblitz
+Black Hole
+Terraguard
+Apple Panic
+Pipes
+Poker
+Speed Math & Bingo Math
+Tooth Invaders
+Visible Solar System
+River Rescue
+Mutant Herd
+Outworld
+Alien Blitz
+Cloudburst
+Star Trek - Strategic Operations Simulator
+Buck Rogers - Planet of Zoom
+Congo Bongo
+Tutankham
+Topper
+A.E.
+Bandits
+Capture the Flag
+Cannonball Blitz
+Attack of the Mutant Camels
+Gridrunner
+Chuck Norris Superkicks
+Skyblazer
+Creepy Corridors
+Sea Wolf
+Satellites and Meteorites
+Arcadia
+Polaris
+Scorpion
+Mosquito Infestation
+Galactic Blitz | Turmoil
+Crossfire
+Lunar Leeper
+Threshold
+Springer
+Fast Eddie
+Deadly Duck
+Number Nabber Shape Grabber
+Home Babysitter
+Computer War
+Submarine Commander
+
+# == 85 to 173: all other known games
+Super Smash
+VIC Radar Rat Race
+Ape Escape
+Face Maker
+Pharaoh's Curse
+Predator
+Aggressor
+Amazing Maze
+Cave-in
+Jawbreaker II
+Medieval Joust
+Rat Hotel
+Robot Panic
+Sir Lancelot
+Skibbereen
+Titan
+Videomania
+E.T. - The Extra-Terrestrial
+Amok!
+Tomarc the Barbarian
+Artillery Duel
+Dot Gobbler
+Final Orbit + Bumper Bash
+Garden Wars
+Ghost Manor
+Maze
+Motocross Racer
+Mountain King
+Quackers
+Robin Hood
+Spider City
+Super Amok
+VIC Super Slot
+Adventureland Adventure
+Arachnoid
+Bank Robber
+Bug Crusher
+Count Adventure, The
+Cyclon
+Droids
+Fourth Encounter, The
+Fun with Music
+Gold Fever
+Kids on Keys
+Kindercomp
+Lazer Zone
+Mastertype
+Mission Impossible Adventure
+Monster Maze
+Pirate's Cove Adventure
+Protector
+Scram 20
+Story Machine
+Video Vermin
+Voodoo Castle Adventure
+World at War, A
+Alien
+Alphabet Zoo
+Amidar
+Deadly Skies
+Pinball
+Princess and Frog
+Spike's Peak
+IFR
+Alien Sidestep
+Catch-a-Snatch
+Cosmic Jailbreak
+Dancing Bear, The
+Flipper 1.0
+In the Chips
+Jelly Monsters
+K-Razy Antiks
+K-Star Patrol
+Meteor Run
+Mine Madness
+Number Crunch
+Renaissance
+Satellite Patrol
+Snake Byte
+Spills & Fills
+Squish'Em
+Star Post
+Sub Chase
+Tank Atak
+Type Attack
+Typo
+VIC Super Lander
+Wacky Waiters
+Space Snake

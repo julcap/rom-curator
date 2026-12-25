@@ -1,0 +1,20 @@
+# Commodore VIC 20: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Omega Race
+Jupiter Lander
+Gorf
+Wizard of Wor
+Gridrunner
+Spiders of Mars
+Shamus
+Choplifter
+Lode Runner
+Sargon II Chess
+Cosmic Cruncher
+Donkey Kong
+Pac-Man
+
+# Puzzle games
+Pipes
+Q-bert

@@ -1,0 +1,15 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == The best known games
+King of Fighters R-1 - Pocket Fighting Series
+Samurai Shodown! - Pocket Fighting Series
+Pocket Tennis - Pocket Sports Series
+Baseball Stars - Pocket Sports Series
+Puzzle Link | Renketsu Puzzle Tsunagete Pon!
+NeoGeo Cup '98 | Neo Geo Cup '98
+Melon-chan no Seichou Nikki
+Shougi no Tatsujin
+
+# == 9 to 9: all other known games
+Neo Cherry Master - Real Casino Series

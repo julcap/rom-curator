@@ -1,0 +1,64 @@
+# ZX Spectrum: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Manic Miner
+Jet Set Willy
+Knight Lore
+Sabre Wulf
+Atic Atac
+Jetpac
+Lunar Jetman
+Underwurlde
+Alien 8
+Nightshade
+Gunfright
+Pentagram
+Skool Daze
+Back to Skool
+Lords of Midnight, The
+Doomdark's Revenge
+Wanted - Monty Mole
+Monty on the Run
+Auf Wiedersehen Monty
+Dizzy
+Treasure Island Dizzy
+Fantasy World Dizzy
+Magicland Dizzy
+Hungry Horace
+Horace Goes Skiing
+Horace and the Spiders
+Chuckie Egg
+Ant Attack
+Deathchase
+Head over Heels
+Batman
+Chaos
+Rebelstar
+Laser Squad
+Cybernoid
+Cybernoid II
+Quazatron
+Ranarama
+Driller
+Dark Side
+Total Eclipse
+Castle Master
+
+# Puzzle games
+Tetris
+Tetris 2
+Boulder Dash
+Klax
+Puzznic
+Columns
+Plotting
+Solomon's Key
+Deflektor
+Pipe Mania
+Welltris
+E-motion
+XOR
+Split Personalities
+Lemmings
+Sentinel, The
+Spindizzy

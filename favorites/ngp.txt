@@ -1,0 +1,10 @@
+# Neo Geo Pocket: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+King of Fighters R-1 - Pocket Fighting Series
+Samurai Shodown! - Pocket Fighting Series
+Baseball Stars - Pocket Sports Series
+Pocket Tennis - Pocket Sports Series
+
+# Puzzle games
+Puzzle Link

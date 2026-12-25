@@ -1,0 +1,36 @@
+# Famicom Disk System: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Legend of Zelda, The
+Super Mario Bros.
+Super Mario Bros. 2
+Metroid
+Akumajou Dracula
+Dracula II - Noroi no Fuuin
+Kid Icarus
+Zelda II - The Adventure of Link
+Yume Koujou - Doki Doki Panic
+Nazo no Murasamejou
+Kaettekita Mario Bros.
+Famicom Grand Prix - F1 Race
+Famicom Grand Prix II - 3D Hot Rally
+Famicom Tantei Club - Kieta Koukeisha - Zenpen
+Famicom Tantei Club - Kieta Koukeisha - Kouhen
+Famicom Tantei Club Part II - Ushiro ni Tatsu Shoujo - Zenpen
+Famicom Tantei Club Part II - Ushiro ni Tatsu Shoujo - Kouhen
+Shin Onigashima - Zenpen
+Famicom Mukashibanashi - Shin Onigashima - Kouhen
+Vs. Excitebike
+Wrecking Crew
+
+# Puzzle games
+Eggerland
+Eggerland - Souzou e no Tabidachi
+Knight Move
+Kineko - Kinetic Connection
+Ishidou
+Topple Zip
+Clu Clu Land
+Moonball Magic
+Super Lode Runner
+Super Lode Runner II

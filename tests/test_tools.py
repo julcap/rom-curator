@@ -8,13 +8,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import zipfile
+import zlib
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from romtop import cli, core, dos  # noqa: E402
+from romtop import cli, collection, convert, core, dos, tools, verify  # noqa: E402
 from romtop import config as cfg  # noqa: E402
 from romtop.systems import SYSTEMS  # noqa: E402
 
@@ -99,7 +101,7 @@ class Titles(unittest.TestCase):
     def test_lists(self):
         for s in SYSTEMS:
             games = core.read_list(ROOT / "lists" / f"{s}.txt")
-            self.assertGreaterEqual(len(games), 20, s)
+            self.assertGreaterEqual(len(games), 5, s)  # the SuperGrafx has only five games
             seen = {}
             for g in games:
                 for k in {core.key(n) for n in g}:
@@ -699,7 +701,7 @@ class Folders(Base):
 
     def test_zip_leaves_disc_systems_alone(self):
         self.put(self.src, "Tekken 3 (USA).chd")
-        self.assertIn("not zipped", run(cli.main, "psx", ["zip", "--src", str(self.src), "--apply"])[1])
+        self.assertIn("unpack the whole game each time", run(cli.main, "psx", ["zip", "--src", str(self.src), "--apply"])[1])
         self.assertEqual(self.names(self.src), ["Tekken 3 (USA).chd"])
 
     def test_folder_name_mistakes(self):
@@ -846,8 +848,9 @@ class All(AllSystems):
     def test_other_targets(self):
         self.assertIn("one system at a time", self.all("copy", "--target", "retroarch")[1])
         self.assertIn("needs --dst", self.all("--system", "snes", "copy", "--target", "retroarch")[1])
-        self.assertIn("RetroArch cannot run", self.all("--system", "switch", "copy", "--target", "retroarch")[1])
-        self.assertIn("DOSBox cannot run", self.all("--system", "snes", "copy", "--target", "dosbox")[1])
+        # the help and the choices only have what works for the system
+        self.assertIn("(choose from", self.all("--system", "switch", "copy", "--target", "retroarch")[1])
+        self.assertIn("(choose from", self.all("--system", "snes", "copy", "--target", "dosbox")[1])
         out = self.root / "retro"
         self.assertEqual(self.all("--system", "snes", "copy", "--target", "retroarch", "--dst", str(out), "--apply")[0], 0)
         self.assertEqual(self.names(out), ["Chrono Trigger (USA).sfc"])
@@ -876,7 +879,7 @@ class All(AllSystems):
     def test_options_of_one_system(self):
         other = self.put(self.root / "other", "EarthBound (USA).sfc").parent
         for args in (("copy", "--src", str(other), "--apply"), ("copy", f"--sr={other}", "--apply"),
-                     ("missing", "-o", "x.txt"), ("revert", "x.log"), ("favorites", "add", "Metroid"), ("config", "set", "--dst", "x")):
+                     ("missing", "-o", "x.txt"), ("favorites", "add", "Metroid"), ("config", "set", "--dst", "x")):
             code, out = self.all("--system", "nes,snes", *args)
             self.assertTrue(code, args)
             self.assertRegex(out, "for one system|for each system")
@@ -894,7 +897,10 @@ class All(AllSystems):
         self.assertIn(f"{len(SYSTEMS)} systems", out)
 
     def test_command_that_a_system_does_not_have(self):
-        self.assertIn("they have no zip command: neogeo", self.all("--system", "nes,neogeo", "zip")[1])
+        self.assertIn("zip is not for them: neogeo", self.all("--system", "nes,neogeo", "zip")[1])
+        out = self.all("--system", "nes,snes", "convert")
+        self.assertTrue(out[0])
+        self.assertRegex(out[1], "(?s)cartridge games are small already.*It is for: .*gamecube")
 
     def test_search_without_results_is_not_a_failure(self):
         out = self.all("--system", "nes,snes", "search", "metroid")[1]
@@ -1672,6 +1678,524 @@ class Reading(Base):
         before = self.names(self.src)
         self.assertIn("no complete copy", self.tool("psx", "duplicates", "--apply")[1])
         self.assertEqual(self.names(self.src), before)
+
+
+class Moves(AllSystems):
+    """remove, sync, logs and revert."""
+    def setUp(self):
+        super().setUp()
+        self.snes = self.romm / "snes"
+        self.put(self.snes, "Chrono Trigger (USA).sfc")
+        self.put(self.snes, "Super Metroid (Europe).sfc")
+        self.put(self.snes, "My Own Game (USA).sfc")
+        self.put(self.collection, "Nintendo/SNES/My Own Game (USA).sfc")
+        self.put(self.snes, "Only Here (USA).sfc")
+        with open(self.root / "config.ini", "a") as fh:
+            fh.write(f"removed = {self.root / 'removed'}\n")
+        (self.root / "favorites").mkdir()
+
+    def one(self, *args):
+        return self.all("--system", "snes", *args)
+
+    def test_remove(self):
+        before = self.names(self.romm)
+        code, out = self.one("remove", "--title", "chrono trigger")
+        self.assertRegex(out, r"Chrono Trigger is number \d+ on the list, so copy or sync can bring it back.*--keep-out")
+        self.assertIn("Preview only", out)
+        self.assertEqual(self.names(self.romm), before)
+        self.one("favorites", "add", "Super Metroid")
+        code, out = self.one("remove", "--title", "Super Metroid", "--title", "Nothing Like This", "--apply")
+        self.assertEqual(code, 0)
+        self.assertIn("Super Metroid is a favorite", out)
+        self.assertIn("not found   Nothing Like This", out)
+        self.assertEqual(self.names(self.root / "removed"), ["snes/Super Metroid (Europe).sfc"])
+        self.assertEqual(self.one("undo", "--apply")[0], 0)
+        self.assertEqual(self.names(self.romm), before)
+        self.assertEqual(self.one("remove", "--title", "Nothing Like This")[0], 1)
+        self.assertNotEqual(self.one("remove")[0], 0)  # never everything by accident
+        self.assertIn("RomM folder not found", self.all("--system", "nes", "remove", "--title", "Metroid")[1])
+
+    def test_keep_out(self):
+        self.one("favorites", "add", "Chrono Trigger")
+        out = self.one("remove", "--title", "Chrono Trigger", "--keep-out", "--apply")[1]
+        self.assertIn("They stay out: Chrono Trigger", out)
+        self.assertNotIn("Chrono Trigger", (self.root / "favorites/snes.txt").read_text())
+        for command in ("copy", "sync"):
+            self.one(command, "--apply")
+            self.assertNotIn("snes/Chrono Trigger (USA).sfc", self.names(self.romm))
+        self.one("favorites", "add", "Chrono Trigger")
+        self.assertNotIn("\nChrono Trigger", (self.root / "excluded/snes.txt").read_text())
+        self.one("copy", "--apply")
+        self.assertIn("snes/Chrono Trigger (USA).sfc", self.names(self.romm))
+
+    def test_sync(self):
+        self.put(self.collection, "Nintendo/SNES/EarthBound (USA).sfc")
+        before = self.names(self.romm)
+        out = self.one("sync")[1]
+        self.assertIn("EarthBound", out)
+        self.assertIn("My Own Game", out)
+        self.assertEqual(self.names(self.romm), before)
+        code, out = self.one("sync", "--apply", "-o", str(self.root / "out.csv"))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.names(self.snes), ["Chrono Trigger (USA).sfc", "EarthBound (USA).sfc",
+                                                 "Only Here (USA).sfc",  # it cannot be copied again, so it stays
+                                                 "Super Metroid (Europe).sfc"])
+        self.assertEqual(self.names(self.root / "removed"), ["snes/My Own Game (USA).sfc"])
+        report = (self.root / "out.csv").read_text()
+        self.assertIn("EarthBound", report)
+        self.assertIn("My Own Game", report)
+
+    def test_sync_of_more_systems(self):
+        code, out = self.all("--system", "snes,nes", "sync", "--apply")
+        self.assertEqual(code, 0, out)
+        self.assertIn("2 of 2 systems done", out)
+        self.assertEqual(self.names(self.romm / "nes"), ["Metroid (USA).nes"])
+        self.assertIn("Left out, because RomM cannot play them", self.all("sync")[1])
+
+    def test_sync_moves_nothing_out_if_copying_failed(self):
+        self.put(self.collection, "Nintendo/SNES/EarthBound (USA).sfc")
+        with mock.patch.object(cli.shutil, "copyfile", side_effect=OSError("disk")), \
+                mock.patch.object(cli.shutil, "copy2", side_effect=OSError("disk")), \
+                mock.patch.object(cli, "copy_files", side_effect=lambda *a: 1):
+            code, out = self.one("sync", "--apply")
+        self.assertTrue(code)
+        self.assertIn("nothing is moved out", out)
+        self.assertIn("snes/My Own Game (USA).sfc", self.names(self.romm))
+
+    def test_logs_and_revert(self):
+        self.assertIn("Nothing was moved yet", self.all("logs")[1])
+        before = self.names(self.romm)
+        self.one("sync", "--apply")
+        out = self.all("logs")[1]
+        self.assertRegex(out, r"prune +snes +1  yes ")
+        self.assertIn("Nothing was moved yet", self.all("--system", "nes", "logs")[1])
+        name = next((self.root / "logs").glob("*.jsonl")).stem
+        self.assertIn("My Own Game (USA).sfc\n  -> ", self.all("logs", name)[1])
+        self.assertIn("Add --apply", self.all("revert", name)[1])  # it finds the system by itself
+        self.assertEqual(self.all("revert", name, "--apply")[0], 0)
+        self.assertEqual(self.names(self.romm), before)
+        self.assertRegex(self.all("logs")[1], r"prune +snes +1  no ")
+        self.assertIn("not there any more", self.one("logs", name)[1])
+        self.assertIn("0 files to move back", self.one("revert", name)[1])
+        for command in ("logs", "revert"):
+            self.assertIn("log not found: nothing", self.one(command, "nothing")[1])
+            self.assertTrue(self.all(command, "nothing")[0])
+
+
+class Verify(Base):
+    def setUp(self):
+        super().setUp()
+        self.good, self.other = os.urandom(3072), os.urandom(3072)
+
+    def dat(self, system, *roms, kind="libretro"):
+        folder = cli.ROOT / "checksums" / system
+        folder.mkdir(parents=True, exist_ok=True)
+        if kind == "xml":
+            text = "<datafile>" + "".join(
+                f'<game name="x"><rom name="{n}" size="{len(d)}" crc="{zlib.crc32(d):08x}"/></game>' for n, d in roms)
+            (folder / "a.xml").write_text(text + "</datafile>")
+        else:
+            (folder / "a.dat").write_text("\n".join(
+                f'game (\n\trom ( name "{n}" size {len(d)} crc {zlib.crc32(d):08X} md5 0 )\n)' for n, d in roms))
+
+    def zip(self, name, inside, data):
+        p = self.src / name
+        with zipfile.ZipFile(p, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr(inside, data)
+        return p
+
+    def verify(self, system, *args):
+        return run(cli.main, system, ["verify", "--src", str(self.src), *args])
+
+    def test_statuses(self):
+        self.dat("snes", ("Chrono Trigger (USA).sfc", self.good), ("EarthBound (USA).sfc", self.other))
+        self.zip("Chrono Trigger (USA).zip", "a.sfc", self.good)
+        self.put(self.src, "Wrong (USA).sfc", self.other)
+        self.put(self.src, "Hack (USA).sfc")
+        self.put(self.src, "Empty (USA).sfc", b"")
+        bad = self.zip("Super Metroid (USA).zip", "b.sfc", os.urandom(4096))
+        data = bytearray(bad.read_bytes())
+        data[200] ^= 255
+        bad.write_bytes(data)
+        self.put(self.src, "Secret of Mana (USA).zip", b"no zip")
+        before = {n: (self.src / n).read_bytes() for n in self.names(self.src)}
+        code, out = self.verify("snes", "-o", str(self.root / "v.json"))
+        self.assertEqual(code, 0, out)
+        for n, status in ((1, "good"), (1, "wrong name"), (1, "unknown"), (3, "broken")):
+            self.assertRegex(out, rf"(?m)^ +{n} {status} ")
+        self.assertIn("Wrong (USA).sfc  [this is EarthBound (USA)]", out)
+        self.assertIn("EarthBound", (self.root / "v.json").read_text())
+        self.assertEqual(before, {n: (self.src / n).read_bytes() for n in self.names(self.src)})
+        # damaged files are not copied
+        out = self.tool("snes", "copy", "--apply")[1]
+        self.assertIn("damaged files are left out", out)
+        self.assertEqual(self.names(self.dst), ["Chrono Trigger (USA).zip"])
+        # rename, and back
+        self.assertIn("Preview only", self.verify("snes", "--rename")[1])
+        self.assertIn("Wrong (USA).sfc", self.names(self.src))
+        self.assertEqual(self.verify("snes", "--rename", "--apply")[0], 0)
+        self.assertIn("EarthBound (USA).sfc", self.names(self.src))
+        log = next((cli.ROOT / "logs").glob("rename_*")).stem
+        run(cli.main, "snes", ["revert", log, "--apply"])
+        self.assertEqual(sorted(before), self.names(self.src))
+
+    def test_only_reads_again_what_changed(self):
+        self.dat("snes", ("Chrono Trigger (USA).sfc", self.good))
+        p = self.put(self.src, "Chrono Trigger (USA).sfc", self.good)
+        self.verify("snes")
+        with mock.patch.object(verify, "checksums", side_effect=AssertionError):
+            self.assertIn("1 good", self.verify("snes")[1])
+            with self.assertRaises(AssertionError):
+                self.verify("snes", "--again")
+        p.write_bytes(self.other + b"x")
+        self.assertIn("1 unknown", self.verify("snes")[1])
+        p.write_bytes(b"")
+        self.assertIn("1 broken", self.verify("snes")[1])
+        self.assertTrue(verify.broken_files(cli.ROOT / "checksums/snes/results.json"))
+        p.unlink()
+        self.assertFalse(verify.broken_files(cli.ROOT / "checksums/snes/results.json"))
+
+    def test_choose_games(self):
+        self.dat("snes", ("Chrono Trigger (USA).sfc", self.good))
+        for n in ("Chrono Trigger (USA).sfc", "Hack (USA).sfc"):
+            self.put(self.src, n, self.good)
+        for args in (("--title", "Chrono Trigger"), ("--top", "50")):
+            out = self.verify("snes", *args)[1]
+            self.assertIn("1 good", out)
+            self.assertNotIn("Hack", out)
+        self.assertIn("none of these games", self.verify("snes", "--title", "Super Metroid")[1])
+
+    def test_headers_and_byte_order(self):
+        body = b"\x80\x37\x12\x40" + os.urandom(3068)
+        swapped = bytes(b for i in range(0, len(body), 2) for b in (body[i + 1], body[i]))
+        little = bytes(b for i in range(0, len(body), 4) for b in reversed(body[i:i + 4]))
+        for system, ext, forms in (("nes", "nes", [b"NES\x1a" + bytes(12) + body]), ("snes", "sfc", [bytes(512) + body]),
+                                   ("lynx", "lnx", [b"LYNX" + bytes(60) + body]),
+                                   ("atari7800", "a78", [b"\x01ATARI7800" + bytes(118) + body]),
+                                   ("n64", "z64", [body, swapped, little])):
+            self.dat(system, (f"Game (USA).{ext}", body))
+            for form in forms:
+                for quick in ((), ("--quick",)):
+                    for zipped in (True, False):
+                        shutil.rmtree(self.src)
+                        self.src.mkdir()
+                        if zipped:
+                            self.zip("Game (USA).zip", f"x.{ext}", form)
+                        else:
+                            self.put(self.src, f"Game (USA).{ext}", form)
+                        out = self.verify(system, "--again", *quick)[1]
+                        if not (quick and zipped and system == "n64" and form != body):  # needs the content
+                            self.assertIn("1 good", out, (system, quick, zipped))
+
+    def test_xml_and_disc_tracks(self):
+        self.dat("psx", ("Tekken 3 (USA) (Track 1).bin", self.good), ("Tekken 3 (USA) (Track 2).bin", self.other), kind="xml")
+        self.put(self.src, "Tekken 3 (USA) (Track 1).bin", self.good)
+        two = self.put(self.src, "Tekken 3 (USA) (Track 2).bin", self.other)
+        cue = "".join(f'FILE "Tekken 3 (USA) (Track {n}).bin" BINARY\n  TRACK 0{n} AUDIO\n    INDEX 01 00:00:00\n' for n in (1, 2))
+        self.put(self.src, "Tekken 3 (USA).cue", cue.encode())
+        self.assertIn("1 good", self.verify("psx")[1])
+        two.unlink()
+        self.assertIn("1 broken", self.verify("psx")[1])
+
+    def test_list_with_one_side_of_a_disk(self):
+        self.dat("c64", ("Turrican (USA) (Side 2).nib", self.other), ("Elite (USA) (Side 1).nib", self.good),
+                 ("Elite (USA) (Side 2).nib", self.good + b"x"))
+
+        def disk(name, *files):
+            with zipfile.ZipFile(self.src / f"{name}.zip", "w") as z:
+                for n, d in files:
+                    z.writestr(n, d)
+        disk("Turrican (USA)", ("Turrican (USA) (Side 1).nib", self.good + b"1"), ("Turrican (USA) (Side 2).nib", self.other))
+        out = self.verify("c64", "-o", str(self.root / "v.json"))[1]
+        self.assertIn("1 good", out)
+        self.assertIn("the list does not have Turrican (USA) (Side 1).nib", (self.root / "v.json").read_text())
+        for n, first in (("Turrican (USA)", "Other (USA) (Side 1).nib"), ("Turrican (USA)", "readme.nib"),
+                         ("Elite (USA)", "Elite (USA) (Side 1).nib")):  # another game, no side, or on the list but different
+            disk(n, (first, b"changed" * 200), ("Turrican (USA) (Side 2).nib", self.other))
+            self.assertIn("1 unknown", self.verify("c64", "--again", "--title", n.split(" (")[0])[1], first)
+
+    def cso(self, data, block=2048):
+        packed, index = [], []
+        at = 24 + 4 * (len(data) // block + 1)
+        for i in range(0, len(data), block):
+            c = zlib.compressobj(9, zlib.DEFLATED, -15)
+            raw = data[i:i + block]
+            small = c.compress(raw) + c.flush()
+            plain = i == 0
+            index.append(at | (1 << 31 if plain else 0))
+            packed.append(raw if plain else small)
+            at += len(packed[-1])
+        index.append(at)
+        return b"CISO" + bytes(4) + len(data).to_bytes(8, "little") + block.to_bytes(4, "little") + b"\x01\0\0\0" + \
+            b"".join(x.to_bytes(4, "little") for x in index) + b"".join(packed)
+
+    def test_cso(self):
+        disc = b"psp" * 2048 + bytes(2048)
+        self.dat("psp", ("Lumines (USA).iso", disc))
+        whole = self.cso(disc)
+        self.put(self.src, "Lumines (USA).cso", whole)
+        self.assertIn("1 good", self.verify("psp")[1])
+        for bad in ((b"none" + whole[4:], whole[:8] + bytes(8) + whole[16:], whole[:30],
+                                 whole[:-20] + b"\xff" * 20)):
+            self.put(self.src, "Lumines (USA).cso", bad)
+            self.assertRegex(self.verify("psp", "--again")[1], "1 (broken|unknown)")
+        self.put(self.src, "Lumines (USA).cso", whole[:40] + b"\xff" * 8 + whole[48:])
+        self.assertNotIn("1 good", self.verify("psp", "--again")[1])
+
+    def test_7z(self):
+        self.dat("snes", ("Chrono Trigger (USA).sfc", self.good))
+        self.put(self.src, "Chrono Trigger (USA).7z")
+        listing = f"Path = a.sfc\nSize = 3072\nCRC = {zlib.crc32(self.good):08X}\n\nPath = folder\nSize = 0\n"
+        with mock.patch.object(tools.shutil, "which", return_value=None):
+            out = self.verify("snes")[1]
+            self.assertIn("1 not checked", out)
+            self.assertIn("needs 7z, which is not installed", out)
+        with mock.patch.object(tools.shutil, "which", return_value="/bin/7z"), \
+                mock.patch.object(tools, "run", return_value=listing) as r:
+            self.assertIn("1 good", self.verify("snes", "--quick")[1])
+            self.assertEqual(r.call_count, 1)
+            self.assertIn("1 good", self.verify("snes")[1])
+            self.assertEqual(r.call_count, 3)
+        with mock.patch.object(tools.shutil, "which", return_value="/bin/7z"), \
+                mock.patch.object(tools, "run", side_effect=OSError("7z: Data Error")):
+            self.assertIn("Data Error", self.verify("snes", "--again")[1])
+
+    def test_disc_forms(self):
+        self.dat("psx", ("Tekken 3 (USA).bin", self.good))
+        self.put(self.src, "Tekken 3 (USA).chd")
+        self.put(self.src, "Klonoa (USA).pbp")
+        with mock.patch.object(tools.shutil, "which", return_value=None):
+            out = self.verify("psx")[1]
+            self.assertIn("needs chdman", out)
+            self.assertIn("no official checksums for pbp files", out)
+        with mock.patch.object(tools.shutil, "which", return_value="/bin/x"):
+            with mock.patch.object(tools, "run", return_value="ok"):
+                self.assertIn("quick does not read chd files", self.verify("psx", "--quick")[1])
+                self.assertIn("1 intact", self.verify("psx")[1])
+            with mock.patch.object(tools, "run", side_effect=OSError("chdman hangs on it")):
+                self.assertIn("chdman hangs on it", self.verify("psx", "--again")[1])
+
+    def test_dolphin_forms(self):
+        self.dat("gamecube", ("Ikaruga (USA).iso", self.good))
+        self.put(self.src, "Ikaruga (USA).rvz")
+        with mock.patch.object(tools.shutil, "which", return_value=None):
+            self.assertIn("needs dolphin-tool", self.verify("gamecube")[1])
+        with mock.patch.object(tools.shutil, "which", return_value="/bin/x"):
+            self.assertIn("quick does not read disc images", self.verify("gamecube", "--quick")[1])
+            for answer, want in ((f"{zlib.crc32(self.good):08x}\n", "1 good"), ("", "cannot read it"),
+                                 (OSError("dolphin-tool: bad"), "dolphin-tool: bad")):
+                with mock.patch.object(tools, "run", side_effect=[answer]):
+                    self.assertIn(want, self.verify("gamecube", "--again")[1])
+
+    def test_without_checksums(self):
+        self.assertRegex(self.verify("snes")[1], "verify --download")
+        s = next((n for n, x in SYSTEMS.items() if not x.dats and "verify" in cli.commands_of(x)), None)
+        if s:
+            self.zip("a.zip", "a.rom", b"x")
+            self.assertIn("no official checksums for", self.verify(s)[1])
+
+    def test_download(self):
+        self.put(self.src, "Chrono Trigger (USA).sfc", self.good)
+        text = f'game (\n rom ( name "Chrono Trigger (USA).sfc" size 3072 crc {zlib.crc32(self.good):08X} )\n)'.encode()
+        with mock.patch.object(verify.urllib.request, "urlopen", side_effect=lambda *a, **k: io.BytesIO(text)) as web:
+            self.assertIn("1 good", self.verify("snes", "--download")[1])
+            self.assertTrue(web.call_args[0][0].startswith("https://raw.githubusercontent.com/libretro/"))
+        with mock.patch.object(verify.urllib.request, "urlopen", side_effect=lambda *a, **k: io.BytesIO(b"<html>")):
+            self.assertIn("no checksums in", self.verify("snes", "--download")[1])
+        with mock.patch.object(verify.urllib.request, "urlopen", side_effect=AssertionError):
+            self.assertIn("1 good", self.verify("snes")[1])  # never online without --download
+
+    def test_progress(self):
+        self.dat("snes", ("Chrono Trigger (USA).sfc", self.good))
+        self.put(self.src, "Chrono Trigger (USA).sfc", self.good)
+        with mock.patch.object(cli.time, "monotonic", side_effect=range(0, 9000, 30)):
+            self.assertIn("1 of 1 checked", self.verify("snes")[1])
+
+
+FAKE = {
+    # Only what the tests need. The real programs are tried by hand.
+    "chdman": """import sys, os
+a = sys.argv
+i = a[a.index("-i") + 1]
+if any(b"bad" in open(os.path.join(os.path.dirname(i), n), "rb").read() for n in os.listdir(os.path.dirname(i))
+       if n.endswith(".bin")): sys.exit("Error: input is damaged")
+if a[1] != "verify": open(a[a.index("-o") + 1], "wb").write(a[1].encode())
+""",
+    "dolphin-tool": """import sys, hashlib
+a = sys.argv
+i = a[a.index("-i") + 1]
+d = open(i, "rb").read()
+if a[1] == "convert": open(a[a.index("-o") + 1], "wb").write(d if d[:3] != b"odd" else b"other")
+else: print(hashlib.sha1(d).hexdigest())
+""",
+    "7z": """import sys, os
+folder = next(x[2:] for x in sys.argv if x.startswith("-o"))
+open(os.path.join(folder, "disc.iso"), "wb").write(b"disc")
+""",
+}
+
+
+class Convert(Base):
+    def setUp(self):
+        super().setUp()
+        self.bin = self.root / "bin"
+        self.bin.mkdir()
+        for n, code in FAKE.items():
+            p = self.bin / n
+            p.write_text(f"#!{sys.executable}\n{code}")
+            p.chmod(0o755)
+        p = mock.patch.dict(os.environ, {"PATH": str(self.bin)})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def convert(self, system, *args):
+        return run(cli.main, system, ["convert", "--src", str(self.src), "--to-delete", str(self.root / "old"), *args])
+
+    def cue(self, name, data=b"disc"):
+        self.put(self.src, f"{name}/{name}.bin", data)
+        return self.put(self.src, f"{name}/{name}.cue", f'FILE "{name}.bin" BINARY\n  TRACK 01 MODE1/2352\n    INDEX 01 00:00:00\n'.encode())
+
+    def test_chd_and_back(self):
+        self.cue("Tekken 3 (USA)")
+        with zipfile.ZipFile(self.src / "Klonoa (USA).zip", "w") as z:
+            z.writestr("disc.iso", b"disc")
+        self.put(self.src, "Ridge Racer (USA).7z")
+        self.put(self.src, "Wipeout (USA).chd")
+        before = self.names(self.src)
+        out = self.convert("psx")[1]
+        self.assertIn("1 games are chd already, 3 to convert", out)
+        self.assertEqual(self.names(self.src), before)
+        code, out = self.convert("psx", "--apply", "-o", str(self.root / "c.txt"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("3 converted, 0 failed", out)
+        self.assertEqual(self.names(self.src), ["Klonoa (USA).chd", "Ridge Racer (USA).chd",
+                                                "Tekken 3 (USA)/Tekken 3 (USA).chd", "Wipeout (USA).chd"])
+        self.assertIn("converted: Klonoa", (self.root / "c.txt").read_text())
+        self.assertIn("0 to convert", self.convert("psx")[1])
+        log = next((cli.ROOT / "logs").glob("convert_*")).stem
+        self.assertEqual(run(cli.main, "psx", ["revert", log, "--apply"])[0], 0)
+        self.assertEqual(self.names(self.src), before)
+
+    def test_choose_games(self):
+        self.cue("Tekken 3 (USA)")
+        self.cue("My Own Game (USA)")
+        for args in (("--title", "Tekken 3"), ("--top", "100")):
+            self.assertIn("1 to convert", self.convert("psx", *args)[1])
+
+    def test_failure_keeps_the_originals(self):
+        self.cue("Tekken 3 (USA)", b"bad")
+        with zipfile.ZipFile(self.src / "Two (USA).zip", "w") as z:
+            z.writestr("a.iso", b"disc")
+            z.writestr("b.iso", b"disc")
+        with zipfile.ZipFile(self.src / "None (USA).zip", "w") as z:
+            z.writestr("a.txt", b"disc")
+        self.put(self.src, "Damaged (USA).zip", b"no zip")
+        before = self.names(self.src)
+        code, out = self.convert("psx", "--apply")
+        self.assertEqual(code, 1)
+        for text in ("input is damaged", "2 discs inside", "no disc image in it", "cannot unpack it", "0 converted, 4 failed"):
+            self.assertIn(text, out)
+        self.assertEqual(self.names(self.src), before)
+
+    def test_failed_move_puts_everything_back(self):
+        self.cue("Tekken 3 (USA)")
+        before, real, n = self.names(self.src), Path.rename, []
+
+        def rename(path, target):
+            n.append(target)
+            if len(n) == 3:
+                raise OSError("disk")
+            return real(path, target)
+        with mock.patch.object(Path, "rename", rename):
+            self.assertIn("failed: disk", self.convert("psx", "--apply")[1])
+        self.assertEqual(self.names(self.src), before)
+
+    def test_original_name_is_taken(self):
+        self.cue("Tekken 3 (USA)")
+        self.put(self.root / "old", f"psx/Tekken 3 (USA)/Tekken 3 (USA).bin")
+        before = self.names(self.src)
+        self.assertIn("already exists", self.convert("psx", "--apply")[1])
+        self.assertEqual(self.names(self.src), before)
+
+    def test_rvz(self):
+        for name, data in (("Ikaruga (USA).iso", b"disc"), ("Odd (USA).iso", b"odd"), ("Small (USA).nkit.iso", b"disc")):
+            self.put(self.src, name, data)
+        out = self.convert("gamecube", "--apply")[1]
+        self.assertIn("1 converted, 1 failed", out)
+        self.assertIn("not the same as the original", out)
+        self.assertEqual(self.names(self.src), ["Ikaruga (USA).rvz", "Odd (USA).iso", "Small (USA).nkit.iso"])
+
+    def test_what_is_skipped(self):
+        self.cue("Tekken 3 (USA)")
+        (self.src / "Tekken 3 (USA)/Tekken 3 (USA).bin").unlink()
+        self.put(self.src, "Klonoa (USA).iso")
+        self.put(self.src, "Klonoa (USA).chd")
+        self.put(self.src, "Wipeout (USA).pbp")
+        out = self.convert("psx")[1]
+        for text in ("file that belongs to it is missing", "there is a chd already", "cannot convert pbp files", "0 to convert"):
+            self.assertIn(text, out)
+
+    def test_dvd_or_cd(self):
+        iso = self.put(self.src, "Ico (USA).iso", b"disc")
+        self.convert("ps2", "--apply")
+        self.assertEqual((self.src / "Ico (USA).chd").read_bytes(), b"createcd")
+        (self.src / "Ico (USA).chd").unlink()
+        shutil.rmtree(self.root / "old")
+        iso.write_bytes(b"disc")
+        with mock.patch.object(convert, "CD_SIZE", 2):
+            self.convert("ps2", "--apply")
+        self.assertEqual((self.src / "Ico (USA).chd").read_bytes(), b"createdvd")
+
+    def test_missing_program(self):
+        self.cue("Tekken 3 (USA)")
+        before = self.names(self.src)
+        (self.bin / "chdman").unlink()
+        self.assertIn("brew install rom-tools", self.convert("psx")[1])
+        self.assertIn("nothing was converted", self.convert("psx", "--apply")[1])
+        self.assertEqual(self.names(self.src), before)
+        self.assertIn("no games found", run(cli.main, "psx", ["convert", "--src", str(self.dst)])[1])
+
+    def test_program_that_hangs_or_fails(self):
+        (self.bin / "chdman").write_text(f"#!{sys.executable}\nimport time\nprint('x', flush=True)\ntime.sleep(60)\n")
+        start = time.monotonic()
+        with mock.patch.object(tools, "PATIENCE", 0.2), self.assertRaisesRegex(OSError, "hangs"):
+            tools.run("chdman", "verify")
+        self.assertLess(time.monotonic() - start, 20)
+        (self.bin / "chdman").write_text(f"#!{sys.executable}\nimport sys\nsys.exit(3)\n")
+        with self.assertRaisesRegex(OSError, "no message"):
+            tools.run("chdman", "verify")
+
+
+class Context(AllSystems):
+    """Commands and help only have what makes sense for the chosen systems."""
+    def test_commands_per_system(self):
+        want = {"convert": {"psx", "saturn", "segacd", "dreamcast", "ps2", "pcenginecd", "gamecube", "wii"}, "pack": {"dos"}}
+        for command, systems in want.items():
+            self.assertEqual({n for n, s in SYSTEMS.items() if command in cli.commands_of(s)}, systems)
+        for s in SYSTEMS.values():
+            self.assertFalse(s.zip and s.convert, s.name)
+
+    def test_help(self):
+        out = self.all("--system", "nes,snes", "-h")[1]
+        self.assertNotIn("convert", out)
+        self.assertNotIn("--to-delete DIR\n      never", out)
+        out = self.all("--system", "gamecube,wii", "-h")[1]
+        self.assertRegex(out, r"convert +make disc images smaller, as rvz files")
+        self.assertNotRegex(out, r"(?m)^  zip ")
+        out = self.all("--system", "nes,snes,psx", "-h")[1]
+        self.assertRegex(out, r"convert .*as chd files.*\n +only for: psx")
+        self.assertRegex(out, r"zip .*\n +not for: psx")
+        out = self.all("-h")[1]
+        self.assertIn("as chd or rvz files", out)
+        self.assertIn("nly for: ", self.all("convert", "-h")[1])
+
+    def test_every_reason(self):
+        for s in SYSTEMS.values():
+            for command in cli.COMMANDS:
+                if command not in cli.commands_of(s):
+                    code, out = run(cli.main, s.name, [command])
+                    self.assertTrue(code)
+                    self.assertIn(f"{command} is not for {s.title}: ", out)
 
 
 class Script(AllSystems):

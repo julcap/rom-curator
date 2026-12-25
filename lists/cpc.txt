@@ -1,0 +1,3029 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == Top 100
+Prince of Persia
+Get Dexter
+Gryzor
+Rick Dangerous
+Rick Dangerous 2
+Renegade
+Target Renegade | Target - Renegade | Renegade II - Target Renegade
+Chase H.Q.
+Batman - The Movie
+Batman
+Barbarian
+Barbarian II
+R-Type
+Robocop
+Head over Heels
+Sorcery
+Elite
+Bubble Bobble
+Rainbow Islands
+Pang
+Arkanoid
+Arkanoid - Revenge of Doh | Arkanoid II - Revenge of Doh
+Gauntlet
+Gauntlet II
+Knight Lore
+Sabre Wulf
+Alien 8
+Nightshade
+Gunfright
+Abadia del Crimen, La
+Livingstone Supongo
+Game Over
+Game Over II
+Army Moves
+Navy Moves
+After the War
+Freddy Hardest
+Fernando Martin Basket Master
+Satan
+Turbo Girl
+Mot
+Astro Marine Corps
+Chuckie Egg
+Manic Miner
+Jet Set Willy
+Boulder Dash
+Impossible Mission
+Impossible Mission II
+Spindizzy
+Cauldron
+Cauldron II | Cauldron II - The Pumpkin Strikes Back
+Ghosts'n Goblins | Ghosts 'n Goblins | Ghost 'n Goblins
+Commando
+Green Beret
+Bomb Jack
+1942
+Ikari Warriors
+Bruce Lee
+Yie Ar Kung-Fu
+Way of the Exploding Fist, The
+International Karate
+Oh Mummy
+Roland on the Ropes
+Roland in the Caves
+Harrier Attack
+Fruity Frank
+Electro Freddy
+Dizzy
+Treasure Island Dizzy | Dizzy II - Treasure Island Dizzy
+Fantasy World Dizzy | Dizzy III - Fantasy World Dizzy
+Magicland Dizzy | Dizzy IV - Magicland Dizzy
+Turrican
+Turrican II
+Myth - History in the Making
+Savage
+Trantor - The Last Stormtrooper
+Exolon
+Cybernoid
+Cybernoid II | Cybernoid II - The Revenge
+Zynaps
+Xevious
+Nebulus
+Thrust
+Starquake
+Zombi
+Captain Blood
+Macadam Bumper
+Billy la Banlieue
+Bactron
+Turlogh le Rodeur
+Tensions
+Iron Lord
+Defender of the Crown
+Pirates!
+SimCity | Sim City
+Lemmings
+Shinobi
+Golden Axe
+Out Run
+Double Dragon
+
+# == 101 to 165
+Operation Wolf
+Operation Thunderbolt
+Dragon Ninja
+Midnight Resistance
+Buggy Boy
+Continental Circus
+WEC Le Mans
+Super Cars
+Crazy Cars
+Crazy Cars II
+Crazy Cars III
+Lotus Esprit Turbo Challenge
+Titan
+Titus the Fox
+Prehistorik
+Prehistorik II
+Super Cauldron
+Blues Brothers, The
+Skweek
+Super Skweek
+E-Motion
+Tetris
+Klax
+Puzznic
+Plotting
+Match Day II
+Emlyn Hughes International Soccer
+Kick Off
+Kick Off 2
+Winter Games
+Summer Games
+California Games
+Great Escape, The
+Driller
+Dark Side
+Total Eclipse
+Starglider
+Laser Squad
+Hero Quest | HeroQuest
+Space Crusade
+Fairlight
+Tir Na Nog
+Saboteur
+Saboteur II
+Highway Encounter
+Combat School
+Platoon
+Predator
+Teenage Mutant Hero Turtles
+Smash T.V.
+Space Gun
+Navy Seals
+Switchblade
+Stryker
+Strider
+Strider II
+Ghouls'n Ghosts | Ghouls 'n' Ghosts
+Bionic Commando
+Mercs
+Final Fight
+New Zealand Story, The
+Toki
+Rodland | Rod-Land
+Little Puff in Dragonland
+Edd the Duck
+
+# == 166 to 3021: all other known games
+Cross Chase
+Columns
+Pac-Man
+Addams Family, The
+Monopoly
+Shadow of the Beast
+Ghostbusters II
+Indiana Jones and the Last Crusade
+Simpsons - Bart vs the Space Mutants
+Super Monaco GP
+Thunder Blade
+Afterburner
+Altered Beast
+B.A.T.
+Cross Horde
+Kung-Fu Master
+Mario Bros
+Ninja Warriors
+UN Squadron
+Donkey Kong
+Jungle Book
+Paperboy
+Rampage
+Space Harrier
+Space Invaders
+Spy Hunter
+Star Wars
+Rodolfo Skylarriente 2
+Crash Garrett
+Stinger
+Dragon's Lair
+Forgotten Worlds
+Lode Runner
+Pac-Mania
+Robocop 2
+Rygar
+Dick Tracy
+Elf
+Jack Nicklaus Golf
+Karnov
+Key, The
+Knight Force
+North & South
+Pac-Land
+Shadow Dancer
+Xenophobe
+Xyphoes Fantasy
+Trivial Pursuit - Genus Edition
+3D Fight
+Foggy's Quest
+Jax the Dog
+Knight Games
+Locus Eremus
+Panda Raid 2
+720 Degrees
+Aventures de Pepito au Mexique, Les
+Battle of Leningrad
+Cross Horde v1.0
+Cross Snake v1.0
+Cross Snake v2.0
+Double Dragon II - The Revenge
+Dragon Spirit
+Frontline
+Indiana Jones and the Temple of Doom
+Mazie
+Panza Kick Boxing
+Profanation 2 - Escape from Abu Simbel
+Prospector v2.0
+Ramiro el Vampiro IV
+Rastan
+Red Planet
+Rodolfo Skylarriente
+Rolling Thunder
+Tom & Jerry
+UROK
+Warrior Plus
+World Class Leadboard
+Z
+Crack Down
+Elevator Action
+F-15 Strike Eagle
+Flintstones, The
+Galaxy Force
+Joust
+Mask
+Nemesis
+Ninja
+Out of This World
+Paperboy 2
+Pit-Fighter
+Popeye
+Shadow Warriors
+Vigilante
+Wonderboy
+Albertville '92
+Art War!
+Back to the Future II
+Barbarian II - The Dungeon of Drax
+Black Land v1.0
+Coliseum
+Galastrad v1.02
+Gunship
+Heads or Tails -Korona-Grammata-
+Heroes Rescue
+Just Get 9
+Operation Alexandra v1.1
+Pandemia XXI
+Powerplay - Game of the Gods
+Pro Tennis Tour
+Tiny Deathmatch
+Wild Streets
+Airwolf
+Atlantis
+Burnin' Rubber
+Chip's Challenge
+Darkman
+Haunted House
+Rainbow Islands - The Story of Bubble Bobble 2
+Road Blasters
+Space Harrier II
+Toobin'
+Untouchables, The
+Vindicators
+World Games
+1943 - The Battle of Midway
+3D Grand Prix
+3D Pool
+A-Team, The
+A320
+Ace of Aces
+Adios a la Casta - Episode 1 v1.0
+Airborne Ranger
+Alien Storm
+Alien Syndrome
+Attentat
+Back to the Future III
+Back to the Golden Axe
+Barbouti!
+Budrumi!
+Burger Time
+Cite Perdu, La
+Cobra
+CPC Invaders
+Cross Bomber
+Crystal Castles
+Curse of Rabenstein, The
+Dead or Alive
+Defender
+Dr. Doom's Revenge
+Enduro Racer
+Espana Secreta
+Fer & Flamme
+Firetrap
+Football Manager - World Cup Edition
+Fres Fighter 2
+Galactic Tomb
+Games, The - Summer Edition
+Gauntlet III - The Final Quest
+Gazza's Super Soccer
+Ghostbusters
+Gremlins 2 - The New Batch
+Hora Bruja
+Hudson Hawk
+Hurlements
+Ile, L'
+Imaginario Colectivo
+Iron Trackers
+Karateka
+Labyrinthe aux Mille Calculs, Le - College
+Labyrinthe aux Mille Calculs, Le - Ecole
+Labyrinthe d'Errare, Le - College
+Labyrinthe d'Orthophus, Le - Ecole
+Lucky Luke - Nitroglycerine
+M'enfin - Gaston
+Marque Jaune, La
+Megablasters
+Misterio de la Isla de Tokland, El
+Monument
+No Exit
+Out Run Europa
+Oxphar
+P-47 Thunderbolt - The Freedom Fighter
+Passager du Temps, Le
+Peter Pan
+Pinball Power
+Qin
+Rambo III
+Real Ghostbusters, The
+Revenge of Trasmoz v0
+Rigor Mortis
+Ripoux
+Rock 'n Roll
+Sabotage
+Sacred Armour of Antiriad, The
+Salamander
+Sandman, The
+Sdaw
+Sentinel, The
+Shadow Maze CR
+Shanghai
+Sharkey's Moll
+Snake v1.0
+Solomon's Key
+Sram
+Sram 2
+Starfox
+Steve Mc Queen Westphaser
+Super Ski
+Super Space Invaders
+Tarzan
+Thanatos
+Tiger Road
+Tin Tin on the Moon
+Torreoscura
+Track and Field
+Triaxos
+Trivial Pursuit II - A New Beginning
+Try to Run Away!! v1.5
+Turrican II - The Final Fight
+Twin World
+Viz - The Computer Game
+Voyage au Centre de la Terre
+Wacky Races
+Wrecking Ball
+Xybots
+007 - Live and Let Die
+007 - The Living Daylights
+1st Division Manager
+3D Monster Chase
+3D Noughts and Crosses
+3D Starfighter
+3D Voicechess
+5th Axis, The
+8bitwars
+Abyssal
+Activator
+Adios a la Casta - Episode 2 - De Buen Rollo v1.0
+Admiral Graf Spee
+Akuma no Boken
+Alive
+Aljau the Water Dam
+All Point Bulletin
+American Tag Team Wrestling
+Angel's Choice, The
+Animal Vegetable Mineral
+Arcade Trivia Quiz Simulator
+Arctic Fox
+Aryan
+Astro Attack
+Atomic Fiction
+Baba's Palace
+Be Witched or Be Dead
+Beach-Head
+Black Magic
+Blackbeard
+Blood Brothers
+Blue-War
+Bob Morane
+Booty - The Remake
+Brush Brothers, The
+Bubble Duck
+Cabal
+Camelot Warriors
+Castaway
+Castle Master
+Cero Absoluto
+Cid, El
+Coin Jump
+Color Jetz
+Comando Tracer
+Cow Tale, A
+CPC Soccer Community Edition
+Cross Shoot
+Darkula 64
+Deep, Deeper, Deepest
+Deflektor
+Dire Dare
+Druid & Droid
+Dynamite Duex
+Eight Feet Under - A Hibernated 1 Addon r6
+F1 Tornado Simulator
+Farming Spirits
+Fitzroy and the Confounding Labyrinth
+Forbidden Planet
+Frank Bruno's Boxing
+Gemini Wing
+Geometry Escape
+Go To My Planet
+Goatfish 2
+Gold Maze
+Golden Path
+Gonzzalezz
+Grand Prix 500cc 2
+Great Courts
+Half Rest
+Hammerfist
+Hey Sailor!
+Human Killing Machine
+Hundra
+iLogicAll
+Impact!
+Inertie
+Jaws - Le Dernier Etalon
+Jet Paco
+Jocky Wilson's Compendium of Darts
+Kenny Dalglish Soccer Manager
+Konami's Ping Pong
+Last Duel
+Leaderboard Tournament
+Linaje Real, El
+Mad Mix Game
+Mandarin 2, The - Limoncello's Revenge
+Mandarin, The
+Meganova
+Metropolis
+Micro Scrabble
+Morris.exe
+Mystical
+N.E.X.O.R.
+Nheredia
+Night Hunter
+Nita
+Nova Race
+Obliterator
+Octoplex
+Oh No, My Moustache!
+OPQA vs. QAOP - The Final Battle
+Paintball Training
+Paleto Jones - The Tomb of Uncle Ramon
+Penguin Attack
+Peter Shilton's Handball Maradona
+Phantomas 2.0 v1.0.0
+Prevent Invasion
+Professional BMX Simulator - Standard
+Python
+Quad
+Renegade III - The Final Chapter
+Retrobloc
+Ricochet
+Rise of the Knight
+Robbie Strikes Back
+Roberto 'El Gorras'
+Rock Raid
+Run the Gauntlet
+S.H.A.R.K.
+Samurai Warrior - The Battles of Usaji Yojimbo
+Sapphire Palace
+Scalextric
+Segura River
+Shadow Hunter
+Sly Spy - Secret Agent
+Sorcerers
+Space Avocados
+Space Hockey v1.0.0
+Space Hockey v1.0.1
+Space Rescue in Jupiter
+Spherical
+Street Fighter
+Stunt Car Racer
+Super Cycle
+Super Pac
+Super Scramble Simulator
+Super Trux
+Survivor
+Teodoro no Sabe Volar
+Terminator 2 - Judgement Day
+Tesoro Perdido de Cuauhtemoc, El v1.0
+Time Scanner
+Titanic Blinky
+Tobruk 1942
+Total Recall
+Trailblazer
+Trivial Pursuit - Edition Genius
+Vixen
+Way of the Tiger, The
+Wizard Willy
+World of Sports
+Wriggler
+Xenon
+Zjetpack
+Zollowers
+Zombie Disco
+Action Fighter
+Aliens
+Bard's Tale
+Black Tiger
+Blasteroids
+Budokan
+Double Dragon III - The Rosetta Stone
+E-SWAT
+Exit
+Fire and Forget 2
+Goonies, The
+Guerrilla War
+Gunsmoke
+Heroes of the Lance
+Hyper Sports
+Impossamole
+Incantation
+Indiana Jones and the Fate of Atlantis
+Jail Break
+Jaws
+Knight Rider
+Magic Sword, The
+Marauder
+Meltdown
+Mickey Mouse
+Moon Cresta
+Motos
+Outlaw
+Paranoia
+Popeye 2
+Power Drift
+Predator 2
+Psycho Soldier
+Scooby Doo
+Silkworm
+Skate or Die
+Skeet Shoot
+Slap Fight
+Space Panic
+Spy vs Spy
+Tank Command
+Test Drive II - The Duel
+Tetris 2
+Thing!
+Thomas the Tank Engine and Friends
+Thunderbirds
+Vendetta
+Volley Ball
+Warhawk
+Wipeout
+World Series Baseball
+World Soccer
+WWF Wrestlemania
+007 - A View to a Kill
+007 - Licence to Kill
+1001 BC
+180
+2 Player Soccer Squad
+2 Player Super League
+20000 Avant J.C.
+20000 Lieus sous les Mers
+2088
+2112 AD
+3 Guerra Mundial
+3D Boxing
+3D Morpion
+3D Quark Invaders
+3D-Sub
+500cc Grand Prix
+Aaargh!
+Abracadabra
+Abu Simbel Profanation
+Academy - Tau Ceti II
+ACE - Air Combat Emulator
+Adidas Championship Football
+Advanced Destroyer Simulator
+Advanced Pinball Simulator
+Advanced Tactical Fighter
+Affaire Ravenhood, L'
+Affaire Santa Vera Fe, L'
+Affaire Sydney, L'
+Affaire Vera Cruz, L'
+After Shock
+Aftermath
+Afteroids
+Agent Orange
+Agent-X II
+Ahhh!!
+Aigle d'Or, L'
+Aigle d'Or, L' - Le Retour
+Airwolf II
+Ajetreo Invernal
+Alien Break-In
+Aliens US
+Alphakhor
+Altair
+American Football
+American Turbo King
+AMSTRED
+Anarchy
+Android 2
+Android One - The Reactor Run
+Anglais Conjugaison
+Anglais Primaire
+Anneau de Zengara
+Antre de Gork, L'
+Arachnophobia
+Argo Navis
+Arkanoid Construction Set
+Arkos
+Armageddon Man, The
+Ascend
+Asphalt
+Asterix Chez Rahazade
+Asteroid Strike
+Attack of the Killer Tomatoes
+ATV Simulator
+Au Revoir Monty
+Auf Wiedersehen Monty
+Autocrash
+Aventures de Moktar, Les
+Axys - The Last Battle
+Bachou
+Back to Reality
+Backgammon
+Bad Cat
+Bad Max
+Ball Breaker
+Ball Breaker II
+Ball Crazy
+Barbarian Part 2
+Barry Mc Guigan's Boxing
+Basil - The Great Mouse Detective
+Battle Command
+Battle Ships
+Battle Tank Simulator
+Batty
+Beach Buggy Simulator
+Beast
+Bestial Warrior
+Beverly Hills Cop
+Beyond the Ice Palace
+Big Trouble in Little China
+Bigtop Barney
+Billy 2
+Binky
+Bionic Ninja
+Black Sea Treasure Hunters
+Blade Warrior
+Block Invaders
+Blue Crystal, The
+Blueberry
+BMX Simulator
+Bob Winner
+Bomb Jack II
+Bombfusion
+Bonanza Bros
+Booty
+Bounder
+Bounty Bob Strikes Back
+Bounty Hunter
+BraveStarr
+Breakthru
+Brick Rick v1.0.1
+Bronx Street Cop
+Bubble Dizzy
+Buggy 2
+Buggy Ranger
+Bulls Eye
+Bumpy
+Bumpy's Arcade Fantasy
+Bunny Bricks
+Burglar
+Bushido Warrior
+Butcher Hill
+Capital Quiz
+Capital Quiz 2! Reverse Edition
+Capitan Sevilla
+Captain America - Defies the Doom Tube
+Captain Planet
+Casa, La
+Castle Assault
+Caves of Doom
+Cessna over Moscow
+Challenge of the Gobots
+Championship Jet Ski Simulator
+Charlie and the Chocolate Factory
+Chessmaster 2000, The
+Chicago 90
+Chloe Aprende a Reciclar
+Chose de Grotemburg, La
+Chuck Yeager's Advanced Flight Trainer
+Chuckie Egg 2
+City Slicker
+Clash
+Classic Axiens
+Classic Invaders
+Classic Muncher
+Clever & Smart
+Cobra Force
+Codename Mat II
+Coloco
+Comet Encounter
+Computer Scrabble
+Conspiration de l'An 3
+Convoy Raider
+Cop-Out
+Copter 271
+Corona Magica, La
+Corruption
+Corsarios
+Count Duckula
+Count Duckula 2
+Country Cottages
+Covenant, The
+Cowboy Kidz
+CPC Jewels
+CPC Jewels v1.2
+CPC Soccer 22
+Crash Course
+Cray 5
+Crazy Shoot
+Crazy Worm
+Cricket Captain
+Critical Mass
+Cross Snake Preview
+Crossfire
+Crypte des Maudits, La
+Curro Jimenez
+Curse of Sherwood, The
+Custard Pie Factory
+Cyberball - Footballer in the 21st Century
+Cybernoid - The Fighting Machine
+Cybor
+Dakar Moto
+Daley Thompson's Supertest
+Dan Dare III - The Escape
+Dan Silver
+Danger Street
+Dark Knight, The - Shadow of Madness
+Dark Power
+Dash
+Dawn of Kernel, The v1.0.1
+Death Wish 3
+Dekay #1
+Derniere Mission, La
+Desolator
+Desperado
+Desperado 2
+Detective
+Devilry 2
+Dive-Dive-Dive
+Dizzy - Down the Rapids
+Dizzy - The Ultimate Cartoon Adventure
+Dizzy V - Spellbound Dizzy
+Dizzy VI - Prince of the Yolkfolk
+Doctor Who and the Mines of Terror
+Dogfight 2187
+Don't Panic
+Doomsday Blues
+Dragon World
+Dragon's Lair II - Escape from Singe's Castle
+Drakkar
+Dream Warrior
+Duel 2000
+Duet - Commando '87
+Dynamic Duo
+Dynamite Dan
+Dynamite Dan II - Dr. Blitzen and the Islands of Arcanum
+Dynasty Wars
+Eden Blues
+Electric Runner
+Elven Warrior
+Emilio Sanchez Vicario Grand Slam
+End Zone
+Endurance
+Enforcer, The
+Equinox
+Escape from Planet of Robot Monsters
+Espada Sagrada, La
+Euclides XXI
+Evasion
+Excalibur Quest
+Express Raider
+Extreme
+Famous Five, The - Five on a Treasure Island
+Fantomas
+Fast Food Dizzy
+Fernandez Must Die
+Fighting Soccer
+Fighting Warrior
+Find The Exit
+Find The Exit Red
+Finders Keepers
+Fire
+Five-a-Side Soccer
+Flash
+Flying Shark
+Formula 1 Simulator
+Freddy Hardest in South Manhattan
+Freedom
+Freedom Fighter
+Fu-Kung in Las Vegas
+Fury, The
+Future Bike Simulator
+Future Knight
+Future Shock
+Gabrielle
+Galachip
+Galactic Games
+Galaxia
+Galivan
+Gallitron
+Garfield - Winter's Tail
+Gates to Hell
+Geoff Capes Strongman
+Globe-Trotter
+Gnome Ranger
+Gold Hunter
+Golden Basket
+Golden Tail v1.0.3
+Goliath
+Graham Gooch's Test Cricket
+Grange Hill
+Great Giana Sisters, The
+Great Gurianos
+Grell and Falla
+Gremlins 2 - La Nueva Generacion
+Griffes de la Nuit, Les
+Growing Pains of Adrian Mole, The
+Guardian
+Guardians
+Guerra de Gamber, La
+Guild of Thieves, The
+Gutter
+Guzzler
+Hagar
+Hammer Boy
+Han d'Islande
+Hard Drivin'
+Harricana
+Harry & Harry - Mission Torpedo
+Harvey Headbanger
+Hate
+Havoc
+Hawaii
+Hawk Storm
+Heart Chaser
+Heart Chaser 2
+Heart Chaser 3
+Heart of Salamanderland, The v1.0.3
+Heartland
+Herbert's Dummy Run
+Hero of the Golden Talisman
+Hero Quest - Return of the Witchlord
+High Steel
+Highlander
+Histoire d'Or
+Hollywood or Bust
+Holocauste
+Home Runner
+Hong Kong Phooey
+Hopital Danger
+Hopping Mad
+Hostages
+Hotshot
+House of Usher
+Humanoid
+Humphrey
+Hunchback - The Adventure
+Hunt for Red October, The - Based on the Book
+Hydra
+I, Ball
+I, Ball II - Quest for the Past
+Ian Botham's Test Match
+Ice Guardian, The
+Ice Temple, The
+Ile Oubliee, L'
+Impossaball
+Infernal House
+Infernal Runner
+Infiltrator
+Infodroid
+Ingrid's Back
+Insector Hecti in The Interchange
+Into the Eagle's Nest
+Invasion Galactique
+Invasion of the Zombie Monsters v1.2
+Island
+ISS - Incredible Shrinking Sphere
+Italian Supercar
+Ivan 'Ironman' Stewart's Super Off Road Racer
+Jack and the Beanstalk
+Jack the Nipper
+Jack the Nipper II - In Coconut Capers
+Jackal
+Jahangir Khan's World Championship Squash
+James Debug - Mystere de l'Ile Perdue
+Jammin
+Jet Bike Simulator
+Jim Power in Mutant Planet
+Jinxter
+Joe Blade II
+Joe Blade III
+Jungle Warfare
+Jungle Warrior
+Kane
+Killapede
+Killed Until Dead
+Killer Ball
+Killer Cobra
+Killer Ring
+Kiloroid
+KimoHiyoko
+King Leonard
+Kitsune's Curse v1.0.1
+Knight Orc
+Knight Tyme
+Kong 2 - Kong Strikes Back
+Krakout
+Krypton Factor, The
+Kung-Fu
+Kwik Snax Dizzy
+L.E.D. Storm
+la Conquete de l'Orthographe, A
+la Pursuite de Carmen Sandiego dans le Monde, A
+la Recherche du Nautilus, A
+Lancelot
+Las Vegas Casino
+Last Mission, The
+Last Ninja 2
+Last Ninja Remix
+Lazer Tag
+Legend of Kage
+Legende
+Legions of Death
+Leviathan
+Liam's Awakening
+Life Expectancy Zero
+Light Corridor, The
+Lords of Chaos
+Lorna
+Lost Caves
+Mad Mix 2 - En el Castillo de los Fantasmas
+Maggot Splat
+Magic Johnson's Basketball
+Magica v1.0.2
+Maitre Absolu, Le
+Maitre des Ames, Le
+Malediction, La
+Malefice des Atlantes, Le
+Malefices
+Manchester United
+Manchester United Europe
+Mandragore
+Mange Cailloux
+Mansion Kali
+Mansion Kali II
+Marble Madness Construction Set
+Marble Madness Deluxe Edition
+Mariano the Dragon in Capers in Cityland
+Marius Tresor Foot
+Masarat Khatira
+Mascotte
+Mask II
+Masque
+Master Chess
+Masters of the Universe - The Movie
+Match Day
+Maze Mania
+Mazy
+Megaphoenix
+Mercenaire
+Mermaid Madness
+Metalyx
+Metro-Cross
+Mewilo
+Micro Mouse
+Microball
+Mig 29 Fighter
+Mike & Moko
+Milk Race
+Mille et un Voyages, Les
+Mindshadow
+Mission Genocide
+Mission Jupiter
+Mokowe
+Mondes Paralleles, Les
+Monoir de Mortevielle
+Monte Cristo
+Monty Python's Flying Circus
+Moon Blaster
+Moon Buggy
+Moto Cross Simulator
+Motor Massacre
+Movie
+Moving Target
+Mr. Freeze
+Mr. Gas
+Mr. Heli
+Mr. Pingo
+Mr. Weems and the She Vampires
+Mr. Wong
+Munch-it
+Munsters, The
+Murders in Venice
+Mutan Zone
+Mutant Fortress
+Mythos
+Narco Police
+NBA
+Necromancien, Le
+Nemesis the Warlock
+Nigel Mansell's Grand Prix
+Nigel Mansell's World Championship
+Night Booster
+Night Breed
+Night Raider
+Ninja Hamster
+Ninja Scooter Simulator
+Noix de Croco 4
+Nonamed
+North Star
+Not a Penny More, Not a Penny Less
+Obsidian
+Octopus Deluxe
+Oeil de Set, L'
+Off Shore Warrior
+Oh Chute!
+Oil Panic
+One Man and his Droid
+Operation Gunship
+Operation Hanoi
+Orphee
+Overlander
+Pac Punk
+Pac-Ball 2
+Pac-Boy
+Paciento 106, El
+Pacific
+Pacte, Le
+Para Assault Course
+Parabola
+Park Patrol
+Passagers du Vent
+Passagers du Vent 2
+Passing Shot
+Pawn, The
+Paws
+Penalty Kicks
+Penggy
+Peter Beardsley's Soccer
+Peur Sur Amityville
+Phantis
+Phantomas Saga - Infinity
+Pharaon
+Phileas Fogg's Balloon Battles
+Pinball Wizard
+Pink Panther
+Play Bac
+Pogostick Olympics
+Poogaboo
+Pop-Up
+Popeye 3 - Wrestle Crazy
+Postman Pat 3 - To the Rescue
+Potsworth & Co.
+Prince de Perse
+Prisionero, El
+Prison Riot
+Prisoner, The
+Pro Boxing Simulator
+Pro Golf Simulator
+Pro Mountain Bike Simulator
+Pro Skateboard Simulator
+Pro Tennis Simulator
+Profanation
+Professional Ski Simulator
+Professional Snooker Simulator
+Prohibition
+Psyborg
+Psycho Hopper
+Psycho Pig U.X.B.
+Puffy's Saga
+Pulsator
+Pulsoid
+Pulzar
+Purple Saturn Day
+Puzzle Bobble v1.2
+Pyjamarama
+Pyramydya
+Q10 Tankbuster
+Qabbalah
+Quest for the Mindstone
+Quick Draw McGraw
+Quiwi
+R.B.I. 2 Baseball
+Race, The
+Raid Sur Tenere
+Rally Cross
+Rally Driver
+Rally Simulator
+Red Heat
+Reflex
+Reisende im Wind 2
+Retro Ninja
+Reveal
+Rig Attack
+Road Runner
+Road Runner and Wile E. Coyote
+Road Toad
+Robin Hood - Legend Quest
+Robinson Crusoe
+Robozone
+Rock 'n Wrestle
+Rockford
+Rodolfo Skylarriente - Bonus Game
+Rodolfo Skylarriente 2 - Bonus Game
+Rody & Mastico
+Rogue Trooper
+Roland in the Haunted House
+Rollaround
+Ruff and Reddy in The Space Adventure
+Running Man, The
+Ruptus
+S.D.I. - Strategic Defence Initiative
+Saga
+Saigon Combat Unit
+Saint Dragon
+Samurai Trilogy
+Santa's Christmas Capers
+Saracen
+Scapeghost
+Scooby Doo and Scrappy Doo
+Scoop
+Scruples
+Secret Diary of Adrian Mole, The
+Secte Noires, La
+Septieme Continent, Le
+Sergeant Seymour Robotcop
+Seymour at the Movies
+Shadow Skimmer
+Shark
+Sherman M4
+Shockway Rider
+Shufflepuck Cafe
+Side Arms
+Sir Lancelot
+Sirwood
+Skateboard Joust
+Skatin' USA
+Slide Panic
+Sliders
+Snoball in Hell
+Solomon's Key 3 v1.0
+Soviet
+Space Ace
+Space Cowboy in Lost Planet
+Space Froggy 2
+Space Racer
+Space Rider - Jet Pack Co.
+Space Smugglers
+Space Thief
+Spaceman Kerl On A Rescue Mission v1.01
+Speed King
+Speedzone
+Sphaira
+Spiky Harold
+Spindrone
+Spitting Image
+Stainless Steel
+Star Avenger
+Star Ranger
+Star Trap
+Star Wars II - The Empire Strikes Back
+Star Wars III - Return of the Jedi
+Starbyte
+Stardust
+Steel Eagle
+Stifflip & Co.
+Storm II - The Fear
+Stormlord
+Streaker
+Street Gang
+Street Gang Football
+Stroopie
+Stryfe - The Everlasting Battle
+Stun Runner
+Subsunk
+Subway Vigilante
+Sultan's Maze
+Summer Games 2
+Super Gran
+Super Pinball Magic
+Super Pipeline II
+Super Robin Hood
+Super Seymour Saves the Planet
+Super Sports - The Olympic Challenge
+Super Stuntman
+Super Tank Simulator
+Super Tetris
+Super Wonderboy in Monster Land
+Superman - The Game
+Superman - The Man of Steel
+Survivre
+Swap
+SWIV
+Sword of the Samurai
+Synopsis de Biar, Le
+Syntax
+T-Bird
+T.L.L. - Tornado Low Level
+Talisman d'Osiris, Le
+Tanium
+Tank
+Tapper
+Targhana
+Task Force
+Tau Ceti
+Techno-Cop
+Teenage Mutant Hero Turtles - The Coin-Op
+Teenage Queen
+Templiers d'Orven, Les
+Tenebra
+Tenebra 2
+Tenebres
+Tennis Cup
+Tennis Cup 2
+Terre et Conquerants
+Thing Bounces Back
+Thing on a Spring
+Thrust II
+Thunder Burner
+Timelord
+Times of Lore
+Titanic
+Tokyo Gang
+Top Cat in Beverly Hills Cats
+Top Secret
+Tour 91
+Toyota Celica GT Rally
+Track Suit Manager
+Traffic
+Transylvanian Castle v1.3
+Trasgo
+Trivial Pursuit - Baby Boomer Edition
+Troglo
+Trollie Wallie
+TT Racer
+Tubaruba
+Tuma 7
+Turbo Chopper
+Turbo Cup
+Turbo Esprit
+Turbo Out Run
+Turbo the Tortoise
+Twin Turbo V8
+Twins
+Typhoon
+Uchi Mata
+Ulises
+Ultima Ratio
+Uridium
+V2
+Vera Cruz Affair, The
+Vindicator, The
+Voodoo Rage
+War Machine
+West Bank
+Western Games
+Westphaser
+Whopper Chase
+Willy Wino's Stag Night
+Windsurf Willy
+Winter Olympics
+Wooky and Moty
+World Championship Boxing Manager
+World Championship Soccer
+World Class Rugby
+Wormhole, The
+Yabba Dabba Doo!
+Yahtzee
+Yes, Prime Minister
+Yogi Bear and Friends in The Greed Monster
+Zap 't' Balls
+Zap 't' Balls - The Advanced Edition
+Zaxx
+Zlalox
+Zolyx
+Zona 0
+Zone
+Zygy
+Alien
+Archon
+Back to the Future
+Badlands
+Ballblazer
+Bigfoot
+Bridge
+Bubble Bobble 2
+Bubble Ghost
+Centre Court Tennis
+Dam Busters, The
+Demon Attack
+Domino
+Dragon Breed
+European Superleague
+F-16 Fighting Falcon
+Fallout
+Fantastic Voyage, The
+Flash Gordon
+Football Frenzy
+Friday the 13th
+Ghouls
+Gunboat
+Hitchhiker's Guide to the Galaxy, The
+Jinks
+King-Kong
+Leather Goddesses of Phobos
+Legend
+Line of Fire
+Loopz
+Mikie
+Moonwalker
+Narc
+Ninja Commando
+One
+Pictionary
+Pipe Mania
+Quartet
+Rambo - First Blood Part II
+Robot Ron
+Rogue
+Scramble
+Scramble Spirits
+Silent Service
+Slapshot
+Sorcerer
+Space Shuttle - A Journey into Space
+Splat!
+Star Control
+Super Hang-On
+Super Soccer
+Tempest
+Thunder Jaws
+Top Gun
+Tron
+Warlock
+Wings of Fury
+Zork I - The Great Underground Empire
+007 - The Spy Who Loved Me
+10th Frame
+12 Lost Souls
+1815
+1914
+3D Chateau
+3D Quasars
+3D Starstrike
+3D Stunt Rider
+3D Time Trek
+3DC
+4 Soccer Simulators
+4GRAVITY!
+4th Protocol, The
+4x4 Off-Road Racing
+500cc Grand Prix 2
+5CLS
+5th Quadrant, The
+7 Card Stud
+750cc Grand Prix
+A1RL0CK
+Abadland
+Abracadabra et les Voleurs de Temps
+ACE 2 - The Ultimate Head to Head Conflict
+Acro Jet
+Action Force
+Action Service
+Actref
+Adidas Championship Tie-Break
+Adult One
+Adult Two
+Adventure A - The Planet of Death
+Adventure B - Inca Curse
+Adventure C - The Ship of Doom
+Adventure D - Espionage Island
+Adventures de Moktar, Les
+Adventures du ka Traitement Bzzz, Les
+Adventures of Basildon Bond, The
+African Trail Simulator
+Agent 1
+Air Cobra
+Airballs
+Al-Strad
+Aladdin's Cave
+Alex Higgins World Pool
+Alex Higgins World Snooker
+Ali Candil y el Tesoro de Sierra Morena
+Alien Attack
+Alien Highway - Encounter 2
+Alien Intervention
+Alien Mines
+Alien Planet
+Alinka
+Alkahera
+Alphajet
+Alpine Games
+altanerus dog 2023 Gamelist
+Amaurote
+Amazing
+Amelie Minuit
+America's Cup Challenge
+Amnesia
+Amo del Mundo
+Amores de Brunilda, Los v1.01
+Amsgolf
+Amsilvania Castle
+Amsoccer
+Amstaboo!
+Amstra-Dames
+Amstrad Shuffle
+Amstroids
+Amthello
+Anduril
+Andy Capp
+Angel Nieto Pole 500cc
+Angelique - A Grief Encounter
+Animalier 1.
+Animalier 2.
+Anna
+Anniversaire de Bobby, L'
+Antares
+Apprenti Sorcier, L'
+Apprentice, The
+Aquanaute
+Arcade Flight Simulator
+Archers, The
+Archon II - Adept
+Arcturus
+Ariane
+Arkanoid III - Doh Strikes Again
+Arkanoid III - The Last Chance
+Arkanoid IV
+Arkanoid V
+Armure Sacree d'Antiriad, L'
+Arnold Goes to Somewhere Else
+Arnold in the Haunted House
+Arquimedes XXI
+Artura
+Ashkeron
+Aspar GP Master
+Asphyxie
+Assault Course
+Assault Port Stanley
+Asterix and the Magic Cauldron
+Asterix et la Potion Magique
+Astro Plumber
+Astroball
+Atahualpa
+Ataque Nuclear
+ATC
+Athlete
+Atland Preview
+Atom Ant
+Atom Smasher
+Atomic
+Atomic Battle
+Atomic Driver
+Atomik
+Aton
+Auftrag in der Bronx
+Aussie Safari
+Australian Rules Football
+Auto Amy
+Autre Aventure, L'
+Avenger
+Aventura Espacial, La
+Aventura Original, La
+Aventures au Chateau
+Aventures de Jack Burton, Les
+Aventures de Lolo, Les
+Averno
+Ayo - The Game of Africa
+Baby Jo - Going Home
+Baca
+Bacterik Dream
+Bagne de Nepharia, La
+Bagne de Nepharia, Le
+Ball Bearing
+Balldozer
+Balle De Match
+Balloon Buster
+Ballyhoo
+Balrog
+Banda Salvaje, La
+Bangers & Mash
+Bar War v1.0
+Barbarian Part 3
+Barmelo 3D
+Barrier Reef
+Barthels Dash
+Base, The
+Baseball Handheld
+Basket Coach
+Basun
+Bataille d'Angleterre, La
+Bataille Pour R.F.A.
+Batman - The Caped Crusader
+Battle Beyond the Stars
+Battle for Midway
+Battle of the Bulge
+Battle of the Planets
+Battle Spheres
+Battle Valley
+Beach Volley
+Beach-Head II - The Dictator Strikes Back!
+Beat the Clock
+Bedlam
+Beer Hunter, The
+Beetle Mania
+Bells, The
+Berks III
+Best of the Best
+Bestiary
+Beta 2515
+Beurk Roger
+Biff
+Big League Soccer
+Big League Soccer 2
+Big Screen Hero
+Big Sleaze, The
+Biggles
+Billard
+Billy the Kid
+Bingo
+Bio Spheres
+Birdie
+Bivouac
+Black Fountain
+Blade Runner
+Blagger
+Blasted Squares
+Blazing Thunder
+Blip!
+Blockbusters
+Blockhaus
+Blokker
+Bloktris v1.01
+Bloktris v1.03
+Blood Valley
+Bloodwych
+Blorp!
+Blue Star
+Blue Tomb
+BMX Freestyle
+BMX Kidz
+BMX Ninja
+BMX Simulator 2
+Bo!
+Bob Morane - Jungle 1
+Bob Morane - Ocean Murphy
+Bob's Full House
+Bobby Bearing
+Bobsleigh
+Bodo Illgner's Super Soccer
+Boeing-727
+Boggit, The
+Boinggg
+Bombarderos
+Bombscare
+Bonz
+Bonzo Meddler
+Book of the Dead
+Booly
+Bored of the Rings
+Boredom
+Bosconian '87
+Boulder Crash
+Boulder Dash - Construction Kit
+Boulder Dash II - Rockford's Riot
+Boulder Dash III
+Boulder Dash VI
+Boule Infernale, La
+Boy Racer
+Brainache
+Braxx Bluff
+Breakout Style Game
+Brian Bloodaxe
+Brian Clough's Football Fortunes
+Brian Jacks Superstar Challenge
+Brick Breaker
+Brick, The
+Bride of Frankenstein
+Bridge Player 3
+Bridge-It
+Bronx
+Bubbler
+Buffalo Bill's Wild West Show
+Bugsy
+Bump, Set, Spike!
+Bundesliga-Manager 3
+Buran
+Bust Out
+Buster Block
+Buzzlines
+By Fair Means or Foul
+Caecilia Metalla
+Campeon Rally
+Can I Cheat the Death
+Canadair
+Capitan Trueno
+Captain Dynamo
+Captain Gordon
+Captain Kidd
+Car Massacre
+Car Race
+Carlos Sainz
+Carrier Command
+Carson City
+Casanova
+Case of the Obscene Mural, The
+Castle Adventure Simulator
+Castle Blackstar
+Castle Master II - The Crypt
+Castle of the Skull Lord
+Catch 23
+Cava Peter Zorglub
+Caverns of Mars
+Caves of Bewbews
+Caves of Darkness
+Cavmania
+Centipods
+Centurions
+Cerberus
+Chain Reaction
+Chamonix Challenge
+Championship Baseball
+Championship Sprint
+Charly Diams
+Chateau du Diable, Le
+Chevalier Blanc, Le
+Chicago 30's
+Chickin Chase
+Chiffres et des Lettres, Des
+Chiller
+Chimera
+Chinos, Los
+Cholo
+Chomper
+Chopper Squad
+Choy-Lee-Fut Kung-Fu Warrior
+Chronos
+Chubby Gristle
+Ci-U-Than Trilogy I - La Diosa de Cozumel
+Ci-U-Than Trilogy II - Los Templos Sagrados
+Ci-U-Than Trilogy III - Chichen Itza
+Cince Iguales
+Cine Clap
+Circuitos Electricos
+Circus Games
+Cisco Heat
+City for Ransom
+Clasic Tenis
+Classic Adventure
+Classic Racing
+Classic Trainer
+Classiques Titus Volume 1
+Classiques Titus Volume 2
+Clean Getaway, A
+Climbit
+Cluedo
+Cobra Loriciel
+Cobra's Arc
+Coccinele, La
+Codename Mat
+Collapse
+Colony
+Coloriage - Les Petits Malins II
+Coloric
+Colosal Piramide
+Colossus 4 Bridge
+Colossus 4 Chess
+Colossus Backgammon
+Colossus Mahjong
+Colour of Magic, The
+Comando Quatro
+Combat Lynx
+Combat Zone Mentor
+Comet Game, The
+Commando - Space Invasion
+Commonwealth Games
+Complot d'Ihlun, Le
+Computer Maniac's Diary
+Con-Quest
+Confuzion
+Contraption
+CORE - Cybernetic Organism Recovery Expedition
+Corona, La
+Corridor Conflict
+Cosa Nostra
+Cosmic Sheriff
+Cosmic Shock Absurber
+Cosmo
+Cosmos
+Costa Capers
+Countdown
+CPC Snake
+CPC Wars
+Crabes
+Crack-Up
+Crafton & Xunk
+Crafton & Xunk - L'Ange de Cristal
+Crawler
+Crazy Ball
+Crazy Brick
+Crazy Fruit
+Crazy Golf
+Crazy Snake
+Crazy Stamps
+Crepuscule du Naja, Le
+Cricket Master
+Cricket-Crazy
+Crimen Perfecto
+Croc' Madam'
+Croco Magneto
+Cross Trex
+Cross Verbix
+Crucial Test
+Crystal Mission
+Crystal Theft
+Crystann
+Cuatro en Raya, Las
+Cubemeleon
+Cubewars
+Cubit
+Cult, The
+Culto, El
+Cursed be the City
+Cutthroats
+Cyber Power
+Cyber Tennis
+Cyberbig
+Cyberboy
+Cycit
+Cycles, The
+Cylu
+Cyrus II
+D Day
+D.C.A.
+Dactylo
+Dakar 4x4
+Daleks
+Daley Thompson's Decathlon
+Daley Thompson's Olympic Challenge
+Dame Scanner
+Dames 3D Champion
+Dames Simulator
+Dan Dare - Pilot of the Future
+Dan Dare II - Mekon's Revenge
+Dandy
+Danger Mouse in Double Trouble
+Danger Mouse in Making Whoopee!
+Danger! Adventurer at Work!
+Dardos
+Dark Century
+Dark Fusion
+Dark Sceptre
+Dark Star
+Darkwurlde
+Darts
+Dawnssley
+Deactivators
+Dead by Dawn
+Deadline
+Deadly Evil
+Death or Glory
+Death Pit
+Death Stalker
+Death's Ticket
+Deathsville
+Deep Strike
+Deep, The
+Defcom
+Defcom 1
+Defend or Die
+Defenders of the Earth
+Defi au Tarot
+Demineur
+Demon's Revenge
+Dents de sa Mere, La
+Dernier Metro, Le
+Dervish
+Desert Fox
+Despotik Design
+Devil Highway
+Devil's Castle
+Devil's Crown, The
+Diamant de l'Ile Maudite, Le
+Diamant vom Rabenfels, Der
+Diamond Mine
+Diamond Trap
+Dianne
+Die Alien Slime
+Dieux de la Mer - Championship Water Skiing
+Digger Barnes
+Disc
+Dizzy - Amstrad Action Special Edition
+Dizzy Dice
+Dizzy VII - Crystal Kingdom Dizzy
+DJ Puff
+Dodgy Geezers
+Dogfight
+Dogsbody to the Rescue
+Dom Camillo
+Dominator
+Dominoes
+Don Quijote
+Donald & Riri
+Donald's Alphabet Chase
+Doodle Bug
+Doomlords
+Doomsdark's Revenge
+Doors of Doom
+Doppleganger
+Dora
+Dossier G
+Dr. Dustbin
+Dr. Jackle and Mr. Wide
+Dr. Scrimes Spook School
+Dracula
+Dragon's Gold
+Dragons of Flame
+Dragontorc
+Drigus und Drolan
+Dripzone v3
+Druid
+Druids Moon
+Duct, The
+Dun Darach
+Dungeon of the Silver Star
+Dungeons, Amethysts, Alchemists
+Dustin
+Dwarf
+Dynamix
+Eagle
+Eagle's Rider
+Echelon
+Eidolon, The
+Electric Wonderland
+Elektra Glide
+Elidon
+Eliminator
+Emerald Isle
+Emilio Butragueno Futbol
+Emilio Butragueno Futbol II
+Empty Tummy
+Enchanted
+Enchanted Stones of Cameronne, The
+Enchanter
+Energy Warrior
+Enlightment
+Ensembles, Les
+Enterprise
+Enterprise v1.0
+Ephemerides
+Er-Bert
+Erebus
+Escape
+Escape from Koshima
+Escape from the Planet of Doom
+Escape from Wacci
+Escoba
+Esgrima Electrico
+Espana Peninsular
+Espionage
+Etrange Castel
+European Champions
+European Trophy II
+Eve of Shadows
+Evening Star
+Every Second Counts
+Everyone's a Wally
+Evil Donjon
+Exchange
+Experience, The
+Exploding Wall
+Explorer
+Exterminator
+Eye
+Eye Spy
+F-16 Combat Pilot
+Faial
+Fairlight - A Prelude
+Fairlight 2 - A Trail of Darkness
+Falling
+Falling Balls
+Falling to Pieces
+Fantasia Diamond
+Fantasy Dimension, The
+Fantasy Land
+Fantome City
+Feud
+Fiendish Freddy's Big Top of Fun
+Fighter Bomber
+Fighter Pilot
+Final Matrix, The
+Fire and Forget
+Fire and Forget II - The Death Convoy
+Fire Ant
+Fire Land
+Firefox 2
+Firelord
+Fireman Sam - The Hero Next Door
+Firescape
+Fleche
+Flight Path 737
+Flight Simulation
+Flimbo's Quest
+Fluff
+Flunky
+Fly Spy
+Football Manager
+Football Manager 2
+Football Manager 3
+Footballer of the Year
+Footballer of the Year 2
+For Gold or Glory
+Force Field 2
+Force Quatre
+Forces
+Forest at World's End, The
+Forestland
+Foret Infernale, La
+Formula One
+Fortune en Mer du Nord
+Foso, El
+Fourtris
+Fourtron
+Fox
+Frank N Stein
+Frankenstein
+Frankenstein Jnr
+Frankie Crashed on Jupiter
+Frankie Goes to Hollywood
+Fres Attack
+Fres Man
+Frestris
+Friss Man
+Froggit
+Froggy
+Frontiers
+Frost Byte
+Fruit Machine 2 Simulator
+Frutti
+Fumiga
+Further Adventures of Fred, The
+Fusion 2
+Futur Racer
+G-Log R360
+G.I. Hero
+Galactic Conqueror
+Galactic Plague
+Galastrad v1.01
+Galaxian's Revenge
+Galaxias
+Game of Dragons, The
+Games, The - Winter Edition
+Garfield - Big, Fat, Hairy Deal
+Gary Lineker's Hot-Shot!
+Gary Lineker's Super Skills
+Gary Lineker's Super Star Soccer
+Gazza II
+GBA Championship Basketball
+Gems of Stradus
+Get Dexter 2
+GFL Championship Football
+Ghengis Kahn
+Ghost Hunters
+Ghosts
+Ghosts of Blackwood Manor, The r13
+Gilbert - Escape from Drill
+Gilligan's Gold
+Gladiator
+Glass
+Glen Hoddle Soccer
+Glider Rider
+Gob
+Goblin Towers
+Gogly
+Goldrun
+Goldrush
+Good Moon
+Goody
+Goody, el regreso
+Gorbaf el Vikingo
+Gothik
+Grand Prix 500cc
+Grand Prix Circuit
+Grand Prix Driver
+Grand Prix Simulator
+Grand Prix Simulator 2
+Grand Prix Tennis
+Gravity
+Grebit
+Gregory Loses his Clock
+Gremlins - La Aventura
+Gremlins - The Adventure
+Greyfell
+Grid Trap
+Gridrider
+Ground Zero
+Grumpy Gumphrey Supersleuth
+Guadalcanal
+Guardian Angel, The
+Guardian II - Revenge of the Mutants
+Guerra de las Vajillas, La
+Guillermo Tell
+Gundogs
+Gunfighter
+Gunslinger
+Gunstar
+Gusanin
+Gyroscope
+Hacker
+Hal
+Halls of Gold
+Halls of the Things
+Hamil
+Hamsters en Folie
+Hard Hat Mack
+Hardball
+Harry & Harry
+Haunted Hedges
+Heathrow International Air Traffic Control
+Heavy Metal
+Heavy on the Magick
+Helichopper
+Helicoptero 2000
+Helter Skelter
+Hercules - Slayer of the Damned
+Heritage, L'
+Herobotix
+Heroes of Karn
+Hi Q Quiz
+Hibernated 1 Director's Cut r10
+Hibernated 1 Director's Cut r13
+Hibernated 1 Director's Cut r9
+Hideous
+High Epidemy
+High Noon
+High or Low
+Highway Patrol
+Hijack
+Hirise
+Hit Squad, The
+Hive
+Hobbit, The
+Hobgoblin
+Hold Up
+Holiday, The
+Hollywood Hijinx
+Hopper Copper
+Horloger 1, L'
+Horloger 2, L'
+Hot-Rod
+Hounds of Hell
+House of Spiders
+How to be a Complete Bastard
+How to be a Hero
+Howard the Duck
+Hunchback
+Hunchback II - Quasimodo's Revenge
+Hunt for Red October, The - Based on the Movie
+Hunter-Killer
+Hustler
+Huxley Pig
+Hybrid
+Hydrofool
+Hyperbowl
+Hyperdrive v1.0.1
+Hypernoid Zero v1.2
+Hyperspace
+Hypsys
+Ice-Breaker
+Icon John
+Il Etait Une Fois
+Imagination
+Indoor Bowling
+Indoor Soccer
+Indoor Sports
+Infection
+Infidel
+Inheritance, The
+Inhumanos, Los
+Inside Outing
+Inteligencia
+Interdictor Pilot
+Interieur
+International 3D Tennis
+International Ninja Rabbits
+International Rugby
+International Rugby Simulator
+Into Oblivion
+Invertix Preview
+Invitation
+Ishido
+Island of Chaos
+Island of Dr. Destructo, The
+Isoleur
+Isotopes
+It's a Knockout
+Italia '90 - World Cup Soccer
+Italy 1990
+Iznogoud
+Jabato
+Jack the Ripper
+Jade
+Jai Alai
+James Debug - Le Grand Saut
+Jason of the Argonauts
+Jet 37
+Jet Boot Jack
+Jetsons, The
+Jeu du Roy, Le
+Jewels of Babylon, The
+Jewels of Darkness Trilogy I - Colossal Adventure
+Jewels of Darkness Trilogy II - Adventure Quest
+Jewels of Darkness Trilogy III - Dungeon Adventure
+Jigsaw
+Jo Visits the Planet Qor
+Joe Blade
+Johnny Reb
+Jonah Barrington's Squash
+Jonny Quest in Doctor Zin's Underworld
+Juego de la Oca, El
+Juego del Ahorcado
+Jugando al Ajedrez
+Juggernaut
+Jumpjet
+Jumpman
+K.Y.A.
+Karl's Treasure Hunt
+Kat Trap
+Ke Rulen los Petas
+Keep Yourself Alive
+Kentilla
+Kentucky Racing
+Kessia
+Kettle
+Key Factor, The
+Killer Gorilla
+Killer Star
+Kinetik
+Knaves and thou Prisoners
+Knightmare
+Kobyashi Naru
+Kokotoni Wilf
+Kommando Urbex v4
+Konami's Golf
+Kong's Revenge
+Koronis Rift
+Kristal
+Kristax
+KTris
+Laberinto Sultan
+Laberinto Tridimensional
+Labynotaure
+Labyrinth Hall
+Laser Base
+Laserwarp
+Last of the Smileys
+Last Race, The
+Last V8, The
+Legend of Apache Gold, The
+Liberator
+Life-Term
+Light Force
+Light Grid
+Lights Out v1.0
+Link
+Lion
+Little Game
+Livingstone Supongo II
+Llum
+Logical Hero
+Lone Wolf
+Long-Way
+Loogaroo - Werewolf Simulator
+Loom Preview v1.0
+Lop Ears
+Lord of the Rings - Game One
+Lord of the Rings - Game Two - Shadows of Mordor
+Lords of Magic
+Lords of Midnight, The
+Los Angeles SWAT
+Lost Crown, The
+Lost Phirious, The - Falkrhanon
+Lost Phirious, The - The Casiopia
+Lost Phirious, The - The Planets
+Lubix
+Lucid Knight
+Lurking Horror, The
+Mac 2
+Mach 3
+Macrocosmica
+Mad Ball
+Mad Mazes
+Mad Mix 2
+Madballs
+Maddog
+Maffia
+Mag Max - Robo Centurion
+Magic Clock
+Magic Maths
+Mahjong
+Mahjong v1.16
+Malediction de Thaar
+Mambo
+Manager
+Manhattan 95
+Mano Mecra
+Manoir de Mortvielle, Le
+Manoir de Rochebrune, Le
+Manoir du Comte Frozarda, Le
+Maquina del Tiempo, La
+Maracaibo
+Marmelade
+Marsport
+Martianoids
+Mask III - Venom Strikes Back
+Master of the Lamps
+Master Rubik's Cube
+Master, The
+Mata Hari
+Match Point
+Max Headroom
+Maze
+Mega-Apocalypse
+Mega-Bucks
+Mega-Corp
+Megamix
+Megawar
+Meltdown - Control Reactor
+Memotron
+Menace sur l'Arctique
+Mercenary 1 + 2
+Message from Andromeda
+Metal Army
+Metaplex
+Metro 2018
+Metropol
+Meurtres en Serie
+Meutre a Grande Vitesse
+Meynaupede
+MGT - Magnetic Tank
+Miami Cobra GT
+Miami Vice
+Micro-Whist
+Microprose Soccer
+Mig Busters
+Mike Gunner
+Mike Read's Pop Quiz
+Military School
+Milles Bornes
+Mind-Streatchers
+Mindfighter
+Mines
+Mines Plus
+Minesweeper
+Minesweeper v1.03
+Minette
+Mineur
+Minicent
+Minisenso
+Missile Ground Zero
+Mission 2
+Mission Delta
+Mission Elevator
+Mission en Rafale
+Mission I - Project Volcano
+Mission Loriciel
+Mission Tres Secrete a Colditz
+Misterio del Nilo, El
+MLM 3D - Evasion de la Lune
+Mobile Man
+Molecularr
+Molecularr 2
+Molecule
+Molecule Man
+Momie Blue
+Monopolic
+Montsegur
+Monty on the Run
+Moonmist
+Moontorc
+Moors Challenge, The
+Mordon's Quest
+Morpions
+Morris Meets the Biker
+Mortadelo y Filemon II - Safari Callejero
+Moto Driver
+Moulinsar
+Mountains of Ket
+Mountie Mick's Death Ride
+Mr. Wong's Loopy Laundry
+Muggins the Spaceman
+Multi-Quizz
+Mundial de Futbol
+Murder Off Miami
+Muri
+Mutant Monty
+Mutants
+Myga
+Mystere de Kikekankoi, Le
+Mystery of Arkham Manor, The
+Mystery of the Indus Valleys
+Mystery of the Java Star, The
+Mystery of the Nile, The
+N.E.X.U.S.
+N.O.M.A.D.
+Nakamoto
+Necris Dome
+Neil
+Nemesis IV
+Nervous Break Down
+Nether Earth
+Netherworld
+Neverending Story, The
+New York Warriors
+Newmarket
+Nibbler
+Nick Faldo Plays the Open
+Night Gunner
+Night Shift
+Nightmaze
+Ninja Massacre
+Ninja Master
+Nocturne
+Nodes of Yesod
+Nonteraqueous
+Nonterraqueous II - Soul of a Robot
+Nosferatu the Vampyre
+Nova
+Nuclear Heist
+Number 1
+Nythyhel - Files of the Occult
+Ocean Conqueror
+Official Father Christmas Game, The
+Oink! - Piggy Tales
+Olaf
+Olli & Lissa - The Ghost of Shilmoore Castle
+Olli & Lissa III - The Candlelight Adventure
+Olympiad '86
+Omega Dimension
+Omega Planete Invisible
+Omeyad
+Omnicop
+On the Oche
+On the Run
+Operation Hormuz
+Oriental Games
+Orifice from Outer Space
+Orion
+Ormuz
+Othello Master
+Outboard
+Oxyda
+P.H.M. Pegasus
+Pac Girl v1.2
+Pac-Man 2
+Packy
+Pacplant
+Pajaros de Bangkok, Los
+Paladin
+Palitron
+Panic Dizzy
+Panzadrome
+Paragliding
+Paranoia Complex, The
+Party Machine
+Patience
+Peasants Tale, A
+Pegged v1.02
+Penalty Soccer
+Penguin
+Penguins
+Peppe Bequilles
+Perestroika
+Perestroika 2 - Le Retour
+Perico Delgado Maillot Amarillo
+Periscope Up
+Peter Pack Rat
+PFC - PFS
+Phantom Club
+Phenix Noir
+Phileas Fogg's Ballo0n Battles
+Philosopher's Quest
+Phoenix Mission, The
+Pick 'n' Pile
+Pick the Star
+Piclos
+Pilots
+Pinaut
+Pinball Magic
+Pipe Crazy!
+Pipeline Plumber
+Pirate
+Pirka
+Plaga Galactica, La
+Planetfall
+Plasmatron
+Plate-Forme
+Play Your Cards Right
+Playbox
+Plot, The
+Plumpy
+Plundered Hearts
+Pneumatic Hammers
+Pocky
+Poder Oscuro, El
+Pool
+Porky
+Poseidon
+Postman Pat
+Postman Pat 2
+Postman's Destiny
+Pousnik
+Poussy
+Power and Magic
+Power Tetris
+Prize, The
+Pro Power Boat Simulator
+Prodigy
+Profesional Tennis
+Progolf
+Project Future
+Project-X - The Microman
+Prokyon
+Protector
+Psycho City
+Pub Trivia
+Punch & Judy
+Punchy
+Punk Star
+Push
+Puzzle
+Puzznix
+Pyramides d'Atlantys, Les
+Quack a Jack
+Quad-X
+Quad-X2 - Crash
+Quadrant
+Quadrel
+Quarters
+Quaterne
+Quest for the Golden Eggcup, The
+Question of Sport, A
+Questor
+Questprobe 3 - The Human Torch and The Thing
+R.A.M.
+R.E.M.
+Race Against Time, The
+Rad Ramp Racer
+Radius
+Radzone
+Ralf 2
+Rally CPC
+Rally II
+Ramblas - El Caso Vega
+Ramparts
+Rana
+Rana Rama
+Rasputin
+Raster Runner
+Rasterscan
+Rat Connection
+Rath-Tha
+Ravening
+RC Quest
+Real Stunt Experts, The
+Realm
+Rebel Planet
+Recherche Miss X Deseperement
+Reckless Rufus
+Red Arrows
+Red L.E.D.
+Red Sunset
+Redhawk
+Redhawk II - Kwah!
+Reflector
+Relief Action
+Renaud
+Rescate
+Rescate Atlantida
+Rescate en el Golfo
+Rescue from Atlantis
+Rescue on Fractalus
+Retour d'Ali Gator, Le
+Return to Oz
+Revenge of Chaos
+Revenge on the C5
+Reversi
+Reversi Champion
+Revolution
+Revolver
+Reward
+Rex
+Rex Hard
+RFX
+Rick the Roadie
+Riding the Rapids
+Rigel's Revenge
+Rik the Roadie
+Ring des Lichtes, Der v2.0
+Ring of Darkness, The
+River Race
+Robbbot
+Roberto 'El Gorras' v2
+Robin of Sherlock
+Robin of Sherwood - The Touchstones of Rhiannon
+Robocide
+Rocco
+Rock 'n Roller
+Rock Hopper
+Rock Run
+Rocky Horror Show, The
+Rodeo
+Roland Ahoy!
+Roland Goes Digging
+Roland Goes Square Bashing
+Roland in Space
+Roland in Time
+Roland on the Run
+Romba
+Roog
+Room Ten
+Roulette
+Royal Quest, The
+Rugby Boss
+Run for Gold
+Runestone
+Rx 220
+S.M.A.S.H.E.D.
+S.O.S. Ovoides
+Saboteur II - Avenging Angel
+Sabrina
+Saga of Erik the Viking, The
+Sai Combat
+Sailing
+Saint and Greavsie
+Saint Valentin
+Salva las Letras
+Samurai
+Sapiens
+SAS Combat Simulator
+Satelit
+Satelite Warrior
+Scarabus
+Scary Tales
+Sceptre d'Anubis, Le
+Scientific
+Score 3020
+Scott Winder Reporter
+Scout Steps Out
+Screwball
+Scrounch
+Scuba Kidz
+Search for Largo Grann, The
+Seas of Blood
+Seastalker
+Secret Defence
+Secret du Tombeau, Le
+Secret of Bastor Manor, The
+Secrets of Ur, The
+Senso
+Sepulcri
+Serie Noire
+Serpend Madness
+Serpentino!
+Seymor - Take One
+Seymour - Take One!
+Sgrizam
+Shacklea
+Shade of Swords
+Shadow of the Bear, The
+Shadowfire
+Shanghai Karate
+Shanghai Warriors
+Shao-Lin's Road
+Shard of Inovar
+Ship Pilot
+Shoe People, The
+Shogun
+Shoot
+Short Circuit
+Short's Fuse
+Shove a Sledge
+Shuriken
+Sideral War
+Sidewalk
+Siemb Chronicles - Arkos the Traitor
+Siemb Chronicles - Arkos the Traitor Part A - The Fall of Arkos
+Siemb Chronicles - Arkos the Traitor Part B - Escape from Hypsis
+Sigma 7
+Silent Shadow
+Silicon Dreams Trilogy I - Snowball
+Silicon Dreams Trilogy II - Return to Eden
+Silicon Dreams Trilogy III - The Worm in Paradise
+Silva
+Simon
+Simon Dice
+Simplex 3D
+Simulador Profesional de Tennis
+Sir Fred
+Sito Pons 500cc Grand Prix
+Skaal
+Skate Crazy
+Skate War
+Skull & Crossbones
+Sky Hunter
+Skyfox
+Skywar
+Skyx
+Slaine - The Celtic Barbarian
+Slightly Magic
+Slug
+Smash
+Smiley Affair, The
+Smirking Horror, The
+Smugglers Cove
+Snakes and Hazards
+Snodgits!
+Snooker
+Snoopy and Peanuts
+Snowstrike
+Soccer 86
+Soccer Challenge
+Soccer Director
+Soccer Pinball
+Soko Bam
+Soko-Ban
+SOKO64+
+Sol Negro
+Solar Coaster
+Solar Empire
+Solar Invasion
+Soldier of Light
+Solitaire
+Solo
+Sonic Boom
+Sootland
+Sooty and Sweep
+SOS 100%
+Souls of Darkon
+Southern Belle
+Space
+Space Duell
+Space Froggy
+Space Hawks
+Space Mania
+Space Mazes
+Space Shuttle Simulateur
+Space Taxi
+Spaced Out
+Spaceman Kerl On A Rescue Mission v1.02
+Spagetthi Western Simulator
+Spanner Man
+Sparse Invaders
+Special Operations
+Spellbound
+Spellbreaker
+Spheric
+Spirits
+Spitfire '40
+Splatch!
+Split Personalities
+Spooked
+Spooky Castle
+Sport
+Sport of Kings
+Spots
+Spots 94
+Spy vs Spy II - The Island Caper
+Spy vs Spy III - Arctic Antics
+Spy-Trek Adventure
+Stack 'n' Smile
+Stairway to Hell
+Star Bores
+Star Bowls
+Star Boy
+Star Commando
+Star Driver
+Star Fight
+Star Firebirds
+Star Raiders II
+Star Trooper
+Star Wars Droids
+Star Wreck
+Starcross
+Starion
+Starstrike II
+Stationfall
+Steve Davis Snooker
+Stir Crazy Featuring Bobo
+Stock Exchange
+Stockmarket
+Stomp
+Stone Slyng
+Stop Ball
+Storm
+Storm Warrior
+Stormbringer
+Stormlord II - Deliverance
+Strangeloop+
+Streap-Poker
+Street Hawk
+Street Machine
+Stress
+Stretcher 2 - Mr. Line's Revenge
+Strike Force Cobra
+Strike Force Harrier
+Strike Force SAS
+Strike!
+Stryker - In the Crypts of Trogan
+Stunt Bike Simulator
+Stunt Man Seymour
+Subbuteo - The Computer Game
+Submarine
+Submarine Sabotage
+Submarino Experimental Neptuno
+Subsunk II - Seabase Delta
+Subterranean Stryker
+Suicide Squad
+Sun Star
+Super Ali
+Super Flippard
+Super Hero
+Super Sam
+Super Sapiens
+Super Sprint
+Super Stock Car
+Super Ted - The Search for Spot
+Super Trolley
+Superchess
+Superkid
+Superkid in Space
+Superstition Part 1 - Tulgey Woods
+Supertripper
+Supper-Puzzle
+Survivant, Le
+Survivors
+Suspect
+Suspended
+Sweevo's World
+Swop
+Sword of IANNA, The
+Sword Slayer
+Swords & Sorcery
+Synchronous
+Table Football
+Tac Tic
+Tai-Pan
+Tales of the Arabian Nights
+Talisman of Lost Souls
+Talisman of Power, The
+Tank Busters
+Tank Invader
+Target Ball
+Target Plus
+Taromancien, Le
+Tau Ceti - Special Edition
+Tchernmisland
+Technician Ted
+Temple du Soleil, Le
+Tennis 3D
+Tennis Manager
+Terminus - The Prison Planet
+Terra Cognita
+Terramex
+Terror en la Facultad
+Terror of the Deep
+Terrormolinos
+Terrorpods
+Test Match
+Tetris '95 v1.0
+Tetris dotBAS
+Tetris v1
+Tetrix
+Thai Boxing
+Theseus
+They Stole a Million
+Thingy and the Doodahs
+Think!
+Thomas the Tank Engine's Fun with Words
+Three Weeks in Paradise
+Throne of Fire
+Through the Trap Door
+Thunder Fighter
+Thunder Zone
+Thundercats
+Tic-Tac-Toe
+Tiddly Drinks
+Tie Break
+Tiefe, Die
+Time
+Time and Magik Trilogy I - Lords of Time
+Time and Magik Trilogy II - Red Moon
+Time and Magik Trilogy III - The Price of Magik
+Time Machine
+Time Out
+Time Trax
+Tiny Skweeks, The
+Tizpan - Saviour of the Jungle
+Toad Runner
+Toi Acid Game
+Tolki
+Tomahawk
+Tomb of Kuslak, The
+Tombstowne
+Tomcat
+Tomy en el Slalom
+Tony Truand
+Top Level
+Total Eclipse II - The Sphinx Jinx
+Totems - Columns CPC Two - Enhanced Edition
+Touch Down USA
+Tour du Mond en 80 Jours, Le
+Town in Fear and Panic
+Tracer
+Trader Joe
+Train, The - Escape to Normandy
+Traitement Bzzz
+Trakers
+Trance
+Trans Muter
+Trans-Atlantic Balloon Challenge
+Transat One
+Transversion
+Transx
+Trap
+Trap Door, The
+Trashman
+Traveller, The
+Tres Luces de Glaurung, Las
+Tresor d'Ali Gator
+Trial of Arnold Blackwood, The
+Tribble Trouble
+Trigger
+Trik Trak
+Triple Comando
+Tripods, The
+Trivia
+Trivial Pursuit - Edition Revolution
+Trivial Pursuit - Genus
+Triviation
+Troll
+Tron 90
+Trouble in Space
+Trummergemut
+Tuareg
+Tujad
+Turbo Boat Simulator
+Turbo Kart Racer
+Turbo-Pacman
+Turf-Form
+Turris
+Tusker
+Tut's Pyramid
+Twice Shy
+Type Cool Slip Cool
+Tyrann
+Ultimate Fight, The
+Ultimate Tetris - The Preview v1.0
+Ultron 1
+Une Affaire en Or
+Unitrax
+Uranium
+V - The Visitors
+Vagan Attack
+Vampire Killer
+Vector Ball
+Vector Vaults
+Venganza de Johny Comomolo, La
+Vengeur, Le
+Venom
+Very Big Cave Adventure, The
+Vexed v1.11
+Vexed v1.15
+Viaje Fin de Curso
+Victory Road
+Video Card Arcade
+Video Poker
+Vikings
+Village of Lost Souls
+Village of Sharpley
+Ville Infernale
+Virgin Atlantic Challenge
+Virus
+Visitor from Space, A
+Vol en Plein Pacifique
+VS4
+Wacky Darts
+Wacky Orchard
+Wanderer
+War
+War Cars Construction Set
+War in Middle Earth
+War Space
+Warlord
+Warrior
+Weetabix vs the Titchies
+Well, The
+Welladay
+Wells & Fargo
+Welltris
+Wembley Greyhounds
+Werewolves of London
+What IQ
+Who Dares Wins II
+Who Said That
+Who's Afraid of the Balrog
+Wibstars
+Wild Bunch, The
+Wild West Seymour
+Willow Pattern Adventure, The
+Winchester
+Winter Sports
+Winter Wonderland
+Wise and Fool of Arnold Blackwood, The
+Wishbringer
+Witness, The
+Wiz-Biz
+Wizard Warz
+Wizard's Lair
+Wizball
+Wolfman
+Wombles, The
+World Cup
+World Cup Carnival Mexico 86
+Worm Slickers
+Wrath of Olympus
+Wreckless Roger
+Wulfpack
+X-Out
+Xanadu
+Xanagrams
+Xarq
+Xcel
+Xcontra
+Xeno
+XOR
+Yarkon Blues
+Yie Ar Kung-Fu II
+Yogi Bear
+Yogi's Great Escape
+Young Ones, The
+Zampabolas
+Zania
+Zarkon
+Zarxas
+Zaxon
+Zeichner, Der
+Zelda
+Ziggurat
+Zipi y Zape
+Zodera - Schloss des Todes
+Zone 2
+Zone Trooper
+Zorakk the Conqueror
+Zorgos
+Zork II - The Wizard of Frobozz
+Zork III - The Dungeon Master
+Zorro
+Zox 2099
+Zub
+Zyclons

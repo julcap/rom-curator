@@ -1,0 +1,27 @@
+# WonderSwan Color: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Final Fantasy
+Final Fantasy II
+Final Fantasy IV
+Judgement Silversword - Rebirth Edition
+Riviera - Yakusoku no Chi Riviera
+Romancing SaGa
+Makai Toushi SaGa
+Rockman EXE - N1 Battle
+Rockman EXE WS
+Guilty Gear Petit
+Guilty Gear Petit 2
+Star Hearts - Hoshi to Daichi no Shisha
+Arc the Lad - Kishin Fukkatsu
+Digimon Tamers - Brave Tamer
+Rhyme Rider Kerorican
+Dicing Knight.
+Hataraku Chocobo
+Blue Wing Blitz
+
+# Puzzle games
+Gunpey EX
+Mr. Driller
+Tetris
+Xi Little

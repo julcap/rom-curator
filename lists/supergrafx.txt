@@ -1,0 +1,9 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == The best known games
+Daimakaimura
+1941 - Counter Attack
+Aldynes - The Misson Code for Rage Crisis
+Madou King Granzort
+Battle Ace

@@ -1,0 +1,21 @@
+# Atari Jaguar: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Tempest 2000
+Defender 2000
+Missile Command 3D
+Alien vs Predator
+Iron Soldier
+Iron Soldier 2
+Cybermorph
+BattleSphere
+Atari Karts
+Attack of the Mutant Penguins
+Super Burnout
+Hover Strike
+Rayman
+
+# Puzzle games
+FlipOut!
+Zoop
+Evolution - Dino Dudes

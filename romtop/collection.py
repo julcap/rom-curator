@@ -291,20 +291,24 @@ def region_moves(units: List[Unit], src: Path, to: Optional[Path] = None) -> Lis
 def move_logged(moves: List[Tuple[Path, Path]], log: Path) -> Tuple[int, List[str]]:
     """Move files without ever overwriting, and write down each move so it can be reverted."""
     done, problems = 0, []
+    for old, new in moves:
+        try:
+            if new.exists():
+                raise OSError("the target already exists")
+            new.parent.mkdir(parents=True, exist_ok=True)
+            old.rename(new)
+            write_log(log, [(old, new)])
+            done += 1
+        except OSError as e:
+            problems.append(f"{old}: {e}")
+    return done, problems
+
+
+def write_log(log: Path, moves: List[Tuple[Path, Path]]):
     log.parent.mkdir(parents=True, exist_ok=True)
     with open(log, "a", encoding="utf-8") as fh:
         for old, new in moves:
-            try:
-                if new.exists():
-                    raise OSError("the target already exists")
-                new.parent.mkdir(parents=True, exist_ok=True)
-                old.rename(new)
-                fh.write(json.dumps({"from": str(old), "to": str(new)}, ensure_ascii=False) + "\n")
-                fh.flush()
-                done += 1
-            except OSError as e:
-                problems.append(f"{old}: {e}")
-    return done, problems
+            fh.write(json.dumps({"from": str(old), "to": str(new)}, ensure_ascii=False) + "\n")
 
 
 def read_log(log: Path) -> List[Tuple[Path, Path]]:
@@ -312,20 +316,27 @@ def read_log(log: Path) -> List[Tuple[Path, Path]]:
     return [(Path(r["to"]), Path(r["from"])) for r in reversed(rows)]
 
 
-def swap(path: Path, part: Path, final: Path, away: Path, log: Path):
-    """Put a finished zip in the place of the original, which moves away."""
-    before = path.stat()
+def swap(moves: List[Tuple[Path, Path]], part: Path, final: Path, log: Path):
+    """Put a finished file in the place of the originals, which move away: (original, where it goes)."""
+    before = moves[0][0].stat()
     os.chmod(part, before.st_mode & 0o666)
     if hasattr(os, "geteuid") and os.geteuid() == 0:
         os.chown(part, before.st_uid, before.st_gid)
-    away.parent.mkdir(parents=True, exist_ok=True)
     log.parent.mkdir(parents=True, exist_ok=True)
-    with open(log, "a", encoding="utf-8") as fh:
-        part.rename(final)
-        path.rename(away)
-        # revert goes through this backwards: first the zip out of the way, then the original back
-        for old, new in ((path, away), (away.with_name(final.name), final)):
-            fh.write(json.dumps({"from": str(old), "to": str(new)}, ensure_ascii=False) + "\n")
+    part.rename(final)
+    gone = []
+    try:
+        for old, new in moves:
+            new.parent.mkdir(parents=True, exist_ok=True)
+            old.rename(new)
+            gone.append((old, new))
+    except OSError:  # nothing is half done: everything goes back
+        for old, new in reversed(gone):
+            new.rename(old)
+        final.unlink()
+        raise
+    # revert goes through this backwards: first the new file out of the way, then the originals back
+    write_log(log, [*moves, (moves[0][1].with_name(final.name), final)])
 
 
 def zip_dos(folder: Path, final: Path, away: Path, log: Path) -> int:
@@ -337,7 +348,7 @@ def zip_dos(folder: Path, final: Path, away: Path, log: Path) -> int:
         dos.zip_folder(folder, part)
         if not dos.same_content(folder, part):
             raise OSError("the zip is not the same as the folder")
-        swap(folder, part, final, away, log)
+        swap([(folder, away)], part, final, log)
     finally:
         if part.exists():
             part.unlink()
@@ -360,7 +371,7 @@ def zip_file(path: Path, away: Path, log: Path) -> Tuple[int, int]:
                     raise OSError("the zip is not the same as the file")
                 if not a:
                     break
-        swap(path, part, final, away, log)
+        swap([(path, away)], part, final, log)
     finally:
         if part.exists():
             part.unlink()

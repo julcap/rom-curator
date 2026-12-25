@@ -1,0 +1,26 @@
+# WonderSwan: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Rockman & Forte - Mirai kara no Chousensha
+Klonoa - Moonlight Museum
+Makaimura for WonderSwan
+Digimon Adventure - Anode Tamer
+Digimon Adventure - Cathode Tamer
+Digimon Adventure 02 - Tag Tamers
+Super Robot Taisen Compact
+Clock Tower for WonderSwan
+Chocobo no Fushigi na Dungeon for WonderSwan
+
+# Puzzle games
+Gunpey
+Tare Panda no GunPey
+Puzzle Bobble
+Magical Drop for WonderSwan
+Puyo Puyo Tsuu
+Lode Runner for WonderSwan
+Shanghai Pocket
+Slither Link
+Mingle Magnet
+Ou-chan no Oekaki Logic
+Glocal Hexcite
+Nazo Ou Pocket

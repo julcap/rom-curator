@@ -16,7 +16,10 @@ from pathlib import Path
 from . import collection as col
 from . import config as cfg
 from . import core
+from . import convert as conv
 from . import dos
+from . import tools
+from . import verify as ver
 from .config import IN_COLLECTION, IN_DESTINATION
 from .systems import ARCHIVES, SYSTEMS, System
 
@@ -45,6 +48,29 @@ DEFAULTS = {
 
 def fail(message):
     sys.exit(f"Error: {message}")
+
+
+# What a run for more systems adds up to, and the space that its preview already gave away on each disk.
+TOTALS, PLANNED = {}, Counter()
+
+
+def begin():
+    TOTALS.clear()
+    PLANNED.clear()
+
+
+def add_up(what, games, size):
+    n, b = TOTALS.get(what, (0, 0))
+    TOTALS[what] = (n + games, b + size)
+
+
+def give_back(*paths):
+    """Files that sudo makes next to the scripts belong to the owner of the scripts."""
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        home = ROOT.stat()
+        for p in paths:
+            if p.exists():
+                os.chown(p, home.st_uid, home.st_gid)
 
 
 def script_for(system):
@@ -99,9 +125,11 @@ class Help(argparse.ArgumentDefaultsHelpFormatter):
 
 # Options whose own help differs per command, described once for the overview.
 OVERVIEW = {
-    "--to-delete": "where duplicates moves extra copies to, and zip the originals",
     "--apply": "really do it (without this it is a preview)",
-    "--removed": "where prune moves games to, and undo takes them from",
+    "--title": "only this game, repeat it for more games",
+    "--top": "how many games of the list to use, or all. Your favorites always come on top of that",
+    "--to-delete": "where the originals or extra copies are moved to",
+    "--removed": "where games go that leave RomM, and where undo takes them from",
 }
 
 
@@ -123,14 +151,7 @@ def all_options(commands, leave_out=()):
         text = OVERVIEW.get(flag, act.help).replace("%%", "%")
         for command in commands:
             text = text.replace(f"_{command}.txt", "_<command>.txt")
-        defaults = {}
-        for name, x in uses:
-            if x.default not in (None, False) and x.option_strings:
-                defaults.setdefault(str(x.default), []).append(name)
-        if len(defaults) == 1:
-            text += f" (default: {next(iter(defaults))})"
-        elif defaults:
-            text += " (default: " + ", ".join(f"{d} for {'/'.join(n)}" for d, n in defaults.items()) + ")"
+        text += default_text(dict(uses))
         lines.append(f"  {value}")
         lines += textwrap.wrap(text, 78, initial_indent=" " * 6, subsequent_indent=" " * 6, break_on_hyphens=False)
         lines.append(f"      used by: {', '.join(n for n, _ in uses)}")
@@ -300,42 +321,121 @@ def config_all(argv):
         fail(e)
 
 
+GROUPS = (
+    ("fill RomM", ("copy", "sync", "prune", "remove", "undo", "favorites")),
+    ("look around", ("list", "missing", "search")),
+    ("look after the collection", ("verify", "check", "duplicates", "organize", "zip", "convert", "pack")),
+    ("go back", ("logs", "revert")),
+    ("settings", ("config",)),
+)
+
+
 def commands_of(system):
-    """The commands that a system has."""
+    """The commands that make sense for a system."""
+    out = {"copy", "sync", "prune", "remove", "undo", "favorites", "list", "missing", "search", "logs", "revert", "config"}
+    if system.ids != "title":
+        out.add("verify")
+    if system.zip or system.packed:
+        out.add("zip")
+    if system.convert:
+        out.add("convert")
     if system.packed:
-        return {"copy", "prune", "undo", "list", "missing", "search", "favorites", "pack", "zip", "revert", "config"}
-    if system.codes:  # these sets belong to one emulator version, so their files stay where they are
-        return {"copy", "prune", "undo", "list", "missing", "search", "favorites", "config"}
-    return set(COMMANDS) - {"pack"}
+        out.add("pack")
+    elif not system.codes:
+        out |= {"duplicates", "organize", "check"}
+    return out
 
 
-def overview(leave_out=()):
-    """The commands and options for romtop.py, without values that differ per system."""
-    system = next(iter(SYSTEMS.values()))
-    conf = settings(system)
-    conf["src"] = conf["dst"] = ""
-    commands = parser(system, conf)._subparsers._group_actions[0]
-    dos_system = SYSTEMS["dos"]
-    extra = parser(dos_system, settings(dos_system))._subparsers._group_actions[0]
-    for name, c in extra.choices.items():  # what only DOS has
-        if name not in commands.choices:
-            commands.choices[name] = c
-            commands._choices_actions += [x for x in extra._choices_actions if x.dest == name]
-        for act in c._actions:
-            if act.help == argparse.SUPPRESS or not act.option_strings:
+def why_not(system, command):
+    """Why a system does not have a command."""
+    if command == "zip":
+        why = "an emulator would have to unpack the whole game each time it starts" if not system.codes else \
+            "these games are zipped already"
+        why += ". Use convert to make them smaller" if system.convert else ""
+    elif command == "convert":
+        why = "cartridge games are small already. Use zip for them" if system.zip else \
+            "these files are already in the form that the emulator needs" if system.codes or system.packed or \
+            system.ids == "title" else "there is no smaller form that every player of these games can read"
+    elif command == "verify":
+        why = "there are no public checksums for these files"
+    elif command == "pack":
+        why = "only DOS games have to be packed"
+    else:
+        why = "each set belongs to one version of the emulator, so the files stay as they are" if system.codes else \
+            "DOS games have no regions or discs"
+    others = [s.name for s in SYSTEMS.values() if command in commands_of(s)]
+    where = f"It is for: {', '.join(others)}" if len(others) <= 12 else f"To see what is: python3 {SCRIPT} --system {system.name} --help"
+    return f"{command} is not for {system.title}: {why}.\n{where}"
+
+
+def only_for(some, everyone):
+    """Which of the chosen systems something is for, in the shortest way."""
+    some, rest = [n for n in everyone if n in some], [n for n in everyone if n not in some]
+    if not rest:
+        return ""
+    return f"not for: {', '.join(rest)}" if len(rest) < len(some) else f"only for: {', '.join(some)}"
+
+
+def overview(names, leave_out=()):
+    """The commands and options for some systems, and which systems have them. Built from the parsers."""
+    commands, options = {}, {}
+    for n in names:
+        system = SYSTEMS[n]
+        conf = settings(system)
+        conf["src"] = conf["dst"] = ""
+        sub = parser(system, conf, SCRIPT)._subparsers._group_actions[0]
+        for x in sub._choices_actions:
+            commands.setdefault(x.dest, (x.help, set()))[1].add(n)
+        for command, c in sub.choices.items():
+            if command in ("config", "favorites", "logs", "revert"):
                 continue
-            if name == "pack" or act.option_strings[0] not in commands.choices[name]._option_string_actions:
-                act.help += " (DOS only)"
-                if name != "pack":
-                    commands.choices[name]._actions.append(act)
-    names = "\n".join(f"  {c.dest:<11} {c.help}" for c in commands._choices_actions if c.dest != "revert")
-    choices = {n: c for n, c in commands.choices.items() if n not in ("revert", "config", "favorites")}
-    output = "write one file per system: txt, json or csv makes <system>_<command>.txt and so on"
-    for c in choices.values():
-        for act in c._actions:
-            if act.dest == "output":
-                act.help = output
-    return f"commands:\n{names}\n\noptions, and the commands that take them:\n{all_options(choices, leave_out)}"
+            for act in c._actions:
+                if act.option_strings and act.dest != "help" and act.help != argparse.SUPPRESS \
+                        and act.option_strings[-1] not in leave_out:
+                    options.setdefault(act.option_strings[-1], {}).setdefault(command, (act, set()))[1].add(n)
+
+    def wrapped(text, indent):
+        return textwrap.wrap(text, 96, initial_indent=indent, subsequent_indent=indent, break_on_hyphens=False)
+
+    lines = []
+    for title, group in GROUPS:
+        group = [c for c in group if c in commands]
+        if group:
+            lines.append(f"{title}:")
+        for c in group:
+            text, have = commands[c]
+            forms = sorted({SYSTEMS[n].convert for n in have} - {""})
+            if c == "convert":
+                text = text.replace("chd or rvz", " or ".join(forms))
+            lines.append(f"  {c:<11} {text}")
+            lines += wrapped(only_for(have, names), " " * 14) if only_for(have, names) else []
+        lines += [""] if group else []
+    lines.append("options, and the commands that take them:")
+    for flag, uses in options.items():
+        act = next(iter(uses.values()))[0]
+        value = "{" + ",".join(act.choices) + "}" if act.choices else act.metavar or ""
+        lines.append(f"  {', '.join(act.option_strings)}" + (f" {value}" if act.nargs != 0 and value else ""))
+        text = "write one file per system: txt, json or csv makes <system>_<command>.txt and so on" \
+            if act.dest == "output" else OVERVIEW.get(flag, act.help)
+        lines += wrapped(text.replace("%%", "%") + default_text({c: a for c, (a, _) in uses.items()}), " " * 6)
+        lines.append(f"      used by: {', '.join(uses)}")
+        have = set().union(*(systems for _, systems in uses.values()))
+        might = [n for n in names if set(uses) & commands_of(SYSTEMS[n])]
+        lines += wrapped(only_for(have, might), " " * 6) if only_for(have, might) else []
+    return "\n".join(lines)
+
+
+def default_text(uses):
+    """The default value of an option, per command if they differ."""
+    defaults = {}
+    for name, x in uses.items():
+        if x.default not in (None, False, "") and x.option_strings:
+            defaults.setdefault(str(x.default), []).append(name)
+    if len(defaults) == 1:
+        return f" (default: {next(iter(defaults))})"
+    if defaults:
+        return " (default: " + ", ".join(f"{d} for {'/'.join(n)}" for d, n in defaults.items()) + ")"
+    return ""
 
 
 def parser(system: System, conf, script=None):
@@ -349,14 +449,16 @@ def parser(system: System, conf, script=None):
                     ("Only zip and revert can change the collection.\n"
                      "copy turns each game into the form that RomM, RetroArch or DOSBox needs. See docs/DOS.md." if system.packed else
                      "The collection is only read." if system.codes else
-                     "Only duplicates, organize, zip and\n"
-                     "revert can change the collection, all other commands just read it."),
+                     "Only the commands that look after the\n"
+                     "collection can change it, all other commands just read it."),
         epilog=f"examples:\n"
                f"  python3 {script} copy                     preview copying the top 100\n"
                f"  python3 {script} copy --apply             copy the top 100\n"
                f"  python3 {script} copy --top 400 --apply   copy the most popular 400\n"
                f"  python3 {script} copy --title \"Name\"      preview copying one game\n"
                f"  python3 {script} search part of a name    where a game is, and in which versions\n"
+               f"  python3 {script} sync --top 100           copy the top 100, and move out the rest\n"
+               f"  python3 {script} remove --title \"Name\"    preview taking one game out of RomM\n"
                f"  python3 {script} prune --top 400          preview moving out all other games\n"
                f"  python3 {script} undo --apply             put the games that were moved out back\n"
                f"  python3 {script} list --top 100           show the top 100 and what you have\n"
@@ -366,11 +468,14 @@ def parser(system: System, conf, script=None):
                f"  python3 {script} favorites add \"Name\"    always copy this game, and never prune it\n"
                + (f"  python3 {script} copy --target dosbox --dst ~/dosgames   unzipped games for DOSBox\n"
                   f"  python3 {script} zip                      preview storing the collection as one zip per game\n"
-                  f"  python3 {script} pack ~/in ~/out          preview packing a whole folder\n\n" if system.packed else
+                  f"  python3 {script} pack ~/in ~/out          preview packing a whole folder\n" if system.packed else
                f"  python3 {script} duplicates               find games you have twice\n"
                f"  python3 {script} organize                 sort the collection into region folders\n"
                f"  python3 {script} organize --src /mixed --layout \"Games/{{region}}\"   split one mixed folder\n"
-               f"  python3 {script} zip                      preview zipping all unzipped games\n\n") +
+               f"  python3 {script} zip                      preview zipping all unzipped games\n"
+               f"  python3 {script} convert                  preview making disc images smaller\n") +
+               f"  python3 {script} verify                   compare the games with good dumps\n"
+               f"  python3 {script} logs                     what was moved before, and what can go back\n\n" +
                f"Each command has its own help: python3 {script} copy --help")
     sub = p.add_subparsers(dest="command", metavar="command", required=True)
 
@@ -396,28 +501,44 @@ def parser(system: System, conf, script=None):
                                 "and so on in the current folder, or give a file name with one of those endings")
         return c
 
+    def copy_options(c, targets):
+        c.set_defaults(prefer=conf["prefer"], incomplete=False)
+        if not system.packed and not system.codes:
+            c.add_argument("--prefer", metavar="REGIONS", default=conf["prefer"], help="region order, best first")
+        if system.discs:
+            c.add_argument("--incomplete", action="store_true", help="also copy games with missing discs")
+        c.add_argument("--target", choices=targets, default=conf["target"],
+                       help="where the games have to run. romm: in the browser, so a copy for all systems leaves out "
+                            "the ones that RomM cannot play. all: also the systems that RomM can only store" +
+                            (". " + " and ".join(targets[2:]) + ": needs --dst with a full path" if targets[2:] else "") +
+                            (". DOS games get the form that the target needs" if system.packed else ""))
+        if system.packed:
+            c.add_argument("--no-autostart", action="store_true",
+                           help="always show the menu, even if the game has a dosbox.bat")
+            c.add_argument("--removed", metavar="DIR", default=conf["removed"],
+                           help="where games in RomM go when a packed version replaces them")
+        c.add_argument("--max-gb", type=float, metavar="GB", help="choose at most this much")
+        c.add_argument("--keep-free", type=float, metavar="PERCENT", default=conf["keep_free"],
+                       help="part of the disk to leave free")
+        c.add_argument("--owner", metavar="UID:GID", default=conf["owner"],
+                       help="owner of the copies when run as root")
+
+    def choice_of_games(c):
+        c.add_argument("--title", action="append", metavar="NAME", help="only this game, repeat it for more games")
+        c.add_argument("--top", type=how_many, metavar="N", help="only the first N games of the list, and your favorites")
+
     c = command("copy", "copy games from the collection to RomM", src=True, top=100,
                 apply="really copy (without this it is a preview)")
-    c.add_argument("--prefer", metavar="REGIONS", default=conf["prefer"], help="region order, best first")
     c.add_argument("--title", action="append", metavar="NAME",
                    help="copy this game instead of the list, repeat it for more games")
-    c.add_argument("--incomplete", action="store_true", help="also copy games with missing discs")
-    c.add_argument("--target", choices=tuple(TARGETS), default=conf["target"],
-                   help="where the games have to run. romm: in the browser, so a copy for all systems leaves out the "
-                        "ones that RomM cannot play. all: also the systems that RomM can only store. retroarch and "
-                        "dosbox: these need --dst with a full path. DOS games get the form that the target needs")
-    if system.packed:
-        c.add_argument("--for", dest="target", choices=tuple(dos.ENGINES), default=argparse.SUPPRESS,
-                       help=argparse.SUPPRESS)  # the name of --target in older versions
-        c.add_argument("--no-autostart", action="store_true",
-                       help="always show the menu, even if the game has a dosbox.bat")
-        c.add_argument("--removed", metavar="DIR", default=conf["removed"],
-                       help="where games in RomM go when a packed version replaces them")
     c.add_argument("--extra", metavar="FILE", help="text file with more titles to copy, one per line")
-    c.add_argument("--max-gb", type=float, metavar="GB", help="choose at most this much")
-    c.add_argument("--keep-free", type=float, metavar="PERCENT", default=conf["keep_free"],
-                   help="part of the disk to leave free")
-    c.add_argument("--owner", metavar="UID:GID", default=conf["owner"], help="owner of the copies when run as root")
+    copy_options(c, tuple(t for t in TARGETS if (t != "dosbox" or system.packed) and (t != "retroarch" or system.retroarch)))
+
+    c = command("sync", "make RomM match the list: copy the top and your favorites, and move out the rest", src=True,
+                top=100, apply="really copy and move (without this it is a preview)")
+    copy_options(c, ("romm", "all"))
+    if not system.packed:
+        c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games are moved to")
 
     c = command("prune", "move games that are not on the list out of RomM", src=True, top=PRUNE_TOP,
                 apply="really move (without this it is a preview)")
@@ -427,7 +548,14 @@ def parser(system: System, conf, script=None):
                    help="also move games that the collection does not have")
     c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games are moved to")
 
-    c = command("undo", "put the games that prune moved out back into RomM", out=False,
+    c = command("remove", "take games out of RomM by name",
+                apply="really move (without this it is a preview)")
+    c.add_argument("--title", action="append", metavar="NAME", required=True,
+                   help="the game to take out, repeat it for more games")
+    c.add_argument("--keep-out", action="store_true", help="also remember it, so that copy and sync never bring it back")
+    c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games are moved to")
+
+    c = command("undo", "put the games that were moved out back into RomM", out=False,
                 apply="really move (without this it is a preview)")
     c.add_argument("--removed", metavar="DIR", default=conf["removed"], help="where the games were moved to")
 
@@ -439,9 +567,11 @@ def parser(system: System, conf, script=None):
 
     c = command("missing", "show the games on the list that the collection does not have",
                 src=True, dst=False, top=100)
-    c.add_argument("--region", metavar="REGIONS",
-                   help="look per region, for example usa,europe: shows for each one which games you do not "
-                        "have from that region (some were never released there)")
+    c.set_defaults(region=None)
+    if not system.packed and not system.codes:
+        c.add_argument("--region", metavar="REGIONS",
+                       help="look per region, for example usa,europe: shows for each one which games you do not "
+                            "have from that region (some were never released there)")
 
     if system.packed:
         c = sub.add_parser("pack", help="pack all games in a folder, without looking at the list", formatter_class=Help,
@@ -473,26 +603,46 @@ def parser(system: System, conf, script=None):
                 apply="really zip them (without this it is a preview)")
     c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the originals are moved to")
 
+    if system.convert:
+        form = system.convert if shown == system.name else "chd or rvz"
+        c = command("convert", f"make disc images smaller, as {form} files that play directly", src=True, dst=False,
+                    apply="really convert them (without this it is a preview)")
+        choice_of_games(c)
+        c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the originals are moved to")
+
+    c = command("verify", "compare games with the checksums of good dumps, and find damaged files" if system.dats else
+                "find damaged files", src=True, dst=False,
+                apply="with --rename: really rename (without this it is a preview)" if system.dats else None)
+    choice_of_games(c)
+    c.add_argument("--quick", action="store_true", help="believe the checksums that are in a zip or 7z, instead of "
+                   "reading everything. Fast, but it does not notice damage")
+    c.add_argument("--again", action="store_true", help="also check files that were checked before and did not change")
+    if system.dats:
+        c.add_argument("--rename", action="store_true", help="give files with a wrong name the official one")
+        c.add_argument("--download", action="store_true", help="get the newest list of checksums first, from the "
+                       "libretro database on GitHub")
+
     c = command("search", "search for a game in the collection, in RomM and on the list", src=True)
     c.add_argument("text", nargs="+", help="part of the title, such as: final fantasy 7")
 
     command("check", "find problems in the collection: missing discs or tracks, empty files, wrong region folder",
             src=True, dst=False)
 
-    c = command("revert", "undo what duplicates, organize or zip did", dst=False, out=False,
+    c = sub.add_parser("logs", help="show what was moved before, and what can go back", formatter_class=Help,
+                       description="Show what earlier commands moved, and whether revert can put it back.")
+    c.add_argument("log", nargs="?", help="show the files of this one")
+    c = command("revert", "put back what an earlier command moved, see logs", dst=False, out=False,
                 apply="really move (without this it is a preview)")
-    c.add_argument("log", help="the log file that the command wrote")
+    c.add_argument("log", help="the name that logs shows")
     for name in set(sub.choices) - commands_of(system):  # not for this system
         del sub.choices[name]
         sub._choices_actions = [x for x in sub._choices_actions if x.dest != name]
-    if system.packed or system.codes:
-        # Region and missing discs mean nothing for DOS and arcade games.
-        for name, flags in (("copy", ("--prefer", "--incomplete")), ("missing", ("--region",))):
-            for act in [x for x in sub.choices[name]._actions if set(flags) & set(x.option_strings)]:
-                act.help = argparse.SUPPRESS
     p.epilog = "\n".join(x for x in p.epilog.split("\n") if not (
         (m := re.match(rf"  python3 {re.escape(script)} (\w+)", x)) and m.group(1) not in commands_of(system)))
     options = all_options(sub.choices)
+    if system.packed:  # the name of --target in older versions
+        sub.choices["copy"].add_argument("--for", dest="target", choices=tuple(dos.ENGINES), default=argparse.SUPPRESS,
+                                         help=argparse.SUPPRESS)
     c = sub.add_parser("favorites", help="games to always copy and never prune, whatever their place on the list",
                        description="Games that copy always takes and prune always keeps, whatever their place on the "
                                    f"list.\nadd and remove change favorites/{shown}.txt right away.",
@@ -608,13 +758,29 @@ def ranked_list(system):
     return core.read_list(ROOT / "lists" / f"{system.name}.txt")
 
 
-def load_list(system: System, top):
+def excluded_file(system):
+    return ROOT / "excluded" / f"{system.name}.txt"
+
+
+def excluded(system):
+    """The games that copy and sync never take, because of remove --keep-out."""
+    file = excluded_file(system)
+    return {core.key(n) for names in core.read_list(file) for n in names} if file.is_file() else set()
+
+
+def top_of_list(system: System, top, quiet=False):
+    """(place, names) of the first games of the list, without the ones that have to stay out."""
     if top < 1:
         fail("--top must be 1 or more")
-    games = ranked_list(system)
-    if len(games) < top < sys.maxsize:
+    out = excluded(system)
+    games = [(rank, names) for rank, names in enumerate(ranked_list(system), 1) if not out & {core.key(n) for n in names}]
+    if len(games) < top < sys.maxsize and not quiet:
         print(f"The {system.title} list has {len(games)} games, so all of them are used.")
     return games[:top]
+
+
+def load_list(system: System, top):
+    return [names for _, names in top_of_list(system, top)]
 
 
 def favorites_file(system):
@@ -642,25 +808,39 @@ def selection(system, top):
     """The top of the list, with the favorites that are not in it in front: (place, names, is a favorite)."""
     mine = favorites(system)
     starred = {core.key(n) for _, names in mine for n in names}
-    games = [(rank, names, bool(starred & {core.key(n) for n in names}))
-             for rank, names in enumerate(load_list(system, top), 1)]
-    first = [(rank, names, True) for rank, names in mine if rank is None or rank > top]
+    games = [(rank, names, bool(starred & {core.key(n) for n in names})) for rank, names in top_of_list(system, top)]
+    taken = {rank for rank, _, _ in games}
+    first = [(rank, names, True) for rank, names in mine if rank not in taken]
     return first + games, f"top {len(games)}" + (
         f" and {len(first)} favorite{'s' if len(first) > 1 else ''}" if first else "")
 
 
 def edit_favorites(system, a, conf):
-    file, mine = favorites_file(system), favorites(system)
+    mine = favorites(system)
     if a.action == "list":
         for rank, names in mine:
             print(f"{names[0]}  [{f'number {rank} on the list' if rank else 'not on the list'}]")
         if not mine:
             print(f"No favorites yet. Add one: python3 {script_for(system)} favorites add \"Name of the game\"")
         return 0
-    lines = file.read_text(encoding="utf-8").splitlines() if file.is_file() else [
-        f"# {system.title}: copy always takes these games and prune always keeps them. One per line."]
+    head = f"# {system.title}: copy always takes these games and prune always keeps them. One per line."
+    problems = edit_titles(system, favorites_file(system), head, a.action, a.title,
+                           getattr(a, "anyway", False), ("favorite", "favorites"))
+    if a.action == "add" and excluded_file(system).is_file():
+        edit_titles(system, excluded_file(system), "", "remove", a.title, True, None)
+    return 1 if problems else 0
+
+
+def edit_titles(system, file, head, action, titles, anyway, what):
+    """Add titles to a list of your own, or take them off. Returns how many did not work. what: None is silent."""
+    lines = file.read_text(encoding="utf-8").splitlines() if file.is_file() else [head]
     ranked, problems, changed = ranked_list(system), 0, False
-    for title in a.title:
+
+    def say(text):
+        if what:
+            print(text)
+
+    for title in titles:
         k = core.key(title)
         if not k or "\n" in title or title.lstrip().startswith("#"):
             fail("give the title of a game")
@@ -668,33 +848,28 @@ def edit_favorites(system, a, conf):
         keys = {k, *map(core.key, names or [])}
         there = [x for x in lines if x.strip() and not x.lstrip().startswith("#")
                  and keys & {core.key(n) for n in x.split("|")}]
-        if a.action == "remove":
+        if action == "remove":
             lines = [x for x in lines if x not in there]
-            print(f"removed: {there[0]}" if there else f"not a favorite: {title}")
+            say(f"removed: {there[0]}" if there else f"not a {what and what[0]}: {title}")
             problems += not there
+            changed = changed or bool(there)
         elif there:
-            print(f"already a favorite: {there[0]}")
-        elif names or a.anyway:
-            there = [(names or [title.strip()])[0]]
-            lines += there
-            print(f"added: {there[0]}")
+            say(f"already a {what and what[0]}: {there[0]}")
+        elif names or anyway:
+            lines.append((names or [title.strip()])[0])
+            say(f"added: {lines[-1]}")
+            changed = True
         else:
             near = [g[0] for g in ranked if any(core.matches(title, n) for n in g)][:8] or \
                 difflib.get_close_matches(title, [g[0] for g in ranked], 5, 0.7)
-            print(f"not on the list, so not added: {title}" + (f"\n  similar: {'; '.join(near)}" if near else "") +
-                  "\n  To add it as it is, use --anyway")
-            problems, there = problems + 1, []
-            continue
-        changed = changed or bool(there)
+            say(f"not on the list, so not added: {title}" + (f"\n  similar: {'; '.join(near)}" if near else "") +
+                "\n  To add it as it is, use --anyway")
+            problems += 1
     if changed:
-        new = not file.exists()
         file.parent.mkdir(exist_ok=True)
         file.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        if new and hasattr(os, "geteuid") and os.geteuid() == 0:
-            home = ROOT.stat()  # made with sudo: give it to the owner of the scripts
-            for p in (file.parent, file):
-                os.chown(p, home.st_uid, home.st_gid)
-    return 1 if problems else 0
+        give_back(file.parent, file)
+    return problems
 
 
 def output_path(system, command, given):
@@ -735,9 +910,25 @@ def apart(*folders):
                 fail(f"these folders must not contain each other: {a} and {b}")
 
 
+def checks_folder(system):
+    return ROOT / "checksums" / system.name
+
+
 def read_source(system, src):
     print(f"Collection: {src}")
     games = core.index(src, system)
+    bad = ver.broken_files(checks_folder(system) / "results.json")
+    if bad:
+        left = {}
+        for k, found in games.items():
+            kept = {v: ok for v, items in found.items() if (ok := [i for i in items if str(i.path) not in bad])}
+            if kept:
+                left[k] = kept
+        out = sum(len(i) for v in games.values() for i in v.values()) - \
+            sum(len(i) for v in left.values() for i in v.values())
+        if out:
+            print(f"{out} damaged files are left out, see: python3 {script_for(system)} verify")
+        games = left
     if not games:
         fail("no games found in the collection. Is the NAS mounted?")
     return games
@@ -790,7 +981,7 @@ def copy(system, a, conf):
     if engine != "romm" and Path(conf["rom_destination"]).resolve() in dst.parents:
         fail(f"{dst} is in the RomM library, and RomM cannot start games made for {engine}")
     apart(src, dst)
-    games = read_source(system, src)
+    a.games = games = read_source(system, src)
     print(f"RomM:       {dst}" if engine == "romm" else f"For {engine}: {dst}")
     if target == "romm" and not system.browser:
         print(f"Note: RomM cannot play {system.title} games in the browser, only store them for other devices.")
@@ -806,7 +997,8 @@ def copy(system, a, conf):
     if not dst.parent.is_dir():
         fail(f"folder not found: {dst.parent}")
     disk = shutil.disk_usage(dst if dst.exists() else dst.parent)
-    room = disk.free - disk.total * a.keep_free / 100
+    device = dst.parent.stat().st_dev
+    room = disk.free - disk.total * a.keep_free / 100 - PLANNED[device]  # what other systems take in this preview
     if a.max_gb is not None:
         room = min(room, a.max_gb * 1e9)
 
@@ -888,7 +1080,7 @@ def copy(system, a, conf):
               f"{'; '.join(sorted(titles.values())[:5])}.\nIf that is not what you expect, choose the folder with --src.")
     if any(r["status"] == "incomplete" for r in rows):
         print("Incomplete games are not copied. Add --incomplete to copy the ones with a missing disc anyway.")
-    stays = list_keys(system, PRUNE_TOP) | {core.key(n) for _, names in favorites(system) for n in names}
+    stays = {core.key(n) for _, names in top_of_list(system, PRUNE_TOP, True) + favorites(system) for n in names}
     loose = [r["game"] for r, _ in todo if a.title and core.key(r["game"]) not in stays]
     if loose and engine == "romm":
         print(f"Not in the top {PRUNE_TOP}, so prune would move it out again: {'; '.join(loose)}.\n"
@@ -904,7 +1096,11 @@ def copy(system, a, conf):
         if repack:
             failed += repack_files(repack, dst, a)
     else:
+        PLANNED[device] += total
         print("\nPreview only, nothing was copied. Add --apply to copy.")
+    done = [(r, g) for r, g in todo if r["status"] == ("copied" if a.apply else "to copy")]
+    add_up("copied" if a.apply else "to copy", len(done), sum(g.size for _, g in done))
+    a.rows = rows
     write_output(a.output, rows, [f"{r['status']}: {r['game']}" for r in rows], {"system": system.name, "top": min(a.top, len(ranked_list(system)))})
     return 1 if failed else 0
 
@@ -1038,7 +1234,7 @@ def prune(system, a, conf):
         src = find_src(system, a.src, conf)
         apart(src, dst)
         apart(src, away)
-        in_src = set(read_source(system, src))
+        in_src = set(a.games if getattr(a, "games", None) else read_source(system, src))
     print(f"RomM:       {dst}\n")
 
     rows, go, total = [], [], 0
@@ -1060,16 +1256,19 @@ def prune(system, a, conf):
     print("\n" + (", ".join(f"{n} {s}" for s, n in Counter(r["status"] for r in rows).items()) or "RomM has no games here."))
     print(f"To move out: {len(go)}, {gb(total)}.")
     if a.apply and go:
-        moved = move(go, away)
+        moved = move(go, away, log_file(system, "prune"))
         print(f"{moved} moved to {away}\nThe space is only free after you delete that folder yourself.")
     elif go:
         print(f"\nPreview only, nothing was moved. Add --apply to move them to {away}")
         print(f"To keep a game: python3 {script_for(system)} favorites add \"Name of the game\"")
+    add_up("moved out" if a.apply else "to move out", len(go), total)
+    a.moved = rows
     write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name, "top": min(a.top, len(ranked_list(system)))})
     return 0
 
 
-def move(paths, folder):
+def move(paths, folder, log=None):
+    """Move files into a folder, and write it down so that revert can put them back."""
     folder.mkdir(parents=True, exist_ok=True)
     if paths and folder.stat().st_dev != paths[0].parent.stat().st_dev:
         fail(f"{folder} is on another disk. Choose a folder on the same disk with --removed.")
@@ -1080,7 +1279,78 @@ def move(paths, folder):
             continue
         p.rename(folder / p.name)
         moved += 1
+        if log:
+            col.write_log(log, [(p, folder / p.name)])
+    if log and moved:
+        give_back(log.parent, log)
+        print(f"To put them back: python3 {SCRIPT} revert {log.stem} --apply")
     return moved
+
+
+def remove(system, a, conf):
+    """Take games out of RomM by name."""
+    dst = find_dst(system, a.dst, conf)
+    if not dst.is_dir():
+        fail(f"RomM folder not found: {dst}")
+    away = Path(a.removed).resolve() / dst.name
+    apart(dst, away)
+    print(f"RomM:       {dst}\n")
+    here = [(p, k) for p, k in entries(system, dst) if k]
+    ranks = {core.key(n): rank for rank, names in enumerate(ranked_list(system), 1) for n in names}
+    mine = {core.key(n) for _, names in favorites(system) for n in names}
+    rows, go, back = [], [], []
+    for names in wanted_titles(system, a.title):
+        keys = {core.key(n) for n in names}
+        found = [p for p, k in here if k in keys]
+        go += [p for p in found if p not in go]
+        for p in found:
+            size = size_of(p)
+            rows.append({"game": names[0], "status": "to move", "file": p.name, "size_bytes": size})
+            print(f"to move     {p.name}  ({gb(size)})")
+        if not found:
+            near = [p.name for p, _ in here if core.matches(names[0], p.name)][:5]
+            rows.append({"game": names[0], "status": "not found", "file": "", "size_bytes": 0})
+            print(f"not found   {names[0]}" + (f"  [similar: {'; '.join(near)}]" if near else ""))
+        elif keys & mine:
+            back.append(f"{names[0]} is a favorite")
+        elif keys & set(ranks):
+            back.append(f"{names[0]} is number {min(ranks[k] for k in keys if k in ranks)} on the list")
+    if back and not a.keep_out:
+        print(f"\n{', '.join(back)}, so copy or sync can bring it back. To prevent that, add --keep-out")
+    if a.apply and go:
+        print(f"\n{move(go, away, log_file(system, 'remove'))} moved to {away}")
+        if a.keep_out:
+            titles = list(dict.fromkeys(r["game"] for r in rows if r["file"]))
+            edit_titles(system, excluded_file(system), f"# {system.title}: copy and sync never take these games. "
+                        "favorites add, or taking out the line, allows them again.", "add", titles, True, None)
+            if favorites_file(system).is_file():
+                edit_titles(system, favorites_file(system), "", "remove", titles, True, None)
+            print(f"They stay out: {'; '.join(titles)}. The list is in {excluded_file(system)}")
+    elif go:
+        print(f"\nPreview only, nothing was moved. Add --apply to move them to {away}")
+    add_up("moved out" if a.apply else "to move out", len(go), sum(r["size_bytes"] for r in rows))
+    write_output(a.output, rows, [f"{r['status']}: {r['file'] or r['game']}" for r in rows], {"system": system.name})
+    return 0 if go else 1
+
+
+def sync(system, a, conf):
+    """copy and prune with the same list. Nothing leaves RomM if copying failed."""
+    a.title = a.extra = a.keep = None
+    a.not_in_src, out, a.output = False, a.output, None
+    code = copy(system, a, conf)
+    if code:
+        print("\nCopying failed, so nothing is moved out. Solve that first and run it again.")
+        return code
+    moved = []
+    if find_dst(system, a.dst, conf).is_dir():
+        print("\nIn RomM, but not on the list:")
+        prune(system, a, conf)
+        moved = [{"rank": "", "game": r["file"], "status": r["status"], "region": "", "size": "", "note": "",
+                  "favorite": False} for r in a.moved if r["status"] != "keep"]
+    rows = a.rows + moved
+    write_output(out, rows, [f"{r['status']}: {r['game']}" for r in rows],
+                 {"system": system.name, "top": min(a.top, len(ranked_list(system)))})
+    return 0
 
 
 def undo(system, a, conf):
@@ -1093,7 +1363,7 @@ def undo(system, a, conf):
     for p in back:
         print(p.name)
     if a.apply:
-        print(f"\n{move(back, dst)} put back in {dst}")
+        print(f"\n{move(back, dst, log_file(system, 'undo'))} put back in {dst}")
     else:
         print(f"\n{len(back)} would go back to {dst}. Add --apply to do it.")
     return 0
@@ -1271,7 +1541,8 @@ def carry_out(system, command, moves):
     for p in problems:
         print(f"skipped: {p}")
     print(f"\n{done} files moved, {len(problems)} skipped.")
-    print(f"To put them back: python3 {script_for(system)} revert {log.relative_to(ROOT)} --apply")
+    give_back(log.parent, log)
+    print(f"To put them back: python3 {SCRIPT} revert {log.stem} --apply")
     return 1 if problems else 0
 
 
@@ -1379,10 +1650,6 @@ def organize(system, a, conf):
 
 
 def zip_games(system, a, conf):
-    if not system.zip and not system.packed:
-        print(f"{system.title} games are not zipped: an emulator has to unpack the whole game before it starts.\n"
-              f"These formats are already small or ready to play: {', '.join(f[1:] for f in system.formats[:3])}.")
-        return 0
     src = find_src(system, a.src, conf)
     away = parking(system, a, conf, src)
     print(f"Collection: {src}\n", flush=True)
@@ -1419,6 +1686,7 @@ def zip_games(system, a, conf):
         write_output(a.output, rows, lines, {"system": system.name})
         return 0
     log, before, after, failed = log_file(system, "zip"), 0, 0, 0
+    log.parent.mkdir(parents=True, exist_ok=True)
     for n, (u, row) in enumerate(todo, 1):
         print(f"[{n}/{len(todo)}] {u.path.relative_to(src)}", flush=True)
         try:
@@ -1435,7 +1703,135 @@ def zip_games(system, a, conf):
     print(f"\n{len(todo) - failed} zipped, {failed} failed. {gb(before)} became {gb(after)}.")
     if len(todo) > failed:
         print(f"The originals are in {away}. The space is only free after you delete them yourself.\n"
-              f"To go back: python3 {script_for(system)} revert {log.relative_to(ROOT)} --apply")
+              f"To go back: python3 {SCRIPT} revert {log.stem} --apply")
+    write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name})
+    return 1 if failed else 0
+
+
+def picked(system, units, a):
+    """Only the games that --title and --top ask for."""
+    if not a.title and a.top is None:
+        return units
+    keys = {core.key(n) for names in wanted_titles(system, a.title or []) for n in names}
+    if a.top is not None:
+        keys |= {core.key(n) for _, names, _ in selection(system, a.top)[0] for n in names}
+    units = [u for u in units if u.key in keys]
+    if not units:
+        fail("the collection has none of these games")
+    return units
+
+
+def verify(system, a, conf):
+    folder = checks_folder(system)
+    if getattr(a, "download", False):
+        ver.download(system, folder)
+        give_back(folder.parent, folder, *folder.iterdir())
+    known = ver.read_dats(folder) if system.dats and folder.is_dir() else {}
+    if system.dats and not known:
+        fail(f"there is no list of checksums for {system.title} yet. Get it from the internet, once: "
+             f"python3 {script_for(system)} verify --download")
+    if not system.dats:
+        print(f"There are no official checksums for {system.title}, so this only finds damaged files.")
+    by_crc = {crc: names for (crc, _), names in known.items()}
+    listed = {n for names in known.values() for n in names}
+    src = find_src(system, a.src, conf)
+    units = picked(system, scan(system, src)[0], a)
+    results = ver.Results(folder / "results.json")
+    if a.again:
+        for u in units:
+            results.rows.pop(str(u.path), None)
+    rows, lines, counts, reasons, wrong, last = [], [], Counter(), Counter(), [], time.monotonic()
+    try:
+        for n, u in enumerate(units, 1):
+            official = ""
+            try:
+                status, note, official = ver.judge(system, u, ver.read(system, u, a.quick, results), known, by_crc,
+                                                    listed)
+            except ver.Skip as e:
+                status, note = ver.SKIPPED, str(e)
+                reasons[note] += 1
+            counts[status] += 1
+            file = str(u.path.relative_to(src))
+            rows.append({"file": file, "status": status, "note": note, "official_name": official})
+            if status in (ver.BROKEN, ver.NAME, ver.UNKNOWN):
+                lines.append(f"{status:<11} {file}" + (f"  [{note}]" if note else ""))
+                print(lines[-1], flush=True)
+            if status == ver.NAME and len(u.files) == 1 and not u.path.is_dir():
+                wrong.append((u.path, u.path.with_name(official + u.path.suffix)))
+            if time.monotonic() - last > 20:
+                last = time.monotonic()
+                print(f"  ... {n} of {len(units)} checked", flush=True)
+                results.save()
+    finally:  # after Ctrl+C it goes on where it was
+        results.save()
+        give_back(folder.parent, folder, results.file)
+    print()
+    for status, about in ver.MEANING.items():
+        if counts[status]:
+            print(f"{counts[status]:>6} {status:<11} {about}")
+    for note, n in reasons.most_common():
+        print(f"       {n} not checked: {note}")
+    if counts[ver.BROKEN]:
+        print("copy and sync leave the broken files out.")
+    write_output(a.output, rows, lines, {"system": system.name})
+    if getattr(a, "rename", False) and wrong:
+        for old, new in wrong:
+            print(f"{old.relative_to(src)} -> {new.name}" + ("  [the target already exists]" if new.exists() else ""))
+        if a.apply:
+            writable(src)
+            return carry_out(system, "rename", wrong)
+        print("Preview only, nothing was renamed. Add --apply to rename them.")
+    elif wrong:
+        print(f"To give {len(wrong)} files their official name, add --rename")
+    return 0
+
+
+def convert(system, a, conf):
+    src, form = find_src(system, a.src, conf), system.convert
+    away = parking(system, a, conf, src)
+    print(f"Collection: {src}\n", flush=True)
+    whole = not a.src and src == system_folder(system, conf)
+    units = own_units(system, src) if whole else col.scan(src, system)[0]
+    if not units:
+        fail("no games found in the collection. Is the NAS mounted?")
+    rows, todo, already = [], [], 0
+    for u in picked(system, units, a):
+        why = conv.reason_to_skip(u, form)
+        already += why == "already"
+        if why != "already":
+            rows.append({"file": str(u.path.relative_to(src)), "status": f"skipped, {why}" if why else "to convert",
+                         "size_bytes": u.size, "new_size_bytes": ""})
+        if not why:
+            todo.append((u, rows[-1]))
+    lines = [f"{r['status']}: {r['file']}" for r in rows]
+    if not a.apply:
+        print("\n".join(lines))
+    print(f"{already} games are {form} already, {len(todo)} to convert ({gb(sum(u.size for u, _ in todo))}), "
+          f"{len(rows) - len(todo)} skipped.")
+    absent = [t for t in conv.needs([u for u, _ in todo], form) if not tools.available(t)] if todo else []
+    for t in absent:
+        print(f"You still need {t}. {tools.TOOLS[t][1]}")
+    if not a.apply:
+        if todo:
+            print(f"Preview only, nothing was changed. Add --apply to convert them.\nThe originals then move to {away}")
+        write_output(a.output, rows, lines, {"system": system.name})
+        return 0
+    if absent:
+        fail("nothing was converted")
+    log, before, after, failed = log_file(system, "convert"), 0, 0, 0
+    for n, (u, row) in enumerate(todo, 1):
+        print(f"[{n}/{len(todo)}] {u.path.relative_to(src)} ({gb(u.size)})", flush=True)
+        try:
+            old, new = u.size, conv.convert(u, form, src, away, log)
+            before, after, row["status"], row["new_size_bytes"] = before + old, after + new, "converted", new
+        except OSError as e:
+            failed, row["status"] = failed + 1, f"failed: {e}"
+            print(f"      failed: {e}")
+    print(f"\n{len(todo) - failed} converted, {failed} failed. {gb(before)} became {gb(after)}.")
+    if len(todo) > failed:
+        give_back(log.parent, log)
+        print(f"The originals are in {away}. The space is only free after you delete them yourself.\n"
+              f"To go back: python3 {SCRIPT} revert {log.stem} --apply")
     write_output(a.output, rows, [f"{r['status']}: {r['file']}" for r in rows], {"system": system.name})
     return 1 if failed else 0
 
@@ -1473,10 +1869,42 @@ def check(system, a, conf):
     return 0
 
 
+LOG_NAME = re.compile(r"([a-z]+)_([a-z0-9]+)_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)\d\d$")
+
+
+def find_log(name):
+    for p in (Path(name), ROOT / name, ROOT / "logs" / name, ROOT / "logs" / f"{name}.jsonl"):
+        if p.is_file():
+            return p
+    fail(f"log not found: {name}. To see them: python3 {SCRIPT} logs")
+
+
+def show_logs(systems, name=None):
+    """What was moved before. Newest last, so that it is right above the prompt."""
+    if name:
+        for new, old in reversed(col.read_log(find_log(name))):
+            print(f"{old}\n  -> {new}" + ("" if new.exists() else "  [not there any more]"))
+        return 0
+    rows = []
+    for p in (ROOT / "logs").glob("*.jsonl"):
+        m = LOG_NAME.match(p.stem)
+        if m and m[2] in systems:
+            moves = col.read_log(p)
+            back = sum(new.exists() and not old.exists() for new, old in moves)
+            state = "yes" if back == len(moves) else "no" if not back else f"{back} files"
+            rows.append((f"{m[3]}-{m[4]}-{m[5]} {m[6]}:{m[7]}", m[1], m[2], len(moves), state, p.stem))
+    if not rows:
+        print("Nothing was moved yet.")
+        return 0
+    print(f"{'when':<18}{'command':<12}{'system':<16}{'files':>6}  {'can go back':<13}name")
+    for when, command, system, n, state, stem in sorted(rows):
+        print(f"{when:<18}{command:<12}{system:<16}{n:>6}  {state:<13}{stem}")
+    print(f"\nTo see the files: python3 {SCRIPT} logs NAME\nTo put them back: python3 {SCRIPT} revert NAME")
+    return 0
+
+
 def revert(system, a, conf):
-    log = Path(a.log) if Path(a.log).is_file() else ROOT / a.log
-    if not log.is_file():
-        fail(f"log not found: {a.log}")
+    log = find_log(a.log)
     moves = [(old, new) for old, new in col.read_log(log) if old.exists()]
     for old, new in moves:
         print(new)
@@ -1487,7 +1915,9 @@ def revert(system, a, conf):
 
 
 COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "search": search, "missing": missing,
-            "duplicates": duplicates, "organize": organize, "zip": zip_games, "check": check, "revert": revert,
+            "duplicates": duplicates, "organize": organize, "zip": zip_games, "check": check,
+            "sync": sync, "remove": remove, "verify": verify, "convert": convert,
+            "logs": lambda system, a, conf: show_logs([system.name], a.log), "revert": revert,
             "favorites": edit_favorites,
             "config": config, "pack": lambda system, a, conf: dos.pack(a)}
 
@@ -1495,6 +1925,8 @@ COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "search": 
 def main(name, argv=None, script=None):
     """Run one command for one system. script is how the help calls it, if that is not about this system."""
     system = SYSTEMS[name]
+    if argv and argv[0] in COMMANDS and argv[0] not in commands_of(system):
+        fail(why_not(system, argv[0]))
     conf = settings(system)
     if script:
         conf["src"] = conf["dst"] = ""

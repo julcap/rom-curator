@@ -1,0 +1,98 @@
+# One game per line, most important first. Other names of the same game follow after |
+# You can edit this file: change the order, add games, or remove them.
+
+# == The best known games
+Judgement Silversword - Rebirth Edition
+Riviera - Yakusoku no Chi Riviera
+Final Fantasy
+Final Fantasy II
+Final Fantasy IV
+Guilty Gear Petit 2
+Dicing Knight.
+Mr. Driller
+Hataraku Chocobo
+Romancing SaGa
+Makai Toushi SaGa
+Golden Axe
+Rockman EXE - N1 Battle
+Rockman EXE WS
+Digimon Tamers - Battle Spirit
+Digimon Tamers - Battle Spirit Ver. 1.5
+Digimon Tamers - Brave Tamer
+Digimon Tamers - Digimon Medley
+Digital Monster - D-Project
+Dragon Ball
+Naruto - Konoha Ninpouchou
+One Piece - Grand Battle Swan Colosseum | From TV Animation One Piece - Grand Battle Swan Colosseum
+One Piece - Treasure Wars | From TV Animation One Piece - Treasure Wars
+One Piece - Treasure Wars 2 - Buggy Land e Youkoso | From TV Animation One Piece - Treasure Wars 2 - Buggy Land e Youkoso
+One Piece - Niji no Shima Densetsu | From TV Animation One Piece - Niji no Shima Densetsu
+Inuyasha - Fuuun Emaki
+Inuyasha - Kagome no Sengoku Nikki
+Inuyasha - Kagome no Yume Nikki
+Gunpey EX
+Star Hearts - Hoshi to Daichi no Shisha
+Arc the Lad - Kishin Fukkatsu
+Wild Card
+Blue Wing Blitz
+Front Mission
+X - Card of Fate
+Terrors 2
+Super Robot Taisen Compact for WonderSwan Color
+Super Robot Taisen Compact 3
+SD Gundam - Operation U.C.
+SD Gundam G Generation - Gather Beat 2
+SD Gundam G Generation - Mono-Eye Gundams
+SD Gundam Eiyuuden - Kishi Densetsu
+SD Gundam Eiyuuden - Musha Densetsu
+Kidou Senshi Gundam Vol. 1 - Side 7
+Kidou Senshi Gundam Vol. 2 - Jaburo
+Kidou Senshi Gundam Vol. 3 - A Baoa Qu
+Xi Little | XI [sai] Little
+Rhyme Rider Kerorican
+Tonpuusou
+Dark Eyes - Battle Gate
+Kinnikuman II-Sei - Dream Tag Match
+Hunter X Hunter - Greed Island
+Hunter X Hunter - Sorezore no Ketsui
+Ultraman - Hikari no Kuni no Shisha
+With You - Mitsumete Itai
+Another Heaven - Memory of Those Days
+Battle Spirit - Digimon Frontier
+Digimon Adventure 02 - D1 Tamers
+Pocket no Naka no Doraemon
+Flash Koibito-kun
+RUN=DIM - Return to Earth
+Saint Seiya - Ougon Densetsu Hen - Perfect Edition
+Gensou Maden Saiyuuki Retribution - Hi no Ataru Basho de
+Senkaiden Ni - TV Animation Senkaiden Houshin Engi Yori
+Alchemist Marie & Elie - Futari no Atelier
+Raku Jongg
+Meitantei Conan - Yuugure no Oujo
+Tetris
+
+# == 69 to 92: all other known games
+Digimon - Anode Tamer & Cathode Tamer - Veedramon Version
+Digital Monster Card Game - Ver. WonderSwan Color
+Shaman King - Asu e no Ishi
+Dokodemo Hamster 3 - Odekake Saffron
+Final Lap Special - GT & Formula Machine
+From TV Animation One Piece - Chopper no Daibouken
+Gekitou! Crash Gear Turbo - Gear Champion League
+Gransta Chronicle
+Guilty Gear Petit
+Hanjuku Hero - Ah, Sekai yo Hanjuku Nare...!!
+Hunter X Hunter - Michibikareshi Mono
+Kidou Senshi Gundam - Giren no Yabou - Tokubetsu Hen - Aoki Hoshi no Hasha
+Kidou Senshi Gundam SEED
+Kinnikuman II-Sei - Choujin Seisenshi
+Kurupara!
+Last Alive
+Memories Off - Festa
+Mikeneko Holmes - Ghost Panic
+Namco Super Wars
+Sorobang
+Star Hearts - Hoshi to Daichi no Shisha - Taikenban
+Uchuu Senkan Yamato
+Wizardry Scenario 1 - Proving Grounds of the Mad Overlord
+Wonder Classic

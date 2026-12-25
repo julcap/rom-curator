@@ -1,0 +1,36 @@
+# PC Engine CD / TurboGrafx CD: copy always takes these games and prune always keeps them. One per line.
+
+# Series that belong to this system
+Castlevania - Rondo of Blood
+Ys I & II
+Ys III - Wanderers from Ys
+Ys IV - The Dawn of Ys
+Lords of Thunder
+Gate of Thunder
+Snatcher
+Tengai Makyou - Ziria
+Tengai Makyou II - Manjimaru
+Tengai Makyou - Fuuun Kabuki Den
+Tengai Makyou - Kabuki Ittou Ryoudan
+Valis II
+Valis III
+Valis IV
+Kaze no Densetsu Xanadu
+Kaze no Densetsu Xanadu II
+Cosmic Fantasy 2
+Bonk 3 - Bonk's Big Adventure
+Dungeon Explorer II
+Star Parodier
+Neo Nectaris
+Spriggan
+Spriggan mark 2 - Re-Terraform Project
+Rayxanber II
+Rayxanber III
+Sapphire
+
+# Puzzle games
+Bomberman - Panic Bomber
+Puyo Puyo CD
+Puyo Puyo CD Tsuu
+Lemmings
+Splash Lake
