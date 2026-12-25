@@ -124,7 +124,7 @@ def config_parser(c, script, system):
                 f"  python3 {script} config view\n"
                 f"  python3 {script} config set {sample}\n"
                 f"  python3 {script} config unset --prefer\n\n"
-                + ("To change a setting for all systems: python3 all.py config set --help" if system else
+                + ("To change a setting for all systems: python3 romtop.py config set --help" if system else
                    "To change a setting for one system, use its script: python3 snes.py config set --help"))
     sub = c.add_subparsers(dest="action", metavar="action", required=True)
     sub.add_parser("view", help="show the settings and where they come from",
@@ -250,8 +250,8 @@ def config_view(system, conf, own, usable, file):
 
 
 def config_all(argv):
-    p = argparse.ArgumentParser(prog="all.py config")
-    config_parser(p, "all.py", None)
+    p = argparse.ArgumentParser(prog="romtop.py config")
+    config_parser(p, "romtop.py", None)
     a = p.parse_args(argv)
     try:
         # A name that no section has, so only the shared settings count.
@@ -273,7 +273,7 @@ def commands_of(system):
 
 
 def overview(leave_out=()):
-    """The commands and options for all.py, without values that differ per system."""
+    """The commands and options for romtop.py, without values that differ per system."""
     system = next(iter(SYSTEMS.values()))
     conf = settings(system)
     conf["src"] = conf["dst"] = ""

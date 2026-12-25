@@ -37,7 +37,7 @@ python3 snes.py missing --top 200          # what you do not have yet
 python3 snes.py duplicates                 # what you have more than once
 python3 snes.py organize                   # split mixed games into region folders
 python3 snes.py zip                        # zip unzipped games
-python3 all.py check                       # problems in all systems
+python3 romtop.py check                    # problems in all systems
 ```
 
 ## How the collection is organized
@@ -198,11 +198,18 @@ python3 snes.py missing -o ~/wanted.csv   # any file name with txt, json or csv
 ### All systems at once
 
 ```bash
-python3 all.py missing --top 100
-python3 all.py check -o json              # one file per system
+python3 romtop.py systems                                             # the names of all systems
+python3 romtop.py --system nes,snes,n64,wii copy --top 100 --apply    # only these, in this order
+python3 romtop.py --skip wii,wiiu,switch copy --top 100               # all except these
+python3 romtop.py missing --top 100                                   # every system
+python3 romtop.py check -o json                                       # one file per system
 ```
 
-`all.py` takes the same commands and options, except the ones that name one folder or file: `--src`, `--dst`, `--extra`, `--keep` and `-o` with a file name. For `revert`, use the script of the system.
+* `romtop.py` takes the same commands and options as the script of one system. A system that does not have a command is skipped.
+* The names are those of the scripts, without `.py`. With an unknown name, nothing runs.
+* Options that name one folder or file only work if you choose one system: `--src`, `--dst`, `--extra`, `--keep` and `-o` with a file name. The same goes for `revert`.
+* `--top` and `--max-gb` count for each system, not for all together.
+* If one system fails, the others still run. The last lines say which ones did not finish.
 
 ### copy
 
@@ -288,7 +295,7 @@ Shows where a game is, in which versions, and its place on the list.
 
 ```bash
 python3 psx.py search final fantasy 7
-python3 all.py search tekken                  # in all systems
+python3 romtop.py search tekken               # in all systems
 ```
 
 * The beginning of each word is enough, and `7` also finds `VII`.
@@ -369,7 +376,7 @@ Puts each unzipped game in a zip of its own, next to where it was.
 ```bash
 python3 snes.py zip                           # preview
 python3 snes.py zip --apply
-python3 all.py zip                            # preview for all systems
+python3 romtop.py zip                         # preview for all systems
 ```
 
 * Each zip is read back and compared with the original before anything is moved.
@@ -408,10 +415,10 @@ cp config.example.ini config.ini
 You can edit the file yourself, or let the `config` command do it:
 
 ```bash
-python3 all.py config set --collection /mnt/nas/Collection --romm /srv/romm/roms   # for all systems
-python3 snes.py config set --src Nintendo/SNES/Games --prefer europe,usa           # for this system only
-python3 snes.py config view                                                        # what is used, and why
-python3 snes.py config unset --prefer                                              # remove it again
+python3 romtop.py config set --collection /mnt/nas/Collection --romm /srv/romm/roms   # for all systems
+python3 snes.py config set --src Nintendo/SNES/Games --prefer europe,usa              # for this system only
+python3 snes.py config view                                                           # what is used, and why
+python3 snes.py config unset --prefer                                                 # remove it again
 ```
 
 | Action | What it does |
@@ -420,7 +427,7 @@ python3 snes.py config unset --prefer                                           
 | `set` | Changes one or more settings |
 | `unset` | Removes settings from `config.ini`, so that the shared or built in value is used again |
 
-* `all.py` changes the settings that all systems share, a system script only its own. A value for one system wins.
+* `romtop.py` changes the settings that all systems share, a system script only its own. A value for one system wins. `romtop.py --system nes,snes config set` changes only those two.
 * `set` and `unset` change `config.ini` right away, without `--apply`. They create the file if needed, keep your comments, and show the old and the new value.
 * Every setting below has an option with the same name, with `-` instead of `_`, such as `--keep-free`. The [folder names](#folder-names) are `--collection-folders` and `--romm-folders`.
 * Values that cannot work are refused. A `src` or `dst` folder that does not exist gives a note.
@@ -593,7 +600,7 @@ python3 dos.py pack /path/to/dos /path/to/packed --apply
 | Path | What it is |
 |---|---|
 | `snes.py`, `psx.py` and so on | One script per system |
-| `all.py` | Runs a command for every system |
+| `romtop.py` | Runs a command for every system, or for the ones you choose |
 | `romtop/dos.py` | Packs DOS games |
 | `lists/` | The ranked games per system |
 | `keep/` | Games that `prune` leaves alone, one file per system |

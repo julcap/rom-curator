@@ -1,4 +1,5 @@
 import contextlib
+import importlib.util
 import io
 import json
 import os
@@ -28,6 +29,14 @@ def run(func, *args):
             if isinstance(code, str):
                 out.write(code)
     return code, out.getvalue()
+
+
+def romtop_script():
+    """romtop.py has the same name as the romtop folder, and import finds the folder first."""
+    spec = importlib.util.spec_from_file_location("romtop_script", ROOT / "romtop.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class Base(unittest.TestCase):
@@ -107,7 +116,7 @@ class Help(unittest.TestCase):
             self.assertRegex(main_help, rf"(?m)^  .*{f}\b")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            import all as all_systems
+            all_systems = romtop_script()
             self.assertEqual(all_systems.run(["-h"]), 0)
         for c in set(cli.COMMANDS) - {"revert", "pack"}:
             self.assertIn(f"  {c} ", out.getvalue())
@@ -757,6 +766,80 @@ class Arcade(Base):
             conf = cli.settings(SYSTEMS[system])
             conf["collection"] = str(base)
             self.assertEqual(cli.find_src(SYSTEMS[system], None, conf).name, name)
+
+
+class All(Base):
+    def setUp(self):
+        super().setUp()
+        self.collection, self.romm = self.root / "Collection", self.root / "library"
+        self.put(self.collection, "Nintendo/NES/Metroid (USA).nes")
+        self.put(self.collection, "Nintendo/SNES/Chrono Trigger (USA).sfc")
+        self.put(self.collection, "Nintendo/Wii/Punch-Out!! (USA).rvz")
+        self.romm.mkdir()
+        shutil.copytree(ROOT / "lists", self.root / "lists")
+        (self.root / "config.ini").write_text(
+            f"[DEFAULT]\ncollection = {self.collection}\nromm = {self.romm}\nkeep_free = 0\n")
+        patch = mock.patch.object(cli, "ROOT", self.root)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def all(self, *args):
+        all_systems = romtop_script()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            try:
+                code = all_systems.run(list(args))
+            except SystemExit as e:
+                code = e.code
+        return code, out.getvalue() + (code if isinstance(code, str) else "")
+
+    def test_only_these_systems(self):
+        for args in (("--system", "snes,nes", "copy", "--apply"), ("copy", "--system=snes,nes.py", "--apply")):
+            code, out = self.all(*args)
+            self.assertEqual(code, 0, out)
+            self.assertLess(out.index("Super Nintendo"), out.index("Nintendo Entertainment System ==="))
+            self.assertIn("2 of 2 systems done", out)
+            self.assertEqual(self.names(self.romm), ["nes/Metroid (USA).nes", "snes/Chrono Trigger (USA).sfc"])
+
+    def test_skip(self):
+        out = self.all("--skip", "nes,snes", "copy")[1]
+        self.assertNotIn("Super Nintendo", out)
+        self.assertIn("Punch-Out", out)
+        self.assertEqual(self.all("--system", "nes,wii", "--skip", "wii", "list")[1].count("==="), 4)
+
+    def test_wrong_names_run_nothing(self):
+        code, out = self.all("--system", "snes,ness", "copy", "--apply")
+        self.assertIn("unknown system: ness. Did you mean nes?", out)
+        self.assertIn("no systems left", self.all("--system", "nes", "--skip", "nes", "copy")[1])
+        self.assertIn("needs one or more names", self.all("--system", "--top", "5", "copy")[1])
+        self.assertEqual(self.names(self.romm), [])
+
+    def test_options_of_one_system(self):
+        other = self.put(self.root / "other", "EarthBound (USA).sfc").parent
+        for args in (("copy", "--src", str(other), "--apply"), ("copy", f"--sr={other}", "--apply"),
+                     ("missing", "-o", "x.txt"), ("revert", "x.log"), ("config", "set", "--dst", "x")):
+            code, out = self.all("--system", "nes,snes", *args)
+            self.assertTrue(code, args)
+            self.assertRegex(out, "for one system|for each system")
+        self.assertEqual(self.names(self.romm), [])
+        self.assertEqual(self.all("--system", "snes", "copy", "--src", str(other), "--apply")[0], 0)
+        self.assertEqual(self.names(self.romm), ["snes/EarthBound (USA).sfc"])
+
+    def test_config_and_systems(self):
+        self.all("--system", "nes,snes", "config", "set", "--prefer", "japan")
+        self.assertEqual([cli.settings(SYSTEMS[s])["prefer"] == "japan" for s in ("nes", "snes", "wii")],
+                         [True, True, False])
+        out = self.all("systems")[1]
+        self.assertRegex(out, r"(?m)^snes +Super Nintendo +400 +yes +no$")
+        self.assertRegex(out, r"(?m)^gba +Game Boy Advance +400 +no +no$")
+        self.assertIn(f"{len(SYSTEMS)} systems", out)
+
+    def test_command_that_a_system_does_not_have(self):
+        self.assertIn("they have no zip command: neogeo", self.all("--system", "nes,neogeo", "zip")[1])
+
+    def test_search_without_results_is_not_a_failure(self):
+        out = self.all("--system", "nes,snes", "search", "metroid")[1]
+        self.assertIn("2 of 2 systems done", out)
 
 
 class Config(Base):
