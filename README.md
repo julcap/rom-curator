@@ -675,3 +675,12 @@ python3 romtop.py --system dos pack /path/to/dos /path/to/packed --apply
 ```bash
 python3 -m unittest discover tests
 ```
+
+The tests work in temporary folders. They do not use your `config.ini`, your favorites or your games.
+
+To see which lines the tests cover, install [coverage](https://coverage.readthedocs.io) with `pip install coverage`. `.coveragerc` has the settings. The report fails below 92%:
+
+```bash
+python3 -m coverage run -m unittest discover tests
+python3 -m coverage report
+```

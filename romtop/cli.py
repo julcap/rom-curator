@@ -991,6 +991,11 @@ def copy_files(todo, dst, owner, system, a):
             failed += 1
             row["status"], row["note"] = "failed", str(e)
             print(f"      failed: {e}")
+        finally:  # also after Ctrl+C: leave nothing half finished in the destination
+            if part.is_dir():
+                shutil.rmtree(part)
+            elif part.exists():
+                part.unlink()
     print(f"\n{len(todo) - failed} copied, {failed} failed.")
     return failed
 

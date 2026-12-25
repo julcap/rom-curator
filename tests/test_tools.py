@@ -3,7 +3,9 @@ import importlib.util
 import io
 import json
 import os
+import runpy
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,7 +14,8 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from romtop import cli, core  # noqa: E402
+from romtop import cli, core, dos  # noqa: E402
+from romtop import config as cfg  # noqa: E402
 from romtop.systems import SYSTEMS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,10 +50,16 @@ class Base(unittest.TestCase):
         self.src, self.dst, self.removed = self.root / "nas", self.root / "romm", self.root / "removed"
         self.src.mkdir()
         self.dst.mkdir()
-        # the favorites in the repo are a personal choice, so the tests do not depend on them
-        mine = mock.patch.object(cli, "favorites_file", lambda system: self.root / "favorites" / f"{system.name}.txt")
-        mine.start()
-        self.addCleanup(mine.stop)
+        # Not the real folder: your own config.ini and favorites must not change the results, and logs stay out of it.
+        repo = self.root / "repo"
+        repo.mkdir()
+        (repo / "lists").symlink_to(ROOT / "lists")
+        self.patch(cli, "ROOT", repo)
+
+    def patch(self, *args, **kwargs):
+        p = mock.patch.object(*args, **kwargs)
+        self.addCleanup(p.stop)
+        return p.start()
 
     def put(self, base, name, data=None):
         p = base / name
@@ -325,13 +334,6 @@ class Prune(Base):
 
 
 class Collection(Base):
-    def setUp(self):
-        super().setUp()
-        self.old_root = cli.ROOT
-        self.addCleanup(setattr, cli, "ROOT", self.old_root)
-        cli.ROOT = self.root / "repo"
-        shutil.copytree(self.old_root / "lists", cli.ROOT / "lists")
-
     def revert(self, system):
         log = next((cli.ROOT / "logs").iterdir())
         return run(cli.main, system, ["revert", str(log), "--apply"])
@@ -782,7 +784,7 @@ class Arcade(Base):
             self.assertEqual(cli.find_src(SYSTEMS[system], None, conf).name, name)
 
 
-class All(Base):
+class AllSystems(Base):
     def setUp(self):
         super().setUp()
         self.collection, self.romm = self.root / "Collection", self.root / "library"
@@ -807,6 +809,8 @@ class All(Base):
                 code = e.code
         return code, out.getvalue() + (code if isinstance(code, str) else "")
 
+
+class All(AllSystems):
     def test_only_these_systems(self):
         for args in (("--system", "snes,nes", "copy", "--apply"), ("copy", "--system=snes,nes", "--apply")):
             code, out = self.all(*args)
@@ -1234,6 +1238,458 @@ class Dos(Base):
                 self.assertIn("GAME/GAME.EXE", inner.namelist())
         code, text = run(cli.main, "dos", ["pack", str(out), str(self.root / "again"), "--apply"])
         self.assertIn("already packed", text)
+
+    def test_zip_and_pack_leave_system_files_out(self):
+        for f in ("DOOM.EXE", ".DS_Store", "._DOOM.EXE", "__MACOSX/x", "SAVE/Thumbs.db"):
+            self.put(self.src, f"Doom.pc/{f}")
+        part = self.dst / "x.zip"
+        dos.zip_folder(self.src / "Doom.pc", part)
+        with zipfile.ZipFile(part) as z:
+            self.assertEqual(z.namelist(), ["DOOM.EXE"])
+
+    def test_same_content(self):
+        folder, part = self.src / "Doom.pc", self.dst / "x.zip"
+        game = self.put(self.src, "Doom.pc/DOOM.EXE", b"one")
+        dos.zip_folder(folder, part)
+        self.assertTrue(dos.same_content(folder, part))
+        game.write_bytes(b"two")
+        self.assertFalse(dos.same_content(folder, part))
+        game.write_bytes(b"one")
+        extra = self.put(self.src, "Doom.pc/NEW.DAT")
+        self.assertFalse(dos.same_content(folder, part))
+        extra.unlink()
+        with zipfile.ZipFile(part, "a") as z:
+            z.writestr("OTHER.DAT", b"x")
+        self.assertFalse(dos.same_content(folder, part))
+
+    def test_start_file_comes_and_goes(self):
+        game = self.zip(self.src, "Doom.zip", "DOOM.EXE", "dosbox.bat")
+        start, plain, folder = self.dst / "a.zip", self.dst / "b.zip", self.dst / "Doom.pc"
+        dos.build(game, start, "Doom", "retroarch")
+        with zipfile.ZipFile(start) as z:
+            self.assertEqual(z.read("AUTOBOOT.DBP"), dos.START[1])
+        dos.build(start, plain, "Doom", "retroarch", autostart=False)
+        with zipfile.ZipFile(plain) as z:
+            self.assertEqual(sorted(z.namelist()), ["DOOM.EXE", "dosbox.bat"])
+        dos.build(start, folder, "Doom", "dosbox")
+        self.assertEqual(self.names(folder), ["DOOM.EXE", "dosbox.bat"])
+
+    def test_folder_entries_and_impossible_dates(self):
+        game = self.src / "Doom.zip"
+        with zipfile.ZipFile(game, "w") as z:
+            z.writestr("SAVE/", b"")
+            z.writestr("DOOM.EXE", b"x")
+        data = game.read_bytes()
+        with zipfile.ZipFile(game) as z:
+            real = z.infolist()[1].date_time
+        with mock.patch("time.mktime", side_effect=OverflowError):
+            dos.unzip(game, self.dst / "Doom.pc")
+        self.assertTrue((self.dst / "Doom.pc/SAVE").is_dir())
+        self.assertEqual(self.names(self.dst), ["Doom.pc/DOOM.EXE"])
+        self.assertEqual((game.read_bytes(), len(real)), (data, 6))
+
+    def test_broken_games_are_never_built(self):
+        bad = self.put(self.src, "Doom.zip", b"not a zip")
+        with self.assertRaisesRegex(OSError, "cannot read it"):
+            dos.build(bad, self.dst / "x", "Doom", "romm")
+        good = self.zip(self.src, "Loom.zip", "LOOM.EXE")
+        with mock.patch.object(dos.shutil, "copyfile", side_effect=RuntimeError("encrypted")):
+            with self.assertRaisesRegex(OSError, "cannot unpack it .encrypted"):
+                dos.build(good, self.dst / "x", "Loom", "romm")
+        out = self.dos("copy", "--title", "Doom", "--apply")[1]
+        self.assertIn("unusable", out)
+        self.assertEqual(self.names(self.dst), [])
+
+    def test_size_as_a_folder(self):
+        with zipfile.ZipFile(self.src / "Doom.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("DOOM.EXE", b"x" * 5000)
+        self.assertEqual(dos.unpacked_size(self.src / "Doom.zip"), 5000)
+        self.put(self.src, "Loom.pc/LOOM.EXE", b"x" * 300)
+        self.assertEqual(dos.unpacked_size(self.src / "Loom.pc"), 300)
+
+    def test_pack_mistakes(self):
+        def pack(*args):
+            return run(cli.main, "dos", ["pack", *map(str, args)])
+
+        for n in ("One", "Two", "Three"):
+            self.put(self.src, f"{n}.pc/GAME.EXE")
+        out = self.root / "packed"
+        self.assertIn("folder not found", pack(self.root / "nothing", out)[1])
+        self.assertIn("outside the source folder", pack(self.src, self.src / "out")[1])
+        self.assertIn("1 to pack", pack(self.src, out, "--limit", "1")[1])
+        self.assertIn("1 packed", pack(self.src, out, "--limit", "1", "--apply")[1])
+        self.assertIn("2 packed (0 start by themselves), 1 skipped", pack(self.src, out, "--apply")[1])
+
+        def fail(game, part, *args):
+            part.write_bytes(b"half")
+            raise OSError("disk full")
+
+        with mock.patch.object(dos, "build", fail):
+            self.assertIn("cannot read or write it (disk full)", pack(self.src, self.root / "again", "--apply")[1])
+        self.assertEqual(self.names(self.root / "again"), [])
+
+    def test_repack_failures_keep_the_old_game(self):
+        self.zip(self.dst, "Doom.zip", "DOOM.EXE")
+        self.put(self.src, "Doom.pc/DOOM.EXE")
+        old = (self.dst / "Doom.zip").read_bytes()
+        with mock.patch.object(dos, "build", side_effect=OSError("disk full")):
+            code, out = self.dos("copy", "--title", "Doom", "--apply")
+        self.assertEqual(code, 1)
+        self.assertIn("disk full", out)
+        self.put(self.root, "removed/romm-before-packing/Doom.zip", b"from before")
+        code, out = self.dos("copy", "--title", "Doom", "--apply")
+        self.assertIn("an older version is in", out)
+        self.assertEqual(self.names(self.dst), ["Doom.zip"])
+        self.assertEqual((self.dst / "Doom.zip").read_bytes(), old)
+        shutil.rmtree(self.root / "removed")
+        self.put(self.dst, "Loom.pc/LOOM.EXE")
+        self.zip(self.src, "Loom.zip", "LOOM.EXE")
+        self.put(self.dst, "Loom.zip", b"broken")
+        self.assertIn("already exists in RomM", self.dos("copy", "--title", "Loom", "--apply")[1])
+        self.assertEqual((self.dst / "Loom.zip").read_bytes(), b"broken")
+
+
+class WhenItGoesWrong(Base):
+    """Full disks, Ctrl+C, missing folders and typing mistakes. Nothing may get lost or stay half finished."""
+    GAME, OTHER = "Super Metroid (USA).sfc", "Chrono Trigger (USA).sfc"
+
+    def setUp(self):
+        super().setUp()
+        self.put(self.src, self.GAME)
+        self.put(self.src, self.OTHER)
+
+    def says(self, text, system, *args):
+        code, out = run(cli.main, system, [str(a) for a in args])
+        self.assertTrue(code, f"should fail: {args}")
+        self.assertIn(text, out)
+
+    def ini(self, text):
+        (cli.ROOT / "config.ini").write_text(text)
+
+    def test_failed_copy_leaves_nothing_behind(self):
+        real = shutil.copyfile
+
+        def full(a, b):
+            if Path(a).name != self.GAME:
+                return real(a, b)
+            Path(b).write_bytes(b"half")
+            raise OSError(28, "No space left on device")
+
+        with mock.patch.object(cli.shutil, "copyfile", full):
+            code, out = self.tool("snes", "copy", "--apply")
+        self.assertEqual(code, 1)
+        self.assertIn("No space left", out)
+        self.assertIn("1 copied, 1 failed", out)
+        self.assertEqual(self.names(self.dst), [self.OTHER])  # the other game was still copied
+        self.assertEqual(self.tool("snes", "copy", "--apply")[0], 0)
+        self.assertEqual(self.names(self.dst), [self.OTHER, self.GAME])
+
+    def test_copy_with_another_size_fails(self):
+        with mock.patch.object(cli.shutil, "copyfile", lambda a, b: Path(b).write_bytes(b"short")):
+            self.assertIn("has another size after copying", self.tool("snes", "copy", "--apply")[1])
+        self.assertEqual(self.names(self.dst), [])
+
+    def test_stopped_copy_leaves_nothing_behind(self):
+        for n in (1, 2):
+            self.put(self.src, f"Final Fantasy VII (USA) (Disc {n}).chd")
+        real, seen = shutil.copyfile, []
+
+        def stop(a, b):
+            seen.append(a)
+            if len(seen) == 2:
+                raise KeyboardInterrupt
+            return real(a, b)
+
+        with mock.patch.object(cli.shutil, "copyfile", stop):
+            code, out = self.tool("psx", "copy", "--apply")
+        self.assertIn("Stopped. Run it again to continue", out)
+        self.assertEqual(list(self.dst.iterdir()), [])
+
+    def test_name_that_is_taken(self):
+        (self.dst / self.GAME).mkdir()  # an empty folder is not a game, but it has the name
+        self.assertIn("this name already exists in the destination", self.tool("snes", "copy", "--apply")[1])
+        self.assertTrue((self.dst / self.GAME).is_dir())
+
+    def test_owner_when_run_as_root(self):
+        for uid, calls in ((0, 2), (1000, 0)):
+            shutil.rmtree(self.dst)
+            with mock.patch.object(cli.os, "geteuid", lambda: uid), mock.patch.object(cli.os, "chown") as chown:
+                self.tool("snes", "copy", "--title", "Super Metroid", "--owner", "12:34", "--apply")
+            self.assertEqual(chown.call_count, calls)  # the new folder and the game
+            for c in chown.call_args_list:
+                self.assertEqual(c.args[1:], (12, 34))
+
+    def test_folders_that_cannot_work(self):
+        no = self.root / "no"
+        s = ["--src", self.src]
+        self.says("collection folder not found", "snes", "copy", "--src", no, "--dst", self.dst)
+        self.says("folder not found", "snes", "copy", *s, "--dst", no / "deeper")
+        self.says("must not contain each other", "snes", "copy", *s, "--dst", self.src / "RomM")
+        self.says("RomM folder not found", "snes", "prune", *s, "--dst", no)
+        self.ini(f"[DEFAULT]\ncollection = {no}\nromm = {no}\n")
+        self.says("Is the NAS mounted?", "snes", "missing")
+        self.says("RomM library not found", "snes", "undo")
+        self.ini(f"[DEFAULT]\nromm = {self.dst}\n")
+        self.says("is in the RomM library", "snes", "copy", *s, "--target", "retroarch", "--dst", self.dst / "x")
+
+    def test_empty_folders(self):
+        empty = self.root / "empty"
+        empty.mkdir()
+        for command in (["check"], ["zip"], ["organize"], ["missing"], ["organize", "--layout", "Games/{region}"]):
+            self.says("no games found", "snes", *command, "--src", empty)
+
+    def test_typing_mistakes(self):
+        s = ["--src", self.src, "--dst", self.dst]
+        self.says("--title needs a name", "snes", "copy", *s, "--title", "!!!")
+        self.says("at least one letter", "snes", "search", *s, "???")
+        self.says("--top must be 1 or more", "snes", "list", *s, "--top", "0")
+        self.says("cannot tell the format", "snes", "list", *s, "-o", "result.doc")
+        self.says("folder not found", "snes", "list", *s, "-o", self.root / "no/result.txt")
+        self.says("unknown region: moon", "snes", "missing", "--src", self.src, "--region", "moon")
+        self.says("log not found", "snes", "revert", "nothing.jsonl")
+        self.says("give the title of a game", "snes", "favorites", "add", "# Zelda")
+
+    def test_zip_never_overwrites_an_older_original(self):
+        away = self.root / "away"
+        self.put(away, f"snes/{self.GAME}", b"from before")
+        self.put(away, "dos/Doom.pc/DOOM.EXE", b"from before")
+        dos_src = self.root / "dos"
+        self.put(dos_src, "Doom.pc/DOOM.EXE")
+        for system, src in (("snes", self.src), ("dos", dos_src)):
+            code, out = run(cli.main, system, ["zip", "--src", str(src), "--to-delete", str(away), "--apply"])
+            self.assertEqual(code, 1)
+            self.assertIn("already exists", out)
+        self.assertEqual((away / "snes" / self.GAME).read_bytes(), b"from before")
+        self.assertTrue((self.src / self.GAME).is_file())
+        self.assertEqual(self.names(dos_src), ["Doom.pc/DOOM.EXE"])
+
+    def test_dos_copy_after_an_older_one_that_was_stopped(self):
+        self.put(self.src, "Doom.pc/DOOM.EXE")
+        out = self.root / "out"
+        self.put(out, ".Doom.pc.part/HALF.EXE")
+        run(cli.main, "dos", ["copy", "--target", "dosbox", "--title", "Doom", "--src", str(self.src), "--dst", str(out),
+                              "--keep-free", "0", "--apply"])
+        self.assertEqual(self.names(out), ["Doom.pc/DOOM.EXE"])
+
+    def test_two_names_of_one_game(self):
+        self.put(self.src, "Contra III - The Alien Wars (USA).sfc")
+        out = self.tool("snes", "copy", "--title", "Contra III - The Alien Wars",
+                        "--title", "Super Probotector - Alien Rebels")[1]
+        self.assertIn("To copy: 1 games", out)
+
+    def test_game_with_missing_tracks_is_not_copied(self):
+        self.put(self.src, "Crash Bandicoot (USA).cue", b'FILE "gone.bin" BINARY\n')
+        out = self.tool("psx", "copy", "--title", "Crash Bandicoot", "--incomplete", "--apply")[1]
+        self.assertIn("tracks are missing", out)
+        self.assertEqual(self.names(self.dst), [])
+
+    def test_no_access_and_other_errors(self):
+        for error, text in ((PermissionError(13, "no", "/secret"), "has no access to /secret"),
+                            (OSError(5, "Input/output error"), "Input/output error")):
+            with mock.patch.object(core, "index", side_effect=error):
+                self.assertIn(text, self.tool("snes", "list")[1])
+
+    def test_unreadable_folder_is_an_error(self):
+        def walk(folder, onerror):
+            onerror(PermissionError(13, "no", str(self.src / "USA")))
+            return iter(())
+
+        with mock.patch.object(core.os, "walk", walk):
+            self.assertIn("has no access", self.tool("snes", "copy")[1])
+
+    def test_closed_pipe(self):
+        class Out(io.StringIO):
+            def fileno(self):
+                return 1
+
+        with mock.patch.object(core, "index", side_effect=BrokenPipeError), mock.patch.object(cli.os, "dup2") as dup, \
+                contextlib.redirect_stdout(Out()), self.assertRaises(SystemExit) as e:
+            cli.main("snes", ["list", "--src", str(self.src), "--dst", str(self.dst)])
+        self.assertEqual((e.exception.code, dup.call_count), (0, 1))
+
+    def test_undo_never_overwrites(self):
+        self.put(self.removed, f"romm/{self.GAME}", b"old")
+        self.put(self.dst, self.GAME, b"new")
+        self.assertIn("skipped, already there", self.tool("snes", "undo", "--apply")[1])
+        self.assertEqual((self.dst / self.GAME).read_bytes(), b"new")
+        self.assertEqual(self.names(self.removed), [f"romm/{self.GAME}"])
+
+    def test_other_disk(self):
+        """Moving to another disk would be a slow copy that can stop halfway, so it is refused."""
+        real, other = Path.stat, self.root / "other"
+        other.mkdir()
+
+        class Elsewhere:
+            st_dev = -1
+
+            def __init__(self, stat):
+                self.stat = stat
+
+            def __getattr__(self, name):
+                return getattr(self.stat, name)
+
+        def stat(path, **kw):
+            s = real(path, **kw)
+            return Elsewhere(s) if other == path or other in path.parents else s
+
+        self.put(self.dst, "My Own Thing (USA).sfc")
+        self.put(self.src, "USA/Super Metroid (USA).zip")
+        before = self.names(self.src), self.names(self.dst)
+        with mock.patch.object(Path, "stat", stat):
+            self.says("on another disk", "snes", "prune", "--not-in-src", "--dst", self.dst, "--removed", other, "--apply")
+            self.says("on another disk than the collection", "snes", "duplicates", "--src", self.src,
+                      "--to-delete", other, "--apply")
+        self.assertEqual((self.names(self.src), self.names(self.dst)), before)
+
+    def test_duplicates_go_outside_the_games_folder(self):
+        self.says("must be outside the games folder", "snes", "duplicates", "--src", self.src,
+                  "--to-delete", self.src / "x", "--apply")
+
+    def test_hidden_files_in_romm_are_ignored(self):
+        self.put(self.dst, "@eaDir/x")
+        self.put(self.dst, ".hidden")
+        self.assertIn("RomM has no games here", self.tool("snes", "prune", "--not-in-src")[1])
+
+    def test_search_without_romm(self):
+        self.ini(f"[DEFAULT]\nromm = {self.root / 'no'}\n")
+        out = run(cli.main, "snes", ["search", "--src", str(self.src), "metroid"])[1]
+        self.assertIn("only the collection is searched", out)
+        self.assertIn(f"in src  {self.GAME}", out)
+
+    def test_check_finds_games_without_a_region(self):
+        self.put(self.src, "F-Zero.sfc")
+        self.assertIn("no region: F-Zero.sfc", self.tool("snes", "check")[1])
+
+    def test_revert_preview(self):
+        home = self.root / "home"
+        self.put(home, self.GAME)
+        run(cli.main, "snes", ["organize", "--src", str(home), "--apply"])
+        log = next((cli.ROOT / "logs").iterdir())
+        out = run(cli.main, "snes", ["revert", f"logs/{log.name}"])[1]
+        self.assertIn("1 files to move back. Add --apply", out)
+        self.assertEqual(self.names(home), [f"USA/{self.GAME}"])
+        self.put(home, self.GAME, b"in the way")
+        self.assertIn("skipped:", run(cli.main, "snes", ["revert", str(log), "--apply"])[1])
+        self.assertEqual((home / self.GAME).read_bytes(), b"in the way")
+
+    def test_two_folders_with_the_same_name(self):
+        base = self.root / "Collection"
+        for n in ("My_SNES", "My-SNES"):
+            self.put(base, f"Nintendo/{n}/{self.GAME}")
+        self.ini(f"[DEFAULT]\ncollection = {base}\n[collection folders]\nsnes = my snes\n")
+        self.says("have the same name", "snes", "missing")
+
+    def test_config_mistakes(self):
+        def config(*args):
+            return run(cli.main, "snes", ["config", *args])[1]
+
+        self.ini("no section\n")
+        self.assertIn("config.ini has a mistake", config())
+        self.ini("[snes]\nprefer = usa\n")
+        self.assertIn("already set to usa", config("set", "--prefer", "usa"))
+        self.assertIn("was not set", config("unset", "--owner"))
+        self.assertIn("nothing to set", config("set"))
+        self.assertIn("number from 0 to 99", config("set", "--keep-free", "lots"))
+        self.assertIn("needs a value", config("set", "--prefer", " "))
+        self.assertIn("this folder does not exist here", config("set", "--src", "Nintendo/Nothing"))
+        for error, text in ((PermissionError(), "may not change"), (ValueError("edit it yourself"), "edit it yourself")):
+            with mock.patch.object(cli.cfg, "write", side_effect=error):
+                self.assertIn(text, config("set", "--prefer", "japan"))
+        self.ini(f"[DEFAULT]\ncollection = {self.root / 'no'}\n")
+        self.assertIn("collection not found", config())
+        with mock.patch.object(cli, "config", side_effect=OSError("disk error")):
+            self.assertIn("disk error", run(cli.config_all, [])[1])
+        with mock.patch.object(cli, "FOLDERS", self.root / "no.ini"):
+            self.assertIn("file not found", config())
+
+    def test_config_file_is_only_written_if_it_reads_back(self):
+        self.assertEqual(cfg.edit("[nes]\na = 1\n", "snes", "a", None), "[nes]\na = 1\n")
+        file = cli.ROOT / "config.ini"
+        file.write_text("[snes]\n")
+        with mock.patch.object(cfg, "edit", lambda text, *args: text), self.assertRaisesRegex(ValueError, "could not change"):
+            cfg.write(file, {("snes", "prefer"): "usa"})
+        self.assertEqual(file.read_text(), "[snes]\n")
+
+
+class Reading(Base):
+    def test_disc_names_and_ccd(self):
+        for n, who in ((1, "Leon"), (2, "Claire")):
+            self.put(self.src, f"Resident Evil 2 (USA) (Disc {n}) ({who}).chd")
+        for ext in ("ccd", "img", "sub"):
+            self.put(self.src, f"Tekken 3 (USA).{ext}")
+        self.put(self.src, "Einhander (USA).ccd")
+        self.put(self.src, "(USA).chd")  # no title at all
+        out = self.tool("psx", "copy", "--title", "Resident Evil 2", "--title", "Tekken 3", "--title", "Einhander", "--apply")[1]
+        self.assertIn("2 copied, 0 failed", out)
+        self.assertIn("incomplete  Einhaender", out)
+        self.assertEqual(len([n for n in self.names(self.dst) if n.startswith("Resident")]), 2)
+        self.assertEqual(len([n for n in self.names(self.dst) if n.startswith("Tekken")]), 3)
+
+
+    def test_duplicates_of_disc_images(self):
+        self.put(self.src, "Tekken 3 (USA).ccd")
+        self.put(self.src, "Tekken 3 (USA).img")
+        self.put(self.src, "Tekken 3 (USA).cue", b'FILE "Tekken 3 (USA).img" BINARY\n')
+        self.assertIn("0 games with extra copies", self.tool("psx", "duplicates")[1])  # one image, described twice
+        self.put(self.src, "Final Fantasy VII (USA) (Disc 1).chd")
+        self.put(self.src, "Final Fantasy VII (USA) (Disc 1).pbp")
+        before = self.names(self.src)
+        self.assertIn("no complete copy", self.tool("psx", "duplicates", "--apply")[1])
+        self.assertEqual(self.names(self.src), before)
+
+
+class Script(AllSystems):
+    """romtop.py as you start it."""
+    def start(self, *args, run_=None):
+        out = io.StringIO()
+        with mock.patch.object(sys, "argv", ["romtop.py", *args]), contextlib.redirect_stdout(out), \
+                contextlib.redirect_stderr(out), self.assertRaises(SystemExit) as e:
+            runpy.run_path(str(ROOT / "romtop.py"), run_name="__main__")
+        return e.exception.code, out.getvalue()
+
+    def test_start(self):
+        code, out = self.start()
+        self.assertEqual(code, 0)
+        self.assertIn("usage: romtop.py", out)
+        self.assertEqual(self.start("--system", "nes", "copy")[0], 0)
+
+    def test_stop_and_closed_pipe(self):
+        with mock.patch.object(cli, "overview", side_effect=KeyboardInterrupt):
+            self.assertEqual(self.start("-h")[0], "\nStopped.")
+        with mock.patch.object(cli, "main", side_effect=SystemExit("\nStopped.")):
+            self.assertEqual(self.start("list")[0], 1)  # the other systems do not start any more
+        with mock.patch.object(cli, "overview", side_effect=BrokenPipeError), \
+                mock.patch.object(sys, "argv", ["romtop.py", "-h"]), contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            runpy.run_path(str(ROOT / "romtop.py"), run_name="__main__")  # ends without an error
+
+    def test_real_process(self):
+        done = subprocess.run([sys.executable, "-B", str(ROOT / "romtop.py"), "--system", "ness", "copy"],
+                              capture_output=True, text=True, cwd=self.root)
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("Did you mean", done.stderr)
+
+    def test_favorites_of_all_systems(self):
+        self.assertIn("No favorites yet", self.all("favorites", "list")[1])
+        self.assertIn("No favorites yet", self.all("--system", "nes", "favorites", "list")[1])
+        self.all("--system", "snes", "favorites", "add", "Super Metroid")
+        out = self.all("favorites", "list")[1]
+        self.assertIn("=== Super Nintendo ===\nSuper Metroid", out)
+        self.assertNotIn("Game Boy", out)
+
+    def test_one_system_that_fails(self):
+        code, out = self.all("--system", "gba,nes", "missing")
+        self.assertEqual(code, 1)
+        self.assertIn("no folder for Game Boy Advance", out)
+        self.assertIn("1 of 2 systems done", out)
+        self.assertIn("Not finished: gba", out)
+
+    def test_systems_without_access(self):
+        with mock.patch.object(cli, "find_src", side_effect=PermissionError):
+            self.assertRegex(self.all("systems")[1], r"(?m)^nes .* no access +no +yes$")
+
+    def test_empty_names(self):
+        self.assertIn("one or more names", self.all("--system", ",", "copy")[1])
 
 
 if __name__ == "__main__":
