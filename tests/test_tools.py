@@ -3,7 +3,9 @@ import importlib.util
 import io
 import json
 import os
+import re
 import runpy
+import shlex
 import shutil
 import subprocess
 import sys
@@ -16,7 +18,7 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from romtop import cli, collection, convert, core, dos, tools, verify  # noqa: E402
+from romtop import cli, collection, convert, core, dos, guide, tools, verify  # noqa: E402
 from romtop import config as cfg  # noqa: E402
 from romtop.systems import SYSTEMS  # noqa: E402
 
@@ -115,38 +117,6 @@ class Titles(unittest.TestCase):
             known = {core.key(n) for g in core.read_list(ROOT / "lists" / f"{s}.txt") for n in g}
             for names in core.read_list(file) if file.is_file() else []:
                 self.assertTrue(core.key(names[0]) in known, f"{s}: {names[0]}")
-
-
-class Help(unittest.TestCase):
-    def test_every_system(self):
-        for s in SYSTEMS:
-            for args in (["-h"], ["--help"], ["copy", "-h"], ["prune", "-h"], ["undo", "-h"], ["list", "-h"],
-                         ["missing", "-h"], ["zip", "-h"], ["search", "-h"], ["duplicates", "-h"], ["organize", "-h"], ["favorites", "-h"], ["favorites", "add", "-h"],
-                         ["check", "-h"], ["revert", "-h"]):
-                if args[0] in cli.COMMANDS and args[0] not in cli.commands_of(SYSTEMS[s]):
-                    continue
-                code, out = run(cli.main, s, args)
-                self.assertEqual(code, 0)
-                self.assertIn("usage", out)
-        import re
-        flags = set()
-        for c in cli.commands_of(SYSTEMS["psx"]):
-            flags |= set(re.findall(r"--[a-z-]+", run(cli.main, "psx", [c, "-h"])[1]))
-        main_help = run(cli.main, "psx", ["-h"])[1]
-        self.assertGreater(len(flags), 15)
-        for f in flags:
-            self.assertRegex(main_help, rf"(?m)^  .*{f}\b")
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            all_systems = romtop_script()
-            self.assertEqual(all_systems.run(["-h"]), 0)
-        for c in set(cli.COMMANDS) - {"revert"}:
-            self.assertIn(f"  {c} ", out.getvalue())
-        for flag in ("--region", "--target", "--limit"):
-            self.assertIn(flag, out.getvalue())
-        self.assertNotIn("snes_", out.getvalue())
-        for args in (["-h"], ["pack", "--help"]):
-            self.assertEqual(run(cli.main, "dos", args)[0], 0)
 
 
 class Copy(Base):
@@ -900,7 +870,7 @@ class All(AllSystems):
         self.assertIn("zip is not for them: neogeo", self.all("--system", "nes,neogeo", "zip")[1])
         out = self.all("--system", "nes,snes", "convert")
         self.assertTrue(out[0])
-        self.assertRegex(out[1], "(?s)cartridge games are small already.*It is for: .*gamecube")
+        self.assertRegex(out[1], "(?s)these games are small already.*It is for: .*gamecube")
 
     def test_search_without_results_is_not_a_failure(self):
         out = self.all("--system", "nes,snes", "search", "metroid")[1]
@@ -2175,20 +2145,6 @@ class Context(AllSystems):
         for s in SYSTEMS.values():
             self.assertFalse(s.zip and s.convert, s.name)
 
-    def test_help(self):
-        out = self.all("--system", "nes,snes", "-h")[1]
-        self.assertNotIn("convert", out)
-        self.assertNotIn("--to-delete DIR\n      never", out)
-        out = self.all("--system", "gamecube,wii", "-h")[1]
-        self.assertRegex(out, r"convert +make disc images smaller, as rvz files")
-        self.assertNotRegex(out, r"(?m)^  zip ")
-        out = self.all("--system", "nes,snes,psx", "-h")[1]
-        self.assertRegex(out, r"convert .*as chd files.*\n +only for: psx")
-        self.assertRegex(out, r"zip .*\n +not for: psx")
-        out = self.all("-h")[1]
-        self.assertIn("as chd or rvz files", out)
-        self.assertIn("nly for: ", self.all("convert", "-h")[1])
-
     def test_every_reason(self):
         for s in SYSTEMS.values():
             for command in cli.COMMANDS:
@@ -2196,6 +2152,317 @@ class Context(AllSystems):
                     code, out = run(cli.main, s.name, [command])
                     self.assertTrue(code)
                     self.assertIn(f"{command} is not for {s.title}: ", out)
+
+
+class Help(AllSystems):
+    """--help says what is possible at the place in the command line where it is."""
+    def setUp(self):
+        super().setUp()
+        self.script = romtop_script()
+        known, real = {}, guide.games_of
+        self.real_games = real
+        # reading the long lists again for each help text takes minutes
+
+        def games(system):
+            if system.name not in known:
+                known[system.name] = real(system)
+            return known[system.name]
+        self.games = self.patch(guide, "games_of", side_effect=games)
+
+    def all(self, *args):
+        return run(lambda: sys.exit(self.script.run(list(args))))
+
+    def help(self, line):
+        code, out = self.all(*shlex.split(line))
+        self.assertEqual(code, 0, f"{line}\n{out}")
+        self.assertTrue(out.strip(), line)
+        return out
+
+    def lines(self, out):
+        """The commands in a help text that can be used as they are."""
+        for x in out.split("\n"):
+            if x.startswith("  python3 romtop.py") and "[" not in x and not re.search(r" [A-Z:]{3,}( |$)", x):
+                yield x.split("romtop.py", 1)[1].replace("~", "/tmp")
+
+    @staticmethod
+    def kind(system):
+        """Systems with the same kind have the same commands and options."""
+        return (system.discs, system.zip, system.packed, system.codes, system.browser, system.retroarch,
+                system.convert, bool(system.dats), system.ids)
+
+    def check_line(self, line):
+        """Every example has to be a command that the tool accepts, for each of its systems."""
+        words = shlex.split(line)
+        chosen, start, rest, waiting = self.script.choose(words)
+        if guide.asked(words):
+            return self.help(line)
+        self.assertIsNone(waiting)
+        if rest[0] in guide.WORDS:
+            return self.assertEqual(rest[1:], [], line)
+        kinds = {self.kind(SYSTEMS[n]): n for n in chosen}  # one system of each kind is enough
+        chosen = list(kinds.values())
+        fits = guide.fit(rest, chosen)[0]
+        for n in chosen:
+            if n in fits and not (rest[0] == "config" and not start):
+                p = cli.parser(SYSTEMS[n], cli.settings(SYSTEMS[n]))
+                code, out = run(lambda: self.assertEqual(p.parse_known_args(fits[n])[1], [], line))
+                self.assertEqual(code, 0, f"{line}\n{out}")
+        return None
+
+    def test_every_place(self):
+        """All systems, commands, actions and options: the help works and is about that option."""
+        seen = set()
+        for n, system in SYSTEMS.items():
+            out = self.help(f"--system {n} --help")
+            tree = guide.subs(cli.parser(system, cli.settings(system)))
+            for command in cli.COMMANDS:
+                self.assertEqual(bool(re.search(rf"(?m)^  {command} ", out)), command in cli.commands_of(system), (n, command))
+            kind = self.kind(system)
+            for command, (p, _) in tree.items():
+                for name, q in [(command, p), *((f"{command} {a}", x) for a, (x, _) in guide.subs(p).items())]:
+                    out = self.help(f"{name} --system {n} --help")
+                    self.assertIn(f"System: {system.title}", out)
+                    options = guide.options_of(q)
+                    shown = set(re.findall(r"(?m)^  (?:-\w, )?(--[a-z-]+)", out))
+                    self.assertEqual(shown, set(options), (n, name))
+                    if kind in seen:
+                        continue
+                    for line in self.lines(out):
+                        self.check_line(line)
+                    for flag, act in options.items():
+                        if guide.takes_value(act):
+                            out = self.help(f"--system {n} {name} {flag} --help")
+                            self.assertIn(flag, out.split("\n")[0])
+                            for c in act.choices or ():
+                                self.assertRegex(out, rf"(?m)^  {c} +\w")
+                            for line in self.lines(out):
+                                self.check_line(line)
+            seen.add(kind)
+
+    def test_order_makes_no_difference(self):
+        want = self.help("--system c64 copy --help")
+        for line in ("copy --system c64 --help", "copy --system=c64 -h", "copy --help --system c64", "--help copy -s c64",
+                     "-h --system c64 copy", "help copy --system c64", "--system c64 help copy", "-s c64 copy --hel"):
+            self.assertEqual(self.help(line), want, line)
+        want = self.help("-s snes favorites add --help")
+        for line in ("favorites -s snes add --help", "favorites add -s snes --help", "favorites --help add -s snes",
+                     "help favorites add -s snes"):
+            self.assertEqual(self.help(line), want, line)
+
+    def test_the_main_help(self):
+        want = self.help("--help")
+        for line in ("", "-h", "help"):
+            self.assertEqual(self.help(line), want)
+        for command in cli.COMMANDS:
+            self.assertRegex(want, rf"(?m)^  {command} ")
+        self.assertIn("as chd or rvz files", want)
+        for line in self.lines(want):
+            self.check_line(line)
+        self.assertEqual(self.help("--system c64"), self.help("--system c64 --help"))
+        self.assertEqual(self.help("favorites"), self.help("favorites --help"))
+        self.assertEqual(self.help("-s nes favorites"), self.help("-s nes favorites --help"))
+
+    def test_every_command_for_all_systems(self):
+        trees = {n: guide.subs(cli.parser(s, cli.settings(s))) for n, s in SYSTEMS.items()}
+        for chosen in (list(SYSTEMS), ["nes", "psx"], ["dos", "gamecube", "switch"]):
+            start = "" if len(chosen) > 3 else f"--system {','.join(chosen)} "
+            for command in cli.COMMANDS:
+                able = [n for n in chosen if command in trees[n]]
+                if not able:
+                    continue
+                out = self.help(f"{start}{command} --help")
+                every = {f for n in able for f in guide.options_of(trees[n][command][0])}
+                shown = set(re.findall(r"(?m)^  (?:-\w, )?(--[a-z-]+)", out))
+                self.assertEqual(shown, every - set(cli.ONE_SYSTEM), (start, command))
+                for f in every & set(cli.ONE_SYSTEM):
+                    self.assertRegex(out, rf"(?s)With one system.*{f}")
+                for line in self.lines(out):
+                    self.check_line(line)
+        out = self.help("copy --help")
+        self.assertRegex(out, r"(?s)--incomplete\n.*?only for: gamecube, wii, psx")
+        self.assertRegex(out, r"(?s)--prefer REGIONS\n.*?not for: neogeo, arcade, dos")
+        self.assertIn("<system>_<command>.txt", out)
+        self.assertNotIn("c64_copy", out)
+        self.assertIn("as chd or rvz files", self.help("convert --help"))
+        self.assertIn("as rvz files", self.help("convert -s wii,gamecube --help"))
+        self.assertIn("Not for: nes", self.help("convert -s nes,psx --help"))
+        self.assertIn("python3 romtop.py --skip nes copy", self.help("copy --skip nes --help"))
+
+    def test_what_is_given_already(self):
+        out = self.help("copy --system c64 --top 50 --prefer=europe,usa --help")
+        self.assertIn("In your command already:\n  --top 50 --prefer europe,usa\n", out)
+        self.assertIn("python3 romtop.py --system c64 copy --top 50 --prefer europe,usa [options]", out)
+        self.assertNotRegex(out, r"(?m)^  --(top|prefer) [A-Z]")
+        self.assertRegex(out, r"(?m)^  --title NAME")
+        out = self.help("remove -s snes --title 'Shaq Fu' --help")
+        self.assertRegex(out, r"(?m)^  --title NAME")  # can be repeated
+        self.assertIn("remove --title 'Shaq Fu' [options]", out)
+        self.assertIn("remove --title NAME [options]", self.help("remove -s snes --help"))
+        self.assertIn("preview until you add --apply", self.help("copy --help"))
+        self.assertNotIn("preview until", self.help("copy --apply --help"))
+        self.assertIn("  --top 50\n", self.help("copy --to 50 --help"))  # the beginning of an option
+
+    def test_values(self):
+        out = self.help("--system --help")
+        for n, s in SYSTEMS.items():
+            self.assertRegex(out, rf"(?m)^  {n} +{re.escape(s.title)}$")
+        self.assertEqual(self.help("-s --help"), out)
+        self.assertEqual(self.help("--system= --help"), out)
+        out = self.help("convert --system --help")
+        self.assertIn("psx", out)
+        self.assertNotIn("snes", out)
+        self.assertIn("all systems except these", self.help("copy --skip --help").lower())
+        self.assertIn("The list of Commodore 64 has 2,6", self.help("copy -s c64 --top --help"))
+        self.assertIn("scandinavia", self.help("copy --prefer --help"))
+        self.assertIn("only for: dos", self.help("copy --removed --help").lower())
+        self.assertIn("required", self.help("remove -s snes --title --help"))
+        out = self.help("config set --target --help")
+        self.assertNotIn("dosbox", out)
+        for line in self.lines(self.help("config --help") + self.help("config set --help")):
+            self.check_line(line)
+        self.assertNotIn("--src", self.help("config set --help"))
+        self.assertIn("--src", self.help("config -s snes set --help"))
+        # only the option before --help is meant
+        self.assertIn("Copy games", self.help("copy --help --apply"))
+
+    def test_mistakes_in_a_line_with_help(self):
+        for line, text in (("-s snes copy --incomplete --help", "--incomplete is not for Super Nintendo. copy has it for: gamecube"),
+                           ("-s snes copy --quick --help", "It is an option of: verify"),
+                           ("-s snes copy --aply --help", "Did you mean --apply?"),
+                           ("-s snes copy --nonsense --help", "copy has no --nonsense"),
+                           ("-s snes copy --target ps2 --help", "--target cannot be ps2. It can be: romm, all"),
+                           ("-s snes copy --top many --help", "--top cannot be many"),
+                           ("-s snes copy --max-gb much --help", "--max-gb cannot be much"),
+                           ("-s snes copy --top --apply --help", "--top needs a value"),
+                           ("-s snes copy Donkey Kong --help", "Names with spaces need quotes"),
+                           ("-s snes copy -- --help x --help", None),
+                           ("copy --src /x --help", "--src is for one system"),
+                           ("--top 5 copy --help", "Give the command first"),
+                           ("--target --help", "--target is an option of: copy, sync"),
+                           ("--tarquet --help", "unknown option: --tarquet. Did you mean --target?"),
+                           ("systems --apply --help", "systems takes no --apply"),
+                           ("favorites add --quick -s snes --help", "favorites add has no --quick")):
+            if text:
+                self.assertIn(text, " ".join(self.help(line).split()), line)
+        for line, text in (("coppy --help", "unknown command: coppy. Did you mean copy?"),
+                           ("-s snes convert --help", "convert is not for Super Nintendo: these games"),
+                           ("-s neogeo,arcade zip --help", "zip is not for Neo Geo"),
+                           ("favorites ad --help", "unknown action: ad. Did you mean add?"),
+                           ("-s snse --help", "Did you mean snes?")):
+            code, out = self.all(*shlex.split(line))
+            self.assertTrue(code, line)
+            self.assertIn(text, out)
+
+    def test_words_that_look_like_help(self):
+        self.put(self.collection, "Nintendo/SNES/Help (USA).sfc")
+        self.assertIn("Help (USA)", self.all("-s", "snes", "search", "help")[1])
+        self.assertIn("not found", self.all("-s", "snes", "copy", "--title", "help me")[1])
+
+    def test_errors_without_help(self):
+        """A mistake gives one short text with the place of the help, and nothing runs."""
+        for line, text, where in (
+                ("coppy", "unknown command: coppy. Did you mean copy?", "romtop.py --help"),
+                ("-s snes coppy", "Did you mean copy?", "--system snes --help"),
+                ("-s snes copy --incomplete --apply", "--incomplete is not for Super Nintendo", "--system snes copy --help"),
+                ("-s snes,nes copy --incomplete --apply", "--incomplete is not for", "--system snes,nes copy --help"),
+                ("-s snes copy --aply", "Did you mean --apply?", "--system snes copy --help"),
+                ("-s snes copy --title Donkey Kong --apply", "Kong does not belong here", "--system snes copy --help"),
+                ("-s snes copy --top", "expected one argument", "--system snes copy --help"),
+                ("-s snes remove", "--title", "--system snes remove --help"),
+                ("copy --tpo 5", "Did you mean --top?", "romtop.py copy --help"),
+                ("-s snes favorites ad x", "unknown action: ad. Did you mean add?", "--system snes favorites --help"),
+                ("-s snes favorites add x --quick", "favorites add has no --quick", "favorites add --help"),
+                ("--top 5 copy", "Give the command first", "romtop.py --help"),
+                ("systems now", "takes no now", "--system"),
+                ("config set --src x", "Choose one with --system", "config --help"),
+                ("config set --nonsense x", "unrecognized", "config --help")):
+            code, out = self.all(*shlex.split(line))
+            self.assertTrue(code, line)
+            self.assertIn(text, out, line)
+            self.assertIn(where, out, line)
+            self.assertLess(len(out.split("\n")), 9, out)
+        self.assertEqual(self.names(self.romm), [])
+
+    def test_option_that_not_every_system_has(self):
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.root)
+        self.put(self.collection, "Arcade/Neo Geo/Games/mslug.zip")
+        self.put(self.collection, "Sony/PlayStation/Games/USA/Metroid (USA).chd")
+        code, out = self.all("-s", "neogeo,nes", "copy", "--prefer", "europe,usa", "--apply")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Without --prefer, because it does nothing there: neogeo", out)
+        self.assertIn("nes/Metroid (USA).nes", self.names(self.romm))
+        for args in (("--incomplete",), ("--pref=usa",), ("-o", "json"), ("-ojson",), ("--title", "Metroid", "--")):
+            self.assertIn("2 of 2 systems done", self.all("-s", "nes,psx", "copy", *args)[1], args)
+        self.assertTrue((self.root / "psx_copy.json").is_file())
+        self.assertIn("systems done", self.all("-s", "nes,dos", "copy", "--for", "romm")[1])
+        code, out = self.all("-s", "nes,snes", "copy", "--apply", "--nonsense")
+        self.assertEqual(code, 2)
+        self.assertNotIn("===", out)  # nothing ran
+
+    def test_help_changes_nothing(self):
+        before = self.names(self.root)
+        for line in ("copy --apply --help", "sync --apply -h", "-s snes favorites add Metroid --help", "systems --help",
+                     "config set --prefer japan --help", "-s snes organize --apply --help", "logs --help", "options --help"):
+            self.help(line)
+        self.assertEqual(self.names(self.root), before)
+
+    def test_works_when_the_settings_do_not(self):
+        shutil.rmtree(self.collection)
+        for text in ("nonsense", "[DEFAULT]\ntarget = ps2\n", "[collection folders]\nwrong = x\n", "[DEFAULT]\na = 1\na = 2\n"):
+            (self.root / "config.ini").write_text(text)
+            for line in ("--help", "copy --help", "-s snes copy --target --help", "config set --help", "-s snes config --help",
+                         "options"):
+                self.help(line)
+        shutil.rmtree(self.root / "lists")
+        self.assertEqual(self.real_games(SYSTEMS["nes"]), [])  # no list, and no error
+        self.help("-s snes copy --help")
+        self.help("-s snes copy --top --help")
+
+    def test_logs(self):
+        self.assertIn("There are no logs yet", self.help("revert --help"))
+        for i in range(1, 8):
+            self.put(self.root / "logs", f"organize_snes_2026010{i}_120000.jsonl", b"")
+        self.put(self.root / "logs", "zip_nes_20260201_120000.jsonl", b"")
+        self.put(self.root / "logs", "other.jsonl", b"")
+        out = self.help("revert --help")
+        self.assertIn("romtop.py revert zip_nes_20260201_120000 --apply", out)
+        self.assertIn("organize_snes_20260104", out)
+        self.assertNotIn("organize_snes_20260103", out)
+        self.assertNotIn("zip_nes", self.help("-s snes logs --help"))
+        out = self.help("revert organize_snes_20260101_120000 --help")
+        self.assertIn("System: Super Nintendo", out)
+        self.assertIn("revert organize_snes_20260101_120000 [options]", out)
+
+    def test_every_option(self):
+        out = self.help("options")
+        for n, s in SYSTEMS.items():
+            for command, (p, _) in guide.subs(cli.parser(s, cli.settings(s))).items():
+                for q in (p, *(x for x, _ in guide.subs(p).values())):
+                    for flag in guide.options_of(q):
+                        self.assertRegex(out, rf"(?m)^  (-\w, )?{flag}\b")
+        out = self.help("-s snes options")
+        self.assertNotIn("--incomplete", out)
+        self.assertIn("--src", out)
+        self.assertIn("--anyway", out)
+
+    def test_narrow_and_wide_screens(self):
+        for size in ("20", "60", "80", "300"):
+            with mock.patch.dict(os.environ, {"COLUMNS": size}):
+                for line in ("--help", "copy --help", "copy --target --help", "options", "--system --help"):
+                    long = [x for x in self.help(line).split("\n") if len(x) > 100 and "python3" not in x]
+                    self.assertEqual(long, [], (size, line))
+
+    def test_real_process(self):
+        for args, text in ((["copy", "--system", "c64", "--help"], "System: Commodore 64"), ([], "Fill RomM")):
+            done = subprocess.run([sys.executable, "-B", str(ROOT / "romtop.py"), *args], capture_output=True, text=True,
+                                  cwd=self.root)
+            self.assertEqual((done.returncode, done.stderr), (0, ""))
+            self.assertIn(text, done.stdout)
+        done = subprocess.run([sys.executable, "-B", str(ROOT / "romtop.py"), "copy", "--aply"], capture_output=True,
+                              text=True, cwd=self.root)
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("Did you mean --apply?", done.stderr)
 
 
 class Script(AllSystems):
@@ -2210,15 +2477,15 @@ class Script(AllSystems):
     def test_start(self):
         code, out = self.start()
         self.assertEqual(code, 0)
-        self.assertIn("usage: romtop.py", out)
+        self.assertIn("Usage:\n  python3 romtop.py", out)
         self.assertEqual(self.start("--system", "nes", "copy")[0], 0)
 
     def test_stop_and_closed_pipe(self):
-        with mock.patch.object(cli, "overview", side_effect=KeyboardInterrupt):
+        with mock.patch.object(guide, "show", side_effect=KeyboardInterrupt):
             self.assertEqual(self.start("-h")[0], "\nStopped.")
         with mock.patch.object(cli, "main", side_effect=SystemExit("\nStopped.")):
             self.assertEqual(self.start("list")[0], 1)  # the other systems do not start any more
-        with mock.patch.object(cli, "overview", side_effect=BrokenPipeError), \
+        with mock.patch.object(guide, "show", side_effect=BrokenPipeError), \
                 mock.patch.object(sys, "argv", ["romtop.py", "-h"]), contextlib.redirect_stdout(io.StringIO()), \
                 contextlib.redirect_stderr(io.StringIO()):
             runpy.run_path(str(ROOT / "romtop.py"), run_name="__main__")  # ends without an error

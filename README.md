@@ -1,6 +1,6 @@
 # rom-curator
 
-Instead of cherry picking games for each system every time, this repo keeps track of the best ones. It also helps manage the collection by finding duplicates and listing the games that are missing.
+Instead of cherry picking games for each system every time, this repo keeps a curated rom list along your favourites. It also helps manage the collection by finding duplicates and listing the games that are missing.
 
 It works with two places:
 
@@ -232,7 +232,23 @@ RomM can store these games, but cannot play them in the browser. See [What to co
 | `favorites` | Choose games to always copy and never prune | `favorites/` |
 | `config` | Show or change the settings | `config.ini` |
 
-`python3 romtop.py --system snes --help` shows all commands with all their options for that system. For one command only, use `python3 romtop.py --system snes prune --help`.
+### Help
+
+Add `--help` anywhere in a command, and it shows what is possible at that place, with examples that you can copy:
+
+| Command | What it shows |
+|---|---|
+| `romtop.py --help` | All commands |
+| `romtop.py --system --help` | The names of all systems |
+| `romtop.py --system c64 --help` | The commands for the Commodore 64 |
+| `romtop.py --system c64 copy --help` | The options of `copy` for the Commodore 64 |
+| `romtop.py --system c64 copy --target --help` | The values of one option |
+| `romtop.py --system c64 copy --top 50 --help` | What you can still add to this command |
+| `romtop.py --system c64 options` | Every option of every command |
+
+* The order makes no difference: `copy --system c64 --help` and `help copy --system c64` show the same.
+* A command with `--help` in it never runs, also not with `--apply`.
+* After a mistake you get a short text with what is wrong, what you may have meant, and where to find the help.
 
 **You only get what makes sense for the system.** The help, the options and the commands depend on `--system`. If you use a command that is not for a system, it says why:
 
@@ -271,6 +287,7 @@ python3 romtop.py check -o json                                      # one file 
 * A system that does not have a command is skipped. With an unknown name, nothing runs.
 * Some things only work if you choose one system: `--src`, `--dst`, `--extra`, `--keep`, `-o` with a file name, and `favorites add` and `remove`.
 * `--top` and `--max-gb` count for each system, not for all together.
+* An option that a system does not have, such as `--prefer` for Arcade, is left out for that system. The last lines say so. If none of the systems has it, nothing runs.
 * If one system fails, the others still run. The last lines say which ones did not finish, and the total size.
 
 ### What to copy for
@@ -717,7 +734,7 @@ prefer = europe,usa,japan
 
 ### One run only
 
-Options on the command line win over `config.ini`: `--src`, `--dst`, `--target`, `--prefer`, `--keep-free`, `--owner`, `--layout`, `--removed` and `--to-delete`. Add `--help` to a command to see which ones it takes.
+Options on the command line win over `config.ini`: `--src`, `--dst`, `--target`, `--prefer`, `--keep-free`, `--owner`, `--layout`, `--removed` and `--to-delete`. [Help](#help) shows which ones a command takes.
 
 ### Paths
 
@@ -812,6 +829,7 @@ python3 romtop.py --system dos pack /path/to/dos /path/to/packed --apply
 |---|---|
 | `romtop.py` | The script |
 | `romtop/dos.py` | Packs DOS games |
+| `romtop/guide.py` | Makes the help, from the commands themselves |
 | `lists/` | All known games per system, ranked |
 | `favorites/` | Games to always copy and never prune, one file per system |
 | `excluded/` | Games that never come back, from `remove --keep-out` |

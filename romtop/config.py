@@ -18,10 +18,9 @@ SETTINGS = (
     ("collection", "DIR", "base folder of the collection", True),
     ("layout", "LAYOUT", "where the games are in a system folder: Games/{region}, Games, {region} or .", True),
     ("rom_destination", "DIR", "base folder where the games go, such as the RomM library", True),
-    ("target", "TARGET", "what copy for all systems takes. romm: only what RomM plays in the browser. all: every system. "
-     "Not set: the same as romm", True),
-    ("removed", "DIR", "where prune moves games to", True),
-    ("to_delete", "DIR", "where duplicates moves extra copies to, and zip the originals", True),
+    ("target", "TARGET", "what copy and sync for all systems take. Not set: the same as romm", True),
+    ("removed", "DIR", "where prune, sync and remove move games to", True),
+    ("to_delete", "DIR", "where duplicates moves extra copies to, and zip and convert the originals", True),
     ("owner", "UID:GID", "owner of the copies when run as root", True),
     ("keep_free", "PERCENT", "part of the disk to leave free", True),
     ("prefer", "REGIONS", "region order, best first, separated by commas", True),

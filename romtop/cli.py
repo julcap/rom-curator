@@ -8,7 +8,6 @@ import os
 import re
 import shutil
 import sys
-import textwrap
 import time
 from collections import Counter
 from pathlib import Path
@@ -27,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = ROOT / "folders.ini"
 SCRIPT = "romtop.py"
 PRUNE_TOP = 400
+ONE_SYSTEM = ("--src", "--dst", "--extra", "--keep")  # for more systems these would make no sense
 TARGETS = {
     "romm": "RomM, to play in the browser",
     "all": "RomM, also for systems that it can only store",
@@ -114,69 +114,34 @@ def settings(system: System):
     return conf[system.name]
 
 
-class Help(argparse.ArgumentDefaultsHelpFormatter):
-    """Show default values, but only where they say something."""
+class Parser(argparse.ArgumentParser):
+    """Short errors that say where the help for this place is. guide.py makes the help itself."""
 
-    def _get_help_string(self, action):
-        if action.default in (None, False):
-            return action.help
-        return super()._get_help_string(action)
-
-
-# Options whose own help differs per command, described once for the overview.
-OVERVIEW = {
-    "--apply": "really do it (without this it is a preview)",
-    "--title": "only this game, repeat it for more games",
-    "--top": "how many games of the list to use, or all. Your favorites always come on top of that",
-    "--to-delete": "where the originals or extra copies are moved to",
-    "--removed": "where games go that leave RomM, and where undo takes them from",
-}
+    def error(self, message):
+        path = self.prog
+        if START[0] is not None:  # how the systems were chosen, instead of the one system that this parser is for
+            path = re.sub(r"^(\S+) --system \S+", " ".join(filter(None, [r"\1", START[0]])), path)
+        m = re.search(r"argument (?:command|action): invalid choice: '(.*?)' \(choose from (.*)\)", message)
+        if m:
+            known = re.findall(r"[a-z]+", m[2])
+            message = f"unknown {'action' if 'argument action' in message else 'command'}: {m[1]}." + near(m[1], known)
+        print(f"Error: {message}\nTo see what is possible: python3 {path} --help", file=sys.stderr)
+        sys.exit(2)
 
 
-def all_options(commands, leave_out=()):
-    """Every option once, with the commands that take it. Built from the parsers, so it is always complete."""
-    found = {}
-    for name, c in commands.items():
-        for act in c._actions:
-            flag = act.option_strings[-1] if act.option_strings else act.dest
-            if flag == "--help" or flag in leave_out or act.help == argparse.SUPPRESS:
-                continue
-            found.setdefault(flag, []).append((name, act))
-    lines = []
-    for flag, uses in found.items():
-        act = uses[0][1]
-        value = " ".join(filter(None, [", ".join(act.option_strings) or flag,
-                                       "" if act.nargs == 0 or not act.option_strings else
-                                       "{" + ",".join(act.choices) + "}" if act.choices else act.metavar]))
-        text = OVERVIEW.get(flag, act.help).replace("%%", "%")
-        for command in commands:
-            text = text.replace(f"_{command}.txt", "_<command>.txt")
-        text += default_text(dict(uses))
-        lines.append(f"  {value}")
-        lines += textwrap.wrap(text, 78, initial_indent=" " * 6, subsequent_indent=" " * 6, break_on_hyphens=False)
-        lines.append(f"      used by: {', '.join(n for n, _ in uses)}")
-    return "\n".join(lines)
+START = [None]  # such as "--system nes,snes", or "" for all systems
 
 
-def config_help(system):
-    return "\n".join(f"  {cfg.flag(n) + ' ' + value:<29} {text}"
-                     for n, value, text, shared in cfg.SETTINGS if system or shared)
+def near(word, known):
+    found = difflib.get_close_matches(word, list(known), 1)
+    return f" Did you mean {found[0]}?" if found else ""
 
 
-def config_parser(c, script, system):
+def config_parser(c, system):
     """view, set and unset. Without a system they are about the settings that all systems share."""
     who = f"{system.title} only" if system else "all systems"
-    c.formatter_class = argparse.RawDescriptionHelpFormatter
-    c.description = (f"Show or change the settings in config.ini, for {who}.\n"
+    c.description = (f"Show or change the settings in config.ini, for {who}. "
                      "set and unset change the file right away. Comments in it are kept.")
-    sample = "--src Nintendo/SNES/Games --prefer europe,usa" if system else "--collection /mnt/nas/Collection"
-    c.epilog = (f"settings for set (for unset, give the option without a value):\n{config_help(system)}\n\n"
-                f"examples:\n"
-                f"  python3 {script} config\n"
-                f"  python3 {script} config set {sample}\n"
-                f"  python3 {script} config unset --prefer\n\n"
-                + (f"To change a setting for all systems: python3 {SCRIPT} config set --help" if system else
-                   f"To change a setting for one system, choose it: python3 {SCRIPT} --system snes config set --help"))
     c.set_defaults(action="view")
     sub = c.add_subparsers(dest="action", metavar="action")
     sub.add_parser("view", help="show the settings and where they come from (also without an action)",
@@ -188,6 +153,12 @@ def config_parser(c, script, system):
             if system or shared:
                 kind = {"metavar": value} if action == "set" else {"action": "store_true"}
                 s.add_argument(cfg.flag(name), dest=name, help=about, **kind)
+
+
+def shared_config():
+    p = Parser(prog=f"{SCRIPT} config")
+    config_parser(p, None)
+    return p
 
 
 def valid(name, value, conf):
@@ -308,9 +279,12 @@ def config_view(system, conf, own, usable, file):
 
 
 def config_all(argv):
-    p = argparse.ArgumentParser(prog="romtop.py config")
-    config_parser(p, "romtop.py", None)
-    a = p.parse_args(argv)
+    p = shared_config()
+    a, extra = p.parse_known_args(argv)
+    if extra:
+        p.error(f"{' '.join(extra)} is not for all systems. Choose one with --system" if any(
+            cfg.flag(n) == extra[0].partition("=")[0] for n, _, _, shared in cfg.SETTINGS if not shared) else
+            f"unrecognized arguments: {' '.join(extra)}")
     try:
         # A name that no section has, so only the shared settings count.
         conf = settings(next(iter(SYSTEMS.values()))).parser
@@ -353,7 +327,7 @@ def why_not(system, command):
             "these games are zipped already"
         why += ". Use convert to make them smaller" if system.convert else ""
     elif command == "convert":
-        why = "cartridge games are small already. Use zip for them" if system.zip else \
+        why = "these games are small already. Use zip for them" if system.zip else \
             "these files are already in the form that the emulator needs" if system.codes or system.packed or \
             system.ids == "title" else "there is no smaller form that every player of these games can read"
     elif command == "verify":
@@ -376,53 +350,54 @@ def only_for(some, everyone):
     return f"not for: {', '.join(rest)}" if len(rest) < len(some) else f"only for: {', '.join(some)}"
 
 
-def overview(names, leave_out=()):
-    """The commands and options for some systems, and which systems have them. Built from the parsers."""
-    commands, options = {}, {}
-    for n in names:
-        system = SYSTEMS[n]
-        conf = settings(system)
-        conf["src"] = conf["dst"] = ""
-        sub = parser(system, conf, SCRIPT)._subparsers._group_actions[0]
-        for x in sub._choices_actions:
-            commands.setdefault(x.dest, (x.help, set()))[1].add(n)
-        for command, c in sub.choices.items():
-            if command in ("config", "favorites", "logs", "revert"):
-                continue
-            for act in c._actions:
-                if act.option_strings and act.dest != "help" and act.help != argparse.SUPPRESS \
-                        and act.option_strings[-1] not in leave_out:
-                    options.setdefault(act.option_strings[-1], {}).setdefault(command, (act, set()))[1].add(n)
+def convert_text(names):
+    """What convert does for these systems."""
+    forms = [f for f in ("chd", "rvz") if f in {SYSTEMS[n].convert for n in names}]
+    return f"make disc images smaller, as {' or '.join(forms)} files that play directly"
 
-    def wrapped(text, indent):
-        return textwrap.wrap(text, 96, initial_indent=indent, subsequent_indent=indent, break_on_hyphens=False)
 
-    lines = []
-    for title, group in GROUPS:
-        group = [c for c in group if c in commands]
-        if group:
-            lines.append(f"{title}:")
-        for c in group:
-            text, have = commands[c]
-            forms = sorted({SYSTEMS[n].convert for n in have} - {""})
-            if c == "convert":
-                text = text.replace("chd or rvz", " or ".join(forms))
-            lines.append(f"  {c:<11} {text}")
-            lines += wrapped(only_for(have, names), " " * 14) if only_for(have, names) else []
-        lines += [""] if group else []
-    lines.append("options, and the commands that take them:")
-    for flag, uses in options.items():
-        act = next(iter(uses.values()))[0]
-        value = "{" + ",".join(act.choices) + "}" if act.choices else act.metavar or ""
-        lines.append(f"  {', '.join(act.option_strings)}" + (f" {value}" if act.nargs != 0 and value else ""))
-        text = "write one file per system: txt, json or csv makes <system>_<command>.txt and so on" \
-            if act.dest == "output" else OVERVIEW.get(flag, act.help)
-        lines += wrapped(text.replace("%%", "%") + default_text({c: a for c, (a, _) in uses.items()}), " " * 6)
-        lines.append(f"      used by: {', '.join(uses)}")
-        have = set().union(*(systems for _, systems in uses.values()))
-        might = [n for n in names if set(uses) & commands_of(SYSTEMS[n])]
-        lines += wrapped(only_for(have, might), " " * 6) if only_for(have, might) else []
-    return "\n".join(lines)
+def about(system):
+    """What is special about a system."""
+    return ("Nothing is ever deleted, only moved. " +
+            ("Only zip and revert can change the collection. copy turns each game into the form that RomM, RetroArch or "
+             "DOSBox needs, see docs/DOS.md." if system.packed else "The collection is only read." if system.codes else
+             "Only the commands that look after the collection can change it, all other commands just read it."))
+
+
+def unknown_command(word, names):
+    """Stop, and say why there is no such command here."""
+    if word in COMMANDS:
+        fail(why_not(SYSTEMS[names[0]], word))
+    known = [c for c in COMMANDS if any(c in commands_of(SYSTEMS[n]) for n in names)] + ["systems", "options"]
+    start = " ".join(filter(None, [SCRIPT, START[0]]))
+    fail(f"unknown command: {word}.{near(word, known)}\nTo see all commands: python3 {start} --help")
+
+
+def not_an_option(word, command, names, action=None):
+    """Why an option does not work here: another system, another command, or a mistake."""
+    from . import guide
+    word = word.partition("=")[0]
+    path = " ".join(filter(None, [command, action]))
+    here, elsewhere, known = [], [], set()
+    for system in SYSTEMS.values():
+        tree = guide.subs(parser(system, guide.conf_of(system)))
+        for c, (q, _) in tree.items():
+            options = guide.merge({system.name: q})
+            if system.name in names:
+                known |= set(options) if c == command else set()
+                if c != command and guide.resolve(word, options):
+                    elsewhere.append(c)
+            elif c == command and guide.resolve(word, options):
+                here.append(system.name)
+        if action and system.name in names and command in tree:
+            known = set(guide.merge({system.name: guide.subs(tree[command][0])[action][0]}))
+    if here and not action:
+        who = SYSTEMS[names[0]].title if len(names) == 1 else "these systems"
+        return f"{word} is not for {who}. {path} has it for: {', '.join(here)}."
+    guess = near(word, known)
+    if elsewhere and not guess:
+        return f"{path} has no {word}. It is an option of: {', '.join(dict.fromkeys(elsewhere))}."
+    return f"{path} has no {word}.{guess}"
 
 
 def default_text(uses):
@@ -438,50 +413,13 @@ def default_text(uses):
     return ""
 
 
-def parser(system: System, conf, script=None):
-    script = script or script_for(system)
-    shown = system.name if system.name in script else "<system>"
-    p = argparse.ArgumentParser(
-        prog=script, formatter_class=argparse.RawDescriptionHelpFormatter,
-        description=f"Manage the {system.title} games in RomM.\n\n"
-                    "Commands that move or copy games are a preview until you add --apply.\n"
-                    "Nothing is ever deleted, only moved. " +
-                    ("Only zip and revert can change the collection.\n"
-                     "copy turns each game into the form that RomM, RetroArch or DOSBox needs. See docs/DOS.md." if system.packed else
-                     "The collection is only read." if system.codes else
-                     "Only the commands that look after the\n"
-                     "collection can change it, all other commands just read it."),
-        epilog=f"examples:\n"
-               f"  python3 {script} copy                     preview copying the top 100\n"
-               f"  python3 {script} copy --apply             copy the top 100\n"
-               f"  python3 {script} copy --top 400 --apply   copy the most popular 400\n"
-               f"  python3 {script} copy --title \"Name\"      preview copying one game\n"
-               f"  python3 {script} search part of a name    where a game is, and in which versions\n"
-               f"  python3 {script} sync --top 100           copy the top 100, and move out the rest\n"
-               f"  python3 {script} remove --title \"Name\"    preview taking one game out of RomM\n"
-               f"  python3 {script} prune --top 400          preview moving out all other games\n"
-               f"  python3 {script} undo --apply             put the games that were moved out back\n"
-               f"  python3 {script} list --top 100           show the top 100 and what you have\n"
-               f"  python3 {script} list --in-src            top 100 games you could still copy\n"
-               f"  python3 {script} missing --top 200        top 200 games the collection lacks\n"
-               f"  python3 {script} missing -o json          write them to {shown}_missing.json\n"
-               f"  python3 {script} favorites add \"Name\"    always copy this game, and never prune it\n"
-               + (f"  python3 {script} copy --target dosbox --dst ~/dosgames   unzipped games for DOSBox\n"
-                  f"  python3 {script} zip                      preview storing the collection as one zip per game\n"
-                  f"  python3 {script} pack ~/in ~/out          preview packing a whole folder\n" if system.packed else
-               f"  python3 {script} duplicates               find games you have twice\n"
-               f"  python3 {script} organize                 sort the collection into region folders\n"
-               f"  python3 {script} organize --src /mixed --layout \"Games/{{region}}\"   split one mixed folder\n"
-               f"  python3 {script} zip                      preview zipping all unzipped games\n"
-               f"  python3 {script} convert                  preview making disc images smaller\n") +
-               f"  python3 {script} verify                   compare the games with good dumps\n"
-               f"  python3 {script} logs                     what was moved before, and what can go back\n\n" +
-               f"Each command has its own help: python3 {script} copy --help")
+def parser(system: System, conf):
+    shown = system.name
+    p = Parser(prog=script_for(system))
     sub = p.add_subparsers(dest="command", metavar="command", required=True)
 
     def command(name, text, *, src=False, dst=True, top=None, apply=None, out=True):
-        c = sub.add_parser(name, help=text, description=text[0].upper() + text[1:] + ".",
-                           formatter_class=Help)
+        c = sub.add_parser(name, help=text, description=text[0].upper() + text[1:] + ".")
         if apply:
             c.add_argument("--apply", action="store_true", help=apply)
         if top:
@@ -508,10 +446,8 @@ def parser(system: System, conf, script=None):
         if system.discs:
             c.add_argument("--incomplete", action="store_true", help="also copy games with missing discs")
         c.add_argument("--target", choices=targets, default=conf["target"],
-                       help="where the games have to run. romm: in the browser, so a copy for all systems leaves out "
-                            "the ones that RomM cannot play. all: also the systems that RomM can only store" +
-                            (". " + " and ".join(targets[2:]) + ": needs --dst with a full path" if targets[2:] else "") +
-                            (". DOS games get the form that the target needs" if system.packed else ""))
+                       help="where the games have to run" +
+                            (", so in which form a DOS game is copied" if system.packed else ""))
         if system.packed:
             c.add_argument("--no-autostart", action="store_true",
                            help="always show the menu, even if the game has a dosbox.bat")
@@ -574,7 +510,7 @@ def parser(system: System, conf, script=None):
                             "have from that region (some were never released there)")
 
     if system.packed:
-        c = sub.add_parser("pack", help="pack all games in a folder, without looking at the list", formatter_class=Help,
+        c = sub.add_parser("pack", help="pack all games in a folder, without looking at the list",
                            description="Put each game in a zip inside a zip, the only form that starts in the browser. "
                                        "The originals are only read, and files that already exist in the output folder "
                                        "are never overwritten.")
@@ -588,9 +524,7 @@ def parser(system: System, conf, script=None):
     c = command("duplicates", "find games that are in the collection more than once", src=True, dst=False,
                 apply="move the extra copies to the folder for duplicates (without this it only shows them)")
     c.add_argument("--match", choices=("exact", "loose", "content"), default="exact",
-                   help="exact: same game, region and version, in another format or folder. "
-                        "loose: also other revisions, languages and editions from the same region. "
-                        "content: identical files under any name (slow, reads the files)")
+                   help="how much two files have to be the same")
     c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the extra copies are moved to")
 
     c = command("organize", "sort the collection into region folders, such as Games/USA and Games/Europe",
@@ -604,8 +538,7 @@ def parser(system: System, conf, script=None):
     c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the originals are moved to")
 
     if system.convert:
-        form = system.convert if shown == system.name else "chd or rvz"
-        c = command("convert", f"make disc images smaller, as {form} files that play directly", src=True, dst=False,
+        c = command("convert", convert_text([system.name]), src=True, dst=False,
                     apply="really convert them (without this it is a preview)")
         choice_of_games(c)
         c.add_argument("--to-delete", metavar="DIR", default=conf["to_delete"], help="where the originals are moved to")
@@ -628,7 +561,7 @@ def parser(system: System, conf, script=None):
     command("check", "find problems in the collection: missing discs or tracks, empty files, wrong region folder",
             src=True, dst=False)
 
-    c = sub.add_parser("logs", help="show what was moved before, and what can go back", formatter_class=Help,
+    c = sub.add_parser("logs", help="show what was moved before, and what can go back",
                        description="Show what earlier commands moved, and whether revert can put it back.")
     c.add_argument("log", nargs="?", help="show the files of this one")
     c = command("revert", "put back what an earlier command moved, see logs", dst=False, out=False,
@@ -637,19 +570,12 @@ def parser(system: System, conf, script=None):
     for name in set(sub.choices) - commands_of(system):  # not for this system
         del sub.choices[name]
         sub._choices_actions = [x for x in sub._choices_actions if x.dest != name]
-    p.epilog = "\n".join(x for x in p.epilog.split("\n") if not (
-        (m := re.match(rf"  python3 {re.escape(script)} (\w+)", x)) and m.group(1) not in commands_of(system)))
-    options = all_options(sub.choices)
     if system.packed:  # the name of --target in older versions
         sub.choices["copy"].add_argument("--for", dest="target", choices=tuple(dos.ENGINES), default=argparse.SUPPRESS,
                                          help=argparse.SUPPRESS)
     c = sub.add_parser("favorites", help="games to always copy and never prune, whatever their place on the list",
                        description="Games that copy always takes and prune always keeps, whatever their place on the "
-                                   f"list.\nadd and remove change favorites/{shown}.txt right away.",
-                       formatter_class=argparse.RawDescriptionHelpFormatter,
-                       epilog=f"examples:\n  python3 {script} favorites add \"Name of the game\" \"Another one\"\n"
-                              f"  python3 {script} favorites remove \"Name of the game\"\n"
-                              f"  python3 {script} favorites list")
+                                   "list. add and remove change the file in favorites/ right away.")
     actions = c.add_subparsers(dest="action", metavar="action", required=True)
     actions.add_parser("list", help="show the favorites", description="Show the favorites.")
     for action, text in (("add", "add one or more games"), ("remove", "take one or more games off the favorites")):
@@ -658,18 +584,7 @@ def parser(system: System, conf, script=None):
         if action == "add":
             x.add_argument("--anyway", action="store_true", help="also add a title that is not on the list")
     c = sub.add_parser("config", help="show or change the settings in config.ini")
-    config_parser(c, script, system)
-    p.epilog = (f"all options, and the commands that take them:\n{options}\n\n"
-                f"options of config set, which saves them for the next time:\n{config_help(system)}\n\n"
-                "paths:\n"
-                "  A relative --src starts at the collection folder in config.ini, a relative --dst\n"
-                "  in rom_destination. An absolute path is used as it is. --src includes all\n"
-                "  folders below it, so all regions are searched.\n\n"
-                "settings:\n"
-                f"  Folders and other settings are in config.ini, for all systems or in a [{system.name}]\n"
-                "  section for this one. Options on the command line win.\n"
-                "  layout says where the games are in a system folder, such as Games/{region}.\n"
-                "  The folder names of each system are in folders.ini. Change them in config.ini.\n\n" + p.epilog)
+    config_parser(c, system)
     return p
 
 
@@ -1922,15 +1837,24 @@ COMMANDS = {"copy": copy, "prune": prune, "undo": undo, "list": show, "search": 
             "config": config, "pack": lambda system, a, conf: dos.pack(a)}
 
 
-def main(name, argv=None, script=None):
-    """Run one command for one system. script is how the help calls it, if that is not about this system."""
-    system = SYSTEMS[name]
-    if argv and argv[0] in COMMANDS and argv[0] not in commands_of(system):
-        fail(why_not(system, argv[0]))
+def main(name, argv=None):
+    """Run one command for one system."""
+    from . import guide
+    system, argv = SYSTEMS[name], list(sys.argv[1:] if argv is None else argv)
+    if guide.asked(argv):
+        sys.exit(guide.show([name], f"--system {name}", argv))
+    if argv and not argv[0].startswith("-") and argv[0] not in commands_of(system):
+        unknown_command(argv[0], [name])
     conf = settings(system)
-    if script:
-        conf["src"] = conf["dst"] = ""
-    a = parser(system, conf, script).parse_args(argv)
+    p = parser(system, conf)
+    a, extra = p.parse_known_args(argv)
+    extra = [x for x in extra if x != "--"]
+    if extra:
+        flags = [x for x in extra if x.startswith("-")]
+        at, action = guide.subs(p)[a.command][0], getattr(a, "action", None)
+        at = guide.subs(at)[action][0] if action in guide.subs(at) else at
+        at.error(not_an_option(flags[0], a.command, [name], action) if flags else
+                 f"{' '.join(extra)} does not belong here. Names with spaces need quotes.")
     try:
         if hasattr(a, "output"):
             a.output = output_path(system, a.command, a.output)

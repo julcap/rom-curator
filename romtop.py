@@ -5,40 +5,9 @@ import difflib
 import sys
 from pathlib import Path
 
-from romtop import cli
+from romtop import cli, guide
 from romtop.core import read_list
 from romtop.systems import SYSTEMS
-
-HELP = """usage: romtop.py [--system NAMES] [--skip NAMES] command [options]
-
-Fill RomM with the best games of each system, and manage the collection.
-Commands that move, copy or change games are a preview until you add --apply.
-
-choosing systems (without these, a command runs for all systems):
-  -s, --system NAMES   only these systems, in this order, separated by commas
-  --skip NAMES         all systems except these
-  systems              show the names of all systems, and which ones have their folders
-
-examples:
-  python3 romtop.py systems
-  python3 romtop.py --system snes copy --top 100
-  python3 romtop.py --system nes,snes,n64,wii copy --top 100 --apply
-  python3 romtop.py sync --top 100               make RomM match the list, for every system that plays in it
-  python3 romtop.py sync --top 100 --target all  also PS2, Wii and others that RomM can only store
-  python3 romtop.py --system snes remove --title "Name of the game"
-  python3 romtop.py --system snes favorites add "Name of the game"
-  python3 romtop.py --system psx verify          find damaged and unknown games
-  python3 romtop.py missing --top 100 -o json    one file per system
-  python3 romtop.py --system nes,snes config set --prefer europe,usa   for these two only
-
-more help:
-  python3 romtop.py copy --help                  one command
-  python3 romtop.py --system psx --help          only what makes sense for one system
-
-These only work if you choose one system: --src, --dst, --extra, --keep, -o with a file name, and
-favorites add and remove.
-"""
-ONE_SYSTEM = ("--src", "--dst", "--extra", "--keep")
 
 
 def names(text):
@@ -57,8 +26,11 @@ def names(text):
 
 
 def choose(argv):
-    """Take --system and --skip out of the command line. They can be anywhere in it."""
-    only, skip, rest, args = [], [], [], list(argv)
+    """Take --system and --skip out of the command line. They can be anywhere in it.
+
+    Gives the systems, how they were chosen, the rest of the line, and if --help is in it: which of the two
+    options has no names yet."""
+    only, skip, rest, args, waiting, helping = [], [], [], list(argv), None, guide.asked(argv)
     while args:
         a = args.pop(0)
         flag, _, value = a.partition("=")
@@ -67,13 +39,17 @@ def choose(argv):
             continue
         if not value:
             if not args or args[0].startswith("-"):
+                if helping:
+                    waiting = waiting or guide.PICK[flag]
+                    continue
                 cli.fail(f"{flag} needs one or more names, such as nes,snes")
             value = args.pop(0)
         (skip if flag == "--skip" else only).extend(names(value))
     chosen = [n for n in dict.fromkeys(only or SYSTEMS) if n not in skip]
     if not chosen:
         cli.fail("no systems left, everything you chose is skipped too")
-    return chosen, bool(only), bool(only or skip), rest
+    start = f"--system {','.join(chosen)}" if only else f"--skip {','.join(dict.fromkeys(skip))}" if skip else ""
+    return chosen, start, rest, waiting
 
 
 def not_playable(chosen, argv):
@@ -136,7 +112,7 @@ def one_system_only(argv):
     for i, a in enumerate(argv):
         flag, _, value = a.partition("=")
         # argparse also accepts the beginning of an option, such as --sr for --src
-        if len(flag) > 3 and any(o.startswith(flag) for o in ONE_SYSTEM):
+        if len(flag) > 3 and any(o.startswith(flag) for o in cli.ONE_SYSTEM):
             return flag
         if flag in ("-o", "--output"):
             value = value or (argv[i + 1] if i + 1 < len(argv) else "")
@@ -146,57 +122,61 @@ def one_system_only(argv):
 
 
 def run(argv):
-    chosen, named, picked, argv = choose(argv)
+    chosen, start, argv, waiting = choose(argv)
+    cli.START[0] = start
+    words = [a for a in argv if not a.startswith("-")]
+    if guide.asked(argv) or waiting or not argv or words[:1] == ["help"]:
+        if words[:1] == ["help"]:  # romtop.py help copy
+            argv.remove("help")
+        if words[:1] == ["revert"] and not start:
+            chosen = system_of_log(argv) or chosen
+        return guide.show(chosen, start, argv, waiting, shared=not start)
     cli.begin()
-    if argv and argv[0] == "revert" and not named:
+    if argv[0].startswith("-"):
+        cli.fail(f"{guide.belongs(argv[0].partition('=')[0], guide.Place(chosen, start).trees)}\n"
+                 f"Give the command first. To see all commands: python3 {cli.SCRIPT} --help")
+    if argv[0] in guide.WORDS:
+        if argv[1:]:
+            cli.fail(f"{argv[0]} takes no {argv[1]}. To choose systems, use --system")
+        return show_systems(chosen) if argv[0] == "systems" else guide.all_options(chosen, start)
+    named = "--system" in start
+    if argv == ["favorites"]:
+        return guide.show(chosen, start, argv, shared=not start)
+    if argv[0] == "revert" and not named:
         chosen = system_of_log(argv) or chosen
         named = len(chosen) == 1
-        if not named and "-h" not in argv and "--help" not in argv:
+        if not named:
             cli.fail(f"give the name of a log. To see them: python3 {cli.SCRIPT} logs")
-    if len(chosen) == 1 and named and argv and argv[0] != "systems":
+    if len(chosen) == 1 and named:
         cli.main(chosen[0], argv)
-    if not argv or argv[0] in ("-h", "--help"):
-        print(HELP if not named or not argv else
-              f"usage: romtop.py --system {','.join(chosen)} command [options]\n\n"
-              "Only what makes sense for these systems. For one command: add its name before --help.\n")
-        print(cli.overview(chosen, ONE_SYSTEM if len(chosen) > 1 else ()))
-        return 0
-    if argv[0] == "systems":
-        return show_systems(chosen)
-    if argv[0] == "config" and not picked:
+    if argv[0] == "config" and not start:
         cli.config_all(argv[1:])
-    asks_help = "-h" in argv or "--help" in argv
-    if argv[0] == "favorites" and argv[1:] == ["list"]:
+    if argv == ["favorites", "list"]:
         return all_favorites(chosen)
-    if argv[0] == "logs" and not asks_help:
+    if argv[0] == "logs" and not any(a.startswith("-") for a in argv):
         return cli.show_logs(chosen, argv[1] if len(argv) > 1 else None)
-    able = [n for n in chosen if argv[0] not in cli.COMMANDS or argv[0] in cli.commands_of(SYSTEMS[n])]
-    if not able:
-        cli.fail(cli.why_not(SYSTEMS[chosen[0]], argv[0]))
-    if asks_help and argv[0] in cli.COMMANDS:
-        about = cli.only_for(able, chosen)
-        if about:
-            print(about[0].upper() + about[1:] + "\n")
+    if not any(argv[0] in cli.commands_of(SYSTEMS[n]) for n in chosen):
+        cli.unknown_command(argv[0], chosen)
     single = one_system_only(argv)
-    if single and len(chosen) > 1 and not asks_help and argv[0] != "config":
+    if single and len(chosen) > 1 and argv[0] != "config":
         cli.fail(f"{single} is for one system. Choose it, for example: romtop.py --system {chosen[0]} {argv[0]} ...")
-    if single and len(chosen) > 1 and argv[0] == "config" and not asks_help:
+    if single and len(chosen) > 1 and argv[0] == "config":
         cli.fail(f"{single} is different for each system, so set it for one system at a time")
 
-    left_out = [] if named or asks_help or argv[0] not in ("copy", "sync") else not_playable(chosen, argv[1:])
+    left_out = [] if named or argv[0] not in ("copy", "sync") else not_playable(chosen, argv[1:])
     chosen = [n for n in chosen if n not in left_out]
+    lines, no_option = guide.fit(argv, chosen)
     done, failed, without = [], [], []
     for name in chosen:
         system = SYSTEMS[name]
-        if argv[0] in cli.COMMANDS and argv[0] not in cli.commands_of(system):
+        if argv[0] not in cli.commands_of(system):
             without.append(name)
             continue
-        if not asks_help:
-            print(f"\n=== {system.title} ===", flush=True)
+        print(f"\n=== {system.title} ===", flush=True)
         try:
-            cli.main(name, argv, cli.SCRIPT if asks_help else None)
+            cli.main(name, lines[name])
         except SystemExit as e:
-            if e.code == 2 or asks_help or (isinstance(e.code, str) and "Stopped" in e.code):
+            if e.code == 2 or (isinstance(e.code, str) and "Stopped" in e.code):
                 if isinstance(e.code, str):
                     print(e.code)
                     return 1
@@ -215,7 +195,9 @@ def run(argv):
               "To copy them too, add --target all, or choose them with --system.")
     if failed:
         print(f"Not finished: {', '.join(failed)}")
-    if without and picked:
+    for flag, who in no_option.items():
+        print(f"Without {flag}, because it does nothing there: {', '.join(who)}")
+    if without and start:
         print(f"Skipped, because {argv[0]} is not for them: {', '.join(without)}")
     return 1 if failed else 0
 
